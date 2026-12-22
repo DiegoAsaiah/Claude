@@ -149,7 +149,31 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       const geo = new THREE.ConeGeometry(raio, L, 10, 1); geo.translate(0, L / 2, 0);
       const m = malha(geo, cabeloTeo, k, { ol: .004 }); m.scale.z = ach; return m;
     };
-    if (tipo === 'espetado') {
+    if (tipo === 'fios') {
+      // fios finos e curvos saindo do alto da cabeça, sem calota
+      const pt = (th, el, r) => new THREE.Vector3(Math.sin(th) * Math.cos(el) * r, Math.sin(el) * r, Math.cos(th) * Math.cos(el) * r);
+      let sd = 7; const rnd = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
+      const fio = (th, el0, el1, dth, raio, ergue) => {
+        const ps = []; for (let i = 0; i <= 6; i++) { const u = i / 6;
+          const e = el0 + (el1 - el0) * u, t = th + dth * u + Math.sin(u * 5 + th) * .12;
+          ps.push(pt(t, e, HR * (1.0 + .05 * Math.sin(u * Math.PI) + ergue * Math.sin(u * Math.PI)))); }
+        const cur = new THREE.CatmullRomCurve3(ps);
+        const g = new THREE.TubeGeometry(cur, 24, raio, 6, false);
+        // afina na ponta
+        const pos = g.attributes.position, c = new THREE.Vector3();
+        for (let i = 0; i < pos.count; i++) { const seg = Math.floor(i / 7) / 24; cur.getPoint(seg, c); const k = 1 - seg * .85;
+          pos.setXYZ(i, c.x + (pos.getX(i) - c.x) * k, c.y + (pos.getY(i) - c.y) * k, c.z + (pos.getZ(i) - c.z) * k); }
+        malha(g, cabeloTeo, cab, { ol: .0035 });
+      };
+      // base: fios descendo do topo até a linha do cabelo, cobrindo a cabeça
+      for (let i = 0; i < 90; i++) { const th = i / 90 * Math.PI * 2 + (i % 2) * .03; const frente = Math.cos(th) > .3;
+        fio(th, 1.5 - (i % 2) * .25, frente ? .62 + rnd() * .08 : -.05 + rnd() * .15, (rnd() - .5) * .4, .03, .04); }
+      // por cima: fios soltos em arco, com curvas
+      for (let i = 0; i < 14; i++) { const th = rnd() * Math.PI * 2;
+        fio(th, 1.35 + rnd() * .15, .7 + rnd() * .3, (rnd() - .5) * 1.2, .016 + rnd() * .006, .14 + rnd() * .12); }
+      // franja: algumas pontas curvas caindo na testa
+      for (const [th, dth] of [[-.25, .5], [.1, -.4], [.35, .35]]) fio(th, 1.0, .5, dth, .018, .18);
+    } else if (tipo === 'espetado') {
       // espetado para cima e para trás, estilo herói de anime
       calota(1.035);
       for (let i = 0; i < 7; i++) { const ang = -1.2 + i * .4; ponta(ang, 1.0 + (i % 2) * .15, .16 + (3 - Math.abs(i - 3)) * .02, .055, -.9 - (i % 2) * .3, -ang * .6, .98, .7); }
