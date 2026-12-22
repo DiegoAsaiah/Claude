@@ -297,8 +297,8 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     fumacas.forEach((f, i) => {
       const u = P.vapor < 0 ? -1 : P.vapor * 1.6 - i * .09;
       if (u < 0 || u > 1) { f.material.opacity = 0; return; }
-      f.position.copy(bocaG).add(new THREE.Vector3(Math.sin(i * 2.1) * .03 * u, .05 * u + .02 * i * u, .07 + .32 * u));
-      const sc = .05 + .22 * u; f.scale.set(sc, sc, 1); f.material.opacity = .32 * Math.sin(u * Math.PI);
+      f.position.copy(bocaG).add(new THREE.Vector3(.04 + Math.sin(i * 2.1) * .03 * u + .12 * u, -.01 + .1 * u + .02 * i * u, .1 + .3 * u));
+      const sc = .03 + .12 * u; f.scale.set(sc, sc, 1); f.material.opacity = .22 * Math.sin(u * Math.PI);
     });
     // gota caindo na palma + respingo
     gota.visible = false; respingos.forEach(r => r.visible = false);
