@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"../../base/node_modules/three/build/three.module.js","three/addons/":"../../base/node_modules/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+import { criaPersonagem3D } from '../../base/personagem-3d.js';
+const W=1920,H=1080;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.shadowMap.enabled=true;document.body.appendChild(r.domElement);
+r.outputColorSpace=THREE.SRGBColorSpace;
+const cena=new THREE.Scene();cena.background=new THREE.Color('#2a3550');
+const cam=new THREE.PerspectiveCamera(30,W/H,.1,50);cam.position.set(0,1.25,2.6);cam.lookAt(0,1.18,0);
+cena.add(new THREE.HemisphereLight('#dfe8ff','#45506a',1.4));
+const sol=new THREE.DirectionalLight('#fff4e6',2.4);sol.position.set(2,4,3);sol.castShadow=true;sol.shadow.bias=-.0004;sol.shadow.normalBias=.03;sol.shadow.mapSize.set(2048,2048);
+Object.assign(sol.shadow.camera,{left:-3,right:3,top:3,bottom:-3});cena.add(sol);
+const chao=new THREE.Mesh(new THREE.CircleGeometry(4,48),new THREE.MeshToonMaterial({color:'#3c4866'}));chao.rotation.x=-Math.PI/2;chao.receiveShadow=true;cena.add(chao);
+const base={bodyX:0,slouch:0,shrug:0,roll:0,breathe:0,faceY:0,faceX:0,nod:0,eyeOpen:.75,pupX:0,pupY:0,browUp:0,browDet:0,browSad:0,mCurve:0,mOpen:0,hood:0,armR:[[0,'rest']],armL:[[0,'rest']],modeR:'relax',modeL:'relax',vapor:-1,gotaCai:-1,gota:-1,poder:0};
+const tipos=['espetado','topete','lateral','cacheado'];
+tipos.forEach((c,i)=>{const P=criaPersonagem3D(()=>({...base,eyeOpen:.85,mCurve:.3}),{estilo:'teo',cabelo:c});P.grupo.position.x=(i-1.5)*.62;P.grupo.rotation.y=.18;cena.add(P.grupo);P.anima(0);});
+window.renderAt=()=>r.render(cena,cam);window.pronto=true;
+</script></body></html>

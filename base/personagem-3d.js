@@ -139,25 +139,39 @@ export function criaPersonagem3D(atuacao, opts = {}) {
   let topZig = null;
   const cabeloTeo = toon(C.cabelo);
   if (TEO) {
-    // cabelo liso e caído, repartido no meio: calota + mechas penduradas
     const cab = new THREE.Group(); cabeca.add(cab);
-    const cal = malha(new THREE.SphereGeometry(HR * 1.035, 40, 20, 0, Math.PI * 2, 0, Math.PI * .47), cabeloTeo, cab, { ol: .007 });
-    cal.rotation.x = -.22; cal.position.y = .004;
-    // nuca: cobre a parte de trás da cabeça até o pescoço
-    const nucaT = malha(new THREE.SphereGeometry(HR * 1.03, 32, 20, Math.PI * .62, Math.PI * .76, Math.PI * .2, Math.PI * .58), cabeloTeo, cab, { ol: .006 });
-    nucaT.rotation.y = Math.PI;
-    const mecha = (ang, elev, L, larg, tilt, varre, r = 1.0) => {
+    const tipo = opts.cabelo || 'espetado';
+    const calota = (r, ang = .47, rx = -.22) => { const c = malha(new THREE.SphereGeometry(HR * r, 40, 20, 0, Math.PI * 2, 0, Math.PI * ang), cabeloTeo, cab, { ol: .007 }); c.rotation.x = rx; return c; };
+    // mecha cônica presa na superfície da cabeça (ang = volta, elev = altura), apontando para (rx, rz)
+    const ponta = (ang, elev, L, raio, rx, rz, r = 1.0, ach = .5) => {
       const g = new THREE.Group(); g.rotation.y = ang; cab.add(g);
-      const k = new THREE.Group(); k.position.set(0, Math.sin(elev) * HR * r, Math.cos(elev) * HR * r); k.rotation.set(-tilt, 0, varre); g.add(k);
-      const geo = new THREE.ConeGeometry(.05, L, 10, 1); geo.rotateX(Math.PI); geo.translate(0, -L / 2, 0); // ponta para baixo
-      const m = malha(geo, cabeloTeo, k, { ol: .004 }); m.scale.set(larg, 1, .42); return m;
+      const k = new THREE.Group(); k.position.set(0, Math.sin(elev) * HR * r, Math.cos(elev) * HR * r); k.rotation.set(rx, 0, rz); g.add(k);
+      const geo = new THREE.ConeGeometry(raio, L, 10, 1); geo.translate(0, L / 2, 0);
+      const m = malha(geo, cabeloTeo, k, { ol: .004 }); m.scale.z = ach; return m;
     };
-    // atrás: até a nuca
-    for (let i = 0; i < 12; i++) { const ang = Math.PI * .4 + i * (Math.PI * 1.2 / 11); mecha(ang, .55, .25 + (i % 2) * .04, 1.5, .3, (i % 3 - 1) * .08, 1.05); }
-    // laterais: até o queixo, emoldurando o rosto
-    for (const sd of [-1, 1]) for (let j = 0; j < 3; j++) mecha(sd * (.75 + j * .22), .68 - j * .05, .24 + j * .03, 1.4, .3, sd * .05, 1.05);
-    // franja repartida no meio: mechas pontudas varrendo para os lados, até a sobrancelha
-    for (const sd of [-1, 1]) for (let j = 0; j < 3; j++) mecha(sd * (.16 + j * .2), .98 - j * .1, .15 + j * .03, 1.2, .62 - j * .08, sd * (.4 - j * .1), 1.06);
+    if (tipo === 'espetado') {
+      // espetado para cima e para trás, estilo herói de anime
+      calota(1.035);
+      for (let i = 0; i < 7; i++) { const ang = -1.2 + i * .4; ponta(ang, 1.0 + (i % 2) * .15, .16 + (3 - Math.abs(i - 3)) * .02, .055, -.9 - (i % 2) * .3, -ang * .6, .98, .7); }
+      for (let i = 0; i < 6; i++) { const ang = Math.PI - 1.0 + i * .4; ponta(ang, .7, .15, .055, -1.9, 0, .98, .7); }
+      for (const sd of [-1, 1]) ponta(sd * .35, .95, .12, .045, 2.4, sd * .5, 1.04); // duas mechas caindo na testa
+    } else if (tipo === 'topete') {
+      // laterais curtas + topete alto penteado para cima e para trás
+      calota(1.02, .5, -.15);
+      const t = malha(new THREE.CapsuleGeometry(.075, .14, 6, 16), cabeloTeo, cab, { ol: .007 });
+      t.position.set(0, HR * .95, HR * .35); t.rotation.x = -1.0; t.scale.set(1.5, 1, .9);
+      const t2 = malha(esf(.07, 16, 12), cabeloTeo, cab, { ol: .006 }); t2.position.set(.02, HR * 1.2, HR * .62); t2.scale.set(1.5, .9, 1);
+    } else if (tipo === 'lateral') {
+      // lateral raspada + franja longa caindo sobre um olho
+      calota(1.03, .45, -.2);
+      for (let j = 0; j < 6; j++) ponta(.1 + j * .16, 1.0 - j * .05, .2 + j * .02, .055, 2.55 - j * .05, .7 + j * .05, 1.05, .5);
+    } else if (tipo === 'cacheado') {
+      // cachos fofos: vários bolinhos por cima da cabeça
+      calota(1.03, .5);
+      const sem = [];
+      for (let i = 0; i < 26; i++) { const th = i * 2.399, el = .35 + (i / 26) * 1.15; if (Math.cos(th) > .4 && el < .9) continue; sem.push([th, el]); }
+      for (const [th, el] of sem) { const b = malha(esf(.055, 14, 10), cabeloTeo, cab, { ol: .005 }); const rr = HR * 1.05; b.position.set(Math.sin(th) * Math.cos(el) * rr, Math.sin(el) * rr + .01, Math.cos(th) * Math.cos(el) * rr); }
+    }
   }
   // cabelo: calota + franja + topete
   if (!TEO) {
