@@ -165,6 +165,10 @@ export function criaPersonagem3D(atuacao, opts = {}) {
           pos.setXYZ(i, c.x + (pos.getX(i) - c.x) * k, c.y + (pos.getY(i) - c.y) * k, c.z + (pos.getZ(i) - c.z) * k); }
         malha(g, cabeloTeo, cab, { ol: .0015 });
       };
+      // fundo escuro raspado (degradê) por baixo dos fios: topo inteiro + laterais e nuca, rosto livre
+      const fundoM = toon('#121216');
+      malha(new THREE.SphereGeometry(HR * 1.006, 40, 16, 0, Math.PI * 2, 0, Math.PI * .3), fundoM, cab, { ol: 0 });
+      malha(new THREE.SphereGeometry(HR * 1.006, 40, 24, Math.PI / 2 + .95, Math.PI * 2 - 1.9, 0, Math.PI * .63), fundoM, cab, { ol: 0 });
       // base: fios descendo do topo até a linha do cabelo, cobrindo a cabeça
       for (let i = 0; i < 380; i++) { const th = i / 380 * Math.PI * 2 + (i % 3) * .02; const c = Math.cos(th), frente = c > .55, lado = c > .1;
         fio(th, 1.5 - (i % 3) * .15, frente ? .62 + rnd() * .08 : lado ? -.15 + rnd() * .2 : -.45 + rnd() * .15, (rnd() - .5) * .6, .011 + rnd() * .004, .04 + rnd() * .03); }
