@@ -22,3 +22,6 @@
 **Vídeo (edição)**
 1. Revisão confere o plano de montagem (cortes, tempos das falas, transições).
 2. Depois de montar: confere cortes, sincronia da voz, volume final e efeitos de transição.
+
+## Revisão final (sempre)
+Quando tudo estiver junto (animação + voz + música + efeitos + edição), a revisão faz uma **última revisão completa** do vídeo montado, do começo ao fim. Só depois dela aprovar é que vai pro Asaiah.
