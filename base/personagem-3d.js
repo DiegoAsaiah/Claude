@@ -314,11 +314,16 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     const dedos = [];
     for (let i = 0; i < 4; i++) {
       const d = new THREE.Group(); d.position.set((i - 1.5) * .019, -.064, 0); mao.add(d);
-      const dm = malha(new THREE.CapsuleGeometry(.0075, .032 - Math.abs(i - 1.3) * .004, 4, 8), M.pele, d, { ol: .004 }); dm.position.y = -.02;
+      // 3 falanges, cada uma com articulação própria (dobra em gancho)
+      const Ls = [.021, .015, .012].map(l => l * (1 - Math.abs(i - 1.3) * .08)); let pai = d; d.userData.segs = [];
+      Ls.forEach((L, k) => { const j = k === 0 ? d : new THREE.Group(); if (k) { j.position.y = -Ls[k - 1]; pai.add(j); d.userData.segs.push(j); }
+        const f = malha(new THREE.CapsuleGeometry(.0075 - k * .0006, L, 4, 8), M.pele, j, { ol: .0035 }); f.position.y = -L / 2; pai = j; });
       dedos.push(d);
     }
     const pol = new THREE.Group(); pol.position.set(-.036, -.03, .008); mao.add(pol);
-    const pm = malha(new THREE.CapsuleGeometry(.008, .026, 4, 8), M.pele, pol, { ol: .004 }); pm.position.y = -.016;
+    const pm = malha(new THREE.CapsuleGeometry(.0085, .014, 4, 8), M.pele, pol, { ol: .0035 }); pm.position.y = -.009;
+    const pol2 = new THREE.Group(); pol2.position.y = -.017; pol.add(pol2); pol.userData.segs = [pol2];
+    const pm2 = malha(new THREE.CapsuleGeometry(.0078, .011, 4, 8), M.pele, pol2, { ol: .0035 }); pm2.position.y = -.007;
     return { s, sup, ant, cot, punho, mao, dedos, pol };
   });
 
@@ -414,8 +419,8 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       Z.addScaledVector(Y, -Z.dot(Y)).normalize(); const X = new THREE.Vector3().crossVectors(Y, Z);
       m4.makeBasis(X, Y, Z); b.mao.quaternion.setFromRotationMatrix(m4);
       const curl = modo === 'grip' ? 1.25 : modo === 'palma' ? -.1 : .45;
-      b.dedos.forEach((d, i) => { d.rotation.x = -(curl + i * .05); d.rotation.z = (i - 1.5) * (modo === 'palma' ? .12 : .04); });
-      b.pol.position.x = s * .036; b.pol.rotation.z = s * .6; // polegar para a frente b.pol.rotation.x = -curl * .5;
+      b.dedos.forEach((d, i) => { const cc = curl + i * .05; d.userData.segs.forEach((j, k) => j.rotation.x = -cc * (k ? 1.1 : 1.3)); d.rotation.x = -cc * .55; d.rotation.z = (i - 1.5) * (modo === 'palma' ? .12 : .04); });
+      b.pol.position.x = s * .036; b.pol.rotation.z = s * .6; // polegar para a frente b.pol.rotation.x = -curl * .4; b.pol.userData.segs[0].rotation.x = -curl * .6;
       if (s > 0 && modo === 'palma') { palmaMundo = b.mao.localToWorld(new THREE.Vector3(0, -.03, .03)); }
     }
     // pernas
