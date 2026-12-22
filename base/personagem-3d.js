@@ -26,8 +26,8 @@ const CORES = {
   lara: { pele: '#f1d2bc', cabelo: '#5a3420', cabeloFundo: '#3a2115', moletom: '#f2b632', moletomEsc: '#b07c12', calca: '#3c5a8a',
     tenis: '#ffffff', sola: '#e86a8a', contorno: '#0d0d10', pupila: '#2a1a10', boca: '#5a1e1e', bochecha: '#f29a9a', toon: true, cabeloTipo: 'longo' },
   // Dra. Helena: cientista, cabelo grisalho curto, jaleco
-  helena: { pele: '#e8c4a6', cabelo: '#9c9ca4', cabeloFundo: '#5c5c64', moletom: '#eef0f2', moletomEsc: '#9aa3ad', calca: '#3a3f4a',
-    tenis: '#2a2a2e', sola: '#111114', contorno: '#0d0d10', pupila: '#1c1c1c', boca: '#4a2020', bochecha: '#e0a090', toon: true, cabeloTipo: 'curto' }
+  helena: { pele: '#e8c4a6', cabelo: '#9c9ca4', cabeloFundo: '#8a8a92', moletom: '#eef0f2', moletomEsc: '#9aa3ad', calca: '#3a3f4a',
+    tenis: '#2a2a2e', sola: '#111114', contorno: '#0d0d10', pupila: '#1c1c1c', boca: '#4a2020', bochecha: '#e0a090', toon: true, cabeloTipo: 'preso', oculos: true }
 };
 
 export function criaPersonagem3D(atuacao, opts = {}) {
@@ -146,6 +146,9 @@ export function criaPersonagem3D(atuacao, opts = {}) {
   for (const s of [-1, 1]) { const b = new THREE.Mesh(new THREE.CircleGeometry(.032, 20), M.bochecha); b.position.set(s * .105, -.055, Math.sqrt(HR * HR - .105 * .105 - .055 * .055) + .003); b.lookAt(b.position.clone().multiplyScalar(2)); cabeca.add(b); }
   const poderM = new THREE.MeshBasicMaterial({ color: C.poder || '#47c8ff' });
   let topZig = null;
+  if (C.oculos) { const om = toon('#2a2a30');
+    for (const sd of [-1, 1]) { const ar = malha(new THREE.TorusGeometry(.042, .005, 8, 28), om, cabeca, { ol: .002 }); ar.position.set(sd * .058, .012, HR * .97); ar.rotation.y = sd * .32; }
+    const ponte = malha(new THREE.CylinderGeometry(.004, .004, .03, 6), om, cabeca, { ol: 0 }); ponte.rotation.z = Math.PI / 2; ponte.position.set(0, .02, HR * 1.01); }
   const cabeloTeo = toon(C.cabelo); let cabFundo = null; const fiosMov = [];
   if (TEO) {
     const cab = new THREE.Group(); cabeca.add(cab);
@@ -200,13 +203,21 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       } else if (estiloFio === 'longo') {
       // longo e liso, até o ombro: atrás desce mais, nas laterais para antes do ombro, rosto livre
       for (let i = 0; i < 460; i++) { const th = i / 460 * Math.PI * 2 + (i % 3) * .02; const c = Math.cos(th), frente = c > .55;
-        const fim = frente ? .66 + rnd() * .06 : (c < -.3 ? -1.55 : -1.0 + (c + .3) * .9) - rnd() * .1;
-        fio(th, 1.5 - (i % 3) * .12, fim, frente ? (rnd() - .5) * .5 : (rnd() - .5) * .08, .011 + rnd() * .004, frente ? .05 : .03, frente ? 1 : .25); }
+        const fim = frente ? .16 + rnd() * .1 : (c < -.3 ? -1.55 : -1.0 + (c + .3) * .9) - rnd() * .1;
+        fio(th, 1.5 - (i % 3) * .12, fim, frente ? Math.sign(Math.sin(th) || 1) * (.55 + rnd() * .25) : (rnd() - .5) * .08, .011 + rnd() * .004, frente ? .05 : .03, frente ? 1 : .25); }
       for (let i = 0; i < 24; i++) { const th = rnd() * Math.PI * 2; fio(th, 1.4, .8 + rnd() * .3, (rnd() - .5) * 1, .008, .1); }
-      } else if (estiloFio === 'curto') {
-      // curto, penteado para trás
-      for (let i = 0; i < 360; i++) { const th = i / 360 * Math.PI * 2; const c = Math.cos(th), frente = c > .55;
-        fio(th + (frente ? 0 : 0), frente ? .85 : 1.5, frente ? 1.5 : limite(c) - .05 - rnd() * .08, (rnd() - .5) * .3, .01 + rnd() * .003, .04, .4); }
+      } else if (estiloFio === 'preso') {
+      // cabelo puxado para trás, preso num rabo de cavalo
+      const nó = pt(Math.PI, .85, HR * 1.12);
+      for (let i = 0; i < 300; i++) { const th = i / 300 * Math.PI * 2; const c = Math.cos(th);
+        const e0 = c > .55 ? .72 : c < -.2 ? -.85 + (c + 1) * .5 : limite(c) + .02; const p0 = pt(th, e0, HR * 1.0);
+        const meio = pt(th * .5 + (th > Math.PI ? Math.PI * .5 : Math.PI * .5) * 0 + (th < Math.PI ? th : th), 1.2, HR * 1.04);
+        const cur = new THREE.CatmullRomCurve3([p0, pt(th, (e0 + 1.4) / 2, HR * 1.03), meio.lerp(nó, .3), nó]);
+        const g = new THREE.TubeGeometry(cur, 16, .009, 5, false); const m = malha(g, cabeloTeo, cab, { ol: .0012 }); }
+      const elastico = malha(new THREE.TorusGeometry(.022, .008, 8, 16), toon('#7a3b8f'), cab, { ol: .003 }); elastico.position.copy(nó); elastico.rotation.x = .9;
+      for (let i = 0; i < 110; i++) { const a2 = rnd() * Math.PI * 2, rr = rnd() * .018; const o = new THREE.Vector3(Math.cos(a2) * rr, 0, Math.sin(a2) * rr);
+        const L = .3 + rnd() * .08; const q = [nó.clone().add(o), nó.clone().add(o).add(new THREE.Vector3(o.x * 2, .01, -.07)), nó.clone().add(o).add(new THREE.Vector3(o.x * 1.6, -L * .55, -.1)), nó.clone().add(o).add(new THREE.Vector3(o.x * 1.5 + (rnd() - .5) * .03, -L, -.08))];
+        const m = malha(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q), 16, .008, 5, false), cabeloTeo, cab, { ol: .0012 }); fiosMov.push([m, Math.PI, rnd() * 6.28, .8]); }
       }
     } else if (tipo === 'espetado') {
       // espetado para cima e para trás, estilo herói de anime
@@ -403,7 +414,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       m4.makeBasis(X, Y, Z); b.mao.quaternion.setFromRotationMatrix(m4);
       const curl = modo === 'grip' ? 1.25 : modo === 'palma' ? -.1 : .45;
       b.dedos.forEach((d, i) => { d.rotation.x = curl + i * .05; d.rotation.z = (i - 1.5) * (modo === 'palma' ? .12 : .04); });
-      b.pol.position.x = -s * .036 * (modo === 'palma' ? 1 : 1); b.pol.rotation.z = -s * .6; b.pol.rotation.x = curl * .5;
+      b.pol.position.x = s * .036; b.pol.rotation.z = s * .6; // polegar para a frente b.pol.rotation.x = curl * .5;
       if (s > 0 && modo === 'palma') { palmaMundo = b.mao.localToWorld(new THREE.Vector3(0, -.03, .03)); }
     }
     // pernas
