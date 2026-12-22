@@ -14,6 +14,6 @@ Object.assign(sol.shadow.camera,{left:-3,right:3,top:3,bottom:-3});cena.add(sol)
 const chao=new THREE.Mesh(new THREE.CircleGeometry(4,48),new THREE.MeshToonMaterial({color:'#3c4866'}));chao.rotation.x=-Math.PI/2;chao.receiveShadow=true;cena.add(chao);
 const base={bodyX:0,slouch:0,shrug:0,roll:0,breathe:0,faceY:0,faceX:0,nod:0,eyeOpen:.75,pupX:0,pupY:0,browUp:0,browDet:0,browSad:0,mCurve:0,mOpen:0,hood:0,armR:[[0,'rest']],armL:[[0,'rest']],modeR:'relax',modeL:'relax',vapor:-1,gotaCai:-1,gota:-1,poder:0};
 const personagens=[];const tipos=['caio','lara','helena','helena'];
-tipos.forEach((c,i)=>{const P=criaPersonagem3D(()=>({...base,eyeOpen:.85,mCurve:.3,}),{estilo:c,cabelo:'fios'});P.grupo.position.x=(i-1.5)*.62;P.grupo.rotation.y=[.25,.25,.25,Math.PI*.8][i];cena.add(P.grupo);personagens.push(P);P.anima(0);});
+tipos.forEach((c,i)=>{const P=criaPersonagem3D(()=>({...base,eyeOpen:.85,mCurve:.3,}),{estilo:c,cabelo:'fios'});P.grupo.position.x=(i-1.5)*.62;P.grupo.rotation.y=[.25,.25,1.3,Math.PI*.8][i];cena.add(P.grupo);personagens.push(P);P.anima(0);});
 window.renderAt=t=>{personagens.forEach(P=>P.anima(t));r.render(cena,cam)};window.pronto=true;
 </script></body></html>

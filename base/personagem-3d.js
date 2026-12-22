@@ -182,10 +182,11 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       const fundoM = toon(corFundo); cabFundo = fundoM;
       // linha do cabelo: baixa na nuca, sobe em curva por cima da orelha, testa na frente
       const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-      const limite = c => c > .5 ? .75 : -.38 + .5 * sm(-.7, .2, c) + .5 * sm(.3, .5, c);
+      const limite = estiloFio === 'preso' ? (c => c > .55 ? .72 : -.62 + (c + 1) / 1.55 * 1.3) // preso: linha reta na diagonal, sem curva de orelha
+        : (c => c > .5 ? .75 : -.38 + .5 * sm(-.7, .2, c) + .5 * sm(.3, .5, c));
       { const g = new THREE.SphereGeometry(HR * 1.006, 72, 48); const P = g.attributes.position, ix = g.index.array, ok = [], v = new THREE.Vector3();
         for (let i = 0; i < ix.length; i += 3) { v.set(0, 0, 0); for (let j = 0; j < 3; j++) v.add(new THREE.Vector3().fromBufferAttribute(P, ix[i + j])); v.normalize();
-          if (Math.asin(v.y) > limite(v.z / Math.hypot(v.x, v.z || 1e-6))) ok.push(ix[i], ix[i + 1], ix[i + 2]); }
+          if (Math.asin(v.y) > limite(v.z / Math.hypot(v.x, v.z || 1e-6)) + (estiloFio === 'preso' ? .07 : 0)) ok.push(ix[i], ix[i + 1], ix[i + 2]); }
         g.setIndex(ok); malha(g, fundoM, cab, { ol: 0 }); }
       if (estiloFio === 'liso') {
       // base: fios descendo do topo até a linha do cabelo
@@ -209,10 +210,10 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       } else if (estiloFio === 'preso') {
       // cabelo puxado para trás, preso num rabo de cavalo
       const nó = pt(Math.PI, .85, HR * 1.12);
-      for (let i = 0; i < 300; i++) { const th = i / 300 * Math.PI * 2; const c = Math.cos(th);
-        const e0 = c > .55 ? .72 : c < -.2 ? -.85 + (c + 1) * .5 : limite(c) + .02; const p0 = pt(th, e0, HR * 1.0);
+      for (let i = 0; i < 420; i++) { const th = i / 420 * Math.PI * 2; const c = Math.cos(th);
+        const e0 = limite(c) + .01; const p0 = pt(th, e0, HR * 1.0);
         const meio = pt(th * .5 + (th > Math.PI ? Math.PI * .5 : Math.PI * .5) * 0 + (th < Math.PI ? th : th), 1.2, HR * 1.04);
-        const cur = new THREE.CatmullRomCurve3([p0, pt(th, (e0 + 1.4) / 2, HR * 1.03), meio.lerp(nó, .3), nó]);
+        const cur = new THREE.CatmullRomCurve3([p0, p0.clone().lerp(nó, .35).setLength(HR * 1.04), p0.clone().lerp(nó, .7).setLength(HR * 1.07), nó]); // puxado em diagonal até o rabo
         const g = new THREE.TubeGeometry(cur, 16, .009, 5, false); const m = malha(g, cabeloTeo, cab, { ol: .0012 }); }
       const elastico = malha(new THREE.TorusGeometry(.022, .008, 8, 16), toon('#7a3b8f'), cab, { ol: .003 }); elastico.position.copy(nó); elastico.rotation.x = .9;
       for (let i = 0; i < 110; i++) { const a2 = rnd() * Math.PI * 2, rr = rnd() * .018; const o = new THREE.Vector3(Math.cos(a2) * rr, 0, Math.sin(a2) * rr);
@@ -313,11 +314,11 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     const dedos = [];
     for (let i = 0; i < 4; i++) {
       const d = new THREE.Group(); d.position.set((i - 1.5) * .019, -.064, 0); mao.add(d);
-      const dm = malha(new THREE.CapsuleGeometry(.0105, .03 - Math.abs(i - 1.3) * .004, 4, 8), M.pele, d, { ol: .004 }); dm.position.y = -.02;
+      const dm = malha(new THREE.CapsuleGeometry(.0075, .032 - Math.abs(i - 1.3) * .004, 4, 8), M.pele, d, { ol: .004 }); dm.position.y = -.02;
       dedos.push(d);
     }
     const pol = new THREE.Group(); pol.position.set(-.036, -.03, .008); mao.add(pol);
-    const pm = malha(new THREE.CapsuleGeometry(.011, .026, 4, 8), M.pele, pol, { ol: .004 }); pm.position.y = -.016;
+    const pm = malha(new THREE.CapsuleGeometry(.008, .026, 4, 8), M.pele, pol, { ol: .004 }); pm.position.y = -.016;
     return { s, sup, ant, cot, punho, mao, dedos, pol };
   });
 
