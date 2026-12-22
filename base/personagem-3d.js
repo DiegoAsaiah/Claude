@@ -414,8 +414,8 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       Z.addScaledVector(Y, -Z.dot(Y)).normalize(); const X = new THREE.Vector3().crossVectors(Y, Z);
       m4.makeBasis(X, Y, Z); b.mao.quaternion.setFromRotationMatrix(m4);
       const curl = modo === 'grip' ? 1.25 : modo === 'palma' ? -.1 : .45;
-      b.dedos.forEach((d, i) => { d.rotation.x = curl + i * .05; d.rotation.z = (i - 1.5) * (modo === 'palma' ? .12 : .04); });
-      b.pol.position.x = s * .036; b.pol.rotation.z = s * .6; // polegar para a frente b.pol.rotation.x = curl * .5;
+      b.dedos.forEach((d, i) => { d.rotation.x = -(curl + i * .05); d.rotation.z = (i - 1.5) * (modo === 'palma' ? .12 : .04); });
+      b.pol.position.x = s * .036; b.pol.rotation.z = s * .6; // polegar para a frente b.pol.rotation.x = -curl * .5;
       if (s > 0 && modo === 'palma') { palmaMundo = b.mao.localToWorld(new THREE.Vector3(0, -.03, .03)); }
     }
     // pernas
