@@ -1,0 +1,13 @@
+import {createRequire} from 'module'; const {chromium}=createRequire(import.meta.url)('playwright');
+const b = await chromium.launch(); const p = await b.newPage({viewport:{width:540,height:960}});
+await p.setContent(`<html><body style="margin:0"><script type="importmap">{"imports":{"three":"http://x/three.module.js"}}</script></body></html>`);
+await p.route('http://x/three.module.js', r=>r.fulfill({path:'node_modules/three/build/three.module.js',contentType:'text/javascript'}));
+await p.route('http://x/three.core.js', r=>r.fulfill({path:'node_modules/three/build/three.core.js',contentType:'text/javascript'}));
+const t = await p.evaluate(async()=>{ const THREE = await import('three');
+ const r=new THREE.WebGLRenderer({antialias:true}); r.setSize(540,960); r.shadowMap.enabled=true; document.body.appendChild(r.domElement);
+ const s=new THREE.Scene(); const c=new THREE.PerspectiveCamera(40,540/960,.1,100); c.position.set(0,2,7); c.lookAt(0,1,0);
+ const m=new THREE.Mesh(new THREE.SphereGeometry(1,64,32),new THREE.MeshToonMaterial({color:0xff8844})); m.position.y=1; m.castShadow=true; s.add(m);
+ const g=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.MeshStandardMaterial()); g.rotation.x=-Math.PI/2; g.receiveShadow=true; s.add(g);
+ const l=new THREE.DirectionalLight(0xffffff,3); l.position.set(3,5,2); l.castShadow=true; s.add(l); s.add(new THREE.AmbientLight(0xffffff,.3));
+ const t0=performance.now(); for(let i=0;i<30;i++) r.render(s,c); return [(performance.now()-t0)/30, r.getContext().getParameter(r.getContext().VERSION)]; });
+await p.screenshot({path:'../teste_three.png'}); console.log('ms/quadro', t[0].toFixed(1), t[1]); await b.close();
