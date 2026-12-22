@@ -13,13 +13,13 @@
 | **Coronel Vargas** | representante do governo, frio, calculista | **Algenib** (rouca) ou **Orus** (firme) |
 | **Dona Neide** | vizinha fofoqueira (alívio cômico, 2 falas) | **Leda** |
 
-## Visual (original do canal, referência só de estilo)
-- **Estilo:** traço grosso preto, cores chapadas, cabeça grande e redonda, rosto simples (olhos pequenos e expressivos, boca de traço).
-- **Téo:** cabeça branca, **topete em zigue-zague** que fica azul brilhante no poder. **Moletom azul-petróleo** do canal, aberto, camiseta cinza com **símbolo de onda** no peito. Calça jeans clara, tênis branco com sola azul. **Pupila com anel azul** que acende no poder. Corpo magro, normal.
-- **Caio:** boné virado para trás, jaqueta vermelha, sempre com o celular erguido.
-- **Lara:** cabelo preto curto com franja reta, jaqueta jeans, mochila amarela, fone no pescoço.
-- **Dra. Helena:** jaleco, óculos redondos, coque grisalho.
-- **Coronel Vargas:** terno preto, óculos escuros, cabelo raspado nas laterais.
+## Visual 3D aprovado (base/personagem-3d.js; regras de cabelo em guia-cabelo.md)
+- **Estilo:** 3D toon com contorno preto, cabeça grande e redonda, rosto simples. Mãos com dedos de 3 dobras e polegar para a frente.
+- **Téo:** cabeça branca, cabelo de fios finos e curvos, longo nas laterais e atrás, com fundo raspado escuro. Os fios e o fundo ficam azuis no poder. Moletom azul-petróleo, camiseta cinza com o símbolo de onda, jeans claro, tênis com sola azul e anel azul na pupila.
+- **Caio:** pele morena, cachos finos em grande quantidade, moletom laranja-avermelhado.
+- **Lara:** cabelo castanho longo até o ombro, franja longa abrindo para os lados, moletom amarelo.
+- **Dra. Helena:** cabelo grisalho puxado em diagonal num rabo de cavalo com elástico roxo, óculos redondos, roupa branca (jaleco).
+- **Coronel Vargas e Dona Neide:** ainda não desenhados.
 
 ## As 3 regras do poder (repetidas no vídeo, para o público entender e prever)
 1. **Só funciona no que eu vejo.** Olho fechado, poder desligado.
@@ -206,6 +206,6 @@
 
 ## Pendente (antes de animar)
 - Aprovar roteiro e vozes (amostras de cada uma quando a cota do Gemini voltar).
-- Aprovar o visual 3D do Téo (teste em produção).
+- ~~Visual 3D do Téo, Caio, Lara e Helena~~ (aprovado). Falta desenhar Vargas e Dona Neide.
 - Música e efeitos: 3 opções de cada para aprovar.
 - A cota grátis do Gemini tem limite por dia: a narração de 12 min com 6 vozes pode levar mais de um dia para sair inteira.
