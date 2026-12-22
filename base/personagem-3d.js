@@ -1,0 +1,317 @@
+// Personagem 3D estilo desenho (toon + contorno), reutilizável.
+// Uso: const P = criaPersonagem3D(atuacao, {estilo:'stick'}); scene.add(P.grupo); P.anima(t);
+// A mesma atuacao(t, tk) do personagem 2D serve aqui (mesmos nomes de pose).
+import * as THREE from 'three';
+
+const sm = x => { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (x * 6 - 15) + 10); };
+export function tk(t, keys) {
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 0; i < keys.length - 1; i++) {
+    const [a, va] = keys[i], [b, vb] = keys[i + 1];
+    if (t <= b) return va + (vb - va) * sm((t - a) / (b - a));
+  }
+  return keys[keys.length - 1][1];
+}
+
+const CORES = {
+  stick: { pele: '#b9805a', cabelo: '#3b2416', moletom: '#1f8c8c', moletomEsc: '#0f5560', calca: '#3a4a72',
+    tenis: '#c9c4ba', sola: '#3a3a3a', contorno: '#17110d', pupila: '#151515', boca: '#4a1c14', bochecha: '#e0705a' }
+};
+
+export function criaPersonagem3D(atuacao, opts = {}) {
+  const C = CORES[opts.estilo || 'stick'];
+  const OL = opts.contorno ?? 0.007;
+
+  // ---------- materiais ----------
+  const gm = new THREE.DataTexture(new Uint8Array([125, 195, 255]), 3, 1, THREE.RedFormat);
+  gm.minFilter = gm.magFilter = THREE.NearestFilter; gm.needsUpdate = true;
+  const toon = (c, o = {}) => new THREE.MeshToonMaterial({ color: new THREE.Color(c), gradientMap: gm, ...o });
+  const M = {
+    pele: toon(C.pele), cabelo: toon(C.cabelo), moletom: toon(C.moletom), escuro: toon(C.moletomEsc),
+    calca: toon(C.calca), tenis: toon(C.tenis), sola: toon(C.sola), branco: new THREE.MeshBasicMaterial({ color: '#dedad0' }),
+    pupila: new THREE.MeshBasicMaterial({ color: C.pupila }), boca: new THREE.MeshBasicMaterial({ color: C.boca }),
+    brilho: new THREE.MeshBasicMaterial({ color: '#d8d8d8' }), cordao: toon('#e9e6df'),
+    bochecha: new THREE.MeshBasicMaterial({ color: C.bochecha, transparent: true, opacity: .35, depthWrite: false }),
+    dentroCapuz: toon(C.moletomEsc, { side: THREE.BackSide })
+  };
+  const olCache = {};
+  function matContorno(w) {
+    if (olCache[w]) return olCache[w];
+    const m = new THREE.MeshBasicMaterial({ color: C.contorno, side: THREE.BackSide });
+    m.onBeforeCompile = s => {
+      s.uniforms.ow = { value: w };
+      s.vertexShader = 'uniform float ow;\n' + s.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed = position + normal * ow;');
+    };
+    m.customProgramCacheKey = () => 'ol';
+    return (olCache[w] = m);
+  }
+
+  // malha com contorno (casco invertido) e sombra
+  function malha(geo, mat, pai, { ol = OL, sombra = true } = {}) {
+    const m = new THREE.Mesh(geo, mat); m.castShadow = sombra; m.receiveShadow = true; pai.add(m);
+    if (ol) { const o = new THREE.Mesh(geo, matContorno(ol)); o.castShadow = false; m.add(o); m.userData.ol = o; }
+    return m;
+  }
+  const esf = (r, w = 24, h = 16) => new THREE.SphereGeometry(r, w, h);
+  const cil = (r1, r2) => new THREE.CylinderGeometry(r2, r1, 1, 20, 1, true); // base r1 em y=-.5, topo r2
+
+  const UP = new THREE.Vector3(0, 1, 0), tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
+  // coloca um cilindro unitário entre dois pontos
+  function osso(m, a, b) {
+    tmp.subVectors(b, a); const L = tmp.length();
+    m.position.copy(a).addScaledVector(tmp, .5);
+    m.quaternion.setFromUnitVectors(UP, tmp.normalize());
+    m.scale.set(1, L, 1);
+  }
+  // IK de 2 ossos com vetor de direção do cotovelo/joelho
+  function ik(S, T, a, b, pole) {
+    const d = tmp2.subVectors(T, S); let L = d.length(); const dir = d.clone().normalize();
+    L = Math.min(L, (a + b) * .999); L = Math.max(L, Math.abs(a - b) + 1e-3);
+    const al = (a * a - b * b + L * L) / (2 * L), h = Math.sqrt(Math.max(0, a * a - al * al));
+    const perp = pole.clone().addScaledVector(dir, -pole.dot(dir)).normalize();
+    const E = S.clone().addScaledVector(dir, al).addScaledVector(perp, h);
+    const W = S.clone().addScaledVector(dir, L);
+    return [E, W];
+  }
+
+  // ---------- montagem ----------
+  const grupo = new THREE.Group();          // pés no chão (0,0,0), frente = +z
+  const corpo = new THREE.Group(); grupo.add(corpo);          // balanço lateral / tremedeira
+  const tronco = new THREE.Group(); tronco.position.y = .58; corpo.add(tronco); // pivô no quadril (curvar)
+
+  // pernas
+  const pernas = [-1, 1].map(s => {
+    const coxa = malha(cil(.062, .066), M.calca, corpo), canela = malha(cil(.054, .06), M.calca, corpo);
+    const joelho = malha(esf(.06), M.calca, corpo, { ol: 0 });
+    const pe = new THREE.Group(); corpo.add(pe);
+    const ten = malha(esf(.07, 24, 14), M.tenis, pe); ten.scale.set(.85, .62, 1.45); ten.position.set(0, .045, .045);
+    const sola = malha(new THREE.CylinderGeometry(.07, .07, .022, 24), M.sola, pe, { ol: .005 }); sola.scale.set(.9, 1, 1.55); sola.position.set(0, .013, .045);
+    for (let i = 0; i < 3; i++) { const c = malha(new THREE.BoxGeometry(.05, .006, .008), M.sola, pe, { ol: 0, sombra: false }); c.position.set(0, .082 - i * .006, .02 + i * .022); c.rotation.x = -.5; }
+    return { s, coxa, canela, joelho, pe };
+  });
+
+  // tronco (moletom) — torno com perfil arredondado
+  const perfil = [[0, -.08], [.148, -.08], [.158, -.05], [.156, .1], [.152, .28], [.15, .4], [.128, .475], [.07, .5], [0, .505]].map(p => new THREE.Vector2(p[0], p[1]));
+  const torsoGeo = new THREE.LatheGeometry(perfil, 40); torsoGeo.computeVertexNormals();
+  const torso = malha(torsoGeo, M.moletom, tronco); torso.scale.z = .72;
+  const barra = malha(new THREE.TorusGeometry(.152, .022, 10, 40), M.escuro, tronco, { ol: .005 }); barra.rotation.x = Math.PI / 2; barra.scale.y = .72; barra.position.y = -.06;
+  // bolso canguru
+  const bs = new THREE.Shape(); bs.moveTo(-.105, 0); bs.lineTo(-.075, .1); bs.lineTo(.075, .1); bs.lineTo(.105, 0); bs.closePath();
+  const bolsoGeo = new THREE.ExtrudeGeometry(bs, { depth: .012, bevelEnabled: true, bevelThickness: .006, bevelSize: .006, bevelSegments: 2 });
+  const bolso = malha(bolsoGeo, M.moletom, tronco, { ol: .004 }); bolso.position.set(0, .015, .098); bolso.rotation.x = -.06;
+  const bolsoFundo = malha(new THREE.PlaneGeometry(.15, .012), M.escuro, tronco, { ol: 0 }); bolsoFundo.position.set(0, .105, .118);
+  // pescoço
+  const pescoco = malha(new THREE.CylinderGeometry(.045, .05, .12, 16), M.pele, tronco, { ol: .004 }); pescoco.position.set(0, .5, 0);
+  // gola / capuz abaixado
+  const gola = malha(new THREE.TorusGeometry(.085, .03, 12, 32), M.moletom, tronco, { ol: .005 }); gola.rotation.x = Math.PI / 2 - .25; gola.position.set(0, .49, -.005); gola.scale.set(1.1, 1, 1);
+  // cordões
+  const cordoes = [-1, 1].map(s => {
+    const c = malha(new THREE.CylinderGeometry(.0045, .0045, .13, 8), M.cordao, tronco, { ol: .003 }); c.position.set(s * .032, .41, .107); c.rotation.x = .08;
+    const p = malha(new THREE.CylinderGeometry(.007, .007, .02, 8), M.cordao, c, { ol: .003 }); p.position.y = -.075; return c;
+  });
+
+  // ombros (pivô fixo no tronco)
+  const ombroLocal = s => new THREE.Vector3(s * .152, .45, 0);
+
+  // cabeça
+  const HR = .19;
+  const cabecaPiv = new THREE.Group(); cabecaPiv.position.set(0, .55, 0); tronco.add(cabecaPiv);
+  const cabeca = new THREE.Group(); cabeca.position.set(0, .17, .01); cabecaPiv.add(cabeca);
+  malha(esf(HR, 40, 28), M.pele, cabeca, { ol: .008 });
+  for (const s of [-1, 1]) { const o = malha(esf(.045, 16, 12), M.pele, cabeca, { ol: .005 }); o.scale.set(.6, 1, .8); o.position.set(s * HR * .98, -.005, -.01); }
+  const naris = malha(esf(.022, 16, 12), M.pele, cabeca, { ol: .004 }); naris.position.set(0, -.035, HR * .99); naris.scale.set(1, .85, .8);
+  for (const s of [-1, 1]) { const b = new THREE.Mesh(new THREE.CircleGeometry(.032, 20), M.bochecha); b.position.set(s * .105, -.055, Math.sqrt(HR * HR - .105 * .105 - .055 * .055) + .003); b.lookAt(b.position.clone().multiplyScalar(2)); cabeca.add(b); }
+  // cabelo: calota + franja + topete
+  const calota = malha(new THREE.SphereGeometry(HR * 1.055, 40, 20, 0, Math.PI * 2, 0, Math.PI * .43), M.cabelo, cabeca, { ol: .007 });
+  calota.rotation.x = -.38;
+  const nuca = malha(new THREE.SphereGeometry(HR * 1.04, 32, 16, Math.PI * .1, Math.PI * .8, Math.PI * .3, Math.PI * .32), M.cabelo, cabeca, { ol: .006 }); nuca.rotation.y = Math.PI * .5 + Math.PI; nuca.rotation.y = Math.PI;
+  for (let i = 0; i < 7; i++) {
+    const a = -.95 + i * (1.9 / 6), y = .128 + Math.cos(i * 1.7) * .008;
+    const f = malha(esf(.042, 16, 12), M.cabelo, cabeca, { ol: .005 });
+    const x = Math.sin(a) * HR * .86, z = Math.cos(a) * HR * .86;
+    f.position.set(x, y, z * .98); f.scale.set(1.15, .75, .7); f.lookAt(f.position.clone().multiplyScalar(2).setY(y));
+  }
+  const topete = malha(new THREE.TorusGeometry(.05, .016, 10, 20, Math.PI * 1.1), M.cabelo, cabeca, { ol: .005 });
+  topete.position.set(-.01, HR * 1.05, .02); topete.rotation.set(0, Math.PI / 2, Math.PI * .1);
+
+  // olhos
+  const olhos = [-1, 1].map(s => {
+    const n = new THREE.Vector3(s * .068, .012, 0); n.z = Math.sqrt(HR * HR - n.x * n.x - n.y * n.y);
+    const piv = new THREE.Group(); piv.position.copy(n).multiplyScalar(.93); piv.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n.clone().normalize()); cabeca.add(piv);
+    const olho = new THREE.Group(); piv.add(olho);
+    const branco = malha(esf(1, 28, 20), M.branco, olho, { ol: .006 / .05 }); branco.scale.set(.05, .062, .03);
+    branco.userData.ol.material = matContorno(.12);
+    const pup = new THREE.Group(); olho.add(pup);
+    const pp = new THREE.Mesh(esf(.021, 18, 12), M.pupila); pp.scale.z = .5; pup.add(pp);
+    const br = new THREE.Mesh(esf(.0055, 10, 8), M.brilho); br.position.set(.008, .009, .01); pup.add(br);
+    const sob = new THREE.Group(); piv.add(sob);
+    const so = malha(new THREE.CapsuleGeometry(.008, .05, 4, 10), M.cabelo, sob, { ol: .003 }); so.rotation.z = Math.PI / 2;
+    sob.position.set(0, .085, .03);
+    return { s, olho, pup, sob, branco };
+  });
+  // boca (tubo refeito a cada quadro) + boca aberta
+  let bocaM = null;
+  const bocaAb = malha(esf(1, 20, 14), M.boca, cabeca, { ol: 0 });
+  const bocaLinha = new THREE.MeshBasicMaterial({ color: C.contorno });
+  function boca(curv, ab) {
+    if (bocaM) { cabeca.remove(bocaM); bocaM.geometry.dispose(); }
+    const pts = [];
+    for (let i = 0; i <= 12; i++) {
+      const u = i / 6 - 1, x = u * .042, y = -.085 - curv * .022 * (1 - u * u) + curv * .006;
+      pts.push(new THREE.Vector3(x, y, Math.sqrt(HR * HR - x * x - y * y) + .002));
+    }
+    bocaM = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, .0055, 6, false), bocaLinha);
+    bocaM.visible = ab < .12; cabeca.add(bocaM);
+    const y = -.09, z = Math.sqrt(HR * HR - y * y);
+    bocaAb.visible = ab >= .12; bocaAb.position.set(0, y, z - .006); bocaAb.scale.set(.022 + ab * .008, .008 + ab * .03, .012);
+  }
+
+  // capuz (vai para a cabeça)
+  const capuzPiv = new THREE.Group(); capuzPiv.position.set(0, -.13, -.1); cabeca.add(capuzPiv);
+  const capuz = new THREE.Group(); capuz.position.set(0, .14, .085); capuzPiv.add(capuz);
+  const abertura = 1.9;
+  const capGeo = new THREE.SphereGeometry(HR * 1.2, 40, 28, Math.PI / 2 + abertura / 2, Math.PI * 2 - abertura, 0, Math.PI * .78);
+  const capFora = malha(capGeo, M.moletom, capuz, { ol: .008 }); capFora.scale.set(1.02, 1.05, 1.08);
+  const capDentro = new THREE.Mesh(capGeo, M.dentroCapuz); capDentro.scale.set(1.0, 1.03, 1.06); capuz.add(capDentro);
+  const borda = malha(new THREE.TorusGeometry(HR * 1.08, .018, 10, 40, Math.PI * 1.35), M.moletom, capuz, { ol: .005 });
+  borda.rotation.z = -Math.PI * .175; borda.position.set(0, .01, .58 * HR * 1.22); borda.scale.set(.92, 1.13, 1);
+
+  // braços + mãos
+  const bracos = [-1, 1].map(s => {
+    const sup = malha(cil(.05, .055), M.moletom, tronco), ant = malha(cil(.042, .05), M.moletom, tronco);
+    const ombro = malha(esf(.056), M.moletom, tronco, { ol: 0 }); ombro.position.copy(ombroLocal(s));
+    const cot = malha(esf(.05), M.moletom, tronco, { ol: 0 });
+    const punho = malha(cil(.044, .046), M.escuro, tronco, { ol: .005 });
+    const mao = new THREE.Group(); tronco.add(mao);
+    const palma = malha(esf(1, 20, 14), M.pele, mao, { ol: .005 / .045 }); palma.scale.set(.042, .046, .024); palma.position.y = -.03;
+    palma.userData.ol.material = matContorno(.12);
+    const dedos = [];
+    for (let i = 0; i < 4; i++) {
+      const d = new THREE.Group(); d.position.set((i - 1.5) * .019, -.064, 0); mao.add(d);
+      const dm = malha(new THREE.CapsuleGeometry(.0105, .03 - Math.abs(i - 1.3) * .004, 4, 8), M.pele, d, { ol: .004 }); dm.position.y = -.02;
+      dedos.push(d);
+    }
+    const pol = new THREE.Group(); pol.position.set(-.036, -.03, .008); mao.add(pol);
+    const pm = malha(new THREE.CapsuleGeometry(.011, .026, 4, 8), M.pele, pol, { ol: .004 }); pm.position.y = -.016;
+    return { s, sup, ant, cot, punho, mao, dedos, pol };
+  });
+
+  // vapor e gota
+  const fumT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const r = g.createRadialGradient(32, 32, 2, 32, 32, 30); r.addColorStop(0, 'rgba(255,255,255,.8)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c); return t; })();
+  const fumacas = [...Array(7)].map(() => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: fumT, transparent: true, depthWrite: false, opacity: 0 })); grupo.add(s); return s; });
+  const gotaM = new THREE.MeshStandardMaterial({ color: '#cfe6ff', roughness: .05, metalness: 0, transparent: true, opacity: .85, emissive: '#3a5578', emissiveIntensity: .6 });
+  const gota = new THREE.Mesh(esf(.012, 12, 10), gotaM); gota.scale.y = 1.6; grupo.add(gota);
+  const respingos = [...Array(6)].map(() => { const m = new THREE.Mesh(esf(.005, 8, 6), gotaM); grupo.add(m); return m; });
+
+  grupo.traverse(o => { if (o.isMesh && o.material && o.material.isMeshToonMaterial) o.receiveShadow = true; });
+
+  // ---------- alvos das mãos (no espaço do tronco) ----------
+  const cabW = new THREE.Vector3();
+  function alvo(nome, s, Hc) {
+    switch (nome) {
+      case 'rest': return new THREE.Vector3(s * .205, .05, .02);
+      case 'palma': return new THREE.Vector3(s * .19, .2, .3);
+      case 'nuca': return new THREE.Vector3(Hc.x + s * .11, Hc.y - .07, Hc.z - .15);
+      case 'topo': return new THREE.Vector3(Hc.x + s * .13, Hc.y + .16, Hc.z - .03);
+      case 'boch': return new THREE.Vector3(Hc.x + s * .175, Hc.y - .04, Hc.z + .1);
+      case 'bolso': return new THREE.Vector3(s * .055, .06, .1);
+    }
+  }
+  function alvoT(keys, t, s, Hc) {
+    if (t <= keys[0][0]) return alvo(keys[0][1], s, Hc);
+    for (let i = 0; i < keys.length - 1; i++) {
+      const [a, na] = keys[i], [b, nb] = keys[i + 1];
+      if (t <= b) return alvo(na, s, Hc).lerp(alvo(nb, s, Hc), sm((t - a) / (b - a)));
+    }
+    return alvo(keys[keys.length - 1][1], s, Hc);
+  }
+
+  const m4 = new THREE.Matrix4();
+  function anima(t) {
+    const P = atuacao(t, tk);
+    // corpo
+    corpo.position.x = P.bodyX * .0009;
+    tronco.rotation.x = P.slouch * .13 + P.shrug * .03;
+    tronco.rotation.z = -P.roll * .15;
+    const br = 1 + P.breathe; torso.scale.set(br, 1 + P.breathe * .5, .72 * br);
+    const sh = P.shrug * .035;
+    // cabeça
+    cabecaPiv.position.y = .55 + sh * .5 - P.slouch * .02;
+    cabecaPiv.rotation.set(P.faceY * .55 + P.slouch * .25 + P.nod * .22, P.faceX * .9, -P.roll * 1.3);
+    // olhos e sobrancelhas
+    const ab = Math.max(.08, P.eyeOpen);
+    for (const o of olhos) {
+      o.olho.scale.set(1, ab, 1);
+      o.pup.position.set(P.pupX * .022, -P.pupY * .026, .026);
+      o.pup.visible = ab > .2;
+      const s = o.s;
+      o.sob.position.y = .074 + P.browUp * .02 - P.browDet * .008 + (1 - ab) * -.01;
+      o.sob.rotation.z = -s * P.browSad * .38 + s * P.browDet * .32;
+    }
+    boca(P.mCurve, P.mOpen);
+    // capuz: 0 = caído nas costas, 1 = na cabeça
+    const h = P.hood;
+    capuzPiv.rotation.x = -(1 - h) * 2.05;
+    capuz.scale.setScalar(.88 + .12 * h); capuz.visible = h > .03;
+    gola.visible = true;
+
+    // ombros e braços
+    tronco.updateMatrixWorld(true); cabeca.updateMatrixWorld(true);
+    cabeca.getWorldPosition(cabW); const Hc = tronco.worldToLocal(cabW.clone());
+    let palmaMundo = null;
+    for (const b of bracos) {
+      const s = b.s, S = ombroLocal(s); S.y += sh;
+      b.cot.visible = true;
+      const T = alvoT(s > 0 ? P.armR : P.armL, t, s, Hc);
+      const w = Math.min(1, Math.max(0, (T.y - .2) / .3));
+      const pole = new THREE.Vector3(s * .35, -.3, -1).lerp(new THREE.Vector3(s, -.45, .1), w).normalize();
+      const [E, Wr] = ik(S, T, .23, .21, pole);
+      osso(b.sup, S, E); osso(b.ant, E, Wr); b.cot.position.copy(E);
+      const dir = Wr.clone().sub(E).normalize();
+      const p0 = Wr.clone().addScaledVector(dir, -.035); osso(b.punho, p0, Wr.clone().addScaledVector(dir, .008));
+      // mão: eixo y local = -dir (dedos seguem o antebraço); z = frente da palma
+      const modo = s > 0 ? P.modeR : P.modeL;
+      b.mao.visible = modo !== 'hidden';
+      b.mao.position.copy(Wr);
+      const Y = dir.clone().negate();
+      let Z = modo === 'palma' ? new THREE.Vector3(0, 1, 0) : modo === 'grip' ? Hc.clone().sub(Wr).normalize() : new THREE.Vector3(-s, 0, .25);
+      Z.addScaledVector(Y, -Z.dot(Y)).normalize(); const X = new THREE.Vector3().crossVectors(Y, Z);
+      m4.makeBasis(X, Y, Z); b.mao.quaternion.setFromRotationMatrix(m4);
+      const curl = modo === 'grip' ? 1.25 : modo === 'palma' ? -.1 : .45;
+      b.dedos.forEach((d, i) => { d.rotation.x = curl + i * .05; d.rotation.z = (i - 1.5) * (modo === 'palma' ? .12 : .04); });
+      b.pol.position.x = -s * .036 * (modo === 'palma' ? 1 : 1); b.pol.rotation.z = -s * .6; b.pol.rotation.x = curl * .5;
+      if (s > 0 && modo === 'palma') { palmaMundo = b.mao.localToWorld(new THREE.Vector3(0, -.03, .03)); }
+    }
+    // pernas
+    corpo.updateMatrixWorld(true);
+    for (const L of pernas) {
+      const s = L.s, H = new THREE.Vector3(s * .075, .6, 0), A = new THREE.Vector3(s * .085, .09, .005 + P.slouch * .0);
+      const [K] = ik(H, A, .26, .26, new THREE.Vector3(s * .1, 0, 1));
+      osso(L.coxa, H, K); osso(L.canela, K, A); L.joelho.position.copy(K);
+      L.pe.position.set(s * .085, 0, 0); L.pe.rotation.y = s * .12;
+    }
+
+    // vapor (sai da boca)
+    grupo.updateMatrixWorld(true);
+    const bocaW = cabeca.localToWorld(new THREE.Vector3(0, -.09, HR + .02)); const bocaG = grupo.worldToLocal(bocaW);
+    fumacas.forEach((f, i) => {
+      const u = P.vapor < 0 ? -1 : P.vapor * 1.6 - i * .09;
+      if (u < 0 || u > 1) { f.material.opacity = 0; return; }
+      f.position.copy(bocaG).add(new THREE.Vector3(Math.sin(i * 2.1) * .03 * u, .05 * u + .02 * i * u, .07 + .32 * u));
+      const sc = .05 + .22 * u; f.scale.set(sc, sc, 1); f.material.opacity = .32 * Math.sin(u * Math.PI);
+    });
+    // gota caindo na palma + respingo
+    gota.visible = false; respingos.forEach(r => r.visible = false);
+    if (palmaMundo) {
+      const pg = grupo.worldToLocal(palmaMundo.clone());
+      const cai = P.gotaCai ?? -1;
+      if (cai >= 0 && cai < 1) { gota.visible = true; gota.position.copy(pg).add(new THREE.Vector3(0, (1 - cai) * .9, 0)); }
+      if (P.gota >= 0) respingos.forEach((r, i) => {
+        r.visible = true; const a = i / 6 * Math.PI * 2, u = P.gota;
+        r.position.copy(pg).add(new THREE.Vector3(Math.cos(a) * .06 * u, Math.sin(u * Math.PI) * .045, Math.sin(a) * .06 * u));
+        r.scale.setScalar(1 - u * .7);
+      });
+    }
+  }
+  return { grupo, anima };
+}
