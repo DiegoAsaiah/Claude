@@ -63,9 +63,33 @@ const entulho=[...Array(30)].map(()=>{const s=.15+Math.random()*.4;const b=caixa
 // ---------- ônibus (modelo CC0 de MisterE, cores ajustadas) ----------
 const bus=new THREE.Group();cena.add(bus);
 const tex=await new THREE.TextureLoader().loadAsync('../../base/modelos/onibus/bus_texture3.png');
-{const c=document.createElement('canvas');c.width=tex.image.width;c.height=tex.image.height;const x=c.getContext('2d');x.filter='hue-rotate(190deg) saturate(2.4) brightness(1.45)';x.drawImage(tex.image,0,0);
-  const t2=new THREE.CanvasTexture(c);t2.colorSpace=THREE.SRGBColorSpace;t2.flipY=tex.flipY;var texB=t2;}
-const busM=new THREE.MeshStandardMaterial({map:texB,roughness:.35,metalness:.1,envMap:cubeRT.texture,envMapIntensity:1.3});
+let texB;{const c=document.createElement('canvas');c.width=tex.image.width;c.height=tex.image.height;const x=c.getContext('2d');x.filter='hue-rotate(190deg) saturate(2.4) brightness(1.45)';x.drawImage(tex.image,0,0);
+  const id=x.getImageData(0,0,c.width,c.height),d=id.data;
+  for(let i=0;i<d.length;i+=4){const R=d[i],G_=d[i+1],B=d[i+2];if(R>170&&G_>140&&B<150&&R-B>80){d[i]=255;d[i+1]=Math.round(134+G_*.17);d[i+2]=Math.round(B*.12);}}   // amarelo-limão -> amarelo-ônibus quente
+  x.putImageData(id,0,0);texB=new THREE.CanvasTexture(c);texB.colorSpace=THREE.SRGBColorSpace;texB.flipY=tex.flipY;}
+const busU={uInt:{value:.62},uAbre:{value:0}};
+const busM=new THREE.MeshStandardMaterial({map:texB,roughness:.35,metalness:.1,envMap:cubeRT.texture,envMapIntensity:1.3,side:THREE.DoubleSide,shadowSide:THREE.FrontSide});
+// janelas: luz de dentro com silhuetas de passageiros; a janela da Lara abre (vira vidro de verdade) no close
+busM.onBeforeCompile=s=>{Object.assign(s.uniforms,busU);
+  s.vertexShader='varying vec3 vLoc;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvLoc=position;');
+  s.fragmentShader='uniform float uInt,uAbre;varying vec3 vLoc;\nfloat h1(float n){return fract(sin(n*91.7+3.1)*43758.5453);}\n'+s.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+  float lumW=dot(diffuseColor.rgb,vec3(.333));
+  float isWin=step(lumW,.07)*step(.92,vLoc.y)*step(vLoc.y,2.29);
+  if(isWin>.5&&uAbre>.5&&vLoc.x>.75&&vLoc.z>-.33&&vLoc.z<1.18&&vLoc.y>1.15&&vLoc.y<2.25)discard;
+  if(isWin>.5){
+    float lado=step(.75,abs(vLoc.x))*step(abs(vLoc.z),2.45);
+    float zz=vLoc.x>0.?vLoc.z:-vLoc.z+.23;
+    float cel=floor(zz/.52)+(vLoc.x>0.?0.:31.);float fz=(fract(zz/.52)-.5)*.52+(h1(cel*5.3)-.5)*.1;
+    float pres=step(.22,h1(cel))*lado;
+    float hy=1.6+(h1(cel*3.1)-.5)*.16,hr=.085+h1(cel*7.7)*.03;
+    float cab=1.-smoothstep(hr-.008,hr+.008,length(vec2(fz,(vLoc.y-hy)*1.08)));
+    float omb=1.-smoothstep(.95,1.05,length(vec2(fz/.2,(vLoc.y-(hy-hr-.17))/.17)));
+    float sil=pres*max(cab,omb);
+    vec3 inter=vec3(1.,.86,.62)*(.35+.65*smoothstep(1.15,2.25,vLoc.y));
+    if(gl_FrontFacing){diffuseColor.rgb*=.3;totalEmissiveRadiance+=mix(inter*uInt*1.15,vec3(.012,.012,.02),sil);}
+    else diffuseColor.rgb=vec3(.02,.03,.06);
+  }`);};
+busM.customProgramCacheKey=()=>'busJanelas';
 const obj=await new OBJLoader().loadAsync('../../base/modelos/onibus/bus.obj');
 const malhas=[];obj.traverse(o=>{if(o.isMesh)malhas.push(o);});malhas.forEach(o=>{o.material=busM;o.castShadow=o.receiveShadow=true;o.add(new THREE.Mesh(o.geometry,contorno(.025)));});
 obj.scale.setScalar(1.08);obj.position.y=.54;bus.add(obj);
