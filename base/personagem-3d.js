@@ -15,12 +15,16 @@ export function tk(t, keys) {
 
 const CORES = {
   stick: { pele: '#b9805a', cabelo: '#3b2416', moletom: '#1f8c8c', moletomEsc: '#0f5560', calca: '#3a4a72',
-    tenis: '#c9c4ba', sola: '#3a3a3a', contorno: '#17110d', pupila: '#151515', boca: '#4a1c14', bochecha: '#e0705a' }
+    tenis: '#c9c4ba', sola: '#3a3a3a', contorno: '#17110d', pupila: '#151515', boca: '#4a1c14', bochecha: '#e0705a' },
+  // Téo (telecinese): cabeça branca, topete em zigue-zague, olhos com anel azul que acende no poder
+  teo: { pele: '#f3f1ec', cabelo: '#16181d', moletom: '#1f8c8c', moletomEsc: '#0f5560', calca: '#8fb0d4',
+    tenis: '#f4f4f0', sola: '#2f7fd6', contorno: '#0d0d10', pupila: '#121214', boca: '#121214', bochecha: '#f0a090', camiseta: '#5d6470', poder: '#47c8ff' }
 };
 
 export function criaPersonagem3D(atuacao, opts = {}) {
   const C = CORES[opts.estilo || 'stick'];
   const OL = opts.contorno ?? 0.007;
+  const TEO = (opts.estilo === 'teo');
 
   // ---------- materiais ----------
   const gm = new THREE.DataTexture(new Uint8Array([125, 195, 255]), 3, 1, THREE.RedFormat);
@@ -100,12 +104,22 @@ export function criaPersonagem3D(atuacao, opts = {}) {
   const bolsoGeo = new THREE.ExtrudeGeometry(bs, { depth: .012, bevelEnabled: true, bevelThickness: .006, bevelSize: .006, bevelSegments: 2 });
   const bolso = malha(bolsoGeo, M.moletom, tronco, { ol: .004 }); bolso.position.set(0, .015, .098); bolso.rotation.x = -.06;
   const bolsoFundo = malha(new THREE.PlaneGeometry(.15, .012), M.escuro, tronco, { ol: 0 }); bolsoFundo.position.set(0, .105, .118);
+  if (TEO) {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d');
+    g.fillStyle = C.camiseta; g.fillRect(0, 0, 256, 256);
+    g.strokeStyle = '#47c8ff'; g.lineWidth = 16; g.lineCap = 'round'; g.beginPath();
+    for (let x = 40; x <= 216; x += 4) { const y = 140 + Math.sin((x - 40) / 176 * Math.PI * 3) * 32 * (1 - Math.abs(x - 128) / 110); x === 40 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke();
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+    const cam = malha(new THREE.PlaneGeometry(.12, .3), new THREE.MeshToonMaterial({ map: tx, gradientMap: gm }), tronco, { ol: 0 });
+    cam.position.set(0, .3, .11); cam.rotation.x = -.04;
+    for (const sd of [-1, 1]) { const z = malha(new THREE.BoxGeometry(.012, .34, .012), M.escuro, tronco, { ol: .003 }); z.position.set(sd * .066, .3, .112); }
+  }
   // pescoço
   const pescoco = malha(new THREE.CylinderGeometry(.045, .05, .12, 16), M.pele, tronco, { ol: .004 }); pescoco.position.set(0, .5, 0);
   // gola / capuz abaixado
   const gola = malha(new THREE.TorusGeometry(.085, .03, 12, 32), M.moletom, tronco, { ol: .005 }); gola.rotation.x = Math.PI / 2 - .25; gola.position.set(0, .49, -.005); gola.scale.set(1.1, 1, 1);
   // cordões
-  const cordoes = [-1, 1].map(s => {
+  const cordoes = (TEO ? [] : [-1, 1]).map(s => {
     const c = malha(new THREE.CylinderGeometry(.0045, .0045, .13, 8), M.cordao, tronco, { ol: .003 }); c.position.set(s * .032, .41, .107); c.rotation.x = .08;
     const p = malha(new THREE.CylinderGeometry(.007, .007, .02, 8), M.cordao, c, { ol: .003 }); p.position.y = -.075; return c;
   });
@@ -118,10 +132,18 @@ export function criaPersonagem3D(atuacao, opts = {}) {
   const cabecaPiv = new THREE.Group(); cabecaPiv.position.set(0, .55, 0); tronco.add(cabecaPiv);
   const cabeca = new THREE.Group(); cabeca.position.set(0, .17, .01); cabecaPiv.add(cabeca);
   malha(esf(HR, 40, 28), M.pele, cabeca, { ol: .008 });
-  for (const s of [-1, 1]) { const o = malha(esf(.045, 16, 12), M.pele, cabeca, { ol: .005 }); o.scale.set(.6, 1, .8); o.position.set(s * HR * .98, -.005, -.01); }
-  const naris = malha(esf(.022, 16, 12), M.pele, cabeca, { ol: .004 }); naris.position.set(0, -.035, HR * .99); naris.scale.set(1, .85, .8);
+  if (!TEO) for (const s of [-1, 1]) { const o = malha(esf(.045, 16, 12), M.pele, cabeca, { ol: .005 }); o.scale.set(.6, 1, .8); o.position.set(s * HR * .98, -.005, -.01); }
+  const naris = malha(esf(TEO ? .014 : .022, 16, 12), M.pele, cabeca, { ol: .004 }); naris.position.set(0, -.035, HR * .99); naris.scale.set(1, .85, .8);
   for (const s of [-1, 1]) { const b = new THREE.Mesh(new THREE.CircleGeometry(.032, 20), M.bochecha); b.position.set(s * .105, -.055, Math.sqrt(HR * HR - .105 * .105 - .055 * .055) + .003); b.lookAt(b.position.clone().multiplyScalar(2)); cabeca.add(b); }
+  const poderM = new THREE.MeshBasicMaterial({ color: C.poder || '#47c8ff' });
+  let topZig = null;
+  if (TEO) {
+    const pts = [[0, 0], [.03, .05], [-.01, .08], [.035, .125], [.005, .15]].map(([x, y]) => new THREE.Vector3(x, HR * .97 + y, .02 - y * .25));
+    topZig = malha(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'catmullrom', .1), 40, .017, 10, false), M.cabelo, cabeca, { ol: .006 });
+    const ponta = malha(esf(.017, 12, 10), M.cabelo, topZig, { ol: .006 }); ponta.position.copy(pts[4]);
+  }
   // cabelo: calota + franja + topete
+  if (!TEO) {
   const calota = malha(new THREE.SphereGeometry(HR * 1.055, 40, 20, 0, Math.PI * 2, 0, Math.PI * .43), M.cabelo, cabeca, { ol: .007 });
   calota.rotation.x = -.38;
   const nuca = malha(new THREE.SphereGeometry(HR * 1.04, 32, 16, Math.PI * .1, Math.PI * .8, Math.PI * .3, Math.PI * .32), M.cabelo, cabeca, { ol: .006 }); nuca.rotation.y = Math.PI * .5 + Math.PI; nuca.rotation.y = Math.PI;
@@ -133,6 +155,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
   }
   const topete = malha(new THREE.TorusGeometry(.05, .016, 10, 20, Math.PI * 1.1), M.cabelo, cabeca, { ol: .005 });
   topete.position.set(-.01, HR * 1.05, .02); topete.rotation.set(0, Math.PI / 2, Math.PI * .1);
+  }
 
   // olhos
   const olhos = [-1, 1].map(s => {
@@ -143,11 +166,12 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     branco.userData.ol.material = matContorno(.12);
     const pup = new THREE.Group(); olho.add(pup);
     const pp = new THREE.Mesh(esf(.021, 18, 12), M.pupila); pp.scale.z = .5; pup.add(pp);
+    const anel = new THREE.Mesh(new THREE.RingGeometry(.012, .017, 24), poderM); anel.position.z = .011; anel.visible = TEO; pup.add(anel);
     const br = new THREE.Mesh(esf(.0055, 10, 8), M.brilho); br.position.set(.008, .009, .01); pup.add(br);
     const sob = new THREE.Group(); piv.add(sob);
     const so = malha(new THREE.CapsuleGeometry(.008, .05, 4, 10), M.cabelo, sob, { ol: .003 }); so.rotation.z = Math.PI / 2;
     sob.position.set(0, .085, .03);
-    return { s, olho, pup, sob, branco };
+    return { s, olho, pup, sob, branco, anel };
   });
   // boca (tubo refeito a cada quadro) + boca aberta
   let bocaM = null;
@@ -249,6 +273,12 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       o.sob.rotation.z = -s * P.browSad * .38 + s * P.browDet * .32;
     }
     boca(P.mCurve, P.mOpen);
+    if (TEO) {
+      const pw = P.poder || 0;
+      for (const o of olhos) { o.anel.material.opacity = 1; o.anel.scale.setScalar(.6 + .4 * pw); }
+      poderM.color.set(C.poder).multiplyScalar(.35 + .65 * pw);
+      if (topZig) topZig.material = pw > .5 ? poderM : M.cabelo;
+    }
     // capuz: 0 = caído nas costas, 1 = na cabeça
     const h = P.hood;
     capuzPiv.rotation.x = -(1 - h) * 2.05;
