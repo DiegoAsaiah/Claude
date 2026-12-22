@@ -32,4 +32,4 @@ Short 9:16, stickman azul 2D, rua à noite com chuva, contado na ordem em que ac
 - Renderizar (na raiz): `TELA=1 JPG=1 node base/captura.mjs animacoes/chuva-parada/index.html 1080 1920 103 30 ./quadros`
 
 ## Pendente
-- Escolhidos: voz Lucas (ElevenLabs) e música 3, Mistério. Falta aprovar os efeitos sonoros.
+- Escolhidos: voz Lucas (ElevenLabs), música 3 Mistério, efeitos 3 Cinema. Mixagem: `audio/monta_voz.py` + `audio/trilha_efeitos.py`.
