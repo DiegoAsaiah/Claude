@@ -1,6 +1,8 @@
 // Personagem 2D vetorial reutilizável (estilos: 'stick' e 'det').
 // Uso: criaPersonagem(estilo, atuacao) — atuacao(t, tk) devolve a pose do instante t.
-// Poses de braço disponíveis: rest, palma, nuca, topo, boch, bolso. Mãos: relax, palma, grip, hidden.
+// Poses de braço disponíveis: rest, palma, nuca, topo, boch, bolso, cel, cel2, orelha, toca, frente, alto. Mãos: relax, palma, grip, hidden.
+// Extras opcionais da atuação: bodyY, pes:[[dx,dy],[dx,dy]], cel (0..1 celular na mão direita), celLuz, prefR, suor.
+// Opção: criaPersonagem(estilo, atuacao, {escala:2}) para close-ups com mais resolução.
 // Personagem 2D vetorial (canvas) com rig, IK nos braços/pernas e sombra cel.
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const sm=x=>{x=clamp(x,0,1);return x*x*x*(x*(x*6-15)+10)};
@@ -11,12 +13,16 @@ const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const mix=(a,b,u)=>{cons
 const ESTILOS={
  stick:{OL:12,OC:'#17110d',headR:200,headC:[512,560],shY:845,shW:160,up:250,fo:230,armW:52,hip:[512,1335],hipW:150,thigh:300,shin:300,legW:62,footY:1990,hemY:1400,handR:46,
   pele:['#c98d62','#8f5a3f','#ffd2a8'],cabelo:['#3b2416','#1f120b','#7a4d2e'],moletom:['#1f8c8c','#0f5560','#7fe0d6'],calca:['#2a3550','#161d30','#55658f'],tenis:['#e8e4dc','#9a948c','#fff'],sola:'#3a3a3a',olhoCor:'#1b1b1b'},
+ velho:null,
  det:{OL:6,OC:'#1d1510',headR:118,headC:[512,410],shY:665,shW:185,up:300,fo:275,armW:56,hip:[512,1140],hipW:150,thigh:400,shin:400,legW:68,footY:1990,hemY:1195,handR:40,
   pele:['#b97a52','#7d4c33','#f6c59b'],cabelo:['#20140e','#0d0806','#5a3a26'],moletom:['#b5562a','#6e2c16','#ffb27a'],calca:['#2c3c5c','#172238','#5d74a3'],tenis:['#dcd8d0','#8c877f','#ffffff'],sola:'#2d2d2d',olhoCor:'#4a2c18'}
 };
+ESTILOS.motorista={...ESTILOS.stick,moletom:['#6b6f7a','#3a3d45','#b9bfcc'],pele:['#8d5a3b','#5e3a25','#c98d62'],cabelo:['#151515','#050505','#3a3a3a'],calca:['#2b2b2b','#151515','#555']};
+ESTILOS.velho={...ESTILOS.stick,cabelo:['#6e6762','#45403c','#a9a29b'],pele:['#c08660','#87553b','#f2c59e'],barba:true};
 
-export function criaPersonagem(nome,atuacao){
- const c=document.createElement('canvas');c.width=1024;c.height=2048;const g=c.getContext('2d');const E=ESTILOS[nome];const det=nome==='det';
+export function criaPersonagem(nome,atuacao,opc={}){
+ const ES=opc.escala||1;
+ const c=document.createElement('canvas');c.width=1024*ES;c.height=2048*ES;const g=c.getContext('2d');const E=ESTILOS[nome];const det=nome==='det';
  const OLw=E.OL;
  function parte(path,cores,k=30,opt={}){
   if(!opt.noLine){g.lineWidth=(opt.lw??OLw)*2;g.strokeStyle=E.OC;g.lineJoin='round';g.lineCap='round';g.stroke(path)}
@@ -47,7 +53,13 @@ export function criaPersonagem(nome,atuacao){
    case'nuca':return[Hc[0]+side*(det?.95:.82)*hr,Hc[1]+(det?1.45:1.0)*hr];
    case'topo':return[Hc[0]+side*1.05*hr,Hc[1]-.7*hr];
    case'boch':return[Hc[0]+side*(det?1.0:.95)*hr,Hc[1]+(det?.7:.5)*hr];
-   case'bolso':return[pocket[0]+side*pocket[2]*.3,pocket[1]+8];}}
+   case'bolso':return[pocket[0]+side*pocket[2]*.3,pocket[1]+8];
+   case'cel':return[512+side*30,Sh[side][1]+.36*A];
+   case'cel2':return[512+side*55,Sh[side][1]+.42*A];
+   case'orelha':return[Hc[0]+side*1.02*hr,Hc[1]+.25*hr];
+   case'toca':return[Sh[side][0]+side*.5*A,Sh[side][1]-.32*A];
+   case'frente':return[Sh[side][0]+side*.6*A,Sh[side][1]+.1*A];
+   case'alto':return[Sh[side][0]+side*.3*A,Sh[side][1]-.85*A];}}
  function alvoT(keys,t,side,R){if(t<=keys[0][0])return alvo(keys[0][1],side,R);for(let i=0;i<keys.length-1;i++){const[a,na]=keys[i],[b,nb]=keys[i+1];if(t<=b){const u=sm((t-a)/(b-a)),pa=alvo(na,side,R),pb=alvo(nb,side,R);return[pa[0]+(pb[0]-pa[0])*u,pa[1]+(pb[1]-pa[1])*u]}}return alvo(keys[keys.length-1][1],side,R)}
 
  // ---------- partes ----------
@@ -63,6 +75,10 @@ export function criaPersonagem(nome,atuacao){
    cab.bezierCurveTo(Hc[0]-hr*.5+fx*.5,Hc[1]+hr*1.32,Hc[0]-hr*.98+fx*.2,Hc[1]+hr*.75,Hc[0]+Math.cos(a0)*hr,Hc[1]+Math.sin(a0)*hr);cab.closePath()}
   else cab=elipse(Hc[0],Hc[1],hr,hr*1.02);
   parte(cab,E.pele,hr*.32,{box:[Hc[0]-hr,Hc[1]-hr,2*hr,2.4*hr],extra:()=>{g.fillStyle='rgba(255,90,90,.16)';for(const s of[-1,1]){g.beginPath();g.ellipse(Hc[0]+s*hr*.48+fx,Hc[1]+hr*(det?.55:.38)+fy,hr*.17,hr*.1,0,0,7);g.fill()}}});
+  if(E.barba){const b=new Path2D();b.ellipse(Hc[0]+fx,Hc[1]+hr*.62+fy,hr*.62,hr*.34,0,0,Math.PI);b.ellipse(Hc[0]+fx,Hc[1]+hr*.5+fy,hr*.3,hr*.1,0,Math.PI,0,true);g.save();g.clip(cab);g.fillStyle='rgba(70,60,55,.55)';g.fill(b);g.restore();
+   curva([Hc[0]-hr*.25+fx,Hc[1]+hr*.42+fy],[Hc[0]+fx,Hc[1]+hr*.36+fy],[Hc[0]+hr*.25+fx,Hc[1]+hr*.42+fy],OLw*.9,E.cabelo[1])}
+  if(P.celLuz>0){g.save();g.clip(cab);g.globalCompositeOperation='screen';const lg=g.createLinearGradient(0,Hc[1]+hr,0,Hc[1]-hr*.5);lg.addColorStop(0,`rgba(60,120,190,${.55*Math.min(1,P.celLuz)})`);lg.addColorStop(1,'rgba(60,120,190,0)');g.fillStyle=lg;g.fillRect(Hc[0]-hr*1.2,Hc[1]-hr*1.2,hr*2.4,hr*2.4);g.restore()}
+  if(P.suor>0){g.globalAlpha=P.suor;for(const[sx,sy]of[[.78,-.35],[-.7,-.1]]){const x=Hc[0]+sx*hr,y=Hc[1]+sy*hr;const d=new Path2D();d.moveTo(x,y-hr*.14);d.quadraticCurveTo(x+hr*.08,y,x,y+hr*.05);d.quadraticCurveTo(x-hr*.08,y,x,y-hr*.14);g.fillStyle='#bfe6ff';g.fill(d);g.lineWidth=4;g.strokeStyle=E.OC;g.stroke(d)}g.globalAlpha=1}
   cabelo(Hc,hr,P,fx);
   // olhos
   const ey=Hc[1]+(det?.18:-.02)*hr+fy,ex=hr*(det?.4:.34);
@@ -134,13 +150,13 @@ export function criaPersonagem(nome,atuacao){
   if(modo!=='hidden'){const punho=capsula(pu,[W[0]+Math.cos(ang)*aw*.1,W[1]+Math.sin(ang)*aw*.1],aw*.74,aw*.72);parte(punho,[E.moletom[1],'#3d170a','#e07a4a'],10,{noGrad:true});
    if(det){for(let k=-2;k<=2;k++){const nn=[-Math.sin(ang),Math.cos(ang)];linha([[pu[0]+nn[0]*k*aw*.28,pu[1]+nn[1]*k*aw*.28],[pu[0]+nn[0]*k*aw*.28+Math.cos(ang)*aw*.4,pu[1]+nn[1]*k*aw*.28+Math.sin(ang)*aw*.4]],1.5,'rgba(0,0,0,.35)')}}}
   mao(W,ang,modo,side);return W}
- function perna(Hj,F,side){const[K,A]=ik(Hj,F,E.thigh,E.shin,side,-.2);const lw=E.legW;
+ function perna(Hj,F,side,dy=0){const[K,A]=ik(Hj,F,E.thigh,E.shin,side,-.2);const lw=E.legW;
   const p=capsula(Hj,K,lw,lw*.9),q=capsula(K,A,lw*.9,lw*.82);const pq=new Path2D();pq.addPath(p);pq.addPath(q);
   parte(pq,E.calca,lw*.6,{box:[Hj[0]-lw,Hj[1],lw*2,E.thigh+E.shin]});
   if(det){g.save();g.clip(q);linha([[K[0]+side*lw*.55,K[1]],[A[0]+side*lw*.5,A[1]]],2,'rgba(220,200,150,.5)');for(let k=0;k<3;k++)curva([K[0]-lw*.6,K[1]-20+k*16],[K[0],K[1]-8+k*16],[K[0]+lw*.6,K[1]-24+k*16],2,E.calca[1]);g.restore();
    g.save();g.clip(p);linha([[Hj[0]+side*lw*.55,Hj[1]],[K[0]+side*lw*.55,K[1]]],2,'rgba(220,200,150,.5)');g.restore()}
   // tênis
-  const fx=A[0]+side*14,fy=E.footY,w=det?110:118,h=det?62:78;
+  const fx=A[0]+side*14,fy=E.footY+dy,w=det?110:118,h=det?62:78;
   const t=new Path2D();t.moveTo(fx-w*.55*(side<0?1.15:.85),fy-6);t.bezierCurveTo(fx-w*.6,fy-h*.9,fx-w*.1,fy-h*1.15,fx+w*.15,fy-h*.95);t.bezierCurveTo(fx+w*.45,fy-h*.7,fx+w*.65,fy-h*.45,fx+w*.62*(side>0?1.15:.85),fy-6);t.closePath();
   parte(t,E.tenis,22,{box:[fx-w*.6,fy-h,w*1.2,h]});
   const sola=new Path2D();sola.roundRect(fx-w*.62*(side<0?1.15:.85),fy-18,w*.62*((side<0?1.15:.85)+(side>0?1.15:.85)),22,10);parte(sola,[E.sola,'#111','#666'],6,{noGrad:true,noRim:true,lw:det?4:OLw*.7});
@@ -151,9 +167,15 @@ export function criaPersonagem(nome,atuacao){
  function gota(P,pt){if(P.gota<0)return;const u=P.gota;g.strokeStyle=`rgba(200,225,255,${1-u})`;g.lineWidth=4;g.lineCap='round';
   if(u<.3){const y=pt[1]-200*(1-u/.3);linha([[pt[0],y-30],[pt[0],y]],4,'rgba(200,225,255,.9)')}else{for(let k=0;k<6;k++){const a=-Math.PI*(.15+k*.14);const r1=10+u*30,r2=r1+12;linha([[pt[0]+Math.cos(a)*r1,pt[1]-10+Math.sin(a)*r1],[pt[0]+Math.cos(a)*r2,pt[1]-10+Math.sin(a)*r2]],3,`rgba(200,225,255,${1-u})`)}}}
 
+ function celular(W,P){const w=78,h=150;g.save();g.globalAlpha=Math.min(1,P.cel);g.translate(W[0]-6,W[1]-h*.42);g.rotate(P.celRot||0);
+  const c1=new Path2D();c1.roundRect(-w/2,-h/2,w,h,14);g.lineWidth=OLw*1.6;g.strokeStyle=E.OC;g.stroke(c1);g.fillStyle='#1d2430';g.fill(c1);
+  const c2=new Path2D();c2.roundRect(-w/2+7,-h/2+7,w-14,h-14,9);g.fillStyle=P.celTela||'#2b3a4d';g.fill(c2);g.fillStyle='rgba(255,255,255,.18)';g.fillRect(-w/2+10,-h/2+10,10,h-30);
+  g.fillStyle='#0c0f14';g.beginPath();g.arc(-w/4,-h/2+20,7,0,7);g.fill();g.restore();
+  // dedão por cima do aparelho
+  const pol=capsula([W[0]+16,W[1]-14],[W[0]-4,W[1]-58],E.handR*.27,E.handR*.23);parte(pol,E.pele,8,{noGrad:true,lw:det?4:OLw*.7})}
  function desenha(t){
-  const P=pose(t);g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,1024,2048);
-  g.translate(P.bodyX,0);
+  const P=pose(t);g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(ES,0,0,ES,0,0);
+  g.translate(P.bodyX,P.bodyY||0);
   const sl=P.slouch,shr=P.shrug;
   const hr=E.headR,shY=E.shY+sl*18-shr*22,hip=E.hip;
   const Hc=[E.headC[0]+P.roll*hr*.4,E.headC[1]+sl*34-shr*14+P.nod*12];
@@ -165,7 +187,8 @@ export function criaPersonagem(nome,atuacao){
   const hp=P.hood;const hc=[N[0]+(Hc[0]-N[0])*hp,N[1]+hr*.25+(Hc[1]-hr*.1-N[1]-hr*.25)*hp];const hrx=hr*(1.05+.22*hp),hry=hr*(.5+.85*hp)*(det?1.15:1);
   parte(elipse(hc[0],hc[1],hrx,hry),[E.moletom[1],'#2a0f05','#c86a40'],14,{noGrad:true});
   // pernas
-  for(const s of[-1,1])perna([hip[0]+s*E.hipW*.5,hip[1]],[hip[0]+s*E.hipW*.55-P.bodyX*.6,E.footY-30],s);
+  const pes=P.pes||[[0,0],[0,0]];
+  for(const s of[-1,1]){const f=pes[s<0?0:1];const dyb=-(P.bodyY||0);perna([hip[0]+s*E.hipW*.5,hip[1]],[hip[0]+s*E.hipW*.55-P.bodyX*.6+f[0],E.footY-30+f[1]+dyb],s,f[1]+dyb)}
   // pescoço
   parte(capsula([Hc[0],Hc[1]+hr*(det?1.1:.8)],[512,shY],hr*(det?.33:.28),hr*(det?.36:.3)),E.pele,16,{noGrad:true});
   // tronco (moletom)
@@ -196,13 +219,14 @@ export function criaPersonagem(nome,atuacao){
   g.restore();
   // braços (por cima de tudo, menos o bolso)
   const tR=P.t;
-  const WR=braco(Sh['1'],alvoT(P.armR,t,1,R),P.modeR,1,tk(t,[[0,.6],[1.6,3],[3.1,3],[3.6,.6]]));
-  braco(Sh['-1'],alvoT(P.armL,t,-1,R),P.modeL,-1,.6);
+  const WR=braco(Sh['1'],alvoT(P.armR,t,1,R),P.modeR,1,P.prefR??tk(t,[[0,.6],[1.6,3],[3.1,3],[3.6,.6]]));
+  if(P.cel>0)celular(WR,P);
+  const WL=braco(Sh['-1'],alvoT(P.armL,t,-1,R),P.modeL,-1,P.prefL??.6);
   // bolso canguru
   const pk=new Path2D(),[px,py,pw,ph]=pocket;pk.moveTo(px-pw*.5,py+ph*.5);pk.lineTo(px-pw*.38,py-ph*.5);pk.lineTo(px+pw*.38,py-ph*.5);pk.lineTo(px+pw*.5,py+ph*.5);pk.closePath();
   parte(pk,E.moletom,18,{noGrad:true,noRim:true,lw:det?4:OLw*.6,extra:()=>{for(const s of[-1,1])curva([px+s*pw*.38,py-ph*.5],[px+s*pw*.32,py],[px+s*pw*.5,py+ph*.5],det?4:OLw*.6,E.moletom[1])}});
   vapor(P,mouth[0],mouth[1]);
-  gota(P,[WR[0]+40,WR[1]-10]);
+  gota(P,P.gotaLado<0?[WL[0]-40,WL[1]-10]:[WR[0]+40,WR[1]-10]);
  }
  return{canvas:c,desenha};
 }

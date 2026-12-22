@@ -1,0 +1,59 @@
+@font-face{font-family:Mont;src:url(fontes/montserrat.woff2) format('woff2');font-weight:100 900}
+html,body{margin:0;background:#000;overflow:hidden;width:1080px;height:1920px}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Mont,sans-serif}
+#root>*{position:absolute}
+#VIDEO_cena{left:0;top:0;display:block}
+/* legenda: zona segura 9:16 (x 65–1015, y 269–1248) */
+#TEXTO_leg{left:65px;width:950px;bottom:680px;text-align:center;font-weight:900;font-size:60px;line-height:1.16;color:#fff;-webkit-text-stroke:13px #000;paint-order:stroke fill;white-space:pre-line;transform-origin:50% 100%}
+#TEXTO_leg.voz{color:#7fe9ff;font-style:italic}
+#TEXTO_gancho{left:65px;width:950px;top:300px;text-align:center;font-weight:900;font-size:96px;line-height:1.05;color:#fff;-webkit-text-stroke:16px #000;paint-order:stroke fill;white-space:pre-line}
+#TEXTO_gancho b{color:#ffd23f;font-weight:900}
+#TEXTO_timer{left:0;width:1080px;top:262px;text-align:center;font-weight:900;font-size:104px;line-height:1.15;color:#ff3b3b;-webkit-text-stroke:10px #1a0000;paint-order:stroke fill;text-shadow:0 0 30px rgba(255,40,40,.75);letter-spacing:4px}
+#TEXTO_final{left:65px;width:950px;top:330px;text-align:center;font-weight:900;font-size:84px;line-height:1.1;color:#fff;-webkit-text-stroke:15px #000;paint-order:stroke fill;white-space:pre-line}
+#TEXTO_final b{color:#7fe9ff}
+#EFEITO_vinheta,#EFEITO_coracao,#EFEITO_flash{left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+#EFEITO_vinheta{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%)}
+#EFEITO_coracao{background:radial-gradient(ellipse at 50% 45%,rgba(120,0,0,0) 35%,rgba(200,0,0,.75) 100%);opacity:0}
+#EFEITO_flash{background:#eaf4ff;opacity:0}
+#EFEITO_respingo{left:0;top:0}
+#EFEITO_gota{width:84px;height:110px;left:640px;top:760px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 38% 62%,rgba(255,255,255,.95) 0 8%,rgba(190,225,255,.45) 22%,rgba(120,170,230,.18) 60%,rgba(255,255,255,.55) 100%);box-shadow:0 0 18px rgba(170,210,255,.6);opacity:0}
+/* celular */
+#FOTO_cel{left:290px;top:400px;width:500px;height:690px;border-radius:60px;background:#151a22;box-shadow:0 0 0 9px #2a303b,0 30px 80px rgba(0,0,0,.8);overflow:hidden;opacity:0}
+#cel_tela{position:absolute;inset:12px;border-radius:50px;overflow:hidden;background:#0b141a;color:#e9edef;font-family:Mont,sans-serif}
+.topo{height:104px;background:#1f2c34;display:flex;align-items:center;padding:0 22px;gap:16px;padding-top:18px;box-sizing:border-box}
+.av{width:62px;height:62px;border-radius:50%;background:#d98c5f;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:30px;color:#3a1d0e}
+.nome{font-weight:800;font-size:32px}.sub{font-size:20px;color:#8fd19e;font-weight:600}
+.chat{position:absolute;top:104px;left:0;right:0;bottom:330px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+.b{max-width:78%;padding:14px 18px;border-radius:22px;font-size:25px;font-weight:600;line-height:1.25;position:relative}
+.b small{display:block;text-align:right;font-size:16px;color:#9fb0ba;margin-top:4px}
+.b.l{background:#1f2c34;align-self:flex-start;border-top-left-radius:6px}
+.b.r{background:#005c4b;align-self:flex-end;border-top-right-radius:6px}
+.b.pop{animation:none}
+.ok{color:#53bdeb}
+.entrada{position:absolute;left:12px;right:12px;bottom:262px;min-height:58px;display:flex;gap:10px;align-items:flex-end}
+.campo{flex:1;background:#1f2c34;border-radius:30px;padding:13px 20px;font-size:24px;font-weight:600;line-height:1.25;min-height:32px;box-sizing:content-box}
+.campo.raiva{box-shadow:0 0 0 4px #ff3b3b,0 0 30px rgba(255,59,59,.7);color:#ffd0d0}
+.env{width:58px;height:58px;border-radius:50%;background:#00a884;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;flex:none}
+.cursor{display:inline-block;width:3px;height:26px;background:#53bdeb;vertical-align:-4px;margin-left:2px}
+.teclado{position:absolute;left:0;right:0;bottom:0;height:250px;background:#1c1f24;padding:12px 6px;box-sizing:border-box;display:flex;flex-direction:column;gap:9px}
+.lin{display:flex;gap:6px;justify-content:center}
+.k{width:38px;height:46px;border-radius:8px;background:#3b3f46;color:#e8e8e8;font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.k.on{background:#8a93a3;transform:scale(1.15)}
+.k.esp{width:220px}.k.apg{width:62px;font-size:18px}
+/* chamada */
+.cham{position:absolute;inset:0;background:linear-gradient(180deg,#123a3a,#07161a 70%);display:flex;flex-direction:column;align-items:center}
+.cham .lbl{margin-top:44px;font-size:24px;color:#9fd8cf;font-weight:600;letter-spacing:2px}
+.cham .quem{margin-top:16px;font-size:76px;font-weight:900;letter-spacing:3px}
+.cham .tipo{font-size:22px;color:#9fb0ba;font-weight:600;margin-top:4px}
+.cham canvas{margin-top:22px;width:230px;height:230px;border-radius:50%;background:#1a3c44;box-shadow:0 0 0 6px rgba(127,233,255,.25)}
+.bts{position:absolute;bottom:34px;left:0;right:0;display:flex;justify-content:space-around}
+.bt{width:108px;height:108px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:#fff;position:relative}
+.bt.n{background:#e5413b}.bt.s{background:#2fbf5f}
+.anel{position:absolute;inset:-6px;border-radius:50%;border:5px solid #2fbf5f}
+/* recentes */
+.rec{position:absolute;inset:0;background:#0b141a}
+.rec h2{margin:40px 26px 18px;font-size:42px;font-weight:900}
+.rec .sec{margin:22px 26px 10px;font-size:22px;color:#8696a0;font-weight:700;letter-spacing:2px}
+.rec .vazio{margin:6px 26px;padding:26px;border-radius:20px;background:#1f2c34;font-size:27px;font-weight:700;color:#ffb4b4;text-align:center}
+.rec .it{display:flex;align-items:center;gap:16px;margin:0 26px;padding:16px 0;border-bottom:1px solid #1f2c34;font-size:26px;font-weight:700}
+.rec .it span{margin-left:auto;font-size:20px;color:#8696a0}

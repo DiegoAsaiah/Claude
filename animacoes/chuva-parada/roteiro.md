@@ -1,25 +1,35 @@
-# A noite em que a chuva parou — roteiro v2 (≈1min43)
-Short 9:16 · stickman azul 2D · rua à noite com chuva · narração em 1ª pessoa · legenda queimada em todas as falas.
-Aplicando `estudos/retencao-e-ganchos.md` (perigo primeiro, MAS/ENTÃO, laço aberto, relógio, final em loop).
+# A noite em que a chuva parou: roteiro final (1:43)
 
-| Tempo | Ligação | Cena | Narração / texto |
-|---|---|---|---|
-| 0:00–0:03 | GANCHO | Chuva parada no ar. Um carro congelado a 1 metro dele, farol na cara. Cronômetro 01:00 na tela | Texto: **EU TINHA 1 MINUTO PRA SAIR DAQUI** · "Eu tinha um minuto pra sair da frente desse carro. E meus pés não se mexiam." |
-| 0:03–0:10 | — | Corte seco: "3 minutos antes". Ele anda na chuva digitando, cara fechada | "Eu tinha brigado com a minha mãe. E tava escrevendo a pior mensagem da minha vida." |
-| 0:10–0:16 | MAS | As gotas param no ar de uma vez | "Aí a chuva parou. Não de cair. Parou no ar." |
-| 0:16–0:22 | ENTÃO | Ele toca uma gota, ela estoura. Neon travado, gato parado no meio do pulo | "E eu era o único que ainda se mexia." |
-| 0:22–0:28 | MAS | Celular toca. Tela: **chamada de: VOCÊ** | "Aí meu celular tocou. E quem tava ligando… era eu." |
-| 0:28–0:36 | ENTÃO | Ele atende. Cronômetro 01:00 começa | Voz igual à dele, mais velha: "Não olha pra trás. Escuta: você tem um minuto." |
-| 0:36–0:46 | MAS | "Olha pra sua esquerda." O carro congelado, água suspensa, motorista olhando o celular. Ele está no meio da faixa (é o quadro do gancho) | "Era aquele carro. E eu tava bem no caminho dele." |
-| 0:46–0:54 | ENTÃO | Ele tenta correr; os pés grudados na poça. Cronômetro 0:42 | "Eu tentei correr. Meus pés não saíam do chão." |
-| 0:54–1:04 | MAS | A voz: "Você não sai daí com raiva. Olha a mensagem." Tela: *"Não me espera. Não vou voltar nunca mais."* Cronômetro 0:30 | "A voz sabia exatamente o que eu tinha escrito." |
-| 1:04–1:14 | ENTÃO | Ele apaga letra por letra, mão tremendo, som de coração. Escreve **"Desculpa, mãe. Tô chegando."** Dedo parado em cima do ENVIAR. Cronômetro 0:05 | (só coração e respiração) |
-| 1:14–1:20 | — | Envia no 0:03. Os pés soltam. Ele pula para a calçada no 0:01 | — |
-| 1:20–1:25 | VIRADA | A chuva volta de uma vez. O carro passa rasgando onde ele estava; a água cobre a tela | (estrondo → silêncio) |
-| 1:25–1:33 | — | Ele finalmente olha para trás: ninguém. Na poça, um homem de moletom azul, mais velho, sorri e some | "Até hoje não sei quem era. Mas o sorriso… era o meu." |
-| 1:33–1:40 | — | Celular vibra: **Mãe: "Te espero ❤️"**. Histórico: **nenhuma chamada recebida** | "E no meu celular… não tinha ligação nenhuma." |
-| 1:40–1:43 | LOOP | Uma gota para no ar de novo, perto do farol → corta para o 1º quadro | — |
+Short 9:16, stickman azul 2D, rua à noite com chuva, contado na ordem em que acontece. Abre com o texto **"NAQUELA NOITE, A CHUVA PAROU NO AR."** e fecha com **"Quando chove… eu sempre olho pros dois lados."**, com uma gota parando no ar (emenda com o começo).
 
-## Pendências (aprovar antes)
-- Voz do narrador (biblioteca, nunca clonada) — 3 opções.
-- Música e efeitos (coração, estrondo, tique do relógio) — 3 opções, livres de direitos (Short > 1 min).
+| Tempo | Quem | Fala / legenda |
+|---|---|---|
+| 0:03.6–0:06.4 | Narrador | Eu tinha brigado com a minha mãe… |
+| 0:06.6–0:09.9 | Narrador | …e tava escrevendo a pior mensagem da minha vida. |
+| 0:11.2–0:15.8 | Narrador | Do nada, a chuva parou. Não de cair… parou NO AR. |
+| 0:16.5–0:18.6 | Narrador | Tudo congelou. |
+| 0:18.7–0:21.6 | Narrador | E eu era o único que ainda se mexia. |
+| 0:22.6–0:24.9 | Narrador | Aí meu celular tocou. |
+| 0:25.0–0:27.6 | Narrador | E quem tava ligando… era eu. |
+| 0:29.0–0:31.9 | Voz do futuro | "Não olha pra trás." |
+| 0:32.2–0:35.8 | Voz do futuro | "Tem um carro vindo. Você tem um minuto." |
+| 0:37.4–0:41.0 | Narrador | Era um carro. Bem nas minhas costas. |
+| 0:41.3–0:45.8 | Narrador | E o motorista nem olhava pra rua. |
+| 0:46.6–0:49.8 | Narrador | Eu tentei correr… |
+| 0:50.0–0:53.5 | Narrador | …mas meus pés não saíam do chão. |
+| 0:54.4–0:57.9 | Voz do futuro | "Você não sai daí com raiva." |
+| 0:58.2–1:00.8 | Voz do futuro | "Olha a mensagem." |
+| 1:01.0–1:03.9 | Narrador | A voz sabia exatamente o que eu tinha escrito. |
+| 1:10.3–1:12.6 | Voz do futuro | "Rápido." |
+| 1:25.5–1:28.8 | Narrador | Eu olhei pra trás… não tinha ninguém. |
+| 1:29.4–1:33.1 | Narrador | Mas na poça… ele sorriu. E o sorriso era o meu. |
+| 1:33.4–1:36.6 | Narrador | Minha mãe respondeu. |
+| 1:36.8–1:39.7 | Narrador | E no meu celular… não tinha ligação nenhuma. |
+
+## Arquivos
+- `index.html`: cena, câmeras, legendas, celular e cronômetro. `atuacao.js`: movimentos. `estilo.css`: textos e telas.
+- `audio/opcoes-de-som.html`: opções de voz e música para aprovar. `audio/musica.py`: gera as músicas originais.
+- Renderizar (na raiz): `TELA=1 JPG=1 node base/captura.mjs animacoes/chuva-parada/index.html 1080 1920 103 30 ./quadros`
+
+## Pendente
+- Escolher voz e música; aprovar os efeitos sonoros.
