@@ -163,16 +163,16 @@ export function criaPersonagem3D(atuacao, opts = {}) {
         const pos = g.attributes.position, c = new THREE.Vector3();
         for (let i = 0; i < pos.count; i++) { const seg = Math.floor(i / 7) / 24; cur.getPoint(seg, c); const k = 1 - seg * .85;
           pos.setXYZ(i, c.x + (pos.getX(i) - c.x) * k, c.y + (pos.getY(i) - c.y) * k, c.z + (pos.getZ(i) - c.z) * k); }
-        malha(g, cabeloTeo, cab, { ol: .0035 });
+        malha(g, cabeloTeo, cab, { ol: .0015 });
       };
       // base: fios descendo do topo até a linha do cabelo, cobrindo a cabeça
-      for (let i = 0; i < 170; i++) { const th = i / 170 * Math.PI * 2 + (i % 3) * .02; const c = Math.cos(th), frente = c > .55, lado = c > .1;
-        fio(th, 1.5 - (i % 3) * .15, frente ? .62 + rnd() * .08 : lado ? -.15 + rnd() * .2 : -.45 + rnd() * .15, (rnd() - .5) * .6, .024, .04); }
+      for (let i = 0; i < 380; i++) { const th = i / 380 * Math.PI * 2 + (i % 3) * .02; const c = Math.cos(th), frente = c > .55, lado = c > .1;
+        fio(th, 1.5 - (i % 3) * .15, frente ? .62 + rnd() * .08 : lado ? -.15 + rnd() * .2 : -.45 + rnd() * .15, (rnd() - .5) * .6, .011 + rnd() * .004, .04 + rnd() * .03); }
       // por cima: fios soltos em arco, com curvas
-      for (let i = 0; i < 14; i++) { const th = rnd() * Math.PI * 2;
-        fio(th, 1.35 + rnd() * .15, .7 + rnd() * .3, (rnd() - .5) * 1.2, .016 + rnd() * .006, .14 + rnd() * .12); }
+      for (let i = 0; i < 40; i++) { const th = rnd() * Math.PI * 2;
+        fio(th, 1.35 + rnd() * .15, .7 + rnd() * .3, (rnd() - .5) * 1.2, .008 + rnd() * .004, .14 + rnd() * .12); }
       // franja: algumas pontas curvas caindo na testa
-      for (const [th, dth] of [[-.25, .5], [.1, -.4], [.35, .35]]) fio(th, 1.0, .5, dth, .018, .18);
+      for (const [th, dth] of [[-.25, .5], [.1, -.4], [.35, .35]]) fio(th, 1.0, .5, dth, .01, .18);
     } else if (tipo === 'espetado') {
       // espetado para cima e para trás, estilo herói de anime
       calota(1.035);
