@@ -30,6 +30,8 @@
 - 0:00: o fim primeiro (ônibus no ar) e a pergunta "quem me traiu?".
 - Cada capítulo termina com uma pergunta nova ("mas…").
 - Três laços abertos que seguram até o fim: **o poder** (até onde vai?), **a Lara** (ele vai ter coragem?), **a traição** (quem vazou?).
+- Re-ganchos fortes perto de 3:00 (Téo levanta um carro e o vídeo vaza), 6:00 (o exército chega) e 9:00 (a ponte cai), cada um ligado por "mas" ou "então", nunca "e depois".
+- Sem capítulos no YouTube que entreguem a virada (títulos neutros: "Dia 1", "Dia 2", "Dia 3").
 - 8:00: revelação da traição. 10:00: o gancho do começo é pago (a Lara estava no ônibus). 11:20: ele não é mais o único.
 
 ---
@@ -37,7 +39,7 @@
 ## Roteiro com narração
 
 ### 0:00 – 0:45 · GANCHO (abre no clímax)
-*Noite, chuva. Ponte quebrada, um ônibus pendurado no ar. Téo de braço esticado, nariz sangrando, olhos acesos em azul. Helicópteros, sirenes. Congela a imagem.*
+*0:00–0:03 (sem fala): noite, chuva. O ônibus despenca da ponte quebrada… e TRAVA no ar com um estalo azul. Câmera gira até o Téo: braço esticado, nariz sangrando, olhos e cabelo acesos em azul. Helicópteros, sirenes. Congela a imagem.* (é a cena da miniatura, já nos primeiros segundos)
 
 **TÉO:** Isso aqui é um ônibus de 12 toneladas. Com 38 pessoas dentro. Uma delas é a garota que eu gosto desde o primeiro dia de faculdade. E eu tô segurando esse ônibus… com a cabeça.
 **TÉO:** Três dias atrás, a coisa mais pesada que eu tinha levantado com a mente era uma colher.
@@ -187,6 +189,7 @@
 **TÉO:** Eu fui o primeiro. Mas não ia ser o único.
 *Tela escurece. Texto: "E SE FOSSE VOCÊ?"*
 **TÉO:** E se você acordasse amanhã com esse poder… contaria pro seu melhor amigo? Me fala aqui nos comentários. E o Caio merece perdão?
+*Sem música de encerramento nem "resumindo": corta direto. Tela final (20 s): o lápis da menina de Osaka gira e para. Texto: "A HISTÓRIA DELA →" apontando para o próximo vídeo do canal.*
 
 ---
 

@@ -370,7 +370,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     const br = 1 + P.breathe; torso.scale.set(br, 1 + P.breathe * .5, .72 * br);
     const sh = P.shrug * .035;
     // cabeça
-    cabecaPiv.position.y = .55 + sh * .5 - P.slouch * .02;
+    cabecaPiv.position.y = .55 + sh * .5 - P.slouch * .02 + P.breathe * .25; // a cabeça sobe junto com o peito
     cabecaPiv.rotation.set(P.faceY * .55 + P.slouch * .25 + P.nod * .22, P.faceX * .9, -P.roll * 1.3);
     // olhos e sobrancelhas
     const ab = Math.max(.08, P.eyeOpen);
@@ -426,7 +426,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     // pernas
     corpo.updateMatrixWorld(true);
     for (const L of pernas) {
-      const s = L.s, H = new THREE.Vector3(s * .075, .6, 0), A = new THREE.Vector3(s * .085, .09, .005 + P.slouch * .0);
+      const s = L.s, H = new THREE.Vector3(s * .075, .6 + P.breathe * .25, 0), A = new THREE.Vector3(s * .085, .09, .005 + P.slouch * .0);
       const [K] = ik(H, A, .26, .26, new THREE.Vector3(s * .1, 0, 1));
       osso(L.coxa, H, K); osso(L.canela, K, A); L.joelho.position.copy(K);
       L.pe.position.set(s * .085, 0, 0); L.pe.rotation.y = s * .12;
