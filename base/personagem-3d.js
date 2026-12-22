@@ -137,7 +137,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
   for (const s of [-1, 1]) { const b = new THREE.Mesh(new THREE.CircleGeometry(.032, 20), M.bochecha); b.position.set(s * .105, -.055, Math.sqrt(HR * HR - .105 * .105 - .055 * .055) + .003); b.lookAt(b.position.clone().multiplyScalar(2)); cabeca.add(b); }
   const poderM = new THREE.MeshBasicMaterial({ color: C.poder || '#47c8ff' });
   let topZig = null;
-  const cabeloTeo = toon(C.cabelo); let cabFundo = null;
+  const cabeloTeo = toon(C.cabelo); let cabFundo = null; const fiosMov = [];
   if (TEO) {
     const cab = new THREE.Group(); cabeca.add(cab);
     const tipo = opts.cabelo || 'espetado';
@@ -163,7 +163,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
         const pos = g.attributes.position, c = new THREE.Vector3();
         for (let i = 0; i < pos.count; i++) { const seg = Math.floor(i / 7) / 24; cur.getPoint(seg, c); const k = 1 - seg * .85;
           pos.setXYZ(i, c.x + (pos.getX(i) - c.x) * k, c.y + (pos.getY(i) - c.y) * k, c.z + (pos.getZ(i) - c.z) * k); }
-        malha(g, cabeloTeo, cab, { ol: .0015 });
+        const m = malha(g, cabeloTeo, cab, { ol: .0015 }); fiosMov.push([m, th, rnd() * 6.28, el1 < .3 ? 1 : .4]);
       };
       // fundo escuro raspado (degradê) por baixo dos fios: topo inteiro + laterais e nuca, rosto livre
       const fundoM = toon('#121216'); cabFundo = fundoM;
@@ -317,6 +317,9 @@ export function criaPersonagem3D(atuacao, opts = {}) {
 
   const m4 = new THREE.Matrix4();
   function anima(t) {
+    // balanço bem leve dos fios (mais nos longos), quase imperceptível
+    for (const [m, th, fs, k] of fiosMov) { const a = (Math.sin(t * 1.3 + fs) * .012 + Math.sin(t * 2.9 + fs * 1.7) * .005) * k;
+      m.rotation.set(Math.cos(th) * a, 0, -Math.sin(th) * a); }
     const P = atuacao(t, tk);
     // corpo
     corpo.position.x = P.bodyX * .0009;
