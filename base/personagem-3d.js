@@ -137,7 +137,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
   for (const s of [-1, 1]) { const b = new THREE.Mesh(new THREE.CircleGeometry(.032, 20), M.bochecha); b.position.set(s * .105, -.055, Math.sqrt(HR * HR - .105 * .105 - .055 * .055) + .003); b.lookAt(b.position.clone().multiplyScalar(2)); cabeca.add(b); }
   const poderM = new THREE.MeshBasicMaterial({ color: C.poder || '#47c8ff' });
   let topZig = null;
-  const cabeloTeo = toon(C.cabelo);
+  const cabeloTeo = toon(C.cabelo); let cabFundo = null;
   if (TEO) {
     const cab = new THREE.Group(); cabeca.add(cab);
     const tipo = opts.cabelo || 'espetado';
@@ -166,12 +166,17 @@ export function criaPersonagem3D(atuacao, opts = {}) {
         malha(g, cabeloTeo, cab, { ol: .0015 });
       };
       // fundo escuro raspado (degradê) por baixo dos fios: topo inteiro + laterais e nuca, rosto livre
-      const fundoM = toon('#121216');
-      malha(new THREE.SphereGeometry(HR * 1.006, 40, 16, 0, Math.PI * 2, 0, Math.PI * .3), fundoM, cab, { ol: 0 });
-      malha(new THREE.SphereGeometry(HR * 1.006, 40, 24, Math.PI / 2 + .95, Math.PI * 2 - 1.9, 0, Math.PI * .63), fundoM, cab, { ol: 0 });
+      const fundoM = toon('#121216'); cabFundo = fundoM;
+      // linha do cabelo: baixa na nuca, sobe em curva por cima da orelha, testa na frente
+      const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+      const limite = c => c > .5 ? .75 : -.38 + .5 * sm(-.7, .2, c) + .5 * sm(.3, .5, c);
+      { const g = new THREE.SphereGeometry(HR * 1.006, 72, 48); const P = g.attributes.position, ix = g.index.array, ok = [], v = new THREE.Vector3();
+        for (let i = 0; i < ix.length; i += 3) { v.set(0, 0, 0); for (let j = 0; j < 3; j++) v.add(new THREE.Vector3().fromBufferAttribute(P, ix[i + j])); v.normalize();
+          if (Math.asin(v.y) > limite(v.z / Math.hypot(v.x, v.z || 1e-6))) ok.push(ix[i], ix[i + 1], ix[i + 2]); }
+        g.setIndex(ok); malha(g, fundoM, cab, { ol: 0 }); }
       // base: fios descendo do topo até a linha do cabelo, cobrindo a cabeça
       for (let i = 0; i < 380; i++) { const th = i / 380 * Math.PI * 2 + (i % 3) * .02; const c = Math.cos(th), frente = c > .55, lado = c > .1;
-        fio(th, 1.5 - (i % 3) * .15, frente ? .62 + rnd() * .08 : lado ? -.15 + rnd() * .2 : -.45 + rnd() * .15, (rnd() - .5) * .6, .011 + rnd() * .004, .04 + rnd() * .03); }
+        fio(th, 1.5 - (i % 3) * .15, frente ? .62 + rnd() * .08 : limite(c) - .04 + rnd() * .1, (rnd() - .5) * .6, .011 + rnd() * .004, .04 + rnd() * .03); }
       // por cima: fios soltos em arco, com curvas
       for (let i = 0; i < 40; i++) { const th = rnd() * Math.PI * 2;
         fio(th, 1.35 + rnd() * .15, .7 + rnd() * .3, (rnd() - .5) * 1.2, .008 + rnd() * .004, .14 + rnd() * .12); }
@@ -337,6 +342,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       for (const o of olhos) { o.anel.material.opacity = 1; o.anel.scale.setScalar(.6 + .4 * pw); }
       poderM.color.set(C.poder).multiplyScalar(.35 + .65 * pw);
       cabeloTeo.color.set(C.cabelo).lerp(new THREE.Color(C.poder), Math.max(0, pw - .3) * .8);
+      if (cabFundo) cabFundo.color.set('#121216').lerp(new THREE.Color('#1d6f9e'), Math.max(0, pw - .3) * 1.1);
     }
     // capuz: 0 = caído nas costas, 1 = na cabeça
     const h = P.hood;
