@@ -155,7 +155,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       let sd = 7; const rnd = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
       const fio = (th, el0, el1, dth, raio, ergue) => {
         const ps = []; for (let i = 0; i <= 6; i++) { const u = i / 6;
-          const e = el0 + (el1 - el0) * u, t = th + dth * u + Math.sin(u * 5 + th) * .12;
+          const e = el0 + (el1 - el0) * u, t = th + dth * u + Math.sin(u * 7 + th * 3) * .16;
           ps.push(pt(t, e, HR * (1.0 + .05 * Math.sin(u * Math.PI) + ergue * Math.sin(u * Math.PI)))); }
         const cur = new THREE.CatmullRomCurve3(ps);
         const g = new THREE.TubeGeometry(cur, 24, raio, 6, false);
@@ -166,8 +166,8 @@ export function criaPersonagem3D(atuacao, opts = {}) {
         malha(g, cabeloTeo, cab, { ol: .0035 });
       };
       // base: fios descendo do topo até a linha do cabelo, cobrindo a cabeça
-      for (let i = 0; i < 90; i++) { const th = i / 90 * Math.PI * 2 + (i % 2) * .03; const frente = Math.cos(th) > .3;
-        fio(th, 1.5 - (i % 2) * .25, frente ? .62 + rnd() * .08 : -.05 + rnd() * .15, (rnd() - .5) * .4, .03, .04); }
+      for (let i = 0; i < 170; i++) { const th = i / 170 * Math.PI * 2 + (i % 3) * .02; const c = Math.cos(th), frente = c > .55, lado = c > .1;
+        fio(th, 1.5 - (i % 3) * .15, frente ? .62 + rnd() * .08 : lado ? -.15 + rnd() * .2 : -.45 + rnd() * .15, (rnd() - .5) * .6, .024, .04); }
       // por cima: fios soltos em arco, com curvas
       for (let i = 0; i < 14; i++) { const th = rnd() * Math.PI * 2;
         fio(th, 1.35 + rnd() * .15, .7 + rnd() * .3, (rnd() - .5) * 1.2, .016 + rnd() * .006, .14 + rnd() * .12); }
