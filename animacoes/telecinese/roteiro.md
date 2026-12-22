@@ -142,6 +142,8 @@
 
 ### 8:20 – 10:20 · CAPÍTULO 5: A PONTE
 *DIA 3. Comboio levando Téo para outra cidade. Chuva. Ponte comprida sobre um rio. Ao lado, um ônibus de linha.*
+*Passagem (motivo de ele estar na ponte): o comboio do Coronel leva o Téo pra base militar e o único caminho é essa ponte. O gancho do começo vem daqui.*
+*Ritmo desta versão (mais calma que o gancho): a ponte estala e racha DEVAGAR; o trecho vai inclinando aos poucos; o Téo percebe em etapas ("a ponte tá quebrando… tá caindo… meu Deus, o ônibus!"), uns 1–2 s de raciocínio; só então o ônibus despenca e ele estica a mão. Efeito: campo de força azul em volta do ônibus (casca brilhante com colmeia), não anéis.*
 
 **TÉO:** DIA 3. Eles iam me levar pra uma base militar. A gente tava atravessando a ponte quando eu olhei pro lado.
 *Dentro do ônibus, Lara, de fone, olhando a chuva. Ela vê o Téo no carro preto. Arregala os olhos.*

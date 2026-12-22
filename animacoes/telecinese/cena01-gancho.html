@@ -15,7 +15,8 @@ const cam=new THREE.PerspectiveCamera(35,W/H,.1,220);cena.add(cam);
 cena.add(new THREE.HemisphereLight('#8094cc','#0a0f1a',1.0));
 const lua=new THREE.DirectionalLight('#b9c8ff',1.6);lua.position.set(-8,16,6);lua.castShadow=true;lua.shadow.mapSize.set(2048,2048);
 Object.assign(lua.shadow.camera,{left:-16,right:16,top:16,bottom:-16,far:70});lua.shadow.bias=-.0005;lua.shadow.normalBias=.03;cena.add(lua);lua.target.position.set(0,0,3);cena.add(lua.target);
-const azul=new THREE.PointLight('#bfeaff',0,16,1.6);cena.add(azul);
+const preen=new THREE.PointLight('#dfe8ff',0,8,1.5);cena.add(preen);
+const azul=new THREE.PointLight('#3f7dff',0,18,1.4);cena.add(azul);
 const cubeRT=new THREE.WebGLCubeRenderTarget(256);const cubo=new THREE.CubeCamera(.1,90,cubeRT);cena.add(cubo);
 
 const gm=new THREE.DataTexture(new Uint8Array([110,190,255]),3,1,THREE.RedFormat);gm.minFilter=gm.magFilter=THREE.NearestFilter;gm.needsUpdate=true;
@@ -26,8 +27,8 @@ function caixa(w,h,d,c,p,pai=cena,ol=.04){const g=new THREE.BoxGeometry(w,h,d);c
 function contorno(w){const m=new THREE.MeshBasicMaterial({color:'#05060a',side:THREE.BackSide});
   m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','vec3 transformed = position + normal * '+w.toFixed(3)+';');};return m;}
 const caboM=toon('#c9d2e4');
-function cabo(a,b,pai=cena){const d=b.clone().sub(a),L=d.length();const m=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,L,6),caboM);
-  m.position.copy(a).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());pai.add(m);return m;}
+const todosCabos=[];function cabo(a,b,pai=cena){const d=b.clone().sub(a),L=d.length();const m=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,L,6),caboM);
+  m.position.copy(a).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());pai.add(m);todosCabos.push([m,a.clone(),b.clone()]);return m;}
 
 // ---------- ponte estaiada moderna, longa (some na neblina); trecho do meio quebra ----------
 const pistaM=new THREE.MeshStandardMaterial({color:'#3a4258',metalness:.25,roughness:.25,envMap:cubeRT.texture,envMapIntensity:1.1});
@@ -69,8 +70,26 @@ const obj=await new OBJLoader().loadAsync('../../base/modelos/onibus/bus.obj');
 const malhas=[];obj.traverse(o=>{if(o.isMesh)malhas.push(o);});malhas.forEach(o=>{o.material=busM;o.castShadow=o.receiveShadow=true;o.add(new THREE.Mesh(o.geometry,contorno(.025)));});
 obj.scale.setScalar(1.08);obj.position.y=.54;bus.add(obj);
 [-1,1].forEach(s=>{const f=new THREE.SpotLight('#fff1c8',30,22,.5,.5,1.5);f.position.set(s*.7,.9,-3.1);bus.add(f);const tg=new THREE.Object3D();tg.position.set(s*.7,0,-12);bus.add(tg);f.target=tg;});
-const aneis=[0,1,2].map(i=>{const m=new THREE.Mesh(new THREE.TorusGeometry(1.9,.025,8,90),new THREE.MeshBasicMaterial({color:'#8fe2ff',transparent:true,opacity:0}));m.scale.set(1,1,1.9);bus.add(m);m.position.y=1.5;return m;});
-const onda=new THREE.Mesh(new THREE.RingGeometry(.9,1.05,48),new THREE.MeshBasicMaterial({color:'#bfeaff',transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));cena.add(onda);
+// campo de força azul em volta do ônibus (casca com fresnel + colmeia + ondas)
+const campoU={uT:{value:0},uOn:{value:0},uHit:{value:new THREE.Vector3(1,0,0)},uE:{value:-1}};
+const campoM=new THREE.ShaderMaterial({uniforms:campoU,transparent:true,depthWrite:false,side:THREE.DoubleSide,
+ vertexShader:`varying vec3 vN,vV,vP;void main(){vP=normalize(position);vec4 w=modelMatrix*vec4(position,1.);vN=normalize(mat3(modelMatrix)*normal);vV=normalize(cameraPosition-w.xyz);gl_Position=projectionMatrix*viewMatrix*w;}`,
+ fragmentShader:`uniform float uT,uOn,uE;uniform vec3 uHit;varying vec3 vN,vV,vP;
+ float hexE(vec2 u){vec2 r=vec2(1.,1.732),h=r*.5;vec2 a=mod(u,r)-h,b=mod(u-h,r)-h;vec2 g=dot(a,a)<dot(b,b)?a:b;g=abs(g);float d=max(dot(g,normalize(r)),g.x);return smoothstep(.42,.5,d);}
+ void main(){float f=1.-abs(dot(normalize(vN),vV));float fr=pow(f,2.2);
+  vec2 uv=vec2(atan(vP.z,vP.x)*5.,vP.y*9.);float hx=hexE(uv+vec2(0.,uT*.15));
+  float flick=.75+.25*sin(uT*23.+vP.y*9.+vP.x*5.);
+  float dh=acos(clamp(dot(vP,uHit),-1.,1.));float on=smoothstep(0.,1.,uOn*3.2-dh);
+  float wave=uE>0.?exp(-pow(dh-uE*4.,2.)*14.)*exp(-uE*1.2)*2.:0.;
+  float wave2=exp(-pow(fract(uT*.6-dh*.25)-.5,2.)*60.)*.35;
+  float a=clamp(on*(fr*.9+hx*(.05+fr*.6)*flick+wave*.6+wave2*hx+.015),0.,.85);
+  gl_FragColor=vec4(mix(vec3(.2,.4,1.),vec3(.7,.9,1.),clamp(fr*fr+wave*.5,0.,1.)),a);}`});
+const campo=new THREE.Mesh(new THREE.SphereGeometry(1,64,40),campoM);campo.scale.set(2.4,2.9,5.2);campo.position.y=1.45;bus.add(campo);
+const faisN=260,faisG=new THREE.BufferGeometry(),faisP=new Float32Array(faisN*3);faisG.setAttribute('position',new THREE.BufferAttribute(faisP,3));
+const faisS=[...Array(faisN)].map(()=>[Math.random()*6.28,Math.acos(2*Math.random()-1),.4+Math.random()*1.4,Math.random()*6.28]);
+const fais=new THREE.Points(faisG,new THREE.PointsMaterial({color:'#9fd4ff',size:.07,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));bus.add(fais);
+const aneis=[];
+const onda=new THREE.Mesh(new THREE.RingGeometry(.9,1.05,48),new THREE.MeshBasicMaterial({color:'#6fb6ff',blending:THREE.AdditiveBlending,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));cena.add(onda);
 
 // ---------- Téo: na calçada, distraído olhando o rio; ouve o estalo, vira e segura ----------
 const TX=2.55,TZ=8.2;
@@ -108,22 +127,29 @@ window.renderAt=t=>{
     const bb=b.clone().lerp(a,k*.75).add(new THREE.Vector3(Math.sin(e*12+i)*.6*(1-k),0,Math.cos(e*9+i)*.6*(1-k)));const dd=bb.clone().sub(a);
     c.scale.y=Math.max(.02,dd.length()/a.distanceTo(b));c.position.copy(a).addScaledVector(dd,.5);c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dd.normalize());});
   entulho.forEach(b=>{const u=b.userData,e=t-u.t0;if(e<0){b.position.y=-100;return;}b.position.set(u.x+u.vx*e,-.2+u.vy*e-6*e*e,u.z);b.rotation.set(u.rx+e*4,u.ry+e*3,0);});
-  const pw=t>=TT?1:0;aneis.forEach((m,i)=>{m.material.opacity=pw*.8;m.rotation.set(t*1.5+i*2.1,t*.7+i,0);});
-  azul.intensity=pw*(7+2*Math.sin(t*15));azul.position.set(B.bx+1.5,B.y+2,B.bz+1);
+  const pe=t-TT+.25;campoU.uT.value=t;campoU.uOn.value=Math.max(0,pe)/.2;campoU.uE.value=pe;const pw=sm(Math.max(0,pe)/.4);
+  campo.visible=pe>0;campo.scale.set(2.4+Math.sin(t*3)*.03,2.9+Math.sin(t*2.6)*.03,5.2);
+  {bus.updateMatrixWorld();campoU.uHit.value.copy(bus.worldToLocal(teo.position.clone().add(new THREE.Vector3(0,1.5,0))).sub(campo.position).divide(campo.scale).normalize());}
+  faisS.forEach((q,i)=>{const th=q[0]+t*q[2]*.5,ph=q[1]+Math.sin(t*q[2]+q[3])*.15;faisP[i*3]=Math.sin(ph)*Math.cos(th)*2.42;faisP[i*3+1]=1.45+Math.cos(ph)*2.92;faisP[i*3+2]=Math.sin(ph)*Math.sin(th)*5.22;});
+  faisG.attributes.position.needsUpdate=true;fais.material.opacity=pw*.9;
+  azul.intensity=pw*(5+1.5*Math.sin(t*15));azul.position.set(B.bx+2.2,B.y+1.5,B.bz+1);
   const e=t-TT;onda.material.opacity=e>0&&e<.7?(1-e/.7)*.9:0;onda.scale.setScalar(1+Math.max(0,e)*9);onda.position.set(B.bx,B.y+1.5,B.bz);onda.lookAt(cam.position);
   teo.rotation.y=rotTeo(t);
   const olho=new THREE.Vector3(TX,1.55,TZ);let cp,ca;
-  if(t<TQ){cp=new THREE.Vector3(-8.5,1.6,B.bz+8);ca=new THREE.Vector3(B.bx,1.4,B.bz-1.5);}
-  else if(t<3.4){const k=sm((t-TQ)/.5);const z0=estadoBus(TQ).bz;cp=new THREE.Vector3(-8.5,L(1.6,.8,k),L(z0+8,5,k));ca=new THREE.Vector3(B.bx,B.y+1.2,B.bz);}
-  else if(t<4.2){const k=sm((t-3.4)/.8);cp=new THREE.Vector3(-8.5,.8,5).lerp(new THREE.Vector3(3.9,1.95,6.2),k).add(new THREE.Vector3(0,2*Math.sin(Math.PI*k),0));ca=new THREE.Vector3(B.bx,B.y+1.2,B.bz).lerp(olho,k);}
-  else if(t<6.5){const k=(t-4.2)/2.3;cp=new THREE.Vector3(3.9-k*.2,1.95,6.2+k*.15);ca=olho.clone();}
+  if(t>=1.15&&t<1.75){const k=(t-1.15)/.6;cp=new THREE.Vector3(TX+2.4-k*.3,1.75,TZ-1.1+k*.2);ca=olho.clone().add(new THREE.Vector3(0,-.1,0));}
+  else if(t<TQ){cp=new THREE.Vector3(-11,1.8,B.bz-7);ca=new THREE.Vector3(B.bx,1.4,B.bz-1.5);}
+  else if(t<3.4){const k=sm((t-1.75)/.5);const z0=estadoBus(TQ).bz;cp=new THREE.Vector3(L(-11,-8.5,k),L(1.6,.8,k),L(z0-7,5,k));ca=new THREE.Vector3(B.bx,B.y+1.2,B.bz);}
+  else if(t<4.2){const k=sm((t-3.4)/.8);cp=new THREE.Vector3(4.3-k*.4,2.05,6.0+k*.2);ca=olho.clone();}
+  else if(t<6.5){const k=(t-4.2)/2.3;cp=new THREE.Vector3(3.9-k*.2,2.05,6.2+k*.15);ca=olho.clone();}
   else{const k=sm((t-6.5)/3.4);cp=new THREE.Vector3(3.9,1.95,6.2).lerp(new THREE.Vector3(10,3,6.5),k);ca=olho.clone().lerp(new THREE.Vector3(.9,-.9,4.2),k);}
   cam.fov=t<TT?36:t<3.4?L(36,28,sm((t-TT)/.4)):t<6.5?30:t<9.9?L(30,42,sm((t-6.5)/3.4)):42-(t-9.9)*1.4;cam.updateProjectionMatrix();
   const sh=(e>0?.12*Math.exp(-e*3):0)+(t>1.12&&t<1.6?.06:0);cp.x+=Math.sin(t*61)*sh;cp.y+=Math.sin(t*47)*sh;
-  cam.position.copy(cp);cam.lookAt(ca);
+  cam.position.copy(cp);cam.lookAt(ca);preen.position.copy(cp).lerp(olho,.3);preen.intensity=t>=1.15&&t<1.75?3:0;
+  {const q=new THREE.Vector3();todosCabos.forEach(([m,A,Bb])=>{if(cabosTrecho.some(c=>c[0]===m)&&t<3.4)return;new THREE.Line3(A,Bb).closestPointToPoint(cp,true,q);m.visible=q.distanceTo(cp)>3.2;});
+   if(t>3.4){const rc=new THREE.Raycaster(),ms=todosCabos.map(c=>c[0]).filter(m=>m.visible);for(let k=0;k<=12;k++){const alvo=new THREE.Vector3(TX,.3+k*.17,TZ);rc.set(cp,alvo.clone().sub(cp).normalize());rc.far=cp.distanceTo(alvo);rc.intersectObjects(ms,false).forEach(h=>h.object.visible=false);}}}
   flash.material.opacity=Math.max(t>.35&&t<.55?.55*(1-(t-.35)/.2):0,e>0&&e<.25?.5*(1-e/.25):0);flash.material.color.set(e>0&&e<.25?'#bfeaff':'#dfe8ff');
   const tt=Math.min(t,9.9);chove(tt,cam.position);P.anima(tt);
-  aneis.forEach(m=>m.visible=false);cubo.position.set(B.bx,1.2,B.bz);cubo.update(r,cena);aneis.forEach(m=>m.visible=true);
+  const cv=campo.visible;campo.visible=fais.visible=false;cubo.position.set(B.bx,1.2,B.bz);cubo.update(r,cena);campo.visible=cv;fais.visible=true;
   r.render(cena,cam);
 };
 window.pronto=true;
