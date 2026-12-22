@@ -151,11 +151,11 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     };
     if (tipo === 'fios') {
       // fios finos e curvos saindo do alto da cabeça, sem calota
-      const pt = (th, el, r) => new THREE.Vector3(Math.sin(th) * Math.cos(el) * r, Math.sin(el) * r, Math.cos(th) * Math.cos(el) * r);
+      const pt = (th, el, r) => { const h = el < 0 ? 1 : Math.cos(el); return new THREE.Vector3(Math.sin(th) * h * r, Math.sin(el) * r, Math.cos(th) * h * r); }; // abaixo do meio cai reto
       let sd = 7; const rnd = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
-      const fio = (th, el0, el1, dth, raio, ergue) => {
+      const fio = (th, el0, el1, dth, raio, ergue, onda = 1) => {
         const ps = []; for (let i = 0; i <= 6; i++) { const u = i / 6;
-          const e = el0 + (el1 - el0) * u, t = th + dth * u + Math.sin(u * 7 + th * 3) * .16;
+          const e = el0 + (el1 - el0) * u, t = th + dth * u + Math.sin(u * 7 + th * 3) * .16 * onda;
           ps.push(pt(t, e, HR * (1.0 + .05 * Math.sin(u * Math.PI) + ergue * Math.sin(u * Math.PI)))); }
         const cur = new THREE.CatmullRomCurve3(ps);
         const g = new THREE.TubeGeometry(cur, 24, raio, 6, false);
@@ -176,7 +176,8 @@ export function criaPersonagem3D(atuacao, opts = {}) {
         g.setIndex(ok); malha(g, fundoM, cab, { ol: 0 }); }
       // base: fios descendo do topo até a linha do cabelo, cobrindo a cabeça
       for (let i = 0; i < 380; i++) { const th = i / 380 * Math.PI * 2 + (i % 3) * .02; const c = Math.cos(th), frente = c > .55, lado = c > .1;
-        fio(th, 1.5 - (i % 3) * .15, frente ? .62 + rnd() * .08 : limite(c) - .04 + rnd() * .1, (rnd() - .5) * .6, .011 + rnd() * .004, .04 + rnd() * .03); }
+        if (frente) fio(th, 1.5 - (i % 3) * .15, .62 + rnd() * .08, (rnd() - .5) * .6, .011 + rnd() * .004, .04 + rnd() * .03);
+        else fio(th, 1.5 - (i % 3) * .15, limite(c) - .3 - rnd() * .15, .08 + rnd() * .06, .011 + rnd() * .004, .015, .3); }
       // por cima: fios soltos em arco, com curvas
       for (let i = 0; i < 40; i++) { const th = rnd() * Math.PI * 2;
         fio(th, 1.35 + rnd() * .15, .7 + rnd() * .3, (rnd() - .5) * 1.2, .008 + rnd() * .004, .14 + rnd() * .12); }
