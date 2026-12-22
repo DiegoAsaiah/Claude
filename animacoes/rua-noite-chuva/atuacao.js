@@ -25,5 +25,6 @@ export function atuacao(t,tk){
    modeL:t<3.55?'relax':t<4.8?'grip':t<5.5?'relax':'hidden',
    modeR:t<1.95?'relax':t<3.2?'palma':t<4.8?'grip':t<5.5?'relax':'hidden',
    vapor:t>5.15&&t<6.8?(t-5.15)/1.65:-1,
+   gotaCai:t>2.15&&t<2.45?(t-2.15)/.3:-1,
    gota:t>2.45&&t<2.85?(t-2.45)/.4:-1
   }}
