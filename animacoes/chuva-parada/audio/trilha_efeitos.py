@@ -1,6 +1,6 @@
-# Monta os efeitos 'Cinema' no tempo do vídeo (103 s). Uso: python3 trilha_efeitos.py pasta_dos_efeitos saida.wav
+# Monta os efeitos 'Cinema' no tempo do vídeo (106,5 s). Uso: python3 trilha_efeitos.py pasta_dos_efeitos saida.wav
 import numpy as np,wave,sys
-sr=44100;D,out=sys.argv[1:];N=103*sr;o=np.zeros(N)
+sr=44100;D,out=sys.argv[1:];N=int(106.5*sr);o=np.zeros(N)
 def ler(n):
     w=wave.open(f'{D}/efeito-3-{n}.wav');return np.frombuffer(w.readframes(w.getnframes()),'<i2')/32767
 def put(x,t,v=1):

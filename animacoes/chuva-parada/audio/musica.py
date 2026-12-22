@@ -1,6 +1,6 @@
-# Trilha original 'Mistério' (sintetizada), 1:43, seguindo a história. Uso: python3 musica.py pasta_de_saida
+# Trilha original 'Mistério' (sintetizada), 1:46, seguindo a história. Uso: python3 musica.py pasta_de_saida
 import numpy as np,wave,sys
-sr=44100;DUR=103;N=sr*DUR;t=np.arange(N)/sr;rng=np.random.default_rng(4)
+sr=44100;DUR=106.5;N=int(sr*DUR);t=np.arange(N)/sr;rng=np.random.default_rng(4)
 f=lambda m:440*2**((m-69)/12)
 def lp(x,fc):
     X=np.fft.rfft(x);q=np.fft.rfftfreq(len(x),1/sr);return np.fft.irfft(X/(1+(q/fc)**4)**.5,len(x))

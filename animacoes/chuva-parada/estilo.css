@@ -57,3 +57,9 @@ html,body{margin:0;background:#000;overflow:hidden;width:1080px;height:1920px}
 .rec .vazio{margin:6px 26px;padding:26px;border-radius:20px;background:#1f2c34;font-size:27px;font-weight:700;color:#ffb4b4;text-align:center}
 .rec .it{display:flex;align-items:center;gap:16px;margin:0 26px;padding:16px 0;border-bottom:1px solid #1f2c34;font-size:26px;font-weight:700}
 .rec .it span{margin-left:auto;font-size:20px;color:#8696a0}
+
+#CTA_comentario{left:65px;width:950px;top:300px;opacity:0;text-align:center;transform-origin:50% 60%}
+#CTA_comentario .per{font-weight:900;font-size:92px;line-height:1.08;color:#fff;-webkit-text-stroke:16px #000;paint-order:stroke fill;white-space:pre-line}
+#CTA_comentario .per b{color:#ffd23f}
+#CTA_comentario .bt{display:block;width:fit-content;margin-left:auto;margin-right:auto;white-space:nowrap;margin-top:34px;padding:22px 46px 26px;border-radius:60px;background:#ffd23f;border:8px solid #000;font-weight:900;font-size:58px;color:#000;box-shadow:0 10px 0 #000}
+#CTA_comentario .bt span{display:inline-block;margin-left:22px;width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-top:28px solid #000;vertical-align:middle}
