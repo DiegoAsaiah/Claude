@@ -345,7 +345,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       case 'nuca': return new THREE.Vector3(Hc.x + s * .11, Hc.y - .07, Hc.z - .15);
       case 'topo': return new THREE.Vector3(Hc.x + s * .13, Hc.y + .16, Hc.z - .03);
       case 'boch': return new THREE.Vector3(Hc.x + s * .175, Hc.y - .04, Hc.z + .1);
-      case 'frente': return new THREE.Vector3(s * .12, .56, .4);
+      case 'frente': return new THREE.Vector3(s * .1, .55, .44);
       case 'tempora': return new THREE.Vector3(Hc.x + s * .17, Hc.y + .03, Hc.z + .06);
       case 'bolso': return new THREE.Vector3(s * .055, .06, .1);
     }
