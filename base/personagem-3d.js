@@ -17,7 +17,7 @@ const CORES = {
   stick: { pele: '#b9805a', cabelo: '#3b2416', moletom: '#1f8c8c', moletomEsc: '#0f5560', calca: '#3a4a72',
     tenis: '#c9c4ba', sola: '#3a3a3a', contorno: '#17110d', pupila: '#151515', boca: '#4a1c14', bochecha: '#e0705a' },
   // Téo (telecinese): cabeça branca, topete em zigue-zague, olhos com anel azul que acende no poder
-  teo: { pele: '#f3f1ec', cabelo: '#16181d', moletom: '#1f8c8c', moletomEsc: '#0f5560', calca: '#8fb0d4',
+  teo: { pele: '#f3f1ec', cabelo: '#2b2a31', moletom: '#1f8c8c', moletomEsc: '#0f5560', calca: '#8fb0d4',
     tenis: '#f4f4f0', sola: '#2f7fd6', contorno: '#0d0d10', pupila: '#121214', boca: '#121214', bochecha: '#f0a090', camiseta: '#5d6470', poder: '#47c8ff' }
 };
 
@@ -137,10 +137,27 @@ export function criaPersonagem3D(atuacao, opts = {}) {
   for (const s of [-1, 1]) { const b = new THREE.Mesh(new THREE.CircleGeometry(.032, 20), M.bochecha); b.position.set(s * .105, -.055, Math.sqrt(HR * HR - .105 * .105 - .055 * .055) + .003); b.lookAt(b.position.clone().multiplyScalar(2)); cabeca.add(b); }
   const poderM = new THREE.MeshBasicMaterial({ color: C.poder || '#47c8ff' });
   let topZig = null;
+  const cabeloTeo = toon(C.cabelo);
   if (TEO) {
-    const pts = [[0, 0], [.03, .05], [-.01, .08], [.035, .125], [.005, .15]].map(([x, y]) => new THREE.Vector3(x, HR * .97 + y, .02 - y * .25));
-    topZig = malha(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'catmullrom', .1), 40, .017, 10, false), M.cabelo, cabeca, { ol: .006 });
-    const ponta = malha(esf(.017, 12, 10), M.cabelo, topZig, { ol: .006 }); ponta.position.copy(pts[4]);
+    // cabelo liso e caído, repartido no meio: calota + mechas penduradas
+    const cab = new THREE.Group(); cabeca.add(cab);
+    const cal = malha(new THREE.SphereGeometry(HR * 1.035, 40, 20, 0, Math.PI * 2, 0, Math.PI * .47), cabeloTeo, cab, { ol: .007 });
+    cal.rotation.x = -.22; cal.position.y = .004;
+    // nuca: cobre a parte de trás da cabeça até o pescoço
+    const nucaT = malha(new THREE.SphereGeometry(HR * 1.03, 32, 20, Math.PI * .62, Math.PI * .76, Math.PI * .2, Math.PI * .58), cabeloTeo, cab, { ol: .006 });
+    nucaT.rotation.y = Math.PI;
+    const mecha = (ang, elev, L, larg, tilt, varre, r = 1.0) => {
+      const g = new THREE.Group(); g.rotation.y = ang; cab.add(g);
+      const k = new THREE.Group(); k.position.set(0, Math.sin(elev) * HR * r, Math.cos(elev) * HR * r); k.rotation.set(-tilt, 0, varre); g.add(k);
+      const geo = new THREE.ConeGeometry(.05, L, 10, 1); geo.rotateX(Math.PI); geo.translate(0, -L / 2, 0); // ponta para baixo
+      const m = malha(geo, cabeloTeo, k, { ol: .004 }); m.scale.set(larg, 1, .42); return m;
+    };
+    // atrás: até a nuca
+    for (let i = 0; i < 12; i++) { const ang = Math.PI * .4 + i * (Math.PI * 1.2 / 11); mecha(ang, .55, .25 + (i % 2) * .04, 1.5, .3, (i % 3 - 1) * .08, 1.05); }
+    // laterais: até o queixo, emoldurando o rosto
+    for (const sd of [-1, 1]) for (let j = 0; j < 3; j++) mecha(sd * (.75 + j * .22), .68 - j * .05, .24 + j * .03, 1.4, .3, sd * .05, 1.05);
+    // franja repartida no meio: mechas pontudas varrendo para os lados, até a sobrancelha
+    for (const sd of [-1, 1]) for (let j = 0; j < 3; j++) mecha(sd * (.16 + j * .2), .98 - j * .1, .15 + j * .03, 1.2, .62 - j * .08, sd * (.4 - j * .1), 1.06);
   }
   // cabelo: calota + franja + topete
   if (!TEO) {
@@ -277,7 +294,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       const pw = P.poder || 0;
       for (const o of olhos) { o.anel.material.opacity = 1; o.anel.scale.setScalar(.6 + .4 * pw); }
       poderM.color.set(C.poder).multiplyScalar(.35 + .65 * pw);
-      if (topZig) topZig.material = pw > .5 ? poderM : M.cabelo;
+      cabeloTeo.color.set(C.cabelo).lerp(new THREE.Color(C.poder), Math.max(0, pw - .3) * .8);
     }
     // capuz: 0 = caído nas costas, 1 = na cabeça
     const h = P.hood;
