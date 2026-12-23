@@ -367,6 +367,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
   // ---------- alvos das mãos (no espaço do tronco) ----------
   const cabW = new THREE.Vector3();
   function alvo(nome, s, Hc) {
+    if (nome && nome.isVector3) return tronco.worldToLocal(nome.clone()); // alvo em coordenadas do MUNDO
     switch (nome) {
       case 'rest': return new THREE.Vector3(s * .205, .05, .02);
       case 'palma': return new THREE.Vector3(s * .19, .2, .3);
@@ -489,9 +490,12 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     corpo.updateMatrixWorld(true);
     for (const L of pernas) {
       const s = L.s, H = new THREE.Vector3(s * .075, .6 + P.breathe * .25, 0), A = new THREE.Vector3(s * .085, .09, .005 + P.slouch * .0);
+      // andar (opcional): P.passo = fase em radianos, P.passoAmp = 0..1
+      const pa = P.passoAmp || 0, ph = (P.passo || 0) + (s > 0 ? 0 : Math.PI);
+      if (pa) { A.z += Math.sin(ph) * .13 * pa; A.y += Math.max(0, Math.cos(ph)) * .06 * pa; }
       const [K] = ik(H, A, .26, .26, new THREE.Vector3(s * .1, 0, 1));
       osso(L.coxa, H, K); osso(L.canela, K, A); L.joelho.position.copy(K);
-      L.pe.position.set(s * .085, 0, 0); L.pe.rotation.y = s * .12;
+      L.pe.position.set(s * .085, pa ? A.y - .09 : 0, pa ? A.z - .005 : 0); L.pe.rotation.y = s * .12;
     }
 
     // vapor (sai da boca)
@@ -516,5 +520,6 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       });
     }
   }
-  return { grupo, anima };
+  // mãos para segurar objetos: maos.dir (s>0) / maos.esq (s<0) são os grupos das mãos
+  return { grupo, anima, maos: { dir: bracos.find(b => b.s > 0).mao, esq: bracos.find(b => b.s < 0).mao } };
 }
