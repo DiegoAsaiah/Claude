@@ -93,8 +93,8 @@ li .x{overflow-wrap:anywhere;white-space:pre-line;padding-top:10px}
 </main>
 <script>
 {
-const VIDEOS=[{id:"parte1",nome:"Partes 1, 2 e 3 · 0:00–3:13 (gancho + capítulo 1)",dur:193.1}];
-const FALAS=[["g01_teo",3.6],["g02_teo",21.2],["g03_teo",28.9],["g04_teo",40.5],["g05_teo",52.4],["g06_teo",61.0],["g07_teo",66.6],["g08_teo",75.0],["c01_caio",85.0],["g09_teo",91.8],["g10_teo",99.2],["g11_teo",107.25],["g12_teo",109.4],["g13_teo",118.8],["c02_caio",125.6],["g14_teo",134.0],["g15_teo",148.4],["g16_teo",160.2],["l01_lara_kore",171.2],["g17_teo",173.0],["l02_lara_kore",175.3],["g18_teo",182.6]].map(([n,t])=>({t,url:"animacoes/telecinese/audio/AUDIO_"+n+".mp3",buf:null,src:null}));
+const VIDEOS=[{id:"parte1",nome:"Partes 1, 2 e 3 · 0:00–3:15 (gancho + capítulo 1)",dur:195.5}];
+const FALAS=[["g01_teo",3.6],["g02_teo",21.2],["g03_teo",28.9],["g04_teo",40.5],["g05_teo",52.4],["g06_teo",61.0],["g07_teo",66.6],["g08_teo",75.0],["c01_caio",85.0],["g09_teo",91.8],["g10_teo",99.2],["g11_teo",107.25],["g12_teo",109.4],["g13_teo",118.8],["c02_caio",125.6],["g14_teo",134.0],["g15_teo",148.4],["g16_teo",160.2],["l01_lara_aoede",175.24],["g17_teo",177.4],["l02_lara_aoede",179.7],["g18_teo",184.91]].map(([n,t])=>({t,url:"animacoes/telecinese/audio/AUDIO_"+n+".mp3",buf:null,src:null}));
 const AMB=[{url:"sfx/amb-chuva-antiga.mp3",faixas:[[0,20.9],[28.9,52]],vol:.5,buf:null,src:null,ini:0}];
 const TRILHAS=[{url:"animacoes/telecinese/audio/AUDIO_sfx_parte1.mp3",ini:0,buf:null,src:null},{url:"animacoes/telecinese/audio/AUDIO_sfx_parte2.mp3",ini:52,buf:null,src:null},{url:"animacoes/telecinese/audio/AUDIO_sfx_parte3.mp3",ini:109,buf:null,src:null}];
 let ac=null,ganho=null;
@@ -107,7 +107,7 @@ const fmt=t=>t.toFixed(2).replace(".",",")+" s";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let notas=[],db=null,atual="parte1",tNota=0,T=0,tocando=false,vel=1,som=true,pronto=[false,false,false,false],ult=0;
 let DUR=52;const CEN=[["c1",0],["c2",12],["c3",52],["c4",109]];
-fetch("animacoes/telecinese/cena03-parte2.html",{method:"HEAD"}).then(r=>{if(r.ok){$("c3").src="animacoes/telecinese/cena03-parte2.html";DUR=109;ajusta();mostra();fetch("animacoes/telecinese/cena04-parte3.html",{method:"HEAD"}).then(q=>{if(q.ok){$("c4").src="animacoes/telecinese/cena04-parte3.html";DUR=193.1;ajusta();mostra();}}).catch(()=>{});}}).catch(()=>{});
+fetch("animacoes/telecinese/cena03-parte2.html",{method:"HEAD"}).then(r=>{if(r.ok){$("c3").src="animacoes/telecinese/cena03-parte2.html";DUR=109;ajusta();mostra();fetch("animacoes/telecinese/cena04-parte3.html",{method:"HEAD"}).then(q=>{if(q.ok){$("c4").src="animacoes/telecinese/cena04-parte3.html";DUR=195.5;ajusta();mostra();}}).catch(()=>{});}}).catch(()=>{});
 $("qual").innerHTML=VIDEOS.map(x=>`<option value="${x.id}">${esc(x.nome)}</option>`).join("");
 const espera=setInterval(()=>{[$("c1"),$("c2"),$("c3"),$("c4")].forEach((f,i)=>{try{const w=f.contentWindow;if(!pronto[i]&&w&&w.pronto&&w.renderAt){pronto[i]=true;mostra();}}catch(e){}});if(pronto.every(Boolean))clearInterval(espera);},300);
 function quadro(t){

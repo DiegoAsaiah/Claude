@@ -412,7 +412,9 @@ const nMord=G=>MORD.filter(m=>G>=m).length;
 const WC_N=[159.1,163.4,164.6,168.4],WC_O=[148.2,150.4,151.0,155.5];
 /* LANCE DO CADERNO (etapa 3): janela própria 168.4–177.5 (relógio do lance BT = G−168.4). Depois dela o corredor volta ao tempo antigo em 160.1 (Gc = G − 17.4). */
 const LANCE0=168.4,LANCE1=177.5,DESL=LANCE1-160.1;let BT=null;const bt=b=>155.5+b;
-function WC(G){if(G>=LANCE1)return G-DESL;if(G>=LANCE0)return 155.5+(G-LANCE0);if(G<=WC_N[0])return WC_O[0]+(G-WC_N[0]);for(let i=0;i<WC_N.length-1;i++)if(G<=WC_N[i+1])return L(WC_O[i],WC_O[i+1],(G-WC_N[i])/(WC_N[i+1]-WC_N[i]));return G-13;}
+/* falas novas da Lara (mais curtas): depois do insert das janelas o tempo antigo pula 2.09 s (corte esconde o salto) */
+const INS0=163.75,INS1=164.15,PULO=2.09;
+function WC(G){if(G>=LANCE1){const n=G-DESL;return n<INS1?n:n+PULO;}if(G>=LANCE0)return 155.5+(G-LANCE0);if(G<=WC_N[0])return WC_O[0]+(G-WC_N[0]);for(let i=0;i<WC_N.length-1;i++)if(G<=WC_N[i+1])return L(WC_O[i],WC_O[i+1],(G-WC_N[i])/(WC_N[i+1]-WC_N[i]));return G-13;}
 const NO_COR=G=>G>=159.1;
 
 // ---------- objetos ----------
@@ -535,7 +537,7 @@ function estadoTeo(G){
       if(b>=.4&&b<2.0){P.eyeOpen=1.15;P.browUp=.75;P.mOpen=.08;}
       if(b>=2.0&&b<3.6){P.eyeOpen=1;P.browDet=.6;P.browUp=.3;P.mCurve=-.05;}
       if(b>=3.6&&b<5.1){P.browDet=1;P.semPiscar=true;P.mCurve=-.15;}
-      P.poder=.6*sm((b-3.65)/.25)*(1-sm((b-4.95)/.3));
+      P.poder=(.3*sm((b-1.8)/.35)+.3*sm((b-3.65)/.25))*(1-sm((b-4.95)/.3)); /* segura o caderno no ar: cabelo já azul, mais forte quando aponta */
       const PT=teoK.localToWorld(V(.2,.9,.55)),ATRAS=teoK.localToWorld(V(.13,.74,-.2));
       P.armR=[[bt(3.45),'rest'],[bt(3.85),PT],[bt(6.3),PT],[bt(6.75),ATRAS]];P.modeR='relax';
       if(b>=6.3&&b<7.1){const k=sm((b-6.3)/.3);P.browSad=.55*k;P.mCurve=.22*k;P.nod=-.1*k;P.eyeOpen=.9;} /* esconde a mão, sem graça */
@@ -614,7 +616,7 @@ function estadoLara(G){const P=POSE0();P.olhar=larT(G);const hd=mirar(lara,P.olh
     P.armR=[[155.55,pR],[155.95,lara.localToWorld(V(.17,.8,.24))],[156.6,lara.localToWorld(V(.17,.8,.24))],[157.4,lara.localToWorld(V(.15,.88,.3))]];P.armL=[[155.55,pL],[155.95,'rest']];P.modeR=G>158.08?'grip':'palma';P.modeL='relax';P.eyeOpen=1.1;P.browUp=.7;P.mOpen=.12;}
   if(G>158.3){P.browUp=.2;P.mCurve=0;}
   if(G>158.3&&G<159.5){P.browUp=.75;P.browDet=0;} // sobrancelha levantada: "Foi você?"
-  P.mOpen=Math.max(P.mOpen,fala(G,[[158.48,159.27],[162.47,162.99],[163.65,164.65],[166.4,167.88]],.3));
+  P.mOpen=Math.max(P.mOpen,fala(G,[[158.48,159.27],[162.63,162.93],[163.2,163.99],[166.33,167.88]],.3));
   if(G>165.4&&G<166.9){P.mCurve=.55;P.mOpen=Math.max(P.mOpen,.06*Math.abs(Math.sin(G*14)));} // risadinha
   if(G>167.05&&G<168.4){P.mCurve=.5;P.browUp=.55;} // meio sorriso irônico
   if(G>177.5&&G<178.4){P.mCurve=.55;P.browUp=.5;} /* olhada por cima do ombro: meio sorriso */
@@ -752,7 +754,7 @@ function prepara(G){
 }
 function camLance(b){let cp,ca,fov=38;teoK.updateMatrixWorld(true);lara.updateMatrixWorld(true);const h=cabL.localToWorld(V(0,0,0));
   if(b<.9){cp=V(-.25,1.45,-5.75);ca=V(.15,1.3,-3.1);fov=40;}                                   /* esbarrão, o caderno escapa */
-  else if(b<1.5){cp=teoK.localToWorld(V(.62,1.4,.7));ca=faceW().add(V(0,-.08,0));fov=34;}      /* o Téo vê */
+  else if(b<1.5){const f=faceW(),d=V(.62,1.15,-3.4).sub(f).setY(0).normalize(),lat=V(-d.z,0,d.x);cp=f.clone().addScaledVector(d,1.05).addScaledVector(lat,.3).add(V(0,-.02,0));ca=f.clone().add(V(0,-.08,0));fov=34;}      /* o Téo vê */
   else if(b<2.6||(b>=4.55&&b<5.3)){cp=V(1.0,1.45,-5.9);ca=V(.15,.95,-3.2);fov=44;}             /* caderno caindo... para / volta para a mão */
   else if(b<3.6){cp=h.clone().add(V(-.3,-.32,-1.0));ca=h.clone().add(V(0,-.14,0));fov=36;}     /* a Lara estranha */
   else if(b<4.55){cp=teoK.localToWorld(V(.75,1.3,1.0));ca=teoK.localToWorld(V(.15,1.02,.4));fov=42;} /* o Téo aponta o dedo, olho e cabelo acesos */
@@ -770,8 +772,8 @@ function camCorredor(T){if(BT!==null)return camLance(BT);let cp,ca,fov=36;
   else if(T<159.3){cp=V(-.6,1.75,-.9);ca=V(.3,1.55,-3.2);fov=38;}
   else if(T<160.1){lara.updateMatrixWorld(true);cp=lara.localToWorld(V(-.75,1.72,-1.1));ca=faceW().add(V(0,-.25,0));fov=36;}
   else if(T<162.3){teoK.updateMatrixWorld(true);const f=faceW();cp=teoK.localToWorld(V(.22,1.33,.85));ca=f;fov=30;}
-  else if(T<166.75||(T>=167.15&&T<169.9)){teoK.updateMatrixWorld(true);cp=teoK.localToWorld(V(-.72,1.6,-1.0));ca=cabL.localToWorld(V(0,-.1,0));fov=32;}
-  else if(T<167.15){cp=V(.2,1.6,-3.0);ca=V(-1.66,1.75,-4.6);fov=40;} // as janelas FECHADAS
+  else if(T>=INS0&&T<INS1){cp=V(.2,1.6,-3.0);ca=V(-1.66,1.75,-4.6);fov=40;} /* as janelas FECHADAS (antes do "Dentro do prédio") */
+  else if(T<169.9){teoK.updateMatrixWorld(true);cp=teoK.localToWorld(V(-.72,1.6,-1.0));ca=cabL.localToWorld(V(0,-.1,0));fov=32;}
   else if(T>=177.65&&T<178.25){lara.updateMatrixWorld(true);const h=cabL.localToWorld(V(0,0,0));cp=V(lara.position.x-1.15,h.y+.03,lara.position.z+.6);ca=h.clone().add(V(0,-.05,0));fov=28;} /* insert: ela olha para trás */
   else{const k=sm((T-169.9)/10);cp=V(L(-.2,-.1,k),L(1.6,1.68,k),L(-.6,.5,k));ca=V(-.4,1.3,-3.6);fov=40;}
   cp.add(tr(T,.006));return {cp,ca,fov};}
@@ -797,7 +799,9 @@ window.renderAt=t=>{
   else{const c=camCorredor(T);cp=c.cp;ca=c.ca;fov=c.fov;if(G<159.45){const w=1-sm((G-159.1)/.35);ca.add(V(-3*w,0,0));filtro=`blur(${(10*w*PX).toFixed(2)}px)`;}}
   if(CAM_DBG.length){cp=V(CAM_DBG[0],CAM_DBG[1],CAM_DBG[2]);ca=V(CAM_DBG[3],CAM_DBG[4],CAM_DBG[5]);fov=CAM_DBG[6]||36;}
   camK.position.copy(cp);camK.up.set(0,1,0);camK.lookAt(ca);camK.fov=fov;camK.updateProjectionMatrix();camAtual.copy(cp);
-  camK.updateMatrixWorld(true);PK.anima(T);poderCabelo(ET.poder||0);if(NO_COR(G)){PL.anima(T);figs.forEach(f=>f.P.anima(T));}else PC.anima(G);
+  camK.updateMatrixWorld(true);PK.anima(T);poderCabelo(ET.poder||0);
+  {if(!window._brL){window._brL=[];PL.grupo.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshBasicMaterial&&o.material.color.getHexString()==='dedad0'&&!window._brL.includes(o.material))window._brL.push(o.material);});}
+   const ins=NO_COR(G)&&BT===null&&T>=177.65&&T<178.25;window._brL.forEach(m=>m.color.set(ins?'#fbfaf6':'#dedad0'));} /* insert da Lara: branco do olho mais claro no close */if(NO_COR(G)){PL.anima(T);figs.forEach(f=>f.P.anima(T));}else PC.anima(G);
   if(BT!==null&&BT>3.7&&BT<6.45)maoForma(PK.maos.dir,'aponta');if(BT===null&&NO_COR(G)&&T>174.1&&T<175.05)maoForma(PK.maos.dir,'plana');if(!NO_COR(G)&&G>127.5&&G<128.4)maoForma(PC.maos.dir,'plana');
   renderCena(NO_COR(G)?cor:coz);
   // placa REGRA 2: igual à REGRA 1 (mesma entrada, escala, espaçamento, faixa e flash)
