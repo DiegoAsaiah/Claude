@@ -455,7 +455,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     naris.scale.set(1.2, 1.0, 1.05);
     const pedaco = (r, p, sc, ol = .005) => { const m = malha(esf(r, 22, 16), pele, cabeca, { ol }); m.position.set(...p); m.scale.set(...sc); return m; };
     if (VA.rosto === 'quadrado') { for (const s of [-1, 1]) pedaco(.075, [s * .1, -.1, .03], [1, .95, 1]); pedaco(.07, [0, -.148, .06], [1.55, .62, .95]); }
-    else if (VA.rosto === 'comprido') { for (const s of [-1, 1]) pedaco(.06, [s * .088, -.105, .02], [1, 1.1, 1], .003); pedaco(.055, [0, -.15, .06], [1.5, .72, .95], .003); }
+    else if (VA.rosto === 'comprido') { cabeca.scale.set(VA.cab[0] * .95, VA.cab[1], VA.cab[2]); // magro: sem volume na mandíbula, só o rosto comprido e estreito }
     else { for (const s of [-1, 1]) pedaco(.08, [s * .105, -.105, .045], [.95, 1, .9]); pedaco(.078, [0, -.152, .055], [1.65, .62, .98]); }
     // cabelo: repartido (um pouco de volume no alto, risca do lado) ou calvo (só laterais e nuca; a pele do alto fica à mostra)
     if (VA.cabelo === 'repartido') { const c = malha(new THREE.SphereGeometry(HR * 1.03, 40, 20, 0, Math.PI * 2, 0, Math.PI * .36), cabeloTeo, cabeca, { ol: .006 }); c.rotation.x = -.2; }
