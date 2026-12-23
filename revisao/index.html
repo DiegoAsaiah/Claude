@@ -79,12 +79,13 @@ li .x{overflow-wrap:anywhere;white-space:pre-line;padding-top:10px}
  <textarea id="texto" placeholder="Ex.: a mão está muito baixa, o cabo passa na frente do rosto…"></textarea>
  <div class="ctl"><button class="b prim" id="salvar">Salvar anotação</button><button class="b" id="cancelar">Cancelar</button></div>
 </div>
-<h2>Ao vivo: o que a equipe está fazendo</h2>
-<p class="aviso" id="estadoDiario">Esperando o primeiro passo…</p>
-<ul id="diario"></ul>
 <h2>Sons para aprovar</h2>
 <p class="aviso" id="estadoSons">Nenhum som esperando sua escolha.</p>
 <div id="sons"></div>
+<h2>Ao vivo: o que a equipe está fazendo</h2>
+<p class="aviso" id="estadoDiario">Esperando o primeiro passo…</p>
+<ul id="diario"></ul>
+<button class="b" id="maisDiario" hidden>Ver mais</button>
 <h2>Anotações</h2>
 <p class="aviso">A voz e os sons tocam na velocidade 1×.</p>
 <p class="aviso" id="estado">Carregando anotações…</p>
@@ -166,12 +167,16 @@ $("lista").onclick=async e=>{const t=e.target.closest("[data-t]"),o=e.target.clo
  if(o&&db){const n=notas.find(x=>x.id===o.dataset.ok);if(n)try{await db.doc("notas/"+n.id).update({feito:!n.feito});}catch(_){}}};
 const timer=setTimeout(()=>{if(!db)$("estado").textContent="Anotações indisponíveis aqui: abra a página no Claude, logado.";},10000);
 const QUEM={som:"Som",animacao:"Animação",video:"Edição",revisao:"Revisão",claude:"Claude"};
-function desenhaDiario(docs){const ds=docs.sort((a,b)=>String(b.quando).localeCompare(String(a.quando))).slice(0,40);
- $("estadoDiario").textContent=ds.length?"Atualiza sozinho a cada passo.":"Esperando o primeiro passo…";
- $("diario").innerHTML=ds.map(d=>`<li><span class="q">${esc(QUEM[d.quem]||d.quem||"")}</span><div class="x" style="padding-top:0">${esc(d.texto||"")}<div class="h">${esc(String(d.quando||"").slice(11,16))}</div></div></li>`).join("");}
+let diarioTodo=[],diarioN=3;
+const curto=t=>{t=String(t||"").replace(/\s+/g," ").trim();return t.length>160?t.slice(0,157).replace(/\s+\S*$/,"")+"…":t;};
+function desenhaDiario(docs){if(docs)diarioTodo=docs.sort((a,b)=>String(b.quando).localeCompare(String(a.quando))).slice(0,20);const ds=diarioTodo.slice(0,diarioN);
+ $("estadoDiario").textContent=ds.length?"Só os passos mais recentes. Atualiza sozinho.":"Esperando o primeiro passo…";
+ $("diario").innerHTML=ds.map(d=>`<li><span class="q">${esc(QUEM[d.quem]||d.quem||"")}</span><div class="x" style="padding-top:0">${esc(curto(d.texto))}<div class="h">${esc(String(d.quando||"").slice(11,16))}</div></div></li>`).join("");
+ const b=$("maisDiario");b.hidden=diarioTodo.length<=3;b.textContent=diarioN>3?"Mostrar menos":"Ver mais ("+(diarioTodo.length-3)+")";}
+$("maisDiario").onclick=()=>{diarioN=diarioN>3?3:20;desenhaDiario();};
 let sons=[],tocaSom=null;
-function desenhaSons(){const ab=sons.filter(x=>Array.isArray(x.opcoes));
- $("estadoSons").textContent=ab.length?ab.filter(x=>!x.escolha).length+" esperando sua escolha. Toque ▶ para ouvir e depois em Escolher.":"Nenhum som esperando sua escolha.";
+function desenhaSons(){const ab=sons.filter(x=>Array.isArray(x.opcoes)&&x.opcoes.length>1&&!x.escolha).sort((a,b)=>(+a.t||0)-(+b.t||0));
+ $("estadoSons").textContent=ab.length?ab.length+" esperando sua escolha. Toque ▶ para ouvir e depois em Escolher. Depois de escolhido, some daqui.":"Nenhum som esperando sua escolha.";
  $("sons").innerHTML=ab.map(x=>`<div class="som"><h3>${esc(x.momento||"")} <button class="b" data-t="${+x.t||0}">${esc(fmt(+x.t||0))}</button></h3>${x.opcoes.map((o,i)=>`<div class="op${x.escolha===i+1?" esc":""}"><button class="b" data-ouve="${esc(o.arquivo)}">▶ ${esc(o.nome||"Opção "+(i+1))}</button><button class="b${x.escolha===i+1?" prim":""}" data-esc="${esc(x.id)}" data-n="${i+1}">${x.escolha===i+1?"Escolhido":"Escolher"}</button></div>`).join("")}</div>`).join("");}
 $("sons").onclick=async e=>{const t=e.target.closest("[data-t]"),o=e.target.closest("[data-ouve]"),c=e.target.closest("[data-esc]");
  if(t)vai(+t.dataset.t);
