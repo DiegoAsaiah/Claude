@@ -542,7 +542,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     gx = Math.max(-1, Math.min(1, gx)); gy = Math.max(-1, Math.min(1, gy));
     // piscar: automático e irregular; extra em P.piscar (lista de tempos); nunca quando P.semPiscar
     const fe = P.semPiscar ? 0 : Math.max(fechamento(t, PISC), P.piscar ? fechamento(t, P.piscar) : 0);
-    const ab = Math.max(.08, P.eyeOpen * (1 - .93 * fe));
+    const ab = Math.max(.015, P.eyeOpen * (1 - .93 * fe));
     for (const o of olhos) {
       o.olho.scale.set(1, ab, 1);
       // pupila presa na superfície do olho (elipsoide .05 x .062 x .03).
