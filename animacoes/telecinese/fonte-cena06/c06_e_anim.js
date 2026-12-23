@@ -125,7 +125,7 @@ function estadoVargas(t){const [k,b]=batida(t);const P=POSE0();P.oculosEsc=1;P.q
   vargas.updateMatrixWorld(true);const frente=(x,y,z)=>vargas.localToWorld(V(x,y,z));
   P.olhar=faceT();
   const ps=posVargas(t);P.passoAmp=ps.pa;P.passo=ps.ph;
-  if(k==='b14'){P.olhar=b<4.6?V(-1.2,1.4,1.0):JANELA.clone();if(b>4.6){P.eyeOpen=.75;P.browDet=.5;}
+  if(k==='b14'){P.olhar=b<4.6?V(-1.2,1.4,1.0):JANELA.clone();P.eyeOpen=.55;if(b>4.6){P.browDet=.5;}
     }
   if(k==='b15'||k==='b16'){P.olhar=faceT();P.eyeOpen=.8;P.oculosEsc=1;
     const OC=cabV.localToWorld(V(.04,.0,.3));
@@ -153,7 +153,7 @@ function estadoHelena(t){const [k,b]=batida(t);const P=POSE0();P.olhar=faceT();c
   const escreve=(k==='b18'&&b>3)||(k==='b19'&&b<4.6)||(k==='b20'&&b<3.0);
   if(escreve){const pr=pranH.getWorldPosition(V());P.armR=[[0,pr.clone().add(V(Math.sin(t*9)*.02,.02+Math.sin(t*13)*.01,.03))]];P.modeR='grip';}
   if(k==='b20'){P.olhar=b<3?pranH.getWorldPosition(V()):faceT();if(b>3){P.eyeOpen=1.12;P.browUp=.75;P.mCurve=.1;P.mOpen=.04;}}
-  if(k==='b21'){P.olhar=b<1.3?MON_P:faceT();P.eyeOpen=1.05;P.browUp=.35;P.mCurve=.05;
+  if(k==='b21'){P.olhar=b<1.3?MON_P:faceT();P.eyeOpen=1.12;if(b>1.3&&b<3.6)P.semPiscar=true;P.browUp=.35;P.mCurve=.05;
     const OC=cabH.localToWorld(V(.05,.01,.28));P.armR=[[bt('b21',1.4),'rest'],[bt('b21',1.75),OC],[bt('b21',1.85),OC],[bt('b21',2.3),frente(.12,1.0,.3)]];P.modeR='grip';
     P.mOpen=fala(t,'h02',.22);if(b>4.0)P.mCurve=.25;}
   if(k==='b22'){P.armR=[[0,frente(.12,1.0,.3)]];P.modeR='grip';P.mCurve=.25;if(b>1.0&&b<1.6)P.nod=.25*pulso(b,1.0,.55);if(b>4.2)P.mCurve=.35;}

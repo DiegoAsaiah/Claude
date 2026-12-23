@@ -481,7 +481,7 @@ function estadoVargas(t){const [k,b]=batida(t);const P=POSE0();P.oculosEsc=1;P.q
   vargas.updateMatrixWorld(true);const frente=(x,y,z)=>vargas.localToWorld(V(x,y,z));
   P.olhar=faceT();
   const ps=posVargas(t);P.passoAmp=ps.pa;P.passo=ps.ph;
-  if(k==='b14'){P.olhar=b<4.6?V(-1.2,1.4,1.0):JANELA.clone();if(b>4.6){P.eyeOpen=.75;P.browDet=.5;}
+  if(k==='b14'){P.olhar=b<4.6?V(-1.2,1.4,1.0):JANELA.clone();P.eyeOpen=.55;if(b>4.6){P.browDet=.5;}
     }
   if(k==='b15'||k==='b16'){P.olhar=faceT();P.eyeOpen=.8;P.oculosEsc=1;
     const OC=cabV.localToWorld(V(.04,.0,.3));
@@ -509,7 +509,7 @@ function estadoHelena(t){const [k,b]=batida(t);const P=POSE0();P.olhar=faceT();c
   const escreve=(k==='b18'&&b>3)||(k==='b19'&&b<4.6)||(k==='b20'&&b<3.0);
   if(escreve){const pr=pranH.getWorldPosition(V());P.armR=[[0,pr.clone().add(V(Math.sin(t*9)*.02,.02+Math.sin(t*13)*.01,.03))]];P.modeR='grip';}
   if(k==='b20'){P.olhar=b<3?pranH.getWorldPosition(V()):faceT();if(b>3){P.eyeOpen=1.12;P.browUp=.75;P.mCurve=.1;P.mOpen=.04;}}
-  if(k==='b21'){P.olhar=b<1.3?MON_P:faceT();P.eyeOpen=1.05;P.browUp=.35;P.mCurve=.05;
+  if(k==='b21'){P.olhar=b<1.3?MON_P:faceT();P.eyeOpen=1.12;if(b>1.3&&b<3.6)P.semPiscar=true;P.browUp=.35;P.mCurve=.05;
     const OC=cabH.localToWorld(V(.05,.01,.28));P.armR=[[bt('b21',1.4),'rest'],[bt('b21',1.75),OC],[bt('b21',1.85),OC],[bt('b21',2.3),frente(.12,1.0,.3)]];P.modeR='grip';
     P.mOpen=fala(t,'h02',.22);if(b>4.0)P.mCurve=.25;}
   if(k==='b22'){P.armR=[[0,frente(.12,1.0,.3)]];P.modeR='grip';P.mCurve=.25;if(b>1.0&&b<1.6)P.nod=.25*pulso(b,1.0,.55);if(b>4.2)P.mCurve=.35;}
@@ -760,9 +760,9 @@ function camDe(t){const [k,b]=batida(t);let cp,ca,fov=40,esc=0,flash=0;const fT=
   case 'b10':case 'b11':case 'b12':cp=V(0,1.6,8);ca=V(0,1.6,0);break;
   case 'b13':cp=V(-.5,Y1+1.65,-1.25);ca=V(.85,Y1+1.35,-.5);fov=42;break;
   case 'b14':if(b<2.3){cp=V(4.2,3.4,12.2);ca=V(-.9,.7,4.6);fov=44;}else if(b<3.3){cp=V(-.15,.38,2.9);ca=V(-.78,.35,4.2);fov=42;}
-    else if(b<4.6){cp=V(.45,.9,2.0);ca=V(-.8,1.75,3.45);fov=42;}else if(b<5.8){const f=fV(),d=JANELA.clone().sub(f).normalize();cp=f.clone().addScaledVector(d,1.15).add(V(.18,0,0));ca=f;fov=32;}
+    else if(b<5.8){const f=fV(),d=JANELA.clone().sub(f);d.y=0;d.normalize();cp=f.clone().addScaledVector(d,1.5).add(V(0,.05,0));ca=add(f,V(0,-.08,0));fov=36;}
     else{cp=V(-.25,Y1+1.62,-1.45);ca=V(1.0,Y1+1.5,-.7);fov=40;}break;
-  case 'b15':if(b<1.6){cp=V(-1.18,1.78,-1.5);ca=add(fV(),V(0,-.12,0));fov=42;}else if(b<4.4||b>=6.0){const f=fV(),d=fT().sub(f).normalize();cp=f.clone().addScaledVector(d,.9).add(V(.12,0,0));ca=f;fov=34;}
+  case 'b15':if(b<1.6){cp=V(-1.18,1.78,-1.5);ca=add(fV(),V(0,-.12,0));fov=42;}else if(b<4.4||b>=6.0){const f=fV(),d=fT().sub(f);d.y=0;d.normalize();cp=f.clone().addScaledVector(d,1.25).add(V(.12,-.08,0));ca=add(f,V(0,-.1,0));fov=30;}
     else{const f=fT(),d=fV().sub(f).normalize();cp=f.clone().addScaledVector(d,.8).add(V(-.1,0,0));ca=f;fov=34;}break;
   case 'b16':{vargas.updateMatrixWorld(true);cp=vargas.localToWorld(V(-.36,1.4,-.62));ca=fT();fov=36;flash=sm((b-(DB('b16')-.3))/.3);break;}
   case 'b17':flash=b<.25?1:1-sm((b-.25)/.45);if(b<4.2){cp=LABP(2.6,2.0,3.6);ca=LABP(-.2,1.2,-.6);fov=48;}else if(b<9.4){cp=LABP(-.35,1.9,2.4);ca=fH();fov=30;}else{cp=LABP(.15,1.5,1.8);ca=LABP(.85,1.25,-.05);fov=44;}break;

@@ -211,9 +211,9 @@ function camDe(t){const [k,b]=batida(t);let cp,ca,fov=40,esc=0,flash=0;const fT=
   case 'b10':case 'b11':case 'b12':cp=V(0,1.6,8);ca=V(0,1.6,0);break;
   case 'b13':cp=V(-.5,Y1+1.65,-1.25);ca=V(.85,Y1+1.35,-.5);fov=42;break;
   case 'b14':if(b<2.3){cp=V(4.2,3.4,12.2);ca=V(-.9,.7,4.6);fov=44;}else if(b<3.3){cp=V(-.15,.38,2.9);ca=V(-.78,.35,4.2);fov=42;}
-    else if(b<4.6){cp=V(.45,.9,2.0);ca=V(-.8,1.75,3.45);fov=42;}else if(b<5.8){const f=fV(),d=JANELA.clone().sub(f).normalize();cp=f.clone().addScaledVector(d,1.15).add(V(.18,0,0));ca=f;fov=32;}
+    else if(b<5.8){const f=fV(),d=JANELA.clone().sub(f);d.y=0;d.normalize();cp=f.clone().addScaledVector(d,1.5).add(V(0,.05,0));ca=add(f,V(0,-.08,0));fov=36;}
     else{cp=V(-.25,Y1+1.62,-1.45);ca=V(1.0,Y1+1.5,-.7);fov=40;}break;
-  case 'b15':if(b<1.6){cp=V(-1.18,1.78,-1.5);ca=add(fV(),V(0,-.12,0));fov=42;}else if(b<4.4||b>=6.0){const f=fV(),d=fT().sub(f).normalize();cp=f.clone().addScaledVector(d,.9).add(V(.12,0,0));ca=f;fov=34;}
+  case 'b15':if(b<1.6){cp=V(-1.18,1.78,-1.5);ca=add(fV(),V(0,-.12,0));fov=42;}else if(b<4.4||b>=6.0){const f=fV(),d=fT().sub(f);d.y=0;d.normalize();cp=f.clone().addScaledVector(d,1.25).add(V(.12,-.08,0));ca=add(f,V(0,-.1,0));fov=30;}
     else{const f=fT(),d=fV().sub(f).normalize();cp=f.clone().addScaledVector(d,.8).add(V(-.1,0,0));ca=f;fov=34;}break;
   case 'b16':{vargas.updateMatrixWorld(true);cp=vargas.localToWorld(V(-.36,1.4,-.62));ca=fT();fov=36;flash=sm((b-(DB('b16')-.3))/.3);break;}
   case 'b17':flash=b<.25?1:1-sm((b-.25)/.45);if(b<4.2){cp=LABP(2.6,2.0,3.6);ca=LABP(-.2,1.2,-.6);fov=48;}else if(b<9.4){cp=LABP(-.35,1.9,2.4);ca=fH();fov=30;}else{cp=LABP(.15,1.5,1.8);ca=LABP(.85,1.25,-.05);fov=44;}break;
