@@ -5,9 +5,11 @@
 // Folha de visual da Dona Neide: ?v=neide|neide2|neide3 &cel=1 (com celular antigo). Esquerda: na janela (peito para cima). Direita: corpo inteiro.
 import * as THREE from 'three';
 import { criaPersonagem3D } from '../../base/personagem-3d.js';
+import { poseMao, ajustaMao, colocaNaMao, fechaDedos, folga } from '../../base/pegada.js';
+const acharCabeca=g=>{let c=null;g.traverse(o=>{if(!c&&o.isMesh&&o.geometry.type==='SphereGeometry'&&Math.abs(o.geometry.parameters.radius-.19)<1e-6&&o.geometry.parameters.widthSegments===40)c=o.parent;});return c;};
 const q=new URLSearchParams(location.search);const VAR=q.get('v')||'neide',CEL=q.get('cel')==='1';
 const W=innerWidth||1280,H=innerHeight||720;
-const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;
 r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.1;r.autoClear=false;document.body.appendChild(r.domElement);
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const gm=new THREE.DataTexture(new Uint8Array([110,190,255]),3,1,THREE.RedFormat);gm.minFilter=gm.magFilter=THREE.NearestFilter;gm.needsUpdate=true;
@@ -27,7 +29,7 @@ caixa(3,2.4,.1,'#6a4a3e',[0,1.4,-1.4],c1,0);
 const ct=document.createElement('canvas');ct.width=ct.height=128;{const g=ct.getContext('2d');g.fillStyle='#f6e7d0';g.fillRect(0,0,128,128);for(let i=0;i<10;i++){const x=(i*37)%128,y=(i*53)%128;g.fillStyle=['#e86a8a','#f2b632','#9b6fd0'][i%3];for(let k=0;k<5;k++){const a=k*1.256;g.beginPath();g.arc(x+Math.cos(a)*6,y+Math.sin(a)*6,5,0,7);g.fill();}g.fillStyle='#fff3a0';g.beginPath();g.arc(x,y,3,0,7);g.fill();}}
 const ctx=new THREE.CanvasTexture(ct);ctx.colorSpace=THREE.SRGBColorSpace;ctx.wrapS=ctx.wrapT=THREE.RepeatWrapping;ctx.repeat.set(2,4);
 for(const s of [-1,1]){const g=new THREE.PlaneGeometry(.4,1.05,16,1);const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getX(i)*30)*.025);g.computeVertexNormals();
-  const m=new THREE.Mesh(g,new THREE.MeshToonMaterial({map:ctx,gradientMap:gm,side:THREE.DoubleSide}));m.position.set(s*.42,1.47,-.2);c1.add(m);}
+  const m=new THREE.Mesh(g,new THREE.MeshToonMaterial({map:ctx,gradientMap:gm,side:THREE.DoubleSide}));m.position.set(s*(CEL?.5:.42),1.47,-.2);if(CEL)m.scale.x=.75;c1.add(m);}
 caixa(1.3,.03,.03,'#c9a26a',[0,1.95,-.2],c1,0);
 const vaso=new THREE.Group();vaso.position.set(.42,.95,.12);c1.add(vaso);caixa(.12,.1,.1,'#c8643a',[0,.05,0],vaso,.005);for(let i=0;i<5;i++){const f=new THREE.Mesh(new THREE.SphereGeometry(.03,10,8),toon(['#e8433a','#f2b632','#e86a8a'][i%3]));f.position.set(Math.sin(i*1.3)*.04,.14+(i%2)*.03,Math.cos(i*1.3)*.03);vaso.add(f);}
 // ---------- cena 2: corpo inteiro, fundo neutro ----------
@@ -36,7 +38,7 @@ c2.add(new THREE.HemisphereLight('#e8eeff','#45506a',1.4));const s2=new THREE.Di
 const chao=new THREE.Mesh(new THREE.CircleGeometry(3,48),toon('#46557a'));chao.rotation.x=-Math.PI/2;chao.receiveShadow=true;c2.add(chao);
 // ---------- personagens ----------
 const cam1=new THREE.PerspectiveCamera(28,(W*.64)/H,.05,30),cam2=new THREE.PerspectiveCamera(26,(W*.36)/H,.05,30);
-cam1.position.set(.2,1.6,2.25);cam1.lookAt(0,1.47,0);cam2.position.set(.55,.9,4.3);cam2.lookAt(0,.78,0);
+cam1.position.set(CEL?-.3:.2,1.6,2.25);cam1.lookAt(0,1.47,0);cam2.position.set(.55,.9,4.3);cam2.lookAt(0,.78,0);
 let st1=base(),st2=base();
 const N1=criaPersonagem3D(()=>st1,{estilo:VAR,camPos:()=>cam1.position});c1.add(N1.grupo);N1.grupo.position.set(0,.18,-.36);
 const N2=criaPersonagem3D(()=>st2,{estilo:VAR,camPos:()=>cam2.position});c2.add(N2.grupo);N2.grupo.rotation.y=.35;
@@ -45,16 +47,33 @@ function celVelho(){const g=new THREE.Group();caixa(.055,.13,.025,'#6f7680',[0,0
   const t=new THREE.Mesh(new THREE.PlaneGeometry(.038,.03),new THREE.MeshBasicMaterial({color:'#9fd68a'}));t.position.set(0,.032,.0131);g.add(t);
   for(let y=0;y<4;y++)for(let x=0;x<3;x++){const k=new THREE.Mesh(new THREE.BoxGeometry(.011,.007,.004),toon('#d9dde2'));k.position.set((x-1)*.015,-.008-y*.012,.013);g.add(k);}return g;}
 const cel1=celVelho(),cel2=celVelho();c1.add(cel1);c2.add(cel2);cel1.visible=cel2.visible=CEL;
+const CEL_H=[.0275,.065,.0125],CHK=q.get('chk')==='1';
+const cab1=acharCabeca(N1.grupo),obst1=[];cab1.traverse(o=>{if(o.isMesh&&o.geometry.type==='SphereGeometry'&&o.geometry.parameters.radius>.03&&!o.material.isMeshBasicMaterial&&o.material.side!==THREE.BackSide)obst1.push(o);});
+// celular da janela: centro ao lado da orelha esquerda, topo para trás/cima, fundo indo para a boca, tela virada para o rosto
+function cel1Pose(){cab1.updateWorldMatrix(true,false);const qh=cab1.getWorldQuaternion(new THREE.Quaternion());
+  const C=cab1.localToWorld(V(-.247,-.03,.03)),u=V(.08,.78,-.62).normalize().applyQuaternion(qh),n=V(1,0,.1).normalize().applyQuaternion(qh);
+  const f=V(0,.55,.85).applyQuaternion(qh);const p=poseMao(C,u,n,f);return {...p,C,u,n};}
+// celular do corpo inteiro: na mão direita, na frente do peito, tela virada para o rosto dela (ela lê)
+function cel2Pose(){const g=N2.grupo;g.updateWorldMatrix(true,true);const C=g.localToWorld(V(.07,1.02,.3));const cab=acharCabeca(g).getWorldPosition(V(0,0,0));
+  const n=cab.clone().sub(C).normalize();const u=V(0,1,0);u.addScaledVector(n,-u.dot(n)).normalize();const f=new THREE.Vector3().crossVectors(u,n).applyAxisAngle(n,0).negate();
+  const lado=g.localToWorld(V(-1,1.02,.3)).sub(g.localToWorld(V(0,1.02,.3)));if(f.dot(lado)<0)f.negate();const p=poseMao(C,u,n,f);return {...p,C,u,n};}
 window.renderAt=t=>{
   // janela: desconfiada, "Eu vi, hein!", apontando para fora (ou com o celular na orelha)
   st1=base();st1.olhar=V(.6,1.3,3);st1.browUp=.55;st1.browDet=.55;st1.browArco=.6;st1.eyeOpen=.8;st1.mCurve=-.05;st1.mOpen=.35;st1.faceX=.12;st1.faceY=.02;
   st1.armR=[[0,V(.2,1.06,.1)]];st1.armL=[[0,V(-.2,1.06,.1)]];st1.modeR=st1.modeL='relax';
-  if(CEL){st1.armL=[[0,V(-.16,1.42,-.02)]];st1.modeL='grip';st1.mOpen=.25;st1.olhar=V(-.16,1.48,0);st1.eyeOpen=.7;}
   st2=base();st2.olhar=V(.8,1.3,3.6);st2.mCurve=.35;st2.browUp=.4;st2.armL=[[0,V(-.17,.58,.12)]];st2.modeL='grip';
   if(CEL){st2.olhar=V(.22,1.15,.32);st2.armR=[[0,V(.22,1.08,.32)]];st2.modeR='grip';st2.mOpen=.2;}
-  N1.anima(t);N2.anima(t);
-  if(CEL){const a=N1.maos.esq;a.updateWorldMatrix(true,false);cel1.position.copy(a.localToWorld(V(0,-.04,.0)));cel1.rotation.set(-.15,.5,.1);cel1.position.y+=.06;
-    const b=N2.maos.dir;b.updateWorldMatrix(true,false);cel2.position.copy(b.localToWorld(V(0,-.04,.0)));cel2.rotation.set(-.2,.9,-.1);cel2.position.y+=.06;}
+  if(!CEL){N1.anima(t);N2.anima(t);}
+  else{
+    // JANELA: celular na orelha esquerda. Pose do celular presa à cabeça; a mão sai dela (palma nas costas do aparelho,
+    // dedos subindo e dobrando por cima da borda da frente) e os dedos fecham até encostar, sem atravessar.
+    st1.mOpen=.25;st1.eyeOpen=.75;st1.olhar=V(.9,1.35,3);st1.modeL='grip';st2.modeR='grip';st2.mOpen=.2;
+    N1.anima(t);N2.anima(t);
+    const c1p=cel1Pose(),c2p=cel2Pose();st1.armL=[[0,c1p.punho]];st2.armR=[[0,c2p.punho]];st2.olhar=c2p.C.clone();
+    N1.anima(t);N2.anima(t);
+    for(const [P,mao,cel,pose] of [[N1,N1.maos.esq,cel1,cel1Pose()],[N2,N2.maos.dir,cel2,c2p]]){ajustaMao(mao,pose.q);colocaNaMao(mao,cel,pose.u,pose.n);fechaDedos(mao,cel,CEL_H,P===N1?obst1:[]);}
+    if(CHK){const w1=N1.maos.esq.getWorldPosition(V(0,0,0)),w2=N2.maos.dir.getWorldPosition(V(0,0,0));console.log('alvo1',c1p.punho.toArray().map(x=>x.toFixed(3)),'mao1',w1.toArray().map(x=>x.toFixed(3)),'alvo2',c2p.punho.toArray().map(x=>x.toFixed(3)),'mao2',w2.toArray().map(x=>x.toFixed(3)),'cel1',cel1.getWorldPosition(V(0,0,0)).toArray().map(x=>x.toFixed(3)));const f1=folga(N1.maos.esq,cel1,CEL_H,obst1),f2=folga(N2.maos.dir,cel2,CEL_H,[]);console.log('CHK t='+t.toFixed(2)+' janela dedos/celular='+(f1.mao*1000).toFixed(2)+'mm dedos/rosto='+(f1.maoObst*1000).toFixed(2)+'mm celular/rosto='+(f1.objObst*1000).toFixed(2)+'mm | corpo dedos/celular='+(f2.mao*1000).toFixed(2)+'mm');}
+  }
   r.setScissorTest(true);const w1=Math.round(W*.64);
   r.setViewport(0,0,w1,H);r.setScissor(0,0,w1,H);r.clear();r.render(c1,cam1);
   r.setViewport(w1,0,W-w1,H);r.setScissor(w1,0,W-w1,H);r.clear();r.render(c2,cam2);r.setScissorTest(false);
