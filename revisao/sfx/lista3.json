@@ -34,7 +34,7 @@
  },
  {
   "id": "relogio-tictac",
-  "momento": "Relógio de parede 7:12 (loop; acelerado na montagem)",
+  "momento": "Relógio de parede 7:12 (loop exato de 4.00 s, 1 tique/s; acelerado na montagem)",
   "t": 54.0,
   "opcoes": [
    {
@@ -78,8 +78,8 @@
  },
  {
   "id": "chamada",
-  "momento": "Tom de chamada no fone + clique de atender",
-  "t": 76.4,
+  "momento": "Tom de chamada no fone (1 toque, filtro de fone, 77.10–77.64) + clique de atender em 80.44",
+  "t": 77.05,
   "opcoes": [
    {
     "nome": "op1",
