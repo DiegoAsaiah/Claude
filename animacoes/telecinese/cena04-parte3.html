@@ -409,8 +409,10 @@ const fala=(G,jan,amp=.32)=>{for(const[a,b]of jan)if(G>a&&G<b){const e=Math.min(
 const MORD=[123.8,124.3,124.8,125.3,125.8,126.3];
 const nMord=G=>MORD.filter(m=>G>=m).length;
 // corredor: tempo novo → tempo da etapa 1
-const WC_N=[159.1,163.4,164.6,168.4,169.2,170.8,171.3],WC_O=[148.2,150.4,151.0,155.5,156.6,158.25,158.3];
-function WC(G){if(G>=171.3)return G-13;if(G<=WC_N[0])return WC_O[0]+(G-WC_N[0]);for(let i=0;i<WC_N.length-1;i++)if(G<=WC_N[i+1])return L(WC_O[i],WC_O[i+1],(G-WC_N[i])/(WC_N[i+1]-WC_N[i]));return G-13;}
+const WC_N=[159.1,163.4,164.6,168.4],WC_O=[148.2,150.4,151.0,155.5];
+/* LANCE DO CADERNO (etapa 3): janela própria 168.4–177.5 (relógio do lance BT = G−168.4). Depois dela o corredor volta ao tempo antigo em 160.1 (Gc = G − 17.4). */
+const LANCE0=168.4,LANCE1=177.5,DESL=LANCE1-160.1;let BT=null;const bt=b=>155.5+b;
+function WC(G){if(G>=LANCE1)return G-DESL;if(G>=LANCE0)return 155.5+(G-LANCE0);if(G<=WC_N[0])return WC_O[0]+(G-WC_N[0]);for(let i=0;i<WC_N.length-1;i++)if(G<=WC_N[i+1])return L(WC_O[i],WC_O[i+1],(G-WC_N[i])/(WC_N[i+1]-WC_N[i]));return G-13;}
 const NO_COR=G=>G>=159.1;
 
 // ---------- objetos ----------
@@ -484,12 +486,14 @@ function posTeo(G){ // G = global na cozinha; Gc no corredor
     return {p:V(-.05,0,-.82),ry:0};
   }
   // corredor (Gc)
+  if(BT!==null)return {p:V(-.45,0,-2.6),ry:L(0,2.2,sm((BT-.3)/.7)),pa:0};
   if(G<151.0){const z=L(-8.5,-2.6,(G-148.2)/2.8);return {p:V(-.45,0,z),ry:0,pa:.8,ph:(G-148.2)*6.5};}
   let ry=G<155.45?0:L(0,2.2,sm((G-155.45)/.9));
   if(G>168.5)ry=L(2.2,Math.PI,sm((G-168.5)/.8));   // acompanha a Lara indo embora
   if(G>170.2)ry=L(Math.PI,2*Math.PI,sm((G-170.2)/.7)); // vira para a câmera, sozinho
   return {p:V(-.45,0,-2.6),ry,pa:G<151.35?L(.8,0,sm((G-151)/.35)):0,ph:(151.0-148.2)*6.5};
 }
+const TEO_TOQUE=[.2,.08,.12],TEO_VIA=[.38,-.05,.14];
 function estadoTeo(G){
   const corr=teoK.parent===cor;
   const P=POSE0(),pt=posTeo(G);P.olhar=corr?olharTeoC(G):olharTeo(G);const hd=mirar(teoK,P.olhar,.4);P.faceX=hd.fx;P.faceY=hd.fy;
@@ -524,6 +528,19 @@ function estadoTeo(G){
     if(G>=155.6){P.olhar=camK.position.clone();P.browSad=.2;P.mCurve=G>157.9?L(0,.35,sm((G-157.9)/.3)):0;P.faceX+=G>157.9?.08:0;}
   }else{
     P.slouch=.35;P.browSad=.25;P.eyeOpen=.85;
+    if(BT!==null){const b=BT;teoK.updateMatrixWorld(true);P.piscar=[bt(1.3),bt(3.2),bt(6.5),bt(8.05)];
+      const laraF=()=>cabL.localToWorld(V(0,0,0)),maoT=()=>PK.maos.dir.getWorldPosition(V(0,0,0));
+      P.olhar=b<.35?laraF():b<5.05?caderno.position.clone():b<6.3?laraF():b<6.85?teoK.localToWorld(V(-.5,.6,.9)):laraF();
+      const hd2=mirar(teoK,P.olhar,.4);P.faceX=hd2.fx;P.faceY=hd2.fy;
+      if(b>=.4&&b<2.0){P.eyeOpen=1.15;P.browUp=.75;P.mOpen=.08;}
+      if(b>=2.0&&b<3.6){P.eyeOpen=1;P.browDet=.6;P.browUp=.3;P.mCurve=-.05;}
+      if(b>=3.6&&b<5.1){P.browDet=1;P.semPiscar=true;P.mCurve=-.15;}
+      P.poder=.6*sm((b-3.65)/.25)*(1-sm((b-4.95)/.3));
+      const PT=teoK.localToWorld(V(.2,.9,.55)),ATRAS=teoK.localToWorld(V(.13,.74,-.2));
+      P.armR=[[bt(3.45),'rest'],[bt(3.85),PT],[bt(6.3),PT],[bt(6.75),ATRAS]];P.modeR='relax';
+      if(b>=6.3&&b<7.1){const k=sm((b-6.3)/.3);P.browSad=.55*k;P.mCurve=.22*k;P.nod=-.1*k;P.eyeOpen=.9;} /* esconde a mão, sem graça */
+      if(b>=7.1){P.eyeOpen=1.2;P.browUp=1;P.mOpen=.1;P.browSad=.2;}
+      return P;}
     if(G>=151.0&&G<152.5){P.eyeOpen=1.1;P.browUp=.8;P.mOpen=.08;}
     if(G>=152.5&&G<155.5){const ac=Math.sin(cl((G-153)/1.2)*Math.PI);P.armR=[[0,G<154.6?teoK.localToWorld(V(.48,1.05+.32*ac,.08)):cabK.localToWorld(V(.16,.02,-.1))]];P.modeR='palma';P.browSad=.4;} // quer acenar, desiste, coça a nuca
     if(G>=156.6&&G<159.6){const desce=G>159.3?sm((G-159.3)/.25):0;P.armR=[[0,teoK.localToWorld(V(.32,L(.82,.62,desce),L(.45,.25,desce)))]];P.modeR=desce>.5?'relax':'empurra';P.semPiscar=G<159.3;
@@ -532,10 +549,13 @@ function estadoTeo(G){
     if(G>=160.1&&G<162.3){P.mCurve=.35;P.browSad=.45;P.browUp=.4;P.mOpen=fala(G,[[160.27,161.44]],.3);} // "Foi o vento." sorriso amarelo
     if(G>=168.9&&G<169.5){P.nod=.25*Math.sin(cl((G-168.9)/.6)*Math.PI);P.mCurve=-.1;} // engole seco
     if(G>=170.2){P.browSad=.5;P.slouch=.5;P.mCurve=-.1;}
-    if(G>=174.35&&G<175.2){const k=Math.min(sm((G-174.35)/.15),1-sm((G-174.9)/.25));P.armR=[[0,cabK.localToWorld(V(.03,.2,.13)).lerp(teoK.localToWorld(V(.2,.8,.15)),1-k)]];P.modeR='palma';P.eyeOpen=L(.85,.3,k);P.nod=-.15*k;} // "E eu menti": bate a testa
+    if(G>=174.0&&G<175.15){const k=Math.min(sm((G-174.3)/.15),1-sm((G-174.75)/.2)); /* "E eu menti": a mão sobe por fora (cotovelo dobrado) e pousa na testa */
+      const TQ=cabK.localToWorld(V(TEO_TOQUE[0],TEO_TOQUE[1],TEO_TOQUE[2])),VIA=cabK.localToWorld(V(TEO_VIA[0],TEO_VIA[1],TEO_VIA[2]));
+      P.armR=[[174.05,'rest'],[174.25,VIA],[174.42,TQ],[174.75,TQ],[174.92,VIA],[175.08,'rest']];P.modeR='grip';P.eyeOpen=L(.85,.3,k);P.nod=-.12*k;}
     if(G>=176.3){P.browSad=.3;P.mCurve=.1;}
   }
   return P;}
+const CAIO_TOQUE=[.1,.235,.06],CAIO_VIA=[.3,.42,.12];
 // ---------- Caio ----------
 const olharCaio=trilhaOlhar([[0,()=>faceW()],[114.3,()=>camK.position],[114.83,()=>faceW()],[116.0,GEL_C],[118.0,()=>faceW()],[126.9,()=>faceW()],[127.75,()=>cabK.localToWorld(V(0,.2,.12))],[128.3,()=>PC.maos.dir.getWorldPosition(V(0,0,0))],[129.0,()=>faceW()]]);
 function estadoCaio(G){const P=POSE0();P.olhar=olharCaio(G);const hd=mirar(caio,P.olhar,.45);P.faceX=hd.fx;P.faceY=hd.fy;P.breathe=.012*Math.sin(G*2.6);
@@ -546,8 +566,9 @@ function estadoCaio(G){const P=POSE0();P.olhar=olharCaio(G);const hd=mirar(caio,
   if(G>=115.0&&G<115.5){P.armR=[[0,cabC.localToWorld(V(.02,-.2,.15))]];} // limpa o rosto com a gola
   if(G>125.95&&G<126.93){const k=Math.abs(Math.sin(G*16));P.mOpen=.35+.25*k;P.mCurve=.8;P.shrug=.25+.15*k;P.eyeOpen=.6;P.slouch=.15;} // risada
   if(G>127.68&&G<131.49){P.mOpen=fala(G,[[127.68,131.49]],.35);P.mCurve=.5;}
-  if(G>=127.6&&G<129.3){const w=sm((G-127.6)/.15)*(1-sm((G-128.25)/.1));const sac=G>128.3&&G<129.2?Math.sin((G-128.3)*40)*.06:0; // encosta a palma na testa, tira rápido e sacode
-    P.armR=[[0,cabK.localToWorld(V(-.04,.31,.07)).lerp(caio.localToWorld(V(.25+sac,1.05,.25)),1-w)]];P.modeR='palma';if(G>128.25)P.mCurve=-.1;P.browUp=1;}
+  if(G>=127.3&&G<129.3){const sac=G>128.45&&G<129.2?Math.sin((G-128.45)*40)*.05:0; /* sobe por fora, a palma pousa no alto da testa, tira (quente!) e sacode */
+    const TOPO=cabK.localToWorld(V(CAIO_TOQUE[0],CAIO_TOQUE[1],CAIO_TOQUE[2])),FORA=cabK.localToWorld(V(CAIO_VIA[0],CAIO_VIA[1],CAIO_VIA[2])),BAIXO=caio.localToWorld(V(.25+sac,1.05,.25));
+    P.armR=[[127.3,'rest'],[127.6,FORA],[127.85,TOPO],[128.3,TOPO],[128.42,FORA],[128.6,BAIXO]];P.modeR=G<128.4?'grip':'palma';if(G>128.3)P.mCurve=-.1;P.browUp=1;}
   if(G>130.7&&G<131.6){P.mCurve=.8;P.browUp=.9;}
   return P;}
 function posCaio(G){
@@ -564,6 +585,7 @@ function posCaio(G){
 const larT=trilhaOlhar([[0,V(0,1.4,-12)],[155.4,()=>figs[4].P.grupo.position.clone().add(V(0,1.6,0))],[155.7,()=>caderno.position],[158.4,()=>faceW()],
   [166.3,V(-1.65,1.7,-4.2)],[167.05,()=>faceW()],[167.95,V(0,1.5,-14)],[177.6,()=>faceW()],[178.3,V(0,1.5,-14)]]);
 function posLara(G){
+  if(BT!==null){const b=BT;const ry=b<5.3?Math.PI+(b<.45?.14*Math.sin(b/.45*Math.PI):0):L(Math.PI,Math.PI+2.27,sm((b-5.3)/.5));return [V(.62,0,-3.4),ry,0];}
   if(G<150.4)return [V(.75,0,4.5),Math.PI,0];
   if(G<155.5){const u=(G-150.4)/5.1;return [V(L(.75,.62,u),0,L(1.9,-3.4,u)),Math.PI,.75];}
   if(G<158.3)return [V(.62,0,-3.4),Math.PI,0];
@@ -573,6 +595,19 @@ function posLara(G){
 function estadoLara(G){const P=POSE0();P.olhar=larT(G);const hd=mirar(lara,P.olhar,.45);P.faceX=hd.fx;P.faceY=hd.fy;P.breathe=.012*Math.sin(G*2.3);
   P.piscar=[152.3,154.2,157.9,160.3,162.0,164.9,168.9,172.5,175.8];P.mCurve=.25;P.browUp=.3;const [,,pa]=posLara(G);P.passoAmp=pa;P.passo=G*6.5;
   lara.updateMatrixWorld(true);
+  if(BT!==null){const b=BT;const cadP=caderno.position.clone(),tF=()=>faceW(),tM=()=>PK.maos.dir.getWorldPosition(V(0,0,0));
+    P.olhar=b<.3?figs[4].P.grupo.position.clone().add(V(0,1.6,0)):b<5.3?cadP:b<5.95?tF():b<6.55?tM():tF();
+    const hd3=mirar(lara,P.olhar,.45);P.faceX=hd3.fx;P.faceY=hd3.fy;P.piscar=[bt(2.4),bt(2.65),bt(6.0),bt(8.5)];
+    const segR=lara.localToWorld(V(.08,.96,.19)),segL=lara.localToWorld(V(-.05,.86,.2)),aberta=lara.localToWorld(V(.17,.82,.26)),pega=lara.localToWorld(V(.16,.9,.33));
+    if(b<.2){P.armR=[[0,segR]];P.armL=[[0,segL]];P.modeR=P.modeL='grip';}
+    else if(b<4.95){P.armR=[[bt(.2),segR],[bt(.6),aberta],[bt(4.5),aberta],[bt(4.9),pega]];P.armL=[[bt(.2),segL],[bt(.6),'rest']];P.modeR='palma';P.modeL='relax';}
+    else{P.armR=[[bt(4.95),pega],[bt(5.4),segR]];P.armL=[[bt(4.95),'rest'],[bt(5.4),segL]];P.modeR=P.modeL='grip';}
+    if(b>=.3&&b<1.9){P.eyeOpen=1.12;P.browUp=.7;P.mOpen=.12;P.mCurve=0;}
+    if(b>=1.9&&b<4.55){const k=sm((b-1.95)/.35);P.roll=.16*k;P.faceX+=.08*k;P.browUp=L(.7,.95,k);P.browDet=.25*k;P.mCurve=-.18*k;P.mOpen=.07;P.eyeOpen=1.05;} /* parou?! cabeça inclinada, estranhando */
+    if(b>=4.55&&b<5.3){P.eyeOpen=1.25;P.browUp=1;P.mOpen=.2;P.mCurve=0;}
+    if(b>=5.3&&b<7.1){P.eyeOpen=.88;P.browUp=.3;P.browDet=.35;P.mCurve=.05;} /* desconfiada */
+    if(b>=7.1){P.browUp=.75;P.mCurve=.05;P.mOpen=fala(G,[[bt(7.15),bt(8.25)]],.3);}
+    return P;}
   const segura=G<155.55||G>158.25;
   if(segura){P.armL=[[0,lara.localToWorld(V(-.05,.86,.2))]];P.armR=[[0,lara.localToWorld(V(.08,.96,.19))]];P.modeL=P.modeR='grip';}
   else{const pR=lara.localToWorld(V(.08,.96,.19)),pL=lara.localToWorld(V(-.05,.86,.2));
@@ -602,7 +637,7 @@ function estadoFigs(G){figs.forEach((f,i)=>{const R=FIG_ROTAS[i],g=f.P.grupo;con
     P.armR=[[0,g.localToWorld(V(.13,1.05,.3))]];P.modeR='grip';}
   else{let z=R.z0+R.dir*R.v*(G-R.t0);if(i===4&&G>155.4)z=R.z0+R.dir*R.v*(155.4-R.t0)+R.dir*R.v*(G-155.4)*.95;
     let dir=R.dir;
-    if(G>160.1){const ph=((G-160.1)*R.v/9+i*.37)%2,tri=ph<1?ph:2-ph;z=-9-9*tri;dir=ph<1?-1:1;} /* depois do corte: andam lá no fundo, indo e voltando (nunca passam pela câmera) */
+    if(G>160.1&&BT===null){const ph=((G-160.1)*R.v/9+i*.37)%2,tri=ph<1?ph:2-ph;z=-9-9*tri;dir=ph<1?-1:1;} /* depois do corte: andam lá no fundo, indo e voltando (nunca passam pela câmera) */
     g.position.set(R.x+(i===4&&G>155.2&&G<155.7?-.1*Math.sin((G-155.2)/.5*Math.PI):0),0,z);g.rotation.y=dir>0?0:Math.PI;P.passo=G*7+i;P.passoAmp=.75;
     P.olhar=g.position.clone().add(V(0,1.5,(G>160.1?(g.rotation.y?-1:1):R.dir)*4));f.cel.visible=i===2;if(i===2){g.updateMatrixWorld(true);f.cel.position.copy(g.localToWorld(V(.1,1.15,.3)));f.cel.lookAt(f.cab.localToWorld(V(0,0,0)));P.olhar=f.cel.position.clone();P.armR=[[0,g.localToWorld(V(.1,1.1,.27))]];P.modeR='grip';}
     if((i===3||i===4)&&G>158.4&&G<159.3)P.olhar=cabL.localToWorld(V(0,0,0));}
@@ -610,8 +645,18 @@ function estadoFigs(G){figs.forEach((f,i)=>{const R=FIG_ROTAS[i],g=f.P.grupo;con
 // ---------- caderno (Gc) ----------
 function estadoCaderno(G){lara.updateMatrixWorld(true);
   const peito=()=>{const p=lara.localToWorld(V(.02,.91,.22));caderno.position.copy(p);caderno.rotation.set(-.15,lara.rotation.y,0);};
-  if(G<155.55){peito();return;}
+  if(G<155.55&&BT===null){peito();return;}
   const base=lara.localToWorld(V(.12,.04,.4));
+  if(BT!==null){const b=BT,ry=lara.rotation.y;
+    if(b<.2){peito();return;}
+    peito();const p0=caderno.position.clone(),HOV=base.clone().setY(.5);
+    const pairo=()=>{const bo=b<2.15?-.025*Math.sin(cl((b-1.9)/.25)*Math.PI):.008*Math.sin(b*6);const p=HOV.clone();p.y+=bo;return p;};
+    if(b<1.9){const u=(b-.2)/1.7;caderno.position.set(L(p0.x,HOV.x,sm(u)),L(p0.y,HOV.y,Math.pow(u,1.7)),L(p0.z,HOV.z,sm(u)));caderno.rotation.set(-.15+2.2*u,ry,1.4*u);return;} /* cai devagar... */
+    if(b<4.55){caderno.position.copy(pairo());caderno.rotation.set(2.05+.04*Math.sin(b*5),ry,1.4+.04*Math.sin(b*4));return;} /* ...e PARA no ar */
+    const mao=PL.maos.dir.getWorldPosition(V(0,0,0)).add(V(0,.05,0));
+    if(b<4.95){const u=cl((b-4.55)/.4),e=1-(1-u)*(1-u);caderno.position.copy(HOV.lerp(mao,e));caderno.rotation.set(L(2.05,-.4,e),ry,L(1.4,0,e));return;} /* volta voando para ela */
+    if(b<5.4){const k=sm((b-4.95)/.45);peito();const pc=caderno.position.clone();caderno.position.copy(mao.lerp(pc,k));caderno.rotation.set(L(-.4,-.15,k),ry,0);return;}
+    peito();return;}
   if(G<156.0){const e=G-155.55;peito();const p0=caderno.position.clone();caderno.position.set(L(p0.x,base.x,e/.45),p0.y-4.9*e*e,L(p0.z,base.z,e/.45));caderno.rotation.set(-.15+e*5,lara.rotation.y,e*3);
     if(caderno.position.y<.22){caderno.position.y=.22;}return;}
   if(G<156.6){caderno.position.copy(base).setY(.22+.01*Math.sin(G*9));caderno.rotation.set(-1.2+.05*Math.sin(G*7),lara.rotation.y,.3);return;} /* para no ar, ~10 cm do chão */
@@ -678,16 +723,21 @@ function desenhaEnergia(G){gx.setTransform(1,0,0,1,0,0);gx.clearRect(0,0,W,H);le
 // =====================================================================================
 // renderAt
 // =====================================================================================
+function maoForma(m,forma){if(forma==='aponta'){const Y=V(0,1,0).applyQuaternion(m.quaternion),Z=V(0,-1,0);Z.addScaledVector(Y,-Z.dot(Y)).normalize();const X=V(0,0,0).crossVectors(Y,Z);m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X,Y,Z));} /* palma para baixo: o dedo aponta */
+  const ds=m.children.filter(c=>c.userData&&c.userData.segs&&c.position.y<-.05).sort((a,b)=>a.position.x-b.position.x),pol=m.children.find(c=>c.userData&&c.userData.segs&&c.position.y>=-.05);
+  ds.forEach((d,i)=>{const c=forma==='plana'?-.05:(i===ds.length-1?.02:1.3);d.rotation.x=-c*.55;d.userData.segs.forEach((j,k)=>j.rotation.x=-c*(k?1.1:1.3));if(forma==='plana')d.rotation.z=(i-1.5)*.08;});
+  if(pol){if(forma==='aponta'){pol.rotation.x=-.5;pol.userData.segs[0].rotation.x=-.9;}else{pol.rotation.x=.05;pol.userData.segs[0].rotation.x=0;}}}
 const CAM_DBG=(new URLSearchParams(location.search).get('cam')||'').split(',').filter(x=>x!=='').map(Number);
 let RUBOR=null;{const m=new THREE.MeshBasicMaterial({color:'#ff6f7d',transparent:true,opacity:0,depthWrite:false});RUBOR=[-1,1].map(s=>{const d=new THREE.Mesh(new THREE.CircleGeometry(.05,20),m);d.position.set(s*.105,-.06,.175);d.rotation.y=s*.5;cabK.add(d);return d;});RUBOR.m=m;}
 function prepara(G){
   const corr=NO_COR(G);const alvo=corr?cor:coz;if(teoK.parent!==alvo)alvo.add(teoK);mochila.visible=corr;
+  BT=corr&&G>=LANCE0&&G<LANCE1?G-LANCE0:null;
   const T=corr?WC(G):G;
   const pt=posTeo(T);teoK.position.copy(pt.p);teoK.position.y=-.22*(pt.ag||0)*ESC_T-.47*(pt.se||0)*ESC_T;teoK.rotation.y=pt.ry;
   caio.visible=!corr;celCaio.visible=!corr;
   if(!corr){const [pc,ry,pa]=posCaio(G);caio.position.copy(pc);caio.rotation.y=ry;caio.userData.pa=pa;}
   const [pl,rl]=posLara(T);lara.position.copy(pl);lara.rotation.y=rl;lara.visible=corr;caderno.visible=corr;figs.forEach(f=>{f.P.grupo.visible=corr;f.cel.visible=false;});
-  RUBOR.m.opacity=corr?.55*Math.min(sm((T-160.15)/.5),1-sm((T-163.5)/1.0)):0;
+  RUBOR.m.opacity=!corr?0:BT!==null?.5*sm((BT-6.4)/.5):.55*Math.min(T<160.1?0:1,1-sm((T-163.5)/1.0));
   if(!corr){const hora=horaDe(G);desenhaHora(hora);desenhaJanela(G,hora);const dh=cl((hora-7.2)/1.4);sol.position.set(L(-6,-5,dh),L(5.5,7.2,dh),L(1.5,-.5,dh));
     ET=estadoTeo(G);EC=estadoCaio(G);EC.passoAmp=caio.userData.pa||0;EC.passo=G*10;PK.anima(G);PC.anima(G);estadoObjetos(G);ET=estadoTeo(G);PK.anima(G);
     const a=PC.maos.esq.getWorldPosition(V(0,0,0)).add(V(0,.05,0));celCaio.position.copy(a);celCaio.lookAt(a.clone().add(V(0,-1,0)).lerp(faceW(),sm((G-109.7)/.4)));celCaio.rotateZ(Math.PI/2);celCaio.userData.led.visible=G>110.1&&Math.floor(G*2)%2===0;
@@ -695,12 +745,22 @@ function prepara(G){
     vapores.forEach((v,i)=>{const u=((G*.35+i/6)%1);v.position.set(.5+Math.sin(G*1.3+i*2)*.02*u*3,1.09+u*.32,.18+Math.cos(G+i)*.015);v.scale.setScalar(.05+u*.11);v.material.opacity=.16*Math.sin(u*Math.PI);});
     for(let i=0;i<240;i++){const a=i*7.31,u=((G*.03+i*.0137)%1);poeiraP[i*3]=-2.6+((i*.618)%1)*2.4+Math.sin(G*.3+a)*.05;poeiraP[i*3+1]=.9+((i*.377)%1)*1.8+u*.3;poeiraP[i*3+2]=-1.9+((i*.271)%1)*1.8;}poeiraG.attributes.position.needsUpdate=true;
   }else{
-    estadoFigs(T);EL=estadoLara(T);estadoFone(T);PL.anima(T);ET=estadoTeo(T);PK.anima(T);figs.forEach(f=>f.P.anima(T));estadoCaderno(T);
+    estadoFigs(T);estadoCaderno(T);EL=estadoLara(T);estadoFone(T);PL.anima(T);ET=estadoTeo(T);PK.anima(T);estadoCaderno(T);EL=estadoLara(T);PL.anima(T);ET=estadoTeo(T);PK.anima(T);figs.forEach(f=>f.P.anima(T));estadoCaderno(T);
     for(let i=0;i<300;i++){const u=((G*.02+i*.0131)%1);poCP[i*3]=-1.4+((i*.618)%1)*1.6;poCP[i*3+1]=.4+((i*.377)%1)*2.2+u*.2;poCP[i*3+2]=2-((i*.271)%1)*14;}poC.attributes.position.needsUpdate=true;
   }
   return T;
 }
-function camCorredor(T){let cp,ca,fov=36;
+function camLance(b){let cp,ca,fov=38;teoK.updateMatrixWorld(true);lara.updateMatrixWorld(true);const h=cabL.localToWorld(V(0,0,0));
+  if(b<.9){cp=V(-.25,1.45,-5.75);ca=V(.15,1.3,-3.1);fov=40;}                                   /* esbarrão, o caderno escapa */
+  else if(b<1.5){cp=teoK.localToWorld(V(.62,1.4,.7));ca=faceW().add(V(0,-.08,0));fov=34;}      /* o Téo vê */
+  else if(b<2.6||(b>=4.55&&b<5.3)){cp=V(1.0,1.45,-5.9);ca=V(.15,.95,-3.2);fov=44;}             /* caderno caindo... para / volta para a mão */
+  else if(b<3.6){cp=h.clone().add(V(-.3,-.32,-1.0));ca=h.clone().add(V(0,-.14,0));fov=36;}     /* a Lara estranha */
+  else if(b<4.55){cp=teoK.localToWorld(V(.75,1.3,1.0));ca=teoK.localToWorld(V(.15,1.02,.4));fov=42;} /* o Téo aponta o dedo, olho e cabelo acesos */
+  else if(b<7.1){cp=V(1.1,1.5,-.95);ca=V(.05,1.2,-3.0);fov=42;}                                 /* ela olha para ele, para a mão; ele esconde */
+  else if(b<8.3){cp=V(-.6,1.75,-.9);ca=V(.3,1.55,-3.2);fov=38;}                                 /* "...Foi você?" */
+  else{cp=lara.localToWorld(V(-.75,1.72,-1.1));ca=faceW().add(V(0,-.25,0));fov=36;}           /* ele congela */
+  cp.add(tr(b+155,.005));return {cp,ca,fov};}
+function camCorredor(T){if(BT!==null)return camLance(BT);let cp,ca,fov=36;
   if(T<150.4){cp=V(.25,1.55,3.2);ca=V(-.2,1.25,-6);fov=40;}
   else if(T<152.0){cp=V(.15,1.6,1.6);ca=V(-.3,1.5,-3);fov=36;}
   else if(T<155.5){teoK.updateMatrixWorld(true);const f=faceW();const k=sm((T-152)/3.5);cp=f.clone().add(V(L(.42,.36,k),-.05,L(1.3,1.1,k)));ca=f.clone().add(V(-.1,-.05,0));fov=32;}
@@ -738,6 +798,7 @@ window.renderAt=t=>{
   if(CAM_DBG.length){cp=V(CAM_DBG[0],CAM_DBG[1],CAM_DBG[2]);ca=V(CAM_DBG[3],CAM_DBG[4],CAM_DBG[5]);fov=CAM_DBG[6]||36;}
   camK.position.copy(cp);camK.up.set(0,1,0);camK.lookAt(ca);camK.fov=fov;camK.updateProjectionMatrix();camAtual.copy(cp);
   camK.updateMatrixWorld(true);PK.anima(T);poderCabelo(ET.poder||0);if(NO_COR(G)){PL.anima(T);figs.forEach(f=>f.P.anima(T));}else PC.anima(G);
+  if(BT!==null&&BT>3.7&&BT<6.45)maoForma(PK.maos.dir,'aponta');if(BT===null&&NO_COR(G)&&T>174.1&&T<175.05)maoForma(PK.maos.dir,'plana');if(!NO_COR(G)&&G>127.5&&G<128.4)maoForma(PC.maos.dir,'plana');
   renderCena(NO_COR(G)?cor:coz);
   // placa REGRA 2: igual à REGRA 1 (mesma entrada, escala, espaçamento, faixa e flash)
   if(regra){const a=sm((G-132.0)/.3)*(1-sm((G-133.7)/.3));filtro=`blur(${((a*8)*PX).toFixed(2)}px) brightness(${(1-a*.25).toFixed(2)})`;const e=$('TEXTO_regra2');e.style.opacity=a.toFixed(3);e.style.transform=`scale(${L(1.25,1,sm((G-132.0)/.4)).toFixed(3)})`;e.style.letterSpacing=`${L(.3,.12,sm((G-132.0)/.45)).toFixed(3)}em`;$('EFEITO_faixa').style.opacity=(a*.9).toFixed(3);$('EFEITO_flash').style.opacity=((1-sm((G-131.9)/.2))*.3*(G>131.9?1:0)).toFixed(3);}
