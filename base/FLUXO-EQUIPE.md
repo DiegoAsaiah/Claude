@@ -25,3 +25,21 @@
 
 ## Revisão final (sempre)
 Quando tudo estiver junto (animação + voz + música + efeitos + edição), a revisão faz uma **última revisão completa** do vídeo montado, do começo ao fim. Só depois dela aprovar é que vai pro Asaiah.
+
+## Entender a cena, não só seguir o pedido (regra do Asaiah)
+Todo subagente (som, animação, edição, revisão) assiste e entende a cena antes de trabalhar:
+o que acontece, o que o público sente, o que falta, o que combina e o que não combina.
+- Som: não é só a voz. Listar e sincronizar efeitos que a cena pede (ex.: ponte rachando e caindo,
+  ônibus freando/buzinando, gritos, chuva, vento, campo de força, sirenes, helicópteros, ambiente).
+  Efeito sonoro e música passam pela aprovação do Asaiah (3 opções, com botão de tocar).
+- Animação: além do pedido, notar o que deixaria a cena mais clara e viva.
+- Edição: ritmo, cortes e sincronia de som com a imagem.
+- Revisão: cobra o que FALTA (som, reação, clareza), não só os erros do que foi feito.
+
+## Estúdio ao vivo
+Página: "Estúdio ao vivo · Telecinese" (artifact a52b7502-81bc-4b9d-8919-4d58232f508a).
+- A cena 3D roda ao vivo; cada mudança é enviada para a página assim que é feita.
+- Coleção `diario`: cada passo da equipe ({quem: som|animacao|video|revisao|claude, texto, quando ISO}).
+- Coleção `sons`: efeitos para aprovar ({momento, t, opcoes:[{nome, arquivo:"sfx/x.mp3"}], escolha}).
+- Coleção `notas`: anotações do Asaiah com o segundo exato. Ler a cada passo e resolver.
+- Arquivos da página: revisao/ (rodar revisao/montar.sh antes de atualizar).
