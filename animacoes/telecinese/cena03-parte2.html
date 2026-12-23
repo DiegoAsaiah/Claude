@@ -221,7 +221,7 @@ function colherEstado(G){ // devolve {p:posição, q:quaternion|null, mao:boolea
   const hx=sm(Math.max(0,(u-.35)/.65));P=V(L(A.x,COLHER_FRENTE.x,hx),L(A.y,COLHER_FRENTE.y,u),L(A.z,COLHER_FRENTE.z,hx));
   P.add(V(Math.sin(G*1.3)*.006,Math.sin(G*2.1)*.008,Math.cos(G*1.1)*.004));
   // montagem: (b) desenha um círculo na frente do rosto; (c) sobe um pouco com os cereais
-  if(G>92.3&&G<93.5){const a=(G-92.3)/1.2*Math.PI*2;P.add(V(Math.sin(a)*.05+.03*Math.sin(a/2),(Math.cos(a)-1)*.05,0));}
+  if(G>92.3&&G<93.5){const a=(G-92.3)/1.2*Math.PI*2;P.add(V(Math.sin(a)*.025,(Math.cos(a)-1)*.02,0));}
   if(G>93.5&&G<94.7){P.y+=.05*Math.sin((G-93.5)/1.2*Math.PI);}
   // REGRA 1 descoberta: o Téo desvia o olho para o Caio (101.42–101.62) → a colher cai 4,5 cm; ele volta a olhar → ela para e sobe de novo
   if(G>101.38){const d=G<101.75?.045*sm((G-101.38)/.3):.045*(1-sm((G-101.8)/.6));P.y-=d;if(G>101.75&&G<102.2)P.x+=Math.sin(G*70)*.004*(1-(G-101.75)/.45);}
@@ -287,7 +287,7 @@ const TC=(G)=>{
     const f=caio.localToWorld(V(0,1.18,.34)),lat=caio.localToWorld(V(.1,1.18,.34)).sub(f);
     if(dois){armR=caio.localToWorld(G>85.9&&G<87.6?V(.16,.92,.3):V(.15,1.02,.3));}else{armL=caio.localToWorld(V(-.14,1.0,.3));}}
   if(!dois&&G>100.95&&G<102.1){ // a mão do Caio passa ENTRE o olho do Téo e a colher
-    const k=Math.min(sm((G-100.95)/.4),1-sm((G-101.75)/.3));const meio=V(.1,1.6,-.47);armR=meio.lerp(caio.localToWorld(V(.2,.85,.15)),1-k);}
+    const k=Math.min(sm((G-100.95)/.4),1-sm((G-101.75)/.3));const meio=cabK.localToWorld(V(0,.03,.2)).lerp(colher.position,.55);armR=meio.lerp(caio.localToWorld(V(.2,.85,.15)),1-k);}
   if(G>107.6){armL=[[107.6,armL],[108.1,'rest']];}
   const ar=x=>Array.isArray(x)?x:[[0,x]];
   return {olhar:G<85.6?colher.position:olharC(G),piscar:[86.2,101.8],bodyX:0,slouch:.05+(G>100.95&&G<102.1?.35:0),shrug:.1+.3*espanto,roll:0,breathe:.012*Math.sin(G*2.6),
@@ -317,7 +317,7 @@ function cenaEm(G,cp,ca,fov,roll=0){
   // personagens
   posicionaCaio(G);
   // colher (antes do Téo, para o olhar seguir a posição deste quadro)
-  const st=colherEstado(G);colher.position.copy(st.p);
+  const st=colherEstado(G);st.p=regraColher(G,st.p);colher.position.copy(st.p);
   PK.anima(G);teoK.updateMatrixWorld(true);
   if(st.mao){ // na mão do Téo, comendo
     const mw=PK.maos.dir.getWorldPosition(V(0,0,0));colher.position.copy(st.p);colher.lookAt(mw);colher.rotateZ(Math.PI);
@@ -327,7 +327,7 @@ function cenaEm(G,cp,ca,fov,roll=0){
     else{const sb=G<63.35?0:sm5((G-63.35)/.9);const yaw=Math.atan2(cp.x-colher.position.x,cp.z-colher.position.z)+.22;
       eTmp.set(L(-.55,.4,sb)+Math.sin(G*1.3)*.1*sb,L(.6,yaw,sb)+Math.sin(G*.9)*.15*sb,L(.25,0,sb)+Math.sin(G*1.7)*.2*sb);
       if(G>64.5&&G<105.05)eTmp.z+=(G-64.5)*1.1*sb; // gira devagar em torno do próprio cabo (o cabo não varre o rosto)
-      if(G>92.3&&G<93.5)eTmp.x+=sm5((G-92.3)/1.2)*Math.PI*2;
+      if(G>92.3&&G<93.5)eTmp.z+=sm5((G-92.3)/1.2)*Math.PI*2; // gira rápido no próprio cabo (o cabo nunca passa pelo rosto)
       if(st.cai!==undefined){const k=cl(st.cai/.45);eTmp.set(L(eTmp.x,-.55,k),L(eTmp.y,.6,k),L(eTmp.z,.25,k));}
       colher.quaternion.setFromEuler(eTmp);}
   }
@@ -352,6 +352,24 @@ function cenaEm(G,cp,ca,fov,roll=0){
   segundo.rotation.z=G>91.1&&G<97.1?-(G-91.1)*Math.PI*3:-Math.floor(G)*Math.PI/30;
   r.render(coz,camK);
 }
+// ===== REGRA DA COLHER (vale para TODO plano em que ela flutua, da subida à queda) =====
+// ponto entre a boca e o queixo do Téo → 25 cm na direção da câmera REAL do plano → um pouco à direita dele (direita da tela).
+// Depois projeta na tela e confere se cobre a metade de baixo do rosto; se não cobrir, corrige sozinho.
+const ANC_L=V(0,-.06,.19),pTmp=V(0,0,0),window_falhas=[];window.__falhasColher=window_falhas;
+function pesoRegra(G){if(G<63.35)return 0;if(G<65.8)return sm5((G-63.35)/2.45);if(G<105.05)return 1;return 1-cl((G-105.05)/.33);}
+function regraColher(G,P){const w=pesoRegra(G);if(w<=0)return P;
+  teoK.updateMatrixWorld(true);const anc=cabK.localToWorld(ANC_L.clone()),cen=cabK.localToWorld(V(0,0,0));
+  camK.updateMatrixWorld(true);const dir=camK.position.clone().sub(anc).normalize();
+  const dirTela=V(1,0,0).applyQuaternion(camK.quaternion),cimaTela=V(0,1,0).applyQuaternion(camK.quaternion);
+  const h0=cen.clone().project(camK),h1=cen.clone().addScaledVector(cimaTela,.3).project(camK),raio=Math.hypot(h1.x-h0.x,h1.y-h0.y);
+  const c2=anc.clone().project(camK);
+  const ok=F=>{const a2=F.clone().project(camK);return Math.hypot(a2.x-c2.x,a2.y-c2.y)<.32*raio&&a2.y<h0.y;};
+  const des=P.clone().sub(COLHER_FRENTE); // movimento próprio (balanço, círculo, queda de 4,5 cm...)
+  let lat=.025,esc=1,F;
+  for(let it=0;it<6;it++){const alvo=anc.clone().addScaledVector(dir,.25).addScaledVector(dirTela,lat);
+    F=alvo.clone().addScaledVector(des,esc);if(w<1||ok(F))break; // durante a subida/queda vale o caminho
+    lat*=.5;esc*=.6;if(it===5)window_falhas.push(G.toFixed(2));}
+  return w<1?P.clone().lerp(F,w):F;}
 const tr=(G,a,f=1)=>V(ruido(G*f,1)*a,ruido(G*f,4)*a,ruido(G*f,7)*a*.5);
 const faceW=()=>{teoK.updateMatrixWorld(true);return cabK.localToWorld(V(0,0,0));};
 
@@ -407,7 +425,7 @@ window.renderAt=t=>{
     if(G<100.95){cp=V(-.18,1.74,.9);ca=V(.15,1.6,-.62);fov=36;cp.add(tr(G,.005));}
     else{const k=sm((G-100.95)/2.55),p=sm5((G-101.8)/.2);cp=V(L(.12,.06,k),1.7,L(.95,.78,k));ca=V(.14,1.6,-.55);fov=L(34,30,p);cp.add(tr(G,.004+.01*Math.max(0,1-Math.abs(G-101.8)/.3),1.4));}
   }else if(G<105.15){ // 18 · extreme close nos olhos e na colher: "Se eu fecho o olho…"
-    const k=sm((G-103.5)/1.5),face=faceW();cp=face.clone().add(V(L(-.16,-.12,k),L(.08,.06,k),L(1.05,.85,k)));ca=face.clone().lerp(S,.4).add(V(0,.02,0));fov=L(28,24,k);cp.add(tr(G,.003));
+    const k=sm((G-103.5)/1.5),face=faceW();cp=face.clone().add(V(L(-.05,-.03,k),L(.07,.05,k),L(1.05,.85,k)));ca=face.clone().lerp(S,.4).add(V(0,.02,0));fov=L(28,24,k);cp.add(tr(G,.003));
   }else if(G<107.4){ // 19 · corte para a mesa: a colher cai na tigela (105.25), olhos fechados até 106.6
     const k=sm((G-105.85)/.6);cp=V(L(.38,.12,k),L(1.22,1.66,k),L(.58,1.0,k));ca=V(.02,L(1.08,1.55,k),L(-.18,-.62,k));fov=L(30,34,k);
     const imp=Math.max(0,1-Math.abs(G-105.38)/.18);cp.add(tr(G,.004+.02*imp,3));
