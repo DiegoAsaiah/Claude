@@ -29,3 +29,4 @@
 - Duração: pode passar de 12 min (14–15 min ok), priorizar ritmo legível.
 - Sons da parte 4: amb-terreno op1, lata-voa op2, carro-sobe op3, carro-alarme op3, carro-cai op2.
 - Coronel Vargas: opção 2 (estilo vargas2), cabeça triângulo invertido; voz Algenib.
+- Gancho do fim da parte 5: opção A ("PROJETO ..." cortado no tablet do Vargas, ele bloqueia a tela, corta para preto).
