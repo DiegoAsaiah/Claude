@@ -26,3 +26,4 @@
 - Gancho do fim da parte 4: opção A (celular do Caio vibra, tela acende, ele vira para baixo e sorri).
 - Cartão de abertura da parte 4: "MESMO DIA · 17h40".
 - Duração: pode passar de 12 min (14–15 min ok), priorizar ritmo legível.
+- Sons da parte 4: amb-terreno op1, lata-voa op2, carro-sobe op3, carro-alarme op3, carro-cai op2.
