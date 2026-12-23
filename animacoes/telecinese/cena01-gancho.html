@@ -61,7 +61,7 @@ const MUNDO=(()=>{const v3=(x,y,z)=>new THREE.Vector3(x,y,z);let sd=11;const rr=
  const nc=document.createElement('canvas');nc.width=nc.height=256;{const g=nc.getContext('2d');g.fillStyle='rgb(128,128,255)';g.fillRect(0,0,256,256);
    for(let i=0;i<110;i++){const x=rr()*256,y=rr()*256,r=2+rr()*9;g.lineWidth=1.6;g.strokeStyle='rgba(175,150,255,.55)';g.beginPath();g.arc(x,y,r,0,7);g.stroke();g.strokeStyle='rgba(85,110,255,.55)';g.beginPath();g.arc(x+1.2,y+1.2,r,0,7);g.stroke();}}
  const nT=new THREE.CanvasTexture(nc);nT.wrapS=nT.wrapT=THREE.RepeatWrapping;nT.repeat.set(110,110);
- const agua=new THREE.Mesh(new THREE.PlaneGeometry(700,700),new THREE.MeshStandardMaterial({color:'#101c32',roughness:.1,metalness:.8,envMap:cubeRT.texture,envMapIntensity:1.4,normalMap:nT,normalScale:new THREE.Vector2(.3,.3)}));
+ const agua=new THREE.Mesh(new THREE.PlaneGeometry(700,700),new THREE.MeshStandardMaterial({color:'#172741',roughness:.12,metalness:.75,envMap:cubeRT.texture,envMapIntensity:1.4,normalMap:nT,normalScale:new THREE.Vector2(.55,.55)}));
  agua.rotation.x=-Math.PI/2;agua.position.y=NA;agua.receiveShadow=false;fundo.add(agua);
  // céu: gradiente com brilho alaranjado da cidade no horizonte; uRaio = relâmpago fraco (só no céu)
  const ceuU={uRaio:{value:0}};
@@ -76,10 +76,10 @@ const MUNDO=(()=>{const v3=(x,y,z)=>new THREE.Vector3(x,y,z);let sd=11;const rr=
    const cais=new THREE.Mesh(new THREE.BoxGeometry(700,5.2,1.2),new THREE.MeshLambertMaterial({color:'#2a3247'}));cais.position.set(0,MG-2.4,s*80.4);fundo.add(cais);}
  // G2 · cidade nas margens: prédios com janelas acesas (textura), geometria fundida por material
  const janT=[0,1,2].map(v=>{const c=document.createElement('canvas');c.width=64;c.height=128;const g=c.getContext('2d');g.fillStyle='#0d1322';g.fillRect(0,0,64,128);
-   for(let y=4;y<128;y+=10)for(let x=4;x<64;x+=10){const p=rr();g.fillStyle=p<[.16,.22,.05][v]?(rr()<.7?'#ffcc78':'#a8c0ff'):'#141c30';g.fillRect(x,y,6,7);}
+   for(let y=6;y<128;y+=21)for(let x=5;x<64;x+=20){const p=rr();g.fillStyle=p<[.24,.3,.08][v]?(rr()<.7?'#ffcc78':'#a8c0ff'):'#10172a';g.fillRect(x,y,12,13);}
    const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;});
  const porMat=[];const pontosLuz=[];const topos=[];
- function predio(x,z,w,d,h){const g=new THREE.BoxGeometry(w,h,d);const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*Math.max(1,Math.round(w/1.6)),uv.getY(i)*Math.max(1,Math.round(h/2.4)));
+ function predio(x,z,w,d,h){const g=new THREE.BoxGeometry(w,h,d);const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*Math.max(1,Math.round(w/4.5)),uv.getY(i)*Math.max(1,Math.round(h/6)));
    g.translate(x,MG+h/2,z);const dist=Math.hypot(x,z);const band=dist<120?0:dist<170?1:2;const atras=z>0&&Math.abs(x)<45;const k=(atras?2:Math.floor(rr()*2))+band*3;(porMat[k]=porMat[k]||[]).push(g);
    if(h>26)topos.push(v3(x,MG+h+.6,z));}
  for(const s of[-1,1]){for(let i=0;i<120;i++){const x=-190+rr()*380;if(Math.abs(x)<9)continue;const z=s*(88+Math.pow(rr(),1.4)*95);
@@ -105,9 +105,9 @@ const MUNDO=(()=>{const v3=(x,y,z)=>new THREE.Vector3(x,y,z);let sd=11;const rr=
  const avisos=topos.slice(0,8).map((p,i)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowT,color:'#ff3b30',transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));s.scale.setScalar(2.4);s.position.copy(p);fundo.add(s);return s;});
  // reflexos das luzes na água: faixas deitadas na água, viradas para a câmera a cada quadro
  const refT=(()=>{const c=document.createElement('canvas');c.width=32;c.height=256;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;
-   for(let y=0;y<256;y+=6){const w=10+rr()*12;g.fillRect(16-w/2,y,w,3.5);}return new THREE.CanvasTexture(c);})();
+   for(let y=0;y<256;y++){const w=6+9*(1-y/256)+5*Math.sin(y*.21)*Math.sin(y*.057+1);g.fillRect(16-w/2+2.5*Math.sin(y*.13),y,w,1);}return new THREE.CanvasTexture(c);})();
  const reflexos=[];for(let i=0;i<70;i++){const s=i%2?1:-1,x=-170+rr()*340;if(Math.abs(x)<10)continue;
-   const m=new THREE.Mesh(new THREE.PlaneGeometry(1.2+rr()*1.5,22+rr()*20),new THREE.MeshBasicMaterial({map:refT,color:rr()<.75?'#ffb85c':'#8fb0ff',transparent:true,opacity:.4+rr()*.3,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
+   const m=new THREE.Mesh(new THREE.PlaneGeometry(1.6+rr()*1.8,40+rr()*30),new THREE.MeshBasicMaterial({map:refT,color:rr()<.75?'#ffb85c':'#8fb0ff',transparent:true,opacity:.55+rr()*.3,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
    m.geometry.translate(0,-m.geometry.parameters.height/2,0);m.position.set(x,NA+.05,s*78.5);m.userData.f=rr()*6;fundo.add(m);reflexos.push(m);}
  for(let i=0;i<50;i++){const sx=i%2?1:-1,z=-70+rr()*140;
    const m=new THREE.Mesh(new THREE.PlaneGeometry(2+rr()*2,50+rr()*40),new THREE.MeshBasicMaterial({map:refT,color:rr()<.75?'#ffb85c':'#8fb0ff',transparent:true,opacity:.35+rr()*.25,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
@@ -115,16 +115,24 @@ const MUNDO=(()=>{const v3=(x,y,z)=>new THREE.Vector3(x,y,z);let sd=11;const rr=
  // G4 · névoa baixa sobre o rio (faixas suaves deslizando)
  const nevT=(()=>{const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');const gr=g.createRadialGradient(128,32,0,128,32,128);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,256,64);return new THREE.CanvasTexture(c);})();
  // brilho azul do campo de força refletido na água, embaixo do ônibus (azul, nunca verde)
- const azulAgua=new THREE.Mesh(new THREE.CircleGeometry(1,32),new THREE.MeshBasicMaterial({map:glowT,color:'#3d8cff',transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));azulAgua.rotation.x=-Math.PI/2;azulAgua.position.y=NA+.08;azulAgua.scale.set(9,14,1);fundo.add(azulAgua);
- const azulFaixa=new THREE.Mesh(new THREE.PlaneGeometry(3.5,30),new THREE.MeshBasicMaterial({map:refT,color:'#4f9bff',transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));azulFaixa.geometry.translate(0,-15,0);azulFaixa.position.y=NA+.06;fundo.add(azulFaixa);reflexos.push(azulFaixa);azulFaixa.userData.f=0;
- const nevoas=[];for(let i=0;i<9;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:nevT,color:'#53648a',transparent:true,opacity:.13,depthWrite:false,fog:false}));
-   s.scale.set(120,14,1);s.position.set(-150+i*38,NA+4+rr()*3,(rr()-.5)*120);s.userData.x0=s.position.x;fundo.add(s);nevoas.push(s);}
+ const azulAgua=new THREE.Mesh(new THREE.CircleGeometry(1,32),new THREE.MeshBasicMaterial({map:glowT,color:'#3d8cff',transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));azulAgua.rotation.x=-Math.PI/2;azulAgua.position.y=NA+.08;azulAgua.scale.set(14,20,1);fundo.add(azulAgua);
+ const azulFaixa=new THREE.Mesh(new THREE.PlaneGeometry(4.5,40),new THREE.MeshBasicMaterial({map:refT,color:'#4f9bff',transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));azulFaixa.geometry.translate(0,-20,0);azulFaixa.position.y=NA+.06;fundo.add(azulFaixa);reflexos.push(azulFaixa);azulFaixa.userData.f=0;
+ // reflexos verticais tremulando no meio do rio: postes da ponte e luzes da cidade (sempre apontando para a câmera)
+ for(const z of[Z1+3,Z1+11,Z1+22,Z0-4,Z0-12,Z1+34,Z0-26])for(const s of[-1,1]){const m=new THREE.Mesh(new THREE.PlaneGeometry(1.1,26),new THREE.MeshBasicMaterial({map:refT,color:'#ffc870',transparent:true,opacity:.75,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
+   m.geometry.translate(0,-13,0);m.position.set(s*(LARG/2+1.2),NA+.05,z);m.userData.f=rr()*6;m.userData.o=.75;fundo.add(m);reflexos.push(m);}
+ for(let i=0;i<0;i++){const x=(rr()-.5)*260,z=(rr()-.5)*140;if(Math.abs(x)<7)continue;const m=new THREE.Mesh(new THREE.PlaneGeometry(.5+rr()*.9,6+rr()*14),new THREE.MeshBasicMaterial({map:refT,color:rr()<.7?'#ffbe6a':'#9ab8ff',transparent:true,opacity:.3,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
+   m.geometry.translate(0,-m.geometry.parameters.height/2,0);m.position.set(x,NA+.04,z);m.userData.f=rr()*6;m.userData.o=.18+rr()*.22;fundo.add(m);reflexos.push(m);}
+ // brilho trêmulo na água perto da ponte (onde a câmera olha para baixo): reflexo da luz da cidade e dos postes
+ for(let i=0;i<0;i++){const x=(i%2?1:-1)*(5+rr()*45),z=(rr()-.5)*90;const m=new THREE.Mesh(new THREE.PlaneGeometry(.35+rr()*.7,3+rr()*9),new THREE.MeshBasicMaterial({map:refT,color:rr()<.65?'#ffbe6a':'#9ab8ff',transparent:true,opacity:.3,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
+   m.geometry.translate(0,-m.geometry.parameters.height/2,0);m.position.set(x,NA+.04,z);m.userData.f=rr()*6;m.userData.o=.2+rr()*.25;fundo.add(m);reflexos.push(m);}
+ const nevoas=[];for(let i=0;i<9;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:nevT,color:'#53648a',transparent:true,opacity:.06,depthWrite:false,fog:false}));
+   s.scale.set(120,14,1);s.position.set(-150+i*38,NA+4+rr()*3,(i%2?1:-1)*(30+rr()*40));s.userData.x0=s.position.x;fundo.add(s);nevoas.push(s);}
  const _q=v3(0,0,0);
  return {ceuU,
-  campo(x,z,k){azulAgua.position.x=x;azulAgua.position.z=z;azulAgua.material.opacity=.55*k;azulFaixa.position.x=x;azulFaixa.position.z=z;azulFaixa.material.opacity=.5*k;},
+  campo(x,z,k){azulAgua.position.x=x;azulAgua.position.z=z;azulAgua.material.opacity=.85*k;azulFaixa.position.x=x;azulFaixa.position.z=z;azulFaixa.material.opacity=.75*k;},
   update(t,cam){ceu.position.copy(cam.position);nT.offset.set(t*.021,t*.034);
    avisos.forEach((s,i)=>s.material.opacity=Math.pow(Math.max(0,Math.sin(t*2.6+i*1.7)),8));
-   reflexos.forEach(m=>{m.rotation.set(-Math.PI/2,0,0);const dx=cam.position.x-m.position.x,dz=cam.position.z-m.position.z;m.rotation.z=Math.atan2(-dx,dz)+Math.PI;m.scale.x=1+.25*Math.sin(t*3+m.userData.f);});
+   reflexos.forEach(m=>{m.rotation.set(-Math.PI/2,0,0);const dx=cam.position.x-m.position.x,dz=cam.position.z-m.position.z;m.rotation.z=Math.atan2(-dx,dz)+Math.PI;m.scale.x=1+.25*Math.sin(t*3+m.userData.f);if(m.userData.o)m.material.opacity=m.userData.o*(.55+.45*Math.sin(t*4.3+m.userData.f*3)*Math.sin(t*1.7+m.userData.f));});
    nevoas.forEach((s,i)=>{s.position.x=s.userData.x0+((t*1.2+i*13)%60)-30;});},
   raio(v){ceuU.uRaio.value=v;}};
 })();
@@ -145,8 +153,15 @@ const COMBOIO=(()=>{const gT=(()=>{const c=document.createElement('canvas');c.wi
    const pa=[-1,1].flatMap(s=>[brilho('#ffa21c',.55,g,[s*larg*.47,.6,-comp/2-.05]),brilho('#ffa21c',.55,g,[s*larg*.47,.66,comp/2+.06])]);
    return {g,fr,tr,pa,larg,comp};}
  // carro preto do governo (o do Téo): faixa da direita, ao lado de onde o Téo desceu; porta do passageiro (+x) aberta
- const preto=carro(1.5,9.1,'#3c4454',1.6,3.6);
- {const pv=new THREE.Group();pv.position.set(.8,0,-.55);preto.g.add(pv);caixa(.06,.48,1.05,'#3c4454',[0,.55,.52],pv,.02);caixa(.04,.36,.9,vidroM,[0,.98,.5],pv,.015);pv.rotation.y=1.0;}
+ const preto=carro(1.55,10.7,'#3a4252',1.6,3.6);preto.g.scale.set(1,.82,1);
+ {const br=new THREE.Mesh(new THREE.PlaneGeometry(1.2,.05),new THREE.MeshBasicMaterial({color:'#c9dcff',transparent:true,opacity:.7}));br.position.set(0,1.12,-.86);br.rotation.x=-.5;preto.g.add(br);
+  for(const s of[-1,1]){const fx=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.03),new THREE.MeshBasicMaterial({color:'#8f9bb5'}));fx.position.set(s*.805,.8,0);fx.rotation.y=s*Math.PI/2;preto.g.add(fx);}}
+ {const pv=new THREE.Group();pv.position.set(.8,0,-.55);preto.g.add(pv);caixa(.06,.48,1.05,'#3a4252',[0,.55,.52],pv,.02);caixa(.04,.36,.9,vidroM,[0,.98,.5],pv,.015);caixa(.07,.04,.98,'#8f9bb5',[0,.8,.52],pv,0);pv.rotation.y=1.0;
+  const lzI=new THREE.PointLight('#ffe2b0',1.2,2.2,2);lzI.position.set(.3,.9,-.3);preto.g.add(lzI);}
+ // carro preto: pintura brilhante que reflete a cidade e vidros com luz quente de dentro (lê como carro nos closes)
+ {const pint=new THREE.MeshStandardMaterial({color:'#1d2331',metalness:.85,roughness:.16,envMap:cubeRT.texture,envMapIntensity:2.4});
+  const vidI=new THREE.MeshStandardMaterial({color:'#2a2a2e',emissive:'#8a6a3c',emissiveIntensity:.75,metalness:.6,roughness:.08,envMap:cubeRT.texture,envMapIntensity:1.4});
+  preto.g.traverse(o=>{if(!o.isMesh||!o.material)return;if(o.material===vidroM)o.material=vidI;else if(o.material.isMeshToonMaterial&&o.material.color.getHexString()===new THREE.Color('#3a4252').getHexString())o.material=pint;});}
  piscas.push(...preto.pa);
  // viaturas da PE (polícia do exército): oliva, faixa branca "PE", giroflex vermelho/azul girando
  const peT=(()=>{const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.fillStyle='#6f7d4a';g.fillRect(0,0,256,64);g.fillStyle='#f1efe4';g.fillRect(0,18,256,28);g.fillStyle='#1c2414';g.font='bold 30px Inter, sans-serif';g.textAlign='center';g.fillText('PE',128,42);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;})();
@@ -154,13 +169,13 @@ const COMBOIO=(()=>{const gT=(()=>{const c=document.createElement('canvas');c.wi
    for(const s of[-1,1]){const d=new THREE.Mesh(new THREE.PlaneGeometry(2.2,.5),toon('#ffffff',{map:peT}));d.position.set(s*.851,.55,0);d.rotation.y=s*Math.PI/2;v.g.add(d);}
    caixa(.9,.1,.22,'#1b1d22',[0,1.28,.2],v.g,.015);
    const vm=luz('#ff2a2a',.36,.1,v.g,[-.24,1.29,.09]),az=luz('#2a6bff',.36,.1,v.g,[.24,1.29,.09]);vm.rotation.x=az.rotation.x=0;
-   giros.push({v:brilho('#ff2a2a',1.4,v.g,[-.24,1.36,.2]),a:brilho('#2a6bff',1.4,v.g,[.24,1.36,.2]),f:x*.7+z});freios.push(...v.tr);return v;}
+   giros.push({v:brilho('#ff2a2a',.6,v.g,[-.24,1.36,.2]),a:brilho('#2a6bff',.6,v.g,[.24,1.36,.2]),f:x*.7+z});freios.push(...v.tr);return v;}
  const pes=[viaturaPE(-1.45,20.3),viaturaPE(1.45,23.6)];
  // 1 carro civil parado atrás, luz de freio acesa (o resto do trânsito ficou do outro lado)
  const civil=carro(-1.3,30.1,'#7a1f24',1.6,3.8);freios.push(...civil.tr);
  return {pes,civil,update(t){const on=Math.sin(t*Math.PI*3)>0;piscas.forEach(s=>s.material.opacity=on?.9:0);
    freios.forEach(f=>{f.b.material.opacity=.75;});
-   giros.forEach(g=>{const a=t*7+g.f;g.v.material.opacity=Math.max(0,Math.sin(a))**2;g.a.material.opacity=Math.max(0,Math.sin(a+Math.PI))**2;});}};
+   giros.forEach(g=>{const a=t*7+g.f;g.v.material.opacity=.6*Math.max(0,Math.sin(a))**2;g.a.material.opacity=.6*Math.max(0,Math.sin(a+Math.PI))**2;});}};
 })();
 // entulho
 const entulho=[...Array(30)].map(()=>{const s=.15+Math.random()*.4;const b=caixa(s,s*.7,s,'#5a6378',[0,-100,0],cena,.02);
@@ -249,6 +264,8 @@ function estadoBus(t){
   y=segY-(bz-Z1)*Math.sin(segA)+y*(1-Math.min(1,d*5));tx=segA*1.15;yaw*=1-d*.6;rl+=.08*d;
   if(t>=TT){const e=t-TT;y+=Math.sin(e*9)*.22*Math.exp(-e*2.2)+Math.sin(t*1.7)*.05;tx+=Math.sin(e*7)*.07*Math.exp(-e*2)+Math.sin(t*1.3)*.02;rl=.07+Math.sin(t*1.1)*.03;}
   return {bx,y,bz,tx,yaw,rl};}
+function alvosTeo(){const b=new THREE.Box3();teo.updateMatrixWorld(true);teo.traverse(o=>{if(o.isMesh&&!(o.material&&o.material.blending===THREE.AdditiveBlending)&&o.visible)b.expandByObject(o);});const out=[];
+  for(let i=0;i<=6;i++)for(let j=0;j<=9;j++)for(let k=0;k<=2;k++)out.push(new THREE.Vector3(b.min.x+(b.max.x-b.min.x)*i/6,b.min.y+(b.max.y-b.min.y)*j/9,b.min.z+(b.max.z-b.min.z)*k/2));return out;}
 window.renderAt=t=>{
   const B=estadoBus(t);bus.position.set(B.bx,B.y,B.bz);bus.rotation.set(B.tx,B.yaw,B.rl);
   const d=Math.max(0,t-TQ);trecho.rotation.x=-.35*sm(d/.9)-(t>TT?(t-TT)*.3:0);trecho.position.y=Math.max(-30,-1.2*d*d-(t>TT?3*(t-TT)**2:0))+(t>1.12&&t<TQ?Math.sin(t*80)*.03:0);
@@ -276,7 +293,7 @@ window.renderAt=t=>{
   const sh=(e>0?.12*Math.exp(-e*3):0)+(t>1.12&&t<1.6?.06:0);cp.x+=Math.sin(t*61)*sh;cp.y+=Math.sin(t*47)*sh;
   cam.position.copy(cp);cam.lookAt(ca);preen.position.copy(cp).lerp(olho,.3);preen.intensity=t>=1.15&&t<1.75?3:0;
   {const q=new THREE.Vector3();todosCabos.forEach(([m,A,Bb])=>{if(cabosTrecho.some(c=>c[0]===m)&&t<3.4)return;new THREE.Line3(A,Bb).closestPointToPoint(cp,true,q);m.visible=q.distanceTo(cp)>(t>7.9&&t<9?4.5:3.2);});
-   if(t>3.4){const rc=new THREE.Raycaster(),ms=todosCabos.map(c=>c[0]).filter(m=>m.visible);for(let k=0;k<=12;k++)for(const dx of[-.45,-.2,0,.2,.45])for(const dz of[-.3,0,.3]){const alvo=new THREE.Vector3(TX+dx,.2+k*.17,TZ+dz);rc.set(cp,alvo.clone().sub(cp).normalize());rc.far=cp.distanceTo(alvo);rc.intersectObjects(ms,false).forEach(h=>h.object.visible=false);}}}
+   if(t>3.4){cena.updateMatrixWorld(true);const rc=new THREE.Raycaster(),ms=todosCabos.map(c=>c[0]).filter(m=>m.visible);for(const alvo of alvosTeo()){rc.set(cp,alvo.clone().sub(cp).normalize());rc.far=cp.distanceTo(alvo);rc.intersectObjects(ms,false).forEach(h=>h.object.visible=false);}}}
   flash.material.opacity=Math.max(t>.35&&t<.55?.55*(1-(t-.35)/.2):0,e>0&&e<.25?.5*(1-e/.25):0);flash.material.color.set(e>0&&e<.25?'#bfeaff':'#dfe8ff');
   const tt=Math.min(t,9.9);chove(tt,cam.position);P.anima(tt);
   const cv=campo.visible;campo.visible=fais.visible=false;cubo.position.set(B.bx,1.2,B.bz);cubo.update(r,cena);campo.visible=cv;fais.visible=true;
