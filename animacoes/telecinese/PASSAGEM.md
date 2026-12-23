@@ -1,0 +1,22 @@
+# Passagem entre partes (ler antes de começar)
+
+## Onde estamos
+- Partes 1–3 aprovadas: 0:00–3:19 (global 0–199.1). Capítulo 1 fechado.
+- Próxima: parte 4 = Capítulo 2 "OS TESTES" (roteiro.md), começa no global 199.1.
+
+## Arquivos
+- Regras da equipe: base/FLUXO-EQUIPE.md (ritmo, olhos, lógica do mundo, fluxo por parte). Cabelo: guia-cabelo.md.
+- Roteiro: roteiro.md. Plano da parte: PLANO_PARTEn.md (a parte 3 serve de exemplo: PLANO_PARTE3.md).
+- Personagens: base/personagem-3d.js (estilos teo, caio, lara, helena; P.poder, P.senta, P.agacha, trilhaOlhar, camPos).
+- Cenas: cenaNN-parteN.html com window.renderAt(t) e window.pronto; t=0 da página = início global da parte.
+  Fonte da parte 3: fonte-cena04/.
+- Captura: `TELA=1 JPG=1 node base/captura.mjs <pagina> W H dur fps outdir [tempos]` (rodar na raiz do repo).
+- Vozes: audio/AUDIO_*.mp3, tempos em audio/tempos-parteN.json. Vozes Gemini: Téo=Puck, Caio=Fenrir, Lara=Aoede, Helena=Sulafat, Vargas=Algenib/Orus, Neide=Leda.
+- Faixas de efeitos: audio/AUDIO_sfx_parteN.mp3, montadas por audio/bin/stemN.py.
+- Player do Estúdio: revisao/index.html (FALAS, TRILHAS, CEN, DUR). Empacotar com revisao/montar.sh. Só o Claude principal mexe no player.
+
+## Decisões fixas do Asaiah
+- Escolhas de som: placa REGRA op2, liquidificador op1, geladeira-treme op3, geladeira-cai op1, caderno op1, corredor op2.
+- Cabelo do Téo: preto com o poder desligado, azul com o poder ligado, mais azul quanto maior o esforço.
+- Ritmo para olho humano: causa → olha → reage (0,8–1,5 s) → consequência.
+- Mais movimento, com tremor e zoom moderados. Nunca exportar nem publicar sem a palavra exata dele.

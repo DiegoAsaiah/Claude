@@ -68,3 +68,11 @@ Página: "Estúdio ao vivo · Telecinese" (artifact a52b7502-81bc-4b9d-8919-4d58
 - Reação de rosto: 0,8–1,5 s visível (sério → sorriso são duas batidas, não uma).
 - Nada importante em menos de ~0,6 s. Se a dúvida for "rápido demais?", deixe mais longo.
 - A revisão reprova take apressado mesmo que esteja tecnicamente certo.
+
+## Fluxo por parte (desde a parte 4, aprovado pelo Asaiah)
+1. **Plano de cena primeiro.** O Claude principal escreve `PLANO_PARTEn.md`: cada batida com o que acontece, quem olha, quanto dura, onde entra cada fala.
+   A revisão aprova o PLANO antes de qualquer animação. Ritmo se corrige no papel, não no render.
+2. **Imagem trava os tempos, depois o som.** O som só monta a faixa depois que a revisão aprova a animação com os tempos finais. Antes disso, só planeja e gera opções.
+3. **Agentes novos a cada parte.** Ao fechar uma parte, as decisões ficam escritas (este arquivo, guia-cabelo.md, PLANO_PARTEn.md, animacoes/telecinese/PASSAGEM.md).
+   A parte seguinte começa com agentes novos lendo só isso.
+4. **Menos avisos ao Asaiah.** O Claude só avisa quando algo entrou no link ou quando precisa de decisão dele.

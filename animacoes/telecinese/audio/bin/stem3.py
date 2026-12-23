@@ -1,8 +1,8 @@
 import subprocess,numpy as np,json,sys,os
-R=48000; T0=109.0; T=84.1; N=int(R*T)
+R=48000; T0=109.0; T=90.1; N=int(R*T)
 S='/home/user/claude/revisao/sfx/'; A='/home/user/claude/animacoes/telecinese/audio/'
 # escolhas provisórias (troca: python3 stem3.py liquidificador=op1 geladeira-cai=op2 ...)
-ESC={'placa-regra':'op3','liquidificador':'op3','geladeira-treme':'op3','geladeira-cai':'op3','caderno-sobe':'op3','amb-corredor':'op1'}
+ESC={'placa-regra':'op2','liquidificador':'op1','geladeira-treme':'op3','geladeira-cai':'op1','caderno-sobe':'op1','amb-corredor':'op2'}   # escolhas do Asaiah
 for a in sys.argv[1:]:
   k,v=a.split('='); ESC[k]=v
 def F(k): return S+k+'_'+ESC[k]+'.mp3'
@@ -96,7 +96,7 @@ i,j=P(116.3),P(117.7); tm=np.arange(j-i)/R; ramp=np.linspace(db(-4),db(4),j-i)
 ef[i:j]*=(ramp*(1-0.45*(0.5+0.5*np.sin(2*np.pi*9*tm))))[:,None]; mix+=ef      # poder engasgando, corte seco
 place(cut(lz,0.0,0.4),117.12,peak=-24,fo=0.1)                   # luz da geladeira (clique na fresta)
 place(ckg,117.6,peak=-25,fi=0.002,fo=0.05)                      # ímã no chão
-gc=load(F('geladeira-cai')); place(gc,at_peak(gc,117.72),peak=-4.5,fi=0.0,fo=0.3)
+gc=load(F('geladeira-cai')); place(gc,at_peak(gc,117.72),peak=-6.5,fi=0.0,fo=0.3)
 tc=L('teo-cai-sentado_op1'); place(tc,at_peak(tc,117.95),peak=-15,fo=0.15)
 place(passo(3),118.1,peak=-22,fi=0.003,fo=0.08)                 # Caio dá um passo para trás
 of=L('ofegante_op1'); place(cut(of,0.3,1.15),118.05,peak=-21,fi=0.03,fo=0.25)   # Téo ofegante (antes do suspiro do g13)
@@ -118,7 +118,7 @@ wp=L('whip-pan')
 place(filt(wp,hi=1500),at_peak(wp,128.3),peak=-32,fo=0.05)       # tira a mão rápido
 for t in (128.5,128.75): place(filt(wp,hi=1200),at_peak(wp,t),peak=-36,fo=0.05)   # sacode a mão
 # B7 REGRA 2 = mesmo som da REGRA 1
-place(L('placa-regra_'+ESC['placa-regra']),132.0,peak=-11.5,fi=0.0,fo=0.1)
+_pl=L('placa-regra_'+ESC['placa-regra']); place(_pl,at_peak(_pl,132.207),peak=-11.5,fi=0.02,fo=0.1)
 place(filt(wp,hi=2000),at_peak(wp,133.85),peak=-28,fo=0.05)      # placa sai
 # ================= ESQUEMA DE GIZ 134–158.8 =================
 gz=filt(L('caderno-lapis'),lo=900)
@@ -134,8 +134,8 @@ place(gz,150.5,153.1,peak=-31,fi=0.05,fo=0.2,loop=True)           # seta de giz
 place(wp,at_peak(wp,159.1),peak=-16,fo=0.05)                      # whip para a faculdade
 # ================= CORREDOR 159.1–193.1 =================
 co=np.zeros((N,2),np.float32)
-place(load(F('amb-corredor')),159.05,193.1,rms=-34,fi=0.35,fo=0.05,loop=True,cap=-24,dst=co)
-gco=dip(165.6,168.74,-6,0.6,0.5)*dip(181.0,182.6,-30,0.35,0.5)*dip(163.4,164.4,-4,0.15,0.4)
+place(load(F('amb-corredor')),159.05,199.1,rms=-34,fi=0.35,fo=0.05,loop=True,cap=-24,dst=co)
+gco=dip(165.6,168.74,-6,0.6,0.5)*dip(170.3,173.4,-5,0.08,0.6)*dip(183.35,184.9,-30,0.3,0.5)*dip(192.96,197.56,-3,0.1,0.3)*dip(163.4,164.4,-4,0.15,0.4)
 mu=filt(co,hi=700); w=np.zeros(N); i,j=P(163.4),P(164.4); w[i:j]=np.sin(np.linspace(0,np.pi,j-i))   # entrada da Lara: abafa 1 s
 co=co*(1-w)[:,None]+mu*w[:,None]
 mix+=co*gco[:,None]
@@ -143,16 +143,31 @@ passos(160.5,163.4,0.5,-27)                                        # Téo chegan
 passos(163.4,168.1,0.47,-29,src=psl,pan=(0.6,-0.3))                # Lara passando
 fv=filt(filt(L('fone-vazando_op1'),lo=900),hi=4500)
 place(fv,163.4,168.2,rms=-46,fi=0.6,fo=0.5,loop=True,pan=(0.6,-0.3))
-place(fv,171.0,181.25,rms=-50,fi=0.6,fo=0.08,loop=True)
+place(fv,170.3,183.6,rms=-50,fi=0.6,fo=0.08,loop=True)
 cor=L('coracao'); place(cor,165.6,168.6,rms=-31,fi=0.2,fo=0.4,loop=True)
 place(cut(tc,0.7,1.1),168.2,peak=-22,fo=0.08)                      # esbarrão
-c1=L('caderno-sobe_op1'); place(cut(c1,0.1,0.42),168.44,peak=-24,fi=0.01,fo=0.012)   # escorrega e folhas abrem, para seco no ar
-cs=load(F('caderno-sobe')); place(cs,at_peak(cs,170.6),peak=-23,fi=0.15,fo=0.1)     # sobe até a mão
-place(z2[::1],168.76,170.7,rms=-37,fi=0.03,fo=0.3,loop=True)       # mesmo brilho da colher, baixo
-place(zgg if False else L('campo-zumbido_op1',rate=R//2),169.73,170.12,rms=-33,fi=0.05,fo=0.2,loop=True)  # lampejo no olho
-place(ck,181.3,peak=-30,fi=0.002,fo=0.03)                          # fone no ouvido (clique)
-passos(181.4,183.0,0.5,-33,src=psl,pan=(-0.2,-0.7))                # Lara indo embora
-ac=filt(cut(load(F('amb-corredor')),5.8,6.4),hi=2500); place(ac,at_peak(ac,181.85),peak=-30,fo=0.2)   # armário lá longe
+place(filt(wp,hi=1200),at_peak(wp,168.95),peak=-36,fo=0.05)        # Téo vira para olhar
+c1=L('caderno-sobe_op1')
+fl=filt(cut(c1,0.1,1.8),hi=6000); place(fl,168.6,170.3,peak=-27,fi=0.05,fo=0.006)   # caderno caindo devagar, folhas abrindo; corta seco
+ci=L('campo-impacto_op3',rate=int(R/1.5)); place(ci,at_peak(ci,170.3),peak=-21,fi=0.01,fo=0.08)   # PARA no ar (mesmo impacto do poder, pequeno)
+place(z2,170.3,172.95,rms=-36,fi=0.02,fo=0.05,loop=True)          # paira com o brilho da colher
+i,j=P(170.3),P(170.55)
+place(ck,170.5,peak=-31,fi=0.002,fo=0.03)                          # quiquezinho
+hz=np.zeros((N,2),np.float32); place(zgg,170.3,173.65,rms=-31,fi=0.12,fo=0.3,loop=True,dst=hz)
+gh=np.interp(np.arange(N)/R+T0,[170.3,172.05,172.4,173.3,173.65],[db(-10),db(-10),db(0),db(3),db(3)])
+hz*=gh[:,None]; mix+=hz   # poder fraco no congelamento (170.3), cresce no dedo (172.05), some em 173.65
+place(filt(wr,lo=400),172.95,173.35,peak=-24,fi=0.25,fo=0.006)     # caderno voa de volta
+cs=load(F('caderno-sobe')); place(cut(cs,1.7,2.0),173.33,peak=-21,fi=0.003,fo=0.08)   # ela pega: tapinha de papel
+place(filt(cut(cs2,1.35,1.75),hi=5000),173.7,peak=-30,fi=0.01,fo=0.1)   # caderno no peito
+place(filt(wp,hi=1300),at_peak(wp,174.9),peak=-29,fo=0.05)         # Téo esconde a mão nas costas
+place(filt(cut(cs2,1.3,1.6),hi=2500),174.95,peak=-33,fi=0.01,fo=0.08)   # tecido do moletom
+place(ck,183.6,peak=-30,fi=0.002,fo=0.03)                          # fone no ouvido (clique)
+passos(183.7,185.3,0.5,-33,src=psl,pan=(-0.2,-0.7))                # Lara indo embora
+ac=filt(cut(load(S+'amb-corredor_op1.mp3'),5.8,6.4),hi=2500); place(ac,at_peak(ac,184.05),peak=-30,fo=0.2)   # armário lá longe
+# olhar para trás da Lara (192.96–196.06): passos dela seguem baixos, vazamento do fone já no ouvido, acento suave no sorriso
+for k,t in enumerate([196.74,197.23]): place(cut(psl,[1.02,1.45][k],[1.02,1.45][k]+0.32),at_peak(cut(psl,[1.02,1.45][k],[1.02,1.45][k]+0.32),t),peak=-33,fi=0.003,fo=0.08)   # passos dela, nos pés
+place(fv,192.96,197.56,rms=-54,fi=0.08,fo=0.08,loop=True)
+place(filt(wr,lo=500,hi=6000),at_peak(wr,194.6),peak=-37,fi=0.3,fo=0.15)   # sorriso: brilho de ar bem discreto
 # ---- ducking pela voz
 voz=np.zeros(N); TP=json.load(open(A+'tempos-parte3.json'))
 for f,v in TP.items():
@@ -165,9 +180,9 @@ for i in range(0,N,48):
   cc=ca if on[i]>y else cr_; y=on[i]+(y-on[i])*(cc**48); d[i:i+48]=y
 mix*=db(-5*d)[:,None]
 # ---- foleys de buraco (depois do ducking)
-for a,b in [(182.1,182.55)]: mix*=dip(a,b,-6,0.05,0.1)[:,None]
-place(L('engolir'),182.15,peak=-20,fo=0.05)                         # gole seco
-place(cut(tp,0.4,0.8),at_peak(cut(tp,0.4,0.8),187.5),peak=-20,fo=0.05)   # tapa na testa
+for a,b in [(184.42,184.87)]: mix*=dip(a,b,-6,0.05,0.1)[:,None]
+place(L('engolir'),184.46,peak=-20,fo=0.05)                         # gole seco
+place(cut(tp,0.4,0.8),at_peak(cut(tp,0.4,0.8),189.73),peak=-20,fo=0.05)   # tapa na testa
 # ---- limitador L+R sob fala
 bl=int(R*0.01); lim=np.ones(N)
 vb=np.array([np.abs(voz[i:i+bl]).max() for i in range(0,N,bl)])
