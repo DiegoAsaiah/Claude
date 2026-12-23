@@ -96,7 +96,7 @@ li .x{overflow-wrap:anywhere;white-space:pre-line;padding-top:10px}
 const VIDEOS=[{id:"parte1",nome:"Partes 1, 2 e 3 · 0:00–3:13 (gancho + capítulo 1)",dur:193.1}];
 const FALAS=[["g01_teo",3.6],["g02_teo",21.2],["g03_teo",28.9],["g04_teo",40.5],["g05_teo",52.4],["g06_teo",61.0],["g07_teo",66.6],["g08_teo",75.0],["c01_caio",85.0],["g09_teo",91.8],["g10_teo",99.2],["g11_teo",107.25],["g12_teo",109.4],["g13_teo",118.8],["c02_caio",125.6],["g14_teo",134.0],["g15_teo",148.4],["g16_teo",160.2],["l01_lara_kore",171.2],["g17_teo",173.0],["l02_lara_kore",175.3],["g18_teo",182.6]].map(([n,t])=>({t,url:"animacoes/telecinese/audio/AUDIO_"+n+".mp3",buf:null,src:null}));
 const AMB=[{url:"sfx/amb-chuva-antiga.mp3",faixas:[[0,20.9],[28.9,52]],vol:.5,buf:null,src:null,ini:0}];
-const TRILHAS=[{url:"animacoes/telecinese/audio/AUDIO_sfx_parte1.mp3",ini:0,buf:null,src:null},{url:"animacoes/telecinese/audio/AUDIO_sfx_parte2.mp3",ini:52,buf:null,src:null}];
+const TRILHAS=[{url:"animacoes/telecinese/audio/AUDIO_sfx_parte1.mp3",ini:0,buf:null,src:null},{url:"animacoes/telecinese/audio/AUDIO_sfx_parte2.mp3",ini:52,buf:null,src:null},{url:"animacoes/telecinese/audio/AUDIO_sfx_parte3.mp3",ini:109,buf:null,src:null}];
 let ac=null,ganho=null;
 function ligaAudio(){if(ac){if(ac.state!=="running")ac.resume();return;}
  const AC=window.AudioContext||window.webkitAudioContext;ac=new AC();ganho=ac.createGain();ganho.gain.value=+$("volume").value;ganho.connect(ac.destination);
