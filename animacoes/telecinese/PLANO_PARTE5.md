@@ -1,6 +1,6 @@
 # Plano da parte 5 · Capítulo 3 "O MUNDO DESCOBRE"
 
-**APROVADO (revisão)** — com as correções abaixo já aplicadas. Pendentes do Asaiah (não bloqueiam o som de Téo/Helena): design e voz do Vargas, gancho final.
+**APROVADO (revisão)** — com as correções abaixo já aplicadas. Decidido pelo Asaiah: Vargas estilo 'vargas2' (cabeça de triângulo invertido), voz Algenib, gancho final opção A ("PROJETO ...").
 
 Começa no global **318.55** (fim da parte 4). Duração alvo ~155 s (revisada), termina perto do global 473 (7:53).
 Regras: base/FLUXO-EQUIPE.md (ritmo, olhos, cabelo, ajustes 5–8). Cabelo do Téo: guia-cabelo.md.
