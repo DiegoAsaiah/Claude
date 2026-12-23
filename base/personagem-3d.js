@@ -606,12 +606,15 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       b.mao.visible = modo !== 'hidden';
       b.mao.position.copy(Wr);
       const EMP = modo === 'empurra'; // palma para a frente, dedos para cima, gancho leve (agarrar com o poder)
-      const Y = EMP ? new THREE.Vector3(0, -1, -.15).normalize() : dir.clone().negate();
-      let Z = EMP ? new THREE.Vector3(0, 0, 1) : modo === 'palma' ? new THREE.Vector3(0, 1, 0) : modo === 'grip' ? Hc.clone().sub(Wr).normalize() : new THREE.Vector3(-s, 0, .25);
+      // 'aperta': palma para baixo, dedos para a frente e um pouco para baixo, indicador esticado (apertar botão)
+      // 'aponta': segue o antebraço, indicador esticado e os outros dedos fechados
+      const APE = modo === 'aperta', APO = modo === 'aponta';
+      const Y = EMP ? new THREE.Vector3(0, -1, -.15).normalize() : APE ? new THREE.Vector3(dir.x, 0, dir.z).normalize().multiplyScalar(-1).add(new THREE.Vector3(0, .55, 0)).normalize() : dir.clone().negate();
+      let Z = EMP ? new THREE.Vector3(0, 0, 1) : APE ? new THREE.Vector3(0, -1, 0) : APO ? new THREE.Vector3(0, -1, 0) : modo === 'palma' ? new THREE.Vector3(0, 1, 0) : modo === 'grip' ? Hc.clone().sub(Wr).normalize() : new THREE.Vector3(-s, 0, .25);
       Z.addScaledVector(Y, -Z.dot(Y)).normalize(); const X = new THREE.Vector3().crossVectors(Y, Z);
       m4.makeBasis(X, Y, Z); b.mao.quaternion.setFromRotationMatrix(m4);
       const curl = EMP ? .2 : modo === 'grip' ? 1.25 : modo === 'palma' ? -.1 : .45;
-      b.dedos.forEach((d, i) => { const cc = curl + i * .05; d.userData.segs.forEach((j, k) => j.rotation.x = -cc * (k ? 1.1 : 1.3)); d.rotation.x = -cc * .55; d.rotation.z = (i - 1.5) * (EMP ? .2 : modo === 'palma' ? .12 : .04); });
+      b.dedos.forEach((d, i) => { const cc = (APE || APO) ? (i === (s > 0 ? 3 : 0) ? .05 : 1.35) : curl + i * .05; d.userData.segs.forEach((j, k) => j.rotation.x = -cc * (k ? 1.1 : 1.3)); d.rotation.x = -cc * .55; d.rotation.z = (i - 1.5) * (EMP ? .2 : modo === 'palma' ? .12 : .04); });
       b.pol.position.x = s * .036; b.pol.rotation.z = s * (EMP ? .9 : .6); b.pol.rotation.x = -curl * .4; b.pol.userData.segs[0].rotation.x = -curl * .6;
       if (s > 0 && modo === 'palma') { palmaMundo = b.mao.localToWorld(new THREE.Vector3(0, -.03, .03)); }
     }

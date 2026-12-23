@@ -58,17 +58,18 @@ const olharT = [[0, () => BTN], [1.6, CAMV], [2.6, () => BTN], [4.15, () => V(0,
   [16.9, () => CLONES[3].grupo.position.clone().add(V(0, 1.4, 0))], [18.0, () => CLONES[7].grupo.position.clone().add(V(0, 1.4, 0))], [19.0, () => CLONES[5].grupo.position.clone().add(V(0, 1.4, 0))], [20.2, CAMV],
   [21.8, () => BTN], [25.6, () => pato.position.clone()], [27.4, CAMV], [29.2, () => placaM.position.clone()], [30.0, CAMV], [30.9, () => BTN]];
 function olhar(t) { let i = 0; while (i < olharT.length - 1 && t >= olharT[i + 1][0]) i++; return olharT[i][1](); }
-const aperto = (a, d = .5) => [[a - .5, 'rest'], [a - .15, BTN.clone().add(V(0, .1, 0))], [a, BTN.clone().add(V(0, .03, 0))], [a + d, BTN.clone().add(V(0, .1, 0))], [a + d + .5, 'rest']];
+const aperto = (a, d = .5) => [[a - .5, 'rest'], [a - .15, BTN.clone().add(V(0, .1, 0))], [a, BTN.clone().add(V(-.03, .075, .07))], [a + d, BTN.clone().add(V(0, .1, 0))], [a + d + .5, 'rest']];
 const ARMR = [[0, BTN.clone().add(V(0, .16, .05))], [.9, BTN.clone().add(V(0, .12, .02))], [1.2, BTN.clone().add(V(-.02, .2, .1))], [2.4, 'rest'],
-  [2.9, BTN.clone().add(V(0, .12, 0))], [3.3, BTN.clone().add(V(0, .03, 0))], [3.7, BTN.clone().add(V(0, .12, 0))], [4.2, 'rest'],
-  [7.9, BTN.clone().add(V(0, .12, 0))], [8.3, BTN.clone().add(V(0, .03, 0))], [8.7, 'rest'],
+  [2.9, BTN.clone().add(V(-.03, .15, .07))], [3.3, BTN.clone().add(V(-.03, .075, .07))], [3.7, BTN.clone().add(V(-.03, .15, .07))], [4.2, 'rest'],
+  [7.9, BTN.clone().add(V(-.03, .15, .07))], [8.3, BTN.clone().add(V(-.03, .075, .07))], [8.7, 'rest'],
   [9.4, 'palma'], [11.6, 'palma'], [13.4, 'rest'], [14.9, 'rest'],
-  [15.2, BTN.clone().add(V(0, .12, 0))], [15.8, BTN.clone().add(V(0, .03, 0))], [16.3, 'rest'],
-  [24.0, BTN.clone().add(V(0, .12, 0))], [24.8, BTN.clone().add(V(0, .03, 0))], [25.5, 'rest'],
+  [15.2, BTN.clone().add(V(-.03, .15, .07))], [15.8, BTN.clone().add(V(-.03, .075, .07))], [16.3, 'rest'],
+  [24.0, BTN.clone().add(V(-.03, .15, .07))], [24.8, BTN.clone().add(V(-.03, .075, .07))], [25.5, 'rest'],
   [30.6, 'rest'], [31.6, BTN.clone().add(V(-.02, .2, .1))], [32, BTN.clone().add(V(0, .16, .05))]];
 function atuTito(t, tk) {
   const k = keys => tk(t, keys);
-  return { ...BASE, olhar: olhar(t), breathe: Math.sin(t * 2.2) * .008, armR: ARMR, armL: [[0, 'rest'], [9.4, 'palma'], [11.6, 'palma'], [13.4, 'rest'], [17.5, 'rest'], [18, 'frente'], [20.5, 'frente'], [21, 'rest']],
+  const pertoBtn = [[-1, .8], [2.7, 4.0], [7.7, 8.8], [15.0, 16.4], [23.8, 25.6], [30.9, 33]].some(([x, y]) => t > x && t < y);
+  return { ...BASE, modeR: pertoBtn ? 'aperta' : undefined, olhar: olhar(t), breathe: Math.sin(t * 2.2) * .008, armR: ARMR, armL: [[0, 'rest'], [9.4, 'palma'], [11.6, 'palma'], [13.4, 'rest'], [17.5, 'rest'], [18, 'frente'], [20.5, 'frente'], [21, 'rest']],
     // boca: maroto 1.6-2.8, confuso 5-6, ri 6.3-7.4, susto 9.8, animado 11, medo 17-21, olhos fechados 24-25.5, alívio 27.4
     mCurve: k([[0, .3], [1.6, .3], [1.9, 1.1], [2.8, 1.1], [3.2, .2], [4.3, -.6], [5.8, -.4], [6.3, 1.2], [7.4, 1.0], [8, .3], [9.8, -.8], [10.8, -.6], [11.2, 1.2], [13, 1], [13.8, -.3], [16.9, -.2], [17.4, -.9], [21, -.8], [24.5, -.5], [27.4, -.2], [27.8, .9], [29.2, .6], [30.1, 1.1], [32, .3]]),
     mOpen: k([[0, 0], [4.2, 0], [4.35, .3], [5.4, .25], [5.8, 0], [9.6, 0], [9.8, .35], [10.8, .3], [11, 0], [16.7, 0], [17.2, .2], [21.4, .2], [21.6, 0]]),
@@ -92,8 +93,8 @@ for (let i = 0; i < 10; i++) {
   const ti = 16.6 + i * .12;
   const atu = (t, tk) => ({ ...BASE, olhar: t < 21.4 ? tito.grupo.position.clone().add(V(0, 1.35, 0)) : BTN, breathe: Math.sin(t * 2 + i) * .008,
     faceY: t < 21.4 ? .05 : .2, mCurve: tk(t, [[0, .9], [21.3, .9], [21.6, .4]]), mOpen: tk(t, [[0, 0], [22.6, 0], [22.75, .45], [23.5, .4], [23.7, 0]]),
-    browUp: tk(t, [[0, .3], [21.4, .3], [21.6, -.5]]), browArco: .3, semPiscar: t > 21.4 && t < 24,
-    armR: [[0, 'rest'], [21.5, 'rest'], [22.1, BTN.clone().lerp(p.clone().add(V(0, 1.1, 0)), .55)], [24.4, BTN.clone().lerp(p.clone().add(V(0, 1.1, 0)), .55)], [24.9, 'rest']] });
+    browUp: tk(t, [[0, .3], [21.4, .3], [21.6, -.5]]), browArco: .3, semPiscar: t > 21.4 && t < 24, modeR: t > 21.6 && t < 24.6 ? 'aponta' : undefined,
+    armR: [[0, 'rest'], [21.5, 'rest'], [22.1, BTN.clone().lerp(p.clone().add(V(0, 1.25, 0)), .2)], [24.4, BTN.clone().lerp(p.clone().add(V(0, 1.25, 0)), .2)], [24.9, 'rest']] });
   const c = criaPersonagem3D(atu, { estilo: 'stick', cabelo: 'fios', cores: COR, semente: 20 + i, camPos: CAMV });
   c.grupo.position.copy(p); c.grupo.rotation.y = Math.atan2(-p.x, -p.z); c.ti = ti; cena.add(c.grupo); CLONES.push(c);
 }
