@@ -76,3 +76,12 @@ Página: "Estúdio ao vivo · Telecinese" (artifact a52b7502-81bc-4b9d-8919-4d58
 3. **Agentes novos a cada parte.** Ao fechar uma parte, as decisões ficam escritas (este arquivo, guia-cabelo.md, PLANO_PARTEn.md, animacoes/telecinese/PASSAGEM.md).
    A parte seguinte começa com agentes novos lendo só isso.
 4. **Menos avisos ao Asaiah.** O Claude só avisa quando algo entrou no link ou quando precisa de decisão dele.
+
+## Ajustes do fluxo (desde a parte 5, aprovados pelo Asaiah após a parte 4)
+5. **A revisão renderiza por conta própria.** Além das folhas da animação, a revisão gera seus próprios quadros (base/captura.mjs) em todos os pontos-chave: cortes, primeiro quadro de cada take, rostos em close, objetos com texto/gráfico. Não aprova só pela palavra de outro agente.
+6. **Regras de bom senso (a revisão confere):**
+   - Nada sai do objeto onde está: gráfico/texto dentro do papel, imagem dentro da tela, nada atravessa parede, mão ou cabeça.
+   - Pálpebra nunca abaixo de ~50% fora de piscada: a pupila tem que aparecer em qualquer tamanho de quadro.
+   - Objeto pequeno importante (celular, caixa) ocupa espaço suficiente no quadro para ser lido.
+7. **Vozes cedo.** O som gera todas as vozes logo que o plano é aprovado (cota diária do Gemini é de ~10 pedidos por modelo por voz). Sem instrução de estilo no Gemini: ela faz o modelo inventar falas; a emoção vem da pontuação.
+8. **Troca de agente no meio da parte.** Se o agente de animação criou personagem novo (design), ele entrega o personagem e um agente novo anima a cena. Nenhum agente passa de ~150 mil tokens: antes disso escreve o que sabe em PASSAGEM.md e é trocado.
