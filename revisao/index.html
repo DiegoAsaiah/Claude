@@ -95,12 +95,12 @@ li .x{overflow-wrap:anywhere;white-space:pre-line;padding-top:10px}
 const VIDEOS=[{id:"parte1",nome:"Partes 1 e 2 · 0:00–1:49 (gancho + capítulo 1)",dur:109}];
 const FALAS=[["g01_teo",3.6],["g02_teo",21.2],["g03_teo",28.9],["g04_teo",40.5],["g05_teo",52.4],["g06_teo",61.0],["g07_teo",66.6],["g08_teo",75.0],["c01_caio",85.0],["g09_teo",91.8],["g10_teo",99.2],["g11_teo",107.25]].map(([n,t])=>({t,url:"animacoes/telecinese/audio/AUDIO_"+n+".mp3",buf:null,src:null}));
 const AMB=[{url:"sfx/amb-chuva-antiga.mp3",faixas:[[0,20.9],[28.9,52]],vol:.5,buf:null,src:null,ini:0}];
-const TRILHA={url:"animacoes/telecinese/audio/AUDIO_sfx_parte1.mp3",buf:null,src:null};
+const TRILHAS=[{url:"animacoes/telecinese/audio/AUDIO_sfx_parte1.mp3",ini:0,buf:null,src:null},{url:"animacoes/telecinese/audio/AUDIO_sfx_parte2.mp3",ini:52,buf:null,src:null}];
 let ac=null,ganho=null;
 function ligaAudio(){if(ac){if(ac.state!=="running")ac.resume();return;}
  const AC=window.AudioContext||window.webkitAudioContext;ac=new AC();ganho=ac.createGain();ganho.gain.value=+$("volume").value;ganho.connect(ac.destination);
  const b=ac.createBuffer(1,1,22050),x=ac.createBufferSource();x.buffer=b;x.connect(ganho);x.start(0);
- [...FALAS,...AMB,TRILHA].forEach(f=>fetch(f.url).then(r=>{if(!r.ok)throw 0;return r;}).then(r=>r.arrayBuffer()).then(a=>new Promise((ok,no)=>ac.decodeAudioData(a,ok,no))).then(d=>{f.buf=d;}).catch(()=>{}));}
+ [...FALAS,...AMB,...TRILHAS].forEach(f=>fetch(f.url).then(r=>{if(!r.ok)throw 0;return r;}).then(r=>r.arrayBuffer()).then(a=>new Promise((ok,no)=>ac.decodeAudioData(a,ok,no))).then(d=>{f.buf=d;}).catch(()=>{}));}
 const FPS=30,$=i=>document.getElementById(i);
 const fmt=t=>t.toFixed(2).replace(".",",")+" s";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -118,9 +118,9 @@ function quadro(t){
  if(pronto[i])try{f.contentWindow.renderAt(tt-CEN[i][1]);}catch(e){}
 }
 function mostra(){const p=T/DUR*100;$("feito").style.width=p+"%";$("cab").style.left=p+"%";$("tempo").textContent=(T<52?pronto[0]&&pronto[1]:pronto[2])?fmt(T):(T<52?"carregando a cena 3D…":"parte 2 sendo construída…");quadro(T);}
-function paraSom(){[...FALAS,...AMB,TRILHA].forEach(f=>{if(f.src){try{f.src.stop();}catch(e){}f.src=null;}});}
-function sincSom(){if(!ac||!tocando||vel!==1){paraSom();return;}if(TRILHA.buf){const d=T;if(d<TRILHA.buf.duration){if(!TRILHA.src){const x=ac.createBufferSource();x.buffer=TRILHA.buf;x.connect(ganho);x.start(0,d);TRILHA.src=x;}}}
- else AMB.forEach(m=>{if(!m.buf)return;const f=m.faixas.find(([i,e])=>T>=i&&T<e);if(f){if(!m.src){const x=ac.createBufferSource(),g=ac.createGain();g.gain.value=m.vol;x.buffer=m.buf;x.loop=true;x.connect(g);g.connect(ganho);x.start(0,(T-f[0])%m.buf.duration);m.src=x;}}else if(m.src){try{m.src.stop();}catch(e){}m.src=null;}});
+function paraSom(){[...FALAS,...AMB,...TRILHAS].forEach(f=>{if(f.src){try{f.src.stop();}catch(e){}f.src=null;}});}
+function sincSom(){if(!ac||!tocando||vel!==1){paraSom();return;}TRILHAS.forEach(tr=>{if(!tr.buf)return;const d=T-tr.ini;if(d>=0&&d<tr.buf.duration){if(!tr.src){const x=ac.createBufferSource();x.buffer=tr.buf;x.connect(ganho);x.start(0,d);tr.src=x;}}else if(tr.src){try{tr.src.stop();}catch(e){}tr.src=null;}});
+ if(!TRILHAS[0].buf) AMB.forEach(m=>{if(!m.buf)return;const f=m.faixas.find(([i,e])=>T>=i&&T<e);if(f){if(!m.src){const x=ac.createBufferSource(),g=ac.createGain();g.gain.value=m.vol;x.buffer=m.buf;x.loop=true;x.connect(g);g.connect(ganho);x.start(0,(T-f[0])%m.buf.duration);m.src=x;}}else if(m.src){try{m.src.stop();}catch(e){}m.src=null;}});
  FALAS.forEach(f=>{const d=T-f.t;if(f.buf&&d>=0&&d<f.buf.duration){if(!f.src){const x=ac.createBufferSource();x.buffer=f.buf;x.connect(ganho);x.start(0,d);x.onended=()=>{if(f.src===x)f.src=null;};f.src=x;}}else if(f.src){try{f.src.stop();}catch(e){}f.src=null;}});}
 function loop(now){if(!tocando)return;const dt=Math.min(.25,(now-ult)/1000);ult=now;T+=dt*vel;if(T>=DUR){T=DUR;tocando=false;$("play").textContent="▶ Tocar";paraSom();}mostra();sincSom();if(tocando)requestAnimationFrame(loop);}
 const vai=t=>{tocando=false;$("play").textContent="▶ Tocar";paraSom();T=Math.max(0,Math.min(DUR,Math.round(t*FPS)/FPS));mostra();};
