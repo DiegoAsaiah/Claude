@@ -159,8 +159,8 @@ const COMBOIO=(()=>{const gT=(()=>{const c=document.createElement('canvas');c.wi
  {const pv=new THREE.Group();pv.position.set(.8,0,-.55);preto.g.add(pv);caixa(.06,.48,1.05,'#3a4252',[0,.55,.52],pv,.02);caixa(.04,.36,.9,vidroM,[0,.98,.5],pv,.015);caixa(.07,.04,.98,'#8f9bb5',[0,.8,.52],pv,0);pv.rotation.y=1.0;
   const lzI=new THREE.PointLight('#ffe2b0',1.2,2.2,2);lzI.position.set(.3,.9,-.3);preto.g.add(lzI);}
  // carro preto: pintura brilhante que reflete a cidade e vidros com luz quente de dentro (lê como carro nos closes)
- {const pint=new THREE.MeshStandardMaterial({color:'#1d2331',metalness:.85,roughness:.16,envMap:cubeRT.texture,envMapIntensity:2.4});
-  const vidI=new THREE.MeshStandardMaterial({color:'#2a2a2e',emissive:'#8a6a3c',emissiveIntensity:.75,metalness:.6,roughness:.08,envMap:cubeRT.texture,envMapIntensity:1.4});
+ {const pint=new THREE.MeshStandardMaterial({color:'#12151d',metalness:.7,roughness:.22,envMap:cubeRT.texture,envMapIntensity:1.1});
+  const vidI=new THREE.MeshStandardMaterial({color:'#101318',emissive:'#5a3812',emissiveIntensity:.32,metalness:.6,roughness:.08,envMap:cubeRT.texture,envMapIntensity:1.4});
   preto.g.traverse(o=>{if(!o.isMesh||!o.material)return;if(o.material===vidroM)o.material=vidI;else if(o.material.isMeshToonMaterial&&o.material.color.getHexString()===new THREE.Color('#3a4252').getHexString())o.material=pint;});}
  piscas.push(...preto.pa);
  // viaturas da PE (polícia do exército): oliva, faixa branca "PE", giroflex vermelho/azul girando

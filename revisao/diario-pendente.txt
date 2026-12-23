@@ -1,5 +1,1 @@
-som|Gerei 18 sons novos (uma versão de cada): chuva, vento, rio, cidade ao longe, cozinha, derrapagem, pisca-alerta, interior do ônibus, passos e equipamento, caminhões, transição de memória, colher caindo no chão, sopro reverso, laser, sirenes com Doppler, helicóptero, trovão e coração. Estão na lista 2 para o Asaiah aprovar.
-som|A colher agora cai no chão (fora do quadro), não na tigela, igual ao roteiro. O plano de som foi atualizado.
-som|Montei a trilha completa de efeitos de 0 a 52 s com as 6 escolhas do Asaiah. Ela abaixa sozinha quando o Téo fala, e nenhum efeito passa de -12 dB em cima da voz. Fica separada, fora da mixagem final.
-animacao|Órbita 42–48 s: câmera para em ângulo menor (2.4 rad) para o tabuleiro não cortar o escudo; teto do carro preto escurecido (não lê mais como caixa marrom).
-som|Corrigi a trilha de efeitos pelos 5 pontos da revisão: gemido de ferro da ponte antes do impacto, freio a ar do ônibus, mão no vidro da Lara, colher tremendo no chão, colher caindo audível, exército e zumbido sem passar da voz, e o "DIA 1" com final suave. A chuva agora é a do outro vídeo, mais baixinha.
+animacao|Colher v2 aprovada pela revisão: sobe na vertical da tigela até ao lado do rosto do Téo, sempre no quadro, brilho reduzido; low-res 21–29 atualizado
