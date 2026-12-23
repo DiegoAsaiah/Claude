@@ -84,7 +84,7 @@ const CORES = {
   vargas2: { pele: '#c99470', cabelo: '#8e9093', cabeloFundo: '#7d7f83', moletom: '#4d5833', moletomEsc: '#3c4528', calca: '#465030',
     tenis: '#1c1c1f', sola: '#0e0e10', contorno: '#0d0d10', pupila: '#1c1a18', boca: '#3a1a14', bochecha: '#c07a60', toon: true, cabeloTipo: 'militar',
     vargas: { perfil: [[0, -.08], [.14, -.08], [.148, -.05], [.143, .1], [.148, .28], [.153, .4], [.13, .475], [.07, .5], [0, .505]],
-      cab: [.94, 1.1, .98], rosto: 'comprido', cabelo: 'repartido', bigode: 'fino', corBigode: '#55575b', sob: '#55575b', farda: 'fechada',
+      cab: [.94, 1.1, .98], rosto: 'comprido', cabelo: 'repartido', bigode: 'fino', corBigode: '#55575b', sob: '#55575b', farda: 'fechada', cabeca: 'hexagono',
       cinto: '#141414', botao: '#8d8a78', oculos: 'reto', armacao: '#141416', lente: '#0f1114', fita: false, quepe: '#47522f', faixa: '#141414', rest: .205 } },
   // op3: atarracado de barriga, rosto largo com papada, bigodão grisalho, careca no alto e laterais grisalhas, camisa de campanha sem gravata
   vargas3: { pele: '#dba283', cabelo: '#c4c5c7', cabeloFundo: '#b8babd', moletom: '#6b7445', moletomEsc: '#565e36', calca: '#5a6239',
@@ -455,7 +455,16 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     naris.scale.set(1.2, 1.0, 1.05);
     const pedaco = (r, p, sc, ol = .005) => { const m = malha(esf(r, 22, 16), pele, cabeca, { ol }); m.position.set(...p); m.scale.set(...sc); return m; };
     if (VA.rosto === 'quadrado') { for (const s of [-1, 1]) pedaco(.075, [s * .1, -.1, .03], [1, .95, 1]); pedaco(.07, [0, -.148, .06], [1.55, .62, .95]); }
-    else if (VA.rosto === 'comprido') { cabeca.scale.set(VA.cab[0] * .95, VA.cab[1], VA.cab[2]); // magro: sem volume na mandíbula, só o rosto comprido e estreito }
+    else if (VA.rosto === 'comprido') { cabeca.scale.set(VA.cab[0] * .95, VA.cab[1], VA.cab[2]); // magro: sem volume na mandíbula, só o rosto comprido e estreito
+      // cabeça angular (não redonda): esfera de poucas faces, com a largura da metade de baixo seguindo um contorno reto até um queixo quadrado
+      const forma = opts.formaCabeca || VA.cabeca;
+      if (forma) { const crânio = cabeca.children[0], W = ({ hexagono: y => y > .02 ? HR : HR - (.02 - y) * (HR - .07) / .21,
+          triangulo: y => y > .07 ? HR : HR - (.07 - y) * (HR - .05) / .26,
+          retangulo: y => y > -.1 ? HR * .93 : HR * .93 - (-.1 - y) * (HR * .93 - .1) / .09 })[forma];
+        const g = new THREE.SphereGeometry(HR, 14, 12), P = g.attributes.position;
+        for (let i = 0; i < P.count; i++) { let x = P.getX(i), y = P.getY(i), z = P.getZ(i); if (y < 0) { const r = Math.sqrt(Math.max(1e-6, HR * HR - y * y)), k = Math.min(1, W(y) / r); x *= k; z *= Math.min(1, .55 + .45 * k + .2); }
+          if (y < -.17) y = -.17 - (y + .17) * .15; P.setXYZ(i, x, y, z); }
+        g.computeVertexNormals(); crânio.geometry = g; crânio.userData.ol.geometry = g; crânio.material = toon(C.pele, { flatShading: true }); M.bochecha.visible = false; } }
     else { for (const s of [-1, 1]) pedaco(.08, [s * .105, -.105, .045], [.95, 1, .9]); pedaco(.078, [0, -.152, .055], [1.65, .62, .98]); }
     // cabelo: repartido (um pouco de volume no alto, risca do lado) ou calvo (só laterais e nuca; a pele do alto fica à mostra)
     if (VA.cabelo === 'repartido') { const c = malha(new THREE.SphereGeometry(HR * 1.03, 40, 20, 0, Math.PI * 2, 0, Math.PI * .36), cabeloTeo, cabeca, { ol: .006 }); c.rotation.x = -.2; }

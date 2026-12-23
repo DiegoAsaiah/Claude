@@ -20,7 +20,7 @@ function cena(fundo,chao){const c=new THREE.Scene();c.background=new THREE.Color
 const rot=(t,x)=>{const d=document.createElement('div');d.className='r';d.textContent=t;d.style.left=x+'px';document.body.appendChild(d);};
 const NOME={vargas:'Coronel Vargas · opção 1',vargas2:'Coronel Vargas · opção 2',vargas3:'Coronel Vargas · opção 3'};
 let render;
-if(!TRIO){
+if(!TRIO&&q.get('cabecas')!=='1'){
   const c1=cena('#2f3a36','#3b4640'),c2=cena('#394566','#46557a');
   const cam1=new THREE.PerspectiveCamera(26,(W*.64)/H,.05,30),cam2=new THREE.PerspectiveCamera(26,(W*.36)/H,.05,30);
   cam1.position.set(.25,1.42,2.5);cam1.lookAt(0,1.3,0);cam2.position.set(.55,.95,4.6);cam2.lookAt(0,.84,0);
@@ -34,6 +34,12 @@ if(!TRIO){
     r.setScissorTest(true);const w1=Math.round(W*.64);
     r.setViewport(0,0,w1,H);r.setScissor(0,0,w1,H);r.clear();r.render(c1,cam1);
     r.setViewport(w1,0,W-w1,H);r.setScissor(w1,0,W-w1,H);r.clear();r.render(c2,cam2);r.setScissorTest(false);};
+}else if(q.get('cabecas')==='1'){
+  // variações de formato de cabeça da opção 2 (rosto, sem óculos e sem quepe)
+  const c=cena('#2f3a36','#3b4640');const cam=new THREE.PerspectiveCamera(22,W/H,.05,30);cam.position.set(0,1.38,3.2);cam.lookAt(0,1.3,0);
+  const F=['hexagono','triangulo','retangulo'],sts=F.map(()=>base());const Ps=F.map((f,i)=>{const P=criaPersonagem3D(()=>sts[i],{estilo:'vargas2',formaCabeca:f,camPos:()=>cam.position});P.grupo.position.x=(i-1)*.5;P.grupo.rotation.y=(1-i)*.1;c.add(P.grupo);return P;});
+  ['hexágono','triângulo invertido','retângulo cortado'].forEach((t,i)=>rot(t,[285,520,860][i]));
+  render=t=>{sts.forEach(s=>{Object.assign(s,base());s.oculosEsc=0;s.quepe=0;s.eyeOpen=.6;s.olhar=cam.position.clone();});Ps.forEach(P=>P.anima(t));r.clear();r.render(c,cam);};
 }else{
   const c=cena('#394566','#46557a');const cam=new THREE.PerspectiveCamera(24,W/H,.05,30);cam.position.set(0,1.0,5.2);cam.lookAt(0,.86,0);
   const sts=[base(),base(),base()];const Ps=['vargas','vargas2','vargas3'].map((e,i)=>{const P=criaPersonagem3D(()=>sts[i],{estilo:e,camPos:()=>cam.position});P.grupo.position.x=(i-1)*.78;P.grupo.rotation.y=(1-i)*.12;c.add(P.grupo);return P;});
