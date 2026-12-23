@@ -595,6 +595,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       const T = alvoT(s > 0 ? P.armR : P.armL, t, s, Hc);
       const w = Math.min(1, Math.max(0, (T.y - .2) / .3));
       const pole = new THREE.Vector3(s * .35, -.3, -1).lerp(new THREE.Vector3(s, -.45, .1), w).normalize();
+      const PO = s > 0 ? P.poloR : P.poloL; if (PO) pole.copy(PO).normalize(); // opcional: direção do cotovelo (espaço do tronco), ex. cotovelo colado ao corpo
       const [E, Wr] = ik(S, T, .23, .21, pole);
       osso(b.sup, S, E); osso(b.ant, E, Wr); b.cot.position.copy(E);
       const dir = Wr.clone().sub(E).normalize();
