@@ -17,7 +17,7 @@ p.sub{color:var(--sub);margin:0 0 14px}
 select,button,textarea{font:inherit;color:var(--ink)}
 select{background:#0f2340;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%;margin-bottom:12px;font-size:16px}
 .tela{position:relative;background:#000;border-radius:14px;overflow:hidden}
-.tela{aspect-ratio:16/9}iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;background:#000;transform-origin:0 0;pointer-events:none}#c2,#c3{visibility:hidden}.rew{position:absolute;right:12px;top:10px;font-weight:600;font-size:22px;color:#fff;text-shadow:0 0 6px #000;display:none}
+.tela{aspect-ratio:16/9}iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;background:#000;transform-origin:0 0;pointer-events:none}#c2,#c3,#c4{visibility:hidden}.rew{position:absolute;right:12px;top:10px;font-weight:600;font-size:22px;color:#fff;text-shadow:0 0 6px #000;display:none}
 .tempo{position:absolute;left:10px;top:10px;background:#000a;padding:4px 10px;border-radius:8px;font-variant-numeric:tabular-nums;font-size:15px}
 .linha{position:relative;height:44px;margin:10px 0 6px;cursor:pointer;touch-action:none}
 .trilho{position:absolute;left:0;right:0;top:19px;height:6px;border-radius:3px;background:var(--line)}
@@ -61,7 +61,7 @@ li .x{overflow-wrap:anywhere;white-space:pre-line;padding-top:10px}
 <h1>Revisão ao vivo</h1>
 <p class="sub">A animação 3D roda aqui no navegador, sem gerar vídeo. Pause onde quiser, toque em <b>Anotar aqui</b> e escreva o que mudar. A anotação fica presa ao segundo exato.</p>
 <select id="qual" aria-label="Qual vídeo"></select>
-<div id="palco"><div class="tela" id="tela"><iframe id="c1" title="Gancho" src="animacoes/telecinese/cena01-gancho.html"></iframe><iframe id="c2" title="Parte 1" src="animacoes/telecinese/cena02-parte1.html"></iframe><iframe id="c3" title="Parte 2" style="visibility:hidden"></iframe><div class="rew" id="rew">◀◀ REW</div><div class="tempo" id="tempo">carregando a cena 3D…</div></div>
+<div id="palco"><div class="tela" id="tela"><iframe id="c1" title="Gancho" src="animacoes/telecinese/cena01-gancho.html"></iframe><iframe id="c2" title="Parte 1" src="animacoes/telecinese/cena02-parte1.html"></iframe><iframe id="c3" title="Parte 2" style="visibility:hidden"></iframe><iframe id="c4" title="Parte 3" style="visibility:hidden"></iframe><div class="rew" id="rew">◀◀ REW</div><div class="tempo" id="tempo">carregando a cena 3D…</div></div>
 <div class="linha" id="linha" aria-label="Linha do tempo"><div class="trilho"></div><div class="feito" id="feito"></div><div id="marcas"></div><div class="cab" id="cab"></div></div>
 <div class="ctl">
  <button id="play" aria-label="Tocar ou pausar">▶ Tocar</button>
@@ -93,8 +93,8 @@ li .x{overflow-wrap:anywhere;white-space:pre-line;padding-top:10px}
 </main>
 <script>
 {
-const VIDEOS=[{id:"parte1",nome:"Partes 1 e 2 · 0:00–1:49 (gancho + capítulo 1)",dur:109}];
-const FALAS=[["g01_teo",3.6],["g02_teo",21.2],["g03_teo",28.9],["g04_teo",40.5],["g05_teo",52.4],["g06_teo",61.0],["g07_teo",66.6],["g08_teo",75.0],["c01_caio",85.0],["g09_teo",91.8],["g10_teo",99.2],["g11_teo",107.25]].map(([n,t])=>({t,url:"animacoes/telecinese/audio/AUDIO_"+n+".mp3",buf:null,src:null}));
+const VIDEOS=[{id:"parte1",nome:"Partes 1, 2 e 3 · 0:00–3:13 (gancho + capítulo 1)",dur:193.1}];
+const FALAS=[["g01_teo",3.6],["g02_teo",21.2],["g03_teo",28.9],["g04_teo",40.5],["g05_teo",52.4],["g06_teo",61.0],["g07_teo",66.6],["g08_teo",75.0],["c01_caio",85.0],["g09_teo",91.8],["g10_teo",99.2],["g11_teo",107.25],["g12_teo",109.4],["g13_teo",118.8],["c02_caio",125.6],["g14_teo",134.0],["g15_teo",148.4],["g16_teo",160.2],["l01_lara_kore",171.2],["g17_teo",173.0],["l02_lara_kore",175.3],["g18_teo",182.6]].map(([n,t])=>({t,url:"animacoes/telecinese/audio/AUDIO_"+n+".mp3",buf:null,src:null}));
 const AMB=[{url:"sfx/amb-chuva-antiga.mp3",faixas:[[0,20.9],[28.9,52]],vol:.5,buf:null,src:null,ini:0}];
 const TRILHAS=[{url:"animacoes/telecinese/audio/AUDIO_sfx_parte1.mp3",ini:0,buf:null,src:null},{url:"animacoes/telecinese/audio/AUDIO_sfx_parte2.mp3",ini:52,buf:null,src:null}];
 let ac=null,ganho=null;
@@ -105,20 +105,20 @@ function ligaAudio(){if(ac){if(ac.state!=="running")ac.resume();return;}
 const FPS=30,$=i=>document.getElementById(i);
 const fmt=t=>t.toFixed(2).replace(".",",")+" s";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let notas=[],db=null,atual="parte1",tNota=0,T=0,tocando=false,vel=1,som=true,pronto=[false,false,false],ult=0;
-let DUR=52;const CEN=[["c1",0],["c2",12],["c3",52]];
-fetch("animacoes/telecinese/cena03-parte2.html",{method:"HEAD"}).then(r=>{if(r.ok){$("c3").src="animacoes/telecinese/cena03-parte2.html";DUR=109;ajusta();mostra();}}).catch(()=>{});
+let notas=[],db=null,atual="parte1",tNota=0,T=0,tocando=false,vel=1,som=true,pronto=[false,false,false,false],ult=0;
+let DUR=52;const CEN=[["c1",0],["c2",12],["c3",52],["c4",109]];
+fetch("animacoes/telecinese/cena03-parte2.html",{method:"HEAD"}).then(r=>{if(r.ok){$("c3").src="animacoes/telecinese/cena03-parte2.html";DUR=109;ajusta();mostra();fetch("animacoes/telecinese/cena04-parte3.html",{method:"HEAD"}).then(q=>{if(q.ok){$("c4").src="animacoes/telecinese/cena04-parte3.html";DUR=193.1;ajusta();mostra();}}).catch(()=>{});}}).catch(()=>{});
 $("qual").innerHTML=VIDEOS.map(x=>`<option value="${x.id}">${esc(x.nome)}</option>`).join("");
-const espera=setInterval(()=>{[$("c1"),$("c2"),$("c3")].forEach((f,i)=>{try{const w=f.contentWindow;if(!pronto[i]&&w&&w.pronto&&w.renderAt){pronto[i]=true;mostra();}}catch(e){}});if(pronto[0]&&pronto[1]&&pronto[2])clearInterval(espera);},300);
+const espera=setInterval(()=>{[$("c1"),$("c2"),$("c3"),$("c4")].forEach((f,i)=>{try{const w=f.contentWindow;if(!pronto[i]&&w&&w.pronto&&w.renderAt){pronto[i]=true;mostra();}}catch(e){}});if(pronto.every(Boolean))clearInterval(espera);},300);
 function quadro(t){
  // rebobinar: 39,2–40,4 s mostra 39→33 s de trás pra frente
  let tt=t,rw=false;if(t>=39.2&&t<40.4){rw=true;tt=39-(t-39.2)/1.2*6;}
- const i=tt<12?0:tt<52?1:2,f=$(CEN[i][0]);
+ const i=tt<12?0:tt<52?1:tt<109?2:3,f=$(CEN[i][0]);
  CEN.forEach(([id],k)=>{$(id).style.visibility=k===i?"visible":"hidden";});
  $("rew").style.display=rw?"block":"none";f.style.filter=rw?"saturate(.6) contrast(1.3) hue-rotate(-10deg)":"";
  if(pronto[i])try{f.contentWindow.renderAt(tt-CEN[i][1]);}catch(e){}
 }
-function mostra(){const p=T/DUR*100;$("feito").style.width=p+"%";$("cab").style.left=p+"%";$("tempo").textContent=(T<52?pronto[0]&&pronto[1]:pronto[2])?fmt(T):(T<52?"carregando a cena 3D…":"parte 2 sendo construída…");quadro(T);}
+function mostra(){const p=T/DUR*100;$("feito").style.width=p+"%";$("cab").style.left=p+"%";$("tempo").textContent=(T<52?pronto[0]&&pronto[1]:T<109?pronto[2]:pronto[3])?fmt(T):"carregando a cena 3D…";quadro(T);}
 function paraSom(){[...FALAS,...AMB,...TRILHAS].forEach(f=>{if(f.src){try{f.src.stop();}catch(e){}f.src=null;}});}
 function sincSom(){if(!ac||!tocando||vel!==1){paraSom();return;}TRILHAS.forEach(tr=>{if(!tr.buf)return;const d=T-tr.ini;if(d>=0&&d<tr.buf.duration){if(!tr.src){const x=ac.createBufferSource();x.buffer=tr.buf;x.connect(ganho);x.start(0,d);tr.src=x;}}else if(tr.src){try{tr.src.stop();}catch(e){}tr.src=null;}});
  AMB.forEach(m=>{if(!m.buf)return;const f=!TRILHAS[0].buf&&m.faixas.find(([i,e])=>T>=i&&T<e);if(f){if(!m.src){const x=ac.createBufferSource(),g=ac.createGain();g.gain.value=m.vol;x.buffer=m.buf;x.loop=true;x.connect(g);g.connect(ganho);x.start(0,(T-f[0])%m.buf.duration);m.src=x;}}else if(m.src){try{m.src.stop();}catch(e){}m.src=null;}});
@@ -132,7 +132,7 @@ let mudo=false;const aplicaVol=()=>{if(ganho)ganho.gain.value=mudo?0:+$("volume"
 $("volume").oninput=()=>{ligaAudio();mudo=false;aplicaVol();};
 $("mudo").onclick=e=>{e.preventDefault();ligaAudio();mudo=!mudo;aplicaVol();};
 const P=$("palco");
-function ajusta(){const w=$("tela").clientWidth,k=w/1280;[$("c1"),$("c2"),$("c3")].forEach(f=>f.style.transform="scale("+k+")");}
+function ajusta(){const w=$("tela").clientWidth,k=w/1280;[$("c1"),$("c2"),$("c3"),$("c4")].forEach(f=>f.style.transform="scale("+k+")");}
 new ResizeObserver(ajusta).observe($("tela"));addEventListener("resize",()=>{gira();ajusta();});
 function gira(){P.classList.toggle("girado",P.classList.contains("cheio")&&!document.fullscreenElement&&innerHeight>innerWidth);}
 async function entra(){P.classList.add("cheio");$("cheia").textContent="✕ Sair";
