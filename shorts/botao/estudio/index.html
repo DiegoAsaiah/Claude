@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estúdio · O Botão Proibido</title>
+<meta name="claude:search" content="Estúdio de produção de um short animado vertical chamado O Botão Proibido. Mostra três opções de design do personagem Tito e as falas dele para ouvir e escolher.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a0d0d);--ink:light-dark(#1a1111,#f6eeee);--red:#e3262b;--card:light-dark(#fbeeee,#2a1515)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif}
+header{background:var(--red);color:#fff;padding:28px 16px}header div,main{max-width:1100px;margin:auto}
+h1{font:800 44px/1.05 Rubik,sans-serif;margin:0}h2{font-size:26px;margin:36px 0 10px}main{padding:0 16px 48px}
+.ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center;font-weight:800;font-size:20px}
+img{width:100%;border-radius:14px;display:block}
+.vozes{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+button{font:500 18px Rubik,sans-serif;min-height:56px;border:0;border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer;padding:10px}
+button:focus-visible{outline:3px solid var(--red)}button.on{background:var(--red);color:#fff}
+</style></head><body>
+<header><div><h1>O Botão Proibido</h1><p>Escolha o Tito e ouça as falas.</p></div></header>
+<main>
+<h2>Tito: 3 opções</h2>
+<img src="tito-rosto.png" alt="Rosto das três opções do Tito">
+<div class="ops"><span>1</span><span>2</span><span>3</span></div>
+<img src="tito-corpo.png" alt="Corpo inteiro das três opções do Tito" style="max-width:640px;margin:10px auto">
+<h2>Falas do Tito</h2>
+<div class="vozes" id="v"></div>
+</main>
+<script>{const F=[['mais1','"Mais um."'],['uau','"Uau!"'],['oi','"...Oi?"'],['aperta','"Aperta!"'],['ufa','"Ufa."']];
+const v=document.getElementById('v');v.innerHTML=F.map(([a,t])=>`<button data-a="${a}">▶ ${t}</button>`).join('');
+let au=null;v.onclick=e=>{const b=e.target.closest('button');if(!b)return;au?.pause();v.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+au=new Audio(b.dataset.a+'.mp3');b.classList.add('on');au.onended=()=>b.classList.remove('on');au.play().catch(()=>{});};}</script>
+</body></html>
