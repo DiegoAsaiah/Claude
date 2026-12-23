@@ -278,13 +278,13 @@ function prepara(tw){
     if(INSERT_CAD(tw)){cad.position.copy(caio.localToWorld(V(0,1.08,.44)));const f=caio.localToWorld(V(0,0,1)).sub(caio.position).normalize();const zl=V(0,-1,0),xl=V().crossVectors(f,zl).normalize();
       cad.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xl,f,zl));cad.scale.setScalar(1.6);}else cad.scale.setScalar(1);
     let prog=0,bar=null,esc=null;if(k==='b6'){prog=cl((b-1.7)/.55);if(b>2.3)prog=1+cl((b-2.3)/.5);if(b>2.85)prog=2+cl((b-2.85)/.55);}
-    if(k==='b8'){prog=3;const a=b-A8;bar=[sm((a-.3)/.8),sm((a-1.4)/.9),0];if(a>2.4){esc=sm((a-2.5)/1.4);}}
+    if(k==='b8'){prog=3;const a=b-A8;bar=[sm((a-.3)/.8),sm((a-1.4)/.9),sm((a-2.5)/1.4),sm((a-4.1)/.6)];}
     desenhaCaderno(prog,bar);
     // ponta da caneta: onde está escrevendo
     const lin=Math.min(2,Math.floor(prog)),ul=prog-Math.floor(prog);let px=90+380*ul,py=150+lin*80+Math.sin(tw*40)*8;if(bar){const i=bar[1]<1?(bar[0]<1?0:1):2;px=[165,285,405][i];py=640-[30,120,480][i]*Math.min(1,i===2?(esc||0):bar[i]);py=Math.max(py,20);}
     if(k==='b6'&&prog>=3)px=470;const tip=cad.localToWorld(V(-.071+px/512*.142,.002,-.1+py/720*.2));
     const ax=cad.localToWorld(V(1,.5,-.2)).sub(cad.position).normalize();caneta.quaternion.setFromUnitVectors(V(0,1,0),ax);caneta.position.copy(tip).addScaledVector(ax,.075);
-    if(esc!==null&&esc>0){barra16.visible=true;if(barra16.parent!==cad){cad.add(barra16);barra16.rotation.x=-Math.PI/2;}barra16.position.set(-.071+370/512*.142+.0097,.0015,-.1+640/720*.2);barra16.scale.set(.0194/.026*1,L(.02,.62,esc),1);}
+    if(false){barra16.visible=true;if(barra16.parent!==cad){cad.add(barra16);barra16.rotation.x=-Math.PI/2;}barra16.position.set(-.071+370/512*.142+.0097,.0015,-.1+640/720*.2);barra16.scale.set(.0194/.026*1,L(.02,.62,esc),1);}
     for(let pass=0;pass<1;pass++){EC.armL=[[0,cad.localToWorld(INSERT_CAD(tw)?V(-.074,-.03,.1):V(-.03,-.03,.05))]];EC.modeL='palma';if(INSERT_CAD(tw)){caneta.visible=false;EC.armR=[[0,cad.localToWorld(V(.074,-.03,.1))]];EC.modeR='palma';}else{EC.armR=[[0,caneta.position.clone().addScaledVector(ax,.02)]];EC.modeR='grip';}PC.anima(tw);}}
   // Téo: suor, veia, sangue, gelo
   const [kk,bb]=[k,b];const sOn=(k==='b5'&&b>.8&&b<5)||((k==='b12'&&b>1.5)||k==='b13'||(k==='b14'&&b<1.5));
