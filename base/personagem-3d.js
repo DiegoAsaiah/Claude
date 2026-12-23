@@ -506,6 +506,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       case 'boch': return new THREE.Vector3(Hc.x + s * .175, Hc.y - .04, Hc.z + .1);
       case 'frente': return new THREE.Vector3(s * .1, .55, .44);
       case 'tempora': return new THREE.Vector3(Hc.x + s * .17, Hc.y + .03, Hc.z + .06);
+      case 'agita': return new THREE.Vector3(s * .46, .6, .04); // susto: braços sacudindo no alto
       case 'abre': return new THREE.Vector3(s * .4, .42, .14); // susto: braços abertos para cima
       case 'bolso': return new THREE.Vector3(s * .055, .06, .1);
     }
