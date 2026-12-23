@@ -36,6 +36,15 @@ o que acontece, o que o público sente, o que falta, o que combina e o que não 
 - Edição: ritmo, cortes e sincronia de som com a imagem.
 - Revisão: cobra o que FALTA (som, reação, clareza), não só os erros do que foi feito.
 
+## Lógica do mundo (regra do Asaiah)
+Tudo que entra em cena precisa de lógica real, mesmo sem pedido detalhado:
+- Onde fica? O que tem em volta? Ex.: ponte → rio ou mar embaixo, cidade com luzes ao fundo,
+  margens, postes, outros carros, reflexo da chuva na água.
+- Tudo que aparece tem seu som e seu movimento: soldado → passos, equipamento, rádio;
+  laser → zumbido; viatura → sirene e motor; helicóptero → rotor; chuva → som e gotas na água.
+- Antes de animar: listar o que o mundo da cena precisa ter, sugerir e só então construir.
+- A revisão reprova cena "no meio do nada" ou objeto sem som/movimento coerente.
+
 ## Estúdio ao vivo
 Página: "Estúdio ao vivo · Telecinese" (artifact a52b7502-81bc-4b9d-8919-4d58232f508a).
 - A cena 3D roda ao vivo; cada mudança é enviada para a página assim que é feita.
