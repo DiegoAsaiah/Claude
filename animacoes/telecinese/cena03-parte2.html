@@ -369,6 +369,8 @@ function regraColher(G,P){const w=pesoRegra(G);if(w<=0)return P;
   for(let it=0;it<6;it++){const alvo=anc.clone().addScaledVector(dir,.25).addScaledVector(dirTela,lat);
     F=alvo.clone().addScaledVector(des,esc);if(w<1||ok(F))break; // durante a subida/queda vale o caminho
     lat*=.5;esc*=.6;if(it===5)window_falhas.push(G.toFixed(2));}
+  // close do "Se eu fecho o olho…" (103.5–105.05): 1,5 cm mais baixo para não cobrir a boca enquanto ele fala
+  const baixa=.015*Math.min(sm((G-103.35)/.15),1-sm((G-105.05)/.15));if(baixa>0)F.y-=baixa;
   return w<1?P.clone().lerp(F,w):F;}
 const tr=(G,a,f=1)=>V(ruido(G*f,1)*a,ruido(G*f,4)*a,ruido(G*f,7)*a*.5);
 const faceW=()=>{teoK.updateMatrixWorld(true);return cabK.localToWorld(V(0,0,0));};
