@@ -85,3 +85,32 @@ Ficam em `revisao/sfx/` e na lista `revisao/sfx/lista3.json`.
 
 ## Revisão
 O revisor aprovou com 7 correções: A21 em 105.15/105.35, A20 afunda e volta, passagem de tempo, sem grilo, brilho contínuo, passos em 86–91 e bancada dura, abertura saindo do silêncio. Todas já estão aplicadas acima.
+
+## Atualização dos tempos de ação (animação, depois da revisão). Valem estes.
+| id | tempo novo | mudança |
+|---|---|---|
+| A1 whip-pan | 52.85 e 68.9 | — |
+| rua-manha | ônibus em 52.2–54.6; carros passando de vez em quando sob o ambiente (-44) | — |
+| A8 tapinhas | 67.3 / 67.6 | — |
+| A23 engolir | 74.3 (logo após "desligado", no buraco) | novo: ele engole o cereal (gole seco, -28) |
+| A10 → celular-bolso | 75.5 (tira do bolso) / 76.35 (na orelha) | troca: o celular sai do BOLSO (tecido do moletom + toque de plástico), não da bancada |
+| A11 chamada | 76.4 e 77.1 | a chamada começa depois que ele põe o celular na orelha |
+| A13 porta-abre | 84.2 (batida) / rebote 84.5–84.9 | — |
+| A14 passos-tenis | 84.3–85.75, 86.5–88.2, 94.7–95.9 | — |
+| A15 bip-rec | 84.6; o LED piscando não tem som | — |
+| A16 caderno-lapis | 93.5 | — |
+| A17 brilho-curto | 93.5–94.9 (cereais flutuando) | — |
+| montagem | cortes 91.1/92.3/93.5/94.7/95.9 com um whoosh leve em cada (whip-pan bem baixo, -30); tic-tac acelerado 91.1–92.3 e 95.9–97.1 | — |
+| A18 placa-regra | 97.3 (whoosh) e ~97.55 (impacto); a placa fica até 100.2 | — |
+| A19 → estalo-dedos | 101.35 | troca: o Caio estala os dedos do lado da cabeça (-24 no pico, sob a fala); a mão passando sai |
+| A20 colher-afunda | 101.42–101.62 cai 4,5 cm, balança até 102.1 | brilho desce e volta, com um clique leve de "pega" em 101.62 |
+| A21 colher-cai-tigela | 105.25 (batida), 105.45 (quique), leite 105.25–105.7 | — |
+
+Sons novos que entram por causa disso: celular-bolso (no lugar de celular-mesa), estalo-dedos (no lugar de mao-passando) e engolir. O bip-rec precisa ser gerado de novo, porque a primeira geração veio muda. Total de gerações novas: 17.
+
+### Ajuste 2 da animação (mais recente; vale sobre a tabela acima)
+- A19: o estalo saiu. Volta a mão passando, com um swish leve derivado do whip-pan (-32, sob a fala) em 101.35. Não precisa de geração nova.
+- A20: a colher afunda em 101.38–101.68 e volta em 101.8–102.4. O "pega" fica em 101.75, e um brilho trêmulo vai até 102.2.
+- A21: o olho fecha em 104.9–105.1, a queda livre começa em 105.05 e a colher **bate na tigela em 105.38**. O respingo e as gotas começam em 105.38. O brilho corta em 105.05. O olho abre em 106.55, e o ambiente volta a partir daí.
+- A14: os passos do Caio vão de 84.3 a 86.0, e ele para. Ficam também os passos na montagem, em 94.7–95.9.
+- Gerações novas: 16. São o placa-regra ×3, colher-cai-tigela, porta-abre, passos-tenis, bip-rec (refeito), chamada, mastigar-cereal, relogio-tictac, rua-manha, whip-pan, tapinhas, celular-bolso, engolir e caderno-lapis.

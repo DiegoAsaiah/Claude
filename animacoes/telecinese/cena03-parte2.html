@@ -91,7 +91,7 @@ const vapT=(()=>{const c=document.createElement('canvas');c.width=c.height=64;co
 const vapores=[...Array(6)].map(()=>{const v=new THREE.Sprite(new THREE.SpriteMaterial({map:vapT,color:'#ffffff',transparent:true,opacity:0,depthWrite:false}));coz.add(v);return v;});
 const segundo=new THREE.Mesh(new THREE.PlaneGeometry(.004,.17),new THREE.MeshBasicMaterial({color:'#d33a2a'}));segundo.geometry.translate(0,.08,0);segundo.position.set(.55,2.05,-2.475);coz.add(segundo);
 {const vaso=new THREE.Mesh(new THREE.CylinderGeometry(.1,.08,.18,14),toon('#c97b4a'));vaso.position.set(.9,1.03,-2.1);coz.add(vaso);for(let i=0;i<6;i++){const f=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),toon('#5aa84e'));f.position.set(.9+Math.sin(i)*.07,1.2+i*.025,-2.1+Math.cos(i*2)*.06);f.scale.set(.6,1.3,.6);coz.add(f);}}
-{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#fffaf0';g.beginPath();g.arc(128,128,120,0,7);g.fill();g.lineWidth=12;g.strokeStyle='#e0703c';g.stroke();
+{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#fffaf0';g.beginPath();g.arc(128,128,120,0,7);g.fill();g.lineWidth=7;g.strokeStyle='#55524d';g.stroke();
  g.fillStyle='#333';for(let i=0;i<12;i++){const a=i/12*Math.PI*2;g.fillRect(128+Math.sin(a)*100-4,128-Math.cos(a)*100-4,8,8);}
  g.lineCap='round';g.strokeStyle='#222';const ang=(h,len,w)=>{g.lineWidth=w;g.beginPath();g.moveTo(128,128);g.lineTo(128+Math.sin(h)*len,128-Math.cos(h)*len);g.stroke();};ang((7+12/60)/12*Math.PI*2,48,16);ang(12/60*Math.PI*2,96,6);g.fillStyle='#222';g.beginPath();g.arc(128,128,10,0,7);g.fill();
  const rel=new THREE.Mesh(new THREE.CircleGeometry(.24,32),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)}));rel.position.set(.55,2.05,-2.48);coz.add(rel);}
@@ -151,14 +151,14 @@ const RT=tela(256,256);const relD=new THREE.Mesh(new THREE.CircleGeometry(.24,32
 const MT=tela(128,64);const micD=new THREE.Mesh(new THREE.PlaneGeometry(.12,.06),new THREE.MeshBasicMaterial({map:MT.t}));micD.position.set(-1.77,1.17,-1.983);coz.add(micD);
 let ultHora=-1;
 function desenhaHora(hora){if(Math.abs(hora-ultHora)<1/600)return;ultHora=hora;const g=RT.g;const hh=Math.floor(hora),mm=Math.floor((hora-hh)*60+1e-6);
-  g.clearRect(0,0,256,256);g.fillStyle='#fffaf0';g.beginPath();g.arc(128,128,120,0,7);g.fill();g.lineWidth=12;g.strokeStyle='#e0703c';g.stroke();
+  g.clearRect(0,0,256,256);g.fillStyle='#fffaf0';g.beginPath();g.arc(128,128,120,0,7);g.fill();g.lineWidth=7;g.strokeStyle='#55524d';g.stroke();
   g.fillStyle='#333';for(let i=0;i<12;i++){const a=i/12*Math.PI*2;g.fillRect(128+Math.sin(a)*100-4,128-Math.cos(a)*100-4,8,8);}
   g.lineCap='round';g.strokeStyle='#222';const ang=(h,len,w)=>{g.lineWidth=w;g.beginPath();g.moveTo(128,128);g.lineTo(128+Math.sin(h)*len,128-Math.cos(h)*len);g.stroke();};
   ang((hora%12)/12*Math.PI*2,48,16);ang((hora-hh)*Math.PI*2,96,6);g.fillStyle='#222';g.beginPath();g.arc(128,128,10,0,7);g.fill();RT.t.needsUpdate=true;
   const m=MT.g;m.fillStyle='#10161a';m.fillRect(0,0,128,64);m.fillStyle='#62f2a0';m.font='bold 40px monospace';m.textAlign='center';m.fillText(hh+':'+String(mm).padStart(2,'0'),64,46);MT.t.needsUpdate=true;}
 // hora da cena: 7:12 até o telefonema; 7:35 quando o Caio chega; a montagem "em uma hora" vai de 7:35 a 8:35
 function horaDe(G){const h0=7+12/60,h1=7+35/60,h2=8+35/60;
-  if(G<77.2)return h0+(G-52)/3600;if(G<91.1)return h1+(G-77.2)/3600;if(G<97.1){const u=(G-91.1)/6;return L(h1,h2,u<.2?u*.5:u<.8?.1+(u-.2)*1.33:.9+(u-.8)*.5);}return h2+(G-97.1)/3600;}
+  if(G<77.2)return h0+(G-52)/3600;if(G<91.1)return h1+(G-77.2)/3600;if(G<91.55)return h1;if(G<97.1){const u=(G-91.55)/5.55;return L(h1,h2,u<.2?u*.5:u<.8?.1+(u-.2)*1.33:.9+(u-.8)*.5);}return h2+(G-97.1)/3600;}
 // ---------- ventilador DE CHÃO, desligado (botão no 0, luz apagada, hélice parada, TOMADA FORA) ----------
 const vent=new THREE.Group();vent.position.set(1.62,0,-1.32);coz.add(vent);
 {const pl=toon('#f2f2ee'),az=toon('#3b8fd9'),es=toon('#2b2f36');
@@ -199,13 +199,13 @@ function criaCelular(cor,lado){const g=new THREE.Group();const corpo=caixa(.072,
   g.userData={T,led};coz.add(g);return g;}
 const celTeo=criaCelular('#2b2f36');{const g=celTeo.userData.T.g;g.fillStyle='#10324f';g.fillRect(0,0,144,300);g.fillStyle='#fff';g.font='bold 30px sans-serif';g.textAlign='center';g.fillText('CAIO',72,110);g.font='18px sans-serif';g.fillText('chamando…',72,140);
   g.fillStyle='#e8433a';g.beginPath();g.arc(72,240,22,0,7);g.fill();celTeo.userData.T.t.needsUpdate=true;}
-const celCaio=criaCelular('#e8572e');{const g=celCaio.userData.T.g;g.fillStyle='#223';g.fillRect(0,0,144,300);g.fillStyle='#ff3030';g.beginPath();g.arc(72,260,16,0,7);g.fill();celCaio.userData.T.t.needsUpdate=true;}
+const celCaio=criaCelular('#e9edf2');celCaio.userData.led.scale.setScalar(1.8);{const g=celCaio.userData.T.g;g.fillStyle='#223';g.fillRect(0,0,144,300);g.fillStyle='#ff3030';g.beginPath();g.arc(72,260,16,0,7);g.fill();celCaio.userData.T.t.needsUpdate=true;}
 celCaio.userData.led.visible=true;
 
 // ---------- Téo (poder desligado: cabelo preto, sem brilho azul) ----------
-const COLHER_BASE=V(.06,1.055,-.16),COLHER_FRENTE=V(.135,1.585,-.38),BOCA=V(0,1.5,-.56),TIGELA=V(0,1.02,-.16);
+const COLHER_BASE=V(.06,1.055,-.16),COLHER_FRENTE=V(.24,1.57,-.40),BOCA=V(0,1.5,-.56),TIGELA=V(0,1.02,-.16);
 const FACE=V(0,1.66,-.62),RELOGIO=V(.55,2.05,-2.48),VENT_CAB=V(1.62,.98,-1.32),PORTA=V(4.1,1.6,.45);
-const CAIO_POS=[[84.2,V(4.9,0,.5)],[84.3,V(4.6,0,.48)],[85.75,V(1.35,0,.35)],[86.5,V(1.35,0,.35)],[88.2,V(1.12,0,-.12)]];
+const CAIO_POS=[[84.2,V(4.9,0,.5)],[84.3,V(4.6,0,.48)],[85.2,V(2.6,0,.25)],[86.0,V(1.2,0,-.5)]];
 // ===== colher =====
 const cicloComer=G=>{const p=((G-52)/1.5)%1;return p;};
 function colherEstado(G){ // devolve {p:posição, q:quaternion|null, mao:boolean}
@@ -221,12 +221,12 @@ function colherEstado(G){ // devolve {p:posição, q:quaternion|null, mao:boolea
   P=V(L(A.x,COLHER_FRENTE.x,h),L(A.y,COLHER_FRENTE.y,u),L(A.z,COLHER_FRENTE.z,h));
   P.add(V(Math.sin(G*1.3)*.006,Math.sin(G*2.1)*.008,Math.cos(G*1.1)*.004));
   // montagem: (b) desenha um círculo na frente do rosto; (c) sobe um pouco com os cereais
-  if(G>92.3&&G<93.5){const a=(G-92.3)/1.2*Math.PI*2;P.add(V(Math.sin(a)*.07,(Math.cos(a)-1)*.06,0));}
+  if(G>92.3&&G<93.5){const a=(G-92.3)/1.2*Math.PI*2;P.add(V(Math.sin(a)*.05+.03*Math.sin(a/2),(Math.cos(a)-1)*.05,0));}
   if(G>93.5&&G<94.7){P.y+=.05*Math.sin((G-93.5)/1.2*Math.PI);}
   // REGRA 1 descoberta: o Téo desvia o olho para o Caio (101.42–101.62) → a colher cai 4,5 cm; ele volta a olhar → ela para e sobe de novo
-  if(G>101.42){const d=G<101.62?4.9*((G-101.42)*1.5)**2:.044*(1-sm((G-101.75)/.55));P.y-=Math.min(.045,d);if(G>101.62&&G<102.1)P.x+=Math.sin(G*70)*.004*(1-(G-101.62)/.48);}
+  if(G>101.38){const d=G<101.75?.045*sm((G-101.38)/.3):.045*(1-sm((G-101.8)/.6));P.y-=d;if(G>101.75&&G<102.2)P.x+=Math.sin(G*70)*.004*(1-(G-101.75)/.45);}
   // "Se eu fecho o olho…": fecha em 104.9 → queda livre a partir de 104.92, bate na tigela em ~105.25 e quica
-  if(G>104.92){const e=G-104.92,F0=P.clone();const qd=Math.min(1,e/.33);
+  if(G>105.05){const e=G-105.05,F0=P.clone();const qd=Math.min(1,e/.33);
     const y=F0.y-4.9*e*e;const land=COLHER_BASE.y;
     if(y>land){P=V(L(F0.x,COLHER_BASE.x,qd),y,L(F0.z,COLHER_BASE.z,qd));}
     else{const e2=e-.33;P=COLHER_BASE.clone();if(e2<.22)P.y+=Math.sin(e2/.22*Math.PI)*.025;else if(e2<.34)P.y+=Math.sin((e2-.22)/.12*Math.PI)*.007;}
@@ -238,16 +238,16 @@ let camAtual=new THREE.Vector3(0,1.5,2);
 // ===== Téo =====
 const olharT=trilhaOlhar([[0,TIGELA],[56.35,RELOGIO],[56.85,TIGELA],[58.45,()=>colher.position],[69.0,VENT_CAB],[72.95,()=>colher.position],
   [83.9,PORTA],[84.75,()=>cabecaCaio()],[85.7,()=>colher.position],[89.75,()=>cabecaCaio()],[90.8,()=>colher.position],
-  [101.42,()=>cabecaCaio()],[101.6,()=>colher.position],[106.65,TIGELA.clone().add(V(0,-.02,0))],[108.15,()=>cabecaCaio()]]);
+  [106.65,TIGELA.clone().add(V(0,-.02,0))],[108.15,()=>cabecaCaio()]]);
 const cabT_=trilhaOlhar([[0,TIGELA],[56.35,RELOGIO],[56.85,TIGELA],[58.45,()=>colher.position],[69.0,VENT_CAB],[72.95,()=>colher.position],[83.9,PORTA],[84.75,()=>cabecaCaio()],[85.7,()=>colher.position],
-  [101.42,()=>cabecaCaio()],[101.62,()=>colher.position],[106.65,TIGELA],[108.15,()=>cabecaCaio()]],.35);
+  [106.65,TIGELA],[108.15,()=>cabecaCaio()]],.35);
 function mirar(obj,alvo,amt){obj.updateMatrixWorld(true);const l=obj.worldToLocal(alvo.clone());const base=V(0,1.63/obj.scale.y,0);l.sub(base);
   const yaw=Math.atan2(l.x,Math.max(.05,l.z)),pit=Math.atan2(-l.y,Math.hypot(l.x,l.z));return {fx:yaw/.9*amt,fy:pit/.55*amt};}
 const TK=(G)=>{
   const choque=kf(G,[[63.3,0],[63.6,1],[74.0,1],[74.5,.55]]),curioso=kf(G,[[58.5,0],[59.8,1]]);
   const engole=kf(G,[[73.9,0],[74.05,1],[74.3,0]]);
-  const conc=G>91?kf(G,[[91,0],[91.6,.7]]):0,susto=kf(G,[[101.45,0],[101.6,1],[102.6,.3]]),porta=kf(G,[[84.2,0],[84.35,1],[85.6,.25]]);
-  const fechado=G>104.9&&G<106.65?Math.min(sm((G-104.9)/.12),1-sm((G-106.5)/.15)):0;
+  const conc=G>91?kf(G,[[91,0],[91.6,.7]]):0,susto=kf(G,[[101.4,0],[101.6,.6],[102.6,.2]]),porta=kf(G,[[84.2,0],[84.35,1],[85.6,.25]]);
+  const fechado=G>104.9&&G<106.75?Math.min(sm((G-104.9)/.2),1-sm((G-106.55)/.2)):0;
   const resign=kf(G,[[107.2,0],[107.9,1]]);
   const hd=mirar(teoK,cabT_(G),.38);
   // braço direito (lado da colher): come rápido até 57.6, depois descansa
@@ -256,10 +256,10 @@ const TK=(G)=>{
   else if(G<58.3){const st=colherEstado(57.59);armR=[[57.75,st.p.clone().add(V(.15,-.03,.11))],[58.3,'rest']];}
   // braço esquerdo: tapinhas na bochecha (66.9–68.3), pega o celular no bolso (75.2), leva à orelha (76.3), baixa na porta (84.3)
   let armL=[[0,'rest']];
-  if(G>66.7&&G<68.7){const bo=V(-.2,1.56,-.66),fo=V(-.3,1.5,-.52);const tap=Math.max(0,Math.sin((G-67.2)/.3*Math.PI))**2;
+  if(G>66.7&&G<68.7){const bo=cabK.localToWorld(V(-.15,-.12,.1)),fo=cabK.localToWorld(V(-.24,-.17,.18));const tap=Math.max(0,Math.sin((G-67.2)/.3*Math.PI))**2;
     const ida=Math.min(sm((G-66.7)/.4),1-sm((G-68.2)/.45));armL=[[0,fo.clone().lerp(bo,tap*(G>67.2&&G<67.95?1:0)).lerp(V(-.21,1.0,-.8),1-ida)]];}
   else if(G>75.1&&G<91.1){const ore=cabK.localToWorld(V(-.25,-.1,.07));armL=[[75.1,'rest'],[75.5,'bolso'],[75.75,'bolso'],[76.35,ore],[84.2,ore],[84.65,'rest']];}
-  return {olhar:olharT(G),semPiscar:(G>63.3&&G<68.0)||(G>100.2&&G<101.4)||(G>101.7&&G<104.9)||fechado>0,piscar:[68.1,72.98,84.05,91.2,97.4,106.75],
+  return {olhar:olharT(G),semPiscar:(G>63.3&&G<68.0)||(G>100.2&&G<101.4)||(G>101.7&&G<104.9)||fechado>0,piscar:[68.1,72.98,84.05,91.2,97.4],
     bodyX:0,slouch:L(.1,-.04,choque)+.06*conc-.05*susto,shrug:L(0,.45,choque)+.3*porta+.2*susto,roll:0,breathe:.012*Math.sin(G*2.2)*(1-choque*.7),
     faceY:hd.fy+(G<57.6?.12:0)-.25*engole*0+.0,faceX:hd.fx,nod:.35*engole+(G<57.6?.08*Math.max(0,Math.sin((G-52)*9)):0),
     eyeOpen:Math.max(.08,L(L(L(.85,1.02,curioso),1.18,choque),1.12,susto)*(1-fechado)),pupX:0,pupY:0,
@@ -271,7 +271,7 @@ const bochM=new THREE.MeshToonMaterial({color:'#f3e8e0',gradientMap:new THREE.Da
 const bochechas=[-1,1].map(s=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.046,20,14),bochM);m.position.set(s*.1,-.072,.118);cabK.add(m);m.add(new THREE.Mesh(m.geometry,contorno(.0045)));return m;});
 
 // ===== Caio =====
-const posCaio=G=>{if(G>=91.1&&G<94.7)return V(1.12,0,-.12);if(G>=94.7&&G<95.9){const u=(G-94.7)/1.2;return V(L(1.3,2.2,u),0,L(.4,.2,u));}if(G>=95.9&&G<97.3)return V(1.12,0,-.12);if(G>=97.3)return V(.82,0,-.86);
+const posCaio=G=>{if(G>=91.1&&G<94.7)return V(1.2,0,-.5);if(G>=94.7&&G<95.9){const u=(G-94.7)/1.2;return V(L(1.3,2.2,u),0,L(.4,.2,u));}if(G>=95.9&&G<97.3)return V(1.2,0,-.5);if(G>=97.3)return V(.6,0,-.74);
   for(let i=0;i<CAIO_POS.length-1;i++){const[a,pa]=CAIO_POS[i],[b,pb]=CAIO_POS[i+1];if(G<=b)return pa.clone().lerp(pb,(G-a)/(b-a));}return CAIO_POS[CAIO_POS.length-1][1].clone();};
 const andando=G=>{const a=posCaio(G-.05),b=posCaio(G+.05);return a.distanceTo(b)/.1;};
 const fala=[0.01,0.0,0.01,0.01,0.01,0.01,0.01,0.01,0.02,0.02,0.02,0.02,0.16,0.99,0.77,0.55,0.67,0.93,0.62,0.42,0.35,0.39,0.45,0.51,0.47,0.38,0.49,0.52,0.46,0.45,0.45,0.39,0.4,0.29,0.27,0.26,0.29,0.42,0.5,0.27,0.27,0.91,1,0.53,0.21,0.06,0.03,0.05,0.12,0.12,0.1,0.05,0.01,0.0,0.0,0.0,0.13,0.51,0.31,0.59,0.52,0.02,0.01,0.85,0.9,0.07,0.0,0.58,1,0.51,0.01,0.0,0.0,0.57,0.51,0.3,0.21,0.26,0.99,0.86,0.4,0.19,0.22,0.1,0.11,0.28,0.81,0.77,0.73,1,0.6,0.04,0.0,0.0,0.96,0.87,0.52,0.21,0.23,0.13,0.01,0.0,0.0,0.0,0.13,0.58,0.58,0.61,0.34,0.16,0.01,0.02,0.79,0.16,0.0,0.02,0.74,0.84,0.2,0.04,0.0,0.21,0.31,0.0,0.55,0.93,0.5,0.03,0.0,0.05,0.62,0.52,0.21,0.46,0.16,0.04,0.02,0.01,0.01,0.53,0.97,1.0,0.96,1,1,0.3,0.87,1,0.97,0.67,0.47,0.8,1,1,0.55,0.74,0.96,1,0.4,0.27,0.16,0.06,0.03,0.91,0.3,0.03,0.01,0.17,0.77,0.31,0.02,0.01,0.0,0.21,0.37,0.07,0.0,0.1,0.32,0.21,0.14,0.09,0.04,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0];
@@ -285,14 +285,14 @@ const TC=(G)=>{
   const dois=G<97.3;let armR='rest',armL='rest';
   if(segurando(G)){caio.updateMatrixWorld(true);
     const f=caio.localToWorld(V(0,1.18,.34)),lat=caio.localToWorld(V(.1,1.18,.34)).sub(f);
-    if(dois){armR=f.clone().add(lat);armL=f.clone().sub(lat);}else{armL=caio.localToWorld(V(-.06,1.0,.3));}}
-  if(!dois&&G>100.9&&G<102.2){ // estala os dedos do lado da cabeça do Téo
-    const k=Math.min(sm((G-100.9)/.35),1-sm((G-101.85)/.35));armR=cabK.localToWorld(V(.32,.02,.12)).lerp(caio.localToWorld(V(.2,.9,.1)),1-k);}
+    if(dois){armR=caio.localToWorld(V(.15,1.02,.3));}else{armL=caio.localToWorld(V(-.14,1.0,.3));}}
+  if(!dois&&G>100.95&&G<102.1){ // a mão do Caio passa ENTRE o olho do Téo e a colher
+    const k=Math.min(sm((G-100.95)/.4),1-sm((G-101.75)/.3));const meio=V(.2,1.63,-.44);armR=meio.lerp(caio.localToWorld(V(.2,.85,.15)),1-k);}
   if(G>107.6){armL=[[107.6,armL],[108.1,'rest']];}
   const ar=x=>Array.isArray(x)?x:[[0,x]];
-  return {olhar:G<85.6?colher.position:olharC(G),piscar:[86.2,101.8],bodyX:0,slouch:.05,shrug:.1+.3*espanto,roll:0,breathe:.012*Math.sin(G*2.6),
+  return {olhar:G<85.6?colher.position:olharC(G),piscar:[86.2,101.8],bodyX:0,slouch:.05+(G>100.95&&G<102.1?.35:0),shrug:.1+.3*espanto,roll:0,breathe:.012*Math.sin(G*2.6),
     faceY:hd.fy,faceX:hd.fx,nod:fal*.05,eyeOpen:L(1.05,1.2,espanto),pupX:0,pupY:0,browUp:L(.55,1,espanto),browDet:0,browSad:0,
-    mCurve:L(.55,.1,espanto),mOpen:Math.max(fal,espanto*.45),hood:0,armR:ar(armR),armL:ar(armL),modeR:'grip',modeL:'grip',
+    mCurve:L(.55,.1,espanto),slouchX:0,mOpen:Math.max(fal,espanto*.45),hood:0,armR:ar(armR),armL:ar(armL),modeR:'grip',modeL:'grip',
     passo:G*11,passoAmp:cl(v/1.2),vapor:-1,gotaCai:-1,gota:-1};};
 const PC=criaPersonagem3D(TC,{estilo:'caio',camPos:()=>camK.position});const caio=PC.grupo;caio.scale.setScalar(1.25);coz.add(caio);
 const cabC=acharCabeca(caio);
@@ -326,15 +326,15 @@ function cenaEm(G,cp,ca,fov,roll=0){
     if(G<59.6){colher.quaternion.copy(qRep);if(G<57.85){const k=sm((G-57.6)/.25);const q0=new THREE.Quaternion();const o=new THREE.Object3D();o.position.copy(colherEstado(57.59).p);o.lookAt(V(.2,.95,-.1));o.rotateZ(Math.PI);colher.quaternion.copy(o.quaternion).slerp(qRep,k);}}
     else{const sb=G<63.35?0:sm5((G-63.35)/2.45);const yaw=Math.atan2(cp.x-colher.position.x,cp.z-colher.position.z)+.22;
       eTmp.set(L(-.55,.4,sb)+Math.sin(G*1.3)*.1*sb,L(.6,yaw,sb)+Math.sin(G*.9)*.15*sb,L(.25,0,sb)+Math.sin(G*1.7)*.2*sb);
-      if(G>64.5&&G<104.92)eTmp.z+=(G-64.5)*1.1*sb; // gira devagar em torno do próprio cabo (o cabo não varre o rosto)
+      if(G>64.5&&G<105.05)eTmp.z+=(G-64.5)*1.1*sb; // gira devagar em torno do próprio cabo (o cabo não varre o rosto)
       if(G>92.3&&G<93.5)eTmp.x+=sm5((G-92.3)/1.2)*Math.PI*2;
       if(st.cai!==undefined){const k=cl(st.cai/.45);eTmp.set(L(eTmp.x,-.55,k),L(eTmp.y,.6,k),L(eTmp.z,.25,k));}
       colher.quaternion.setFromEuler(eTmp);}
   }
   colher.updateMatrixWorld(true);
-  brilho.position.copy(colher.localToWorld(V(.01,.012,0)));brilho.material.opacity=(G>65&&G<104.9)?Math.max(0,Math.sin(G*2.4))**6*.38:0;brilho.material.rotation=G*.8;
+  brilho.position.copy(colher.localToWorld(V(.01,.012,0)));brilho.material.opacity=(G>65&&G<105.0)?Math.max(0,Math.sin(G*2.4))**6*.38:0;brilho.material.rotation=G*.8;
   // respingo de leite quando a colher bate (105.25)
-  gotas.forEach((g,i)=>{const e=G-105.25;if(e<0||e>.45){g.visible=false;return;}g.visible=true;const a=i/7*Math.PI*2;g.position.set(COLHER_BASE.x+Math.cos(a)*.05*e*5,1.06+Math.sin(cl(e/.45)*Math.PI)*.06,COLHER_BASE.z+Math.sin(a)*.05*e*5);});
+  gotas.forEach((g,i)=>{const e=G-105.38;if(e<0||e>.45){g.visible=false;return;}g.visible=true;const a=i/7*Math.PI*2;g.position.set(COLHER_BASE.x+Math.cos(a)*.05*e*5,1.06+Math.sin(cl(e/.45)*Math.PI)*.06,COLHER_BASE.z+Math.sin(a)*.05*e*5);});
   // cereais sobem um pouco na montagem (c)
   cereais.forEach((c,i)=>{const p0=c.userData.p0;const u=G>93.5&&G<94.9?Math.sin(cl((G-93.5)/1.4)*Math.PI):0;c.position.set(p0.x*(1+u*.4),p0.y+u*(.08+(i%5)*.03),p0.z*(1+u*.4));c.rotation.z=i+u*G*3;});
   // bochechas cheias até engolir (74.1)
@@ -344,7 +344,7 @@ function cenaEm(G,cp,ca,fov,roll=0){
   // celular do Caio: filmando (pisca o LED)
   if(caio.visible){PC.anima(G);caio.updateMatrixWorld(true);}
   celCaio.visible=caio.visible&&G<109;
-  if(celCaio.visible){const a=PC.maos.dir.getWorldPosition(V(0,0,0)),b=PC.maos.esq.getWorldPosition(V(0,0,0));const dois=G<97.3;const c=dois?a.clone().lerp(b,.5).add(V(0,.03,0)):b.clone().add(V(0,.02,0));
+  if(celCaio.visible){const a=PC.maos.dir.getWorldPosition(V(0,0,0)),b=PC.maos.esq.getWorldPosition(V(0,0,0));const dois=G<97.3;const c=dois?a.clone().add(V(0,.05,0)):b.clone().add(V(0,.05,0));
     celCaio.position.copy(c);celCaio.lookAt(G<107.7?colher.position:c.clone().add(V(0,-1,0)));celCaio.rotateZ(Math.PI/2);celCaio.userData.led.visible=G<107.7&&Math.floor(G*2)%2===0;}
   // poeira e vapor
   for(let i=0;i<240;i++){const a=i*7.31,u=((G*.03+i*.0137)%1);poeiraP[i*3]=-2.6+((i*.618)%1)*2.4+Math.sin(G*.3+a)*.05;poeiraP[i*3+1]=.9+((i*.377)%1)*1.8+u*.3;poeiraP[i*3+2]=-1.9+((i*.271)%1)*1.8;}poeiraG.attributes.position.needsUpdate=true;
@@ -372,7 +372,7 @@ window.renderAt=t=>{
     const k=sm((G-61)/2.3);cp=V(L(.2,.14,k),L(1.42,1.47,k),L(.95,.7,k));ca=V(.04,L(1.32,1.38,k),-.5);fov=36;cp.add(tr(G,.006));
   }else if(G<66.6){ // 6 · "Sobe." punch-in e tilt seguindo a colher até a frente do rosto
     const p=sm5((G-63.3)/.18),k=sm((G-63.4)/3.0);const face=faceW();
-    cp=V(L(1.05,.15,k),L(1.5,L(1.08,1.62,k),k),L(1.75,1.15,k));ca=face.clone().lerp(S,.6);fov=L(L(34,30,p),26,k);cp.add(tr(G,.006,1.2));
+    cp=V(L(.02,-.06,k),L(1.55,1.64,k),L(.78,.62,k));ca=face.clone().lerp(S,.5);fov=L(36,29,p)-1.5*k;cp.add(tr(G,.006,1.2));
   }else if(G<68.9){ // 7 · 3/4 lateral com órbita curta: tapinhas na bochecha (sonhando?)
     const k=sm((G-66.6)/2.3);const C=faceW().lerp(COLHER_FRENTE,.5);const a=L(-.38,-.22,k),R=L(1.0,.9,k);cp=C.clone().add(V(Math.sin(a)*R,L(.02,.05,k),Math.cos(a)*R));ca=C;fov=30;cp.add(tr(G,.006));
   }else if(G<71.2){ // 8 · whip-pan até o ventilador de chão (+ zoom)
@@ -389,10 +389,10 @@ window.renderAt=t=>{
   }else if(G<84.2){ // 12 · celular na orelha; relógio atrás já marca 7:35; push-in lento
     const k=sm((G-80.6)/3.6);cp=V(L(-.32,-.22,k),L(1.78,1.76,k),L(.95,.66,k));ca=V(.1,L(1.68,1.66,k),-.9);fov=L(38,34,k);cp.add(tr(G,.006));
   }else if(G<86.0){ // 13 · a porta abre com tudo: Caio entra já filmando; câmera recua
-    const k=sm((G-84.2)/1.8);cp=V(L(1.35,.95,k),L(1.55,1.58,k),L(-.45,-.72,k));ca=PORTA.clone().add(V(0,-.3,0)).lerp(cabecaCaio().add(V(0,-.2,0)),sm((G-84.6)/.8));fov=L(40,42,k);cp.add(tr(G,.012+.02*Math.max(0,1-(G-84.2)/.4),1.6));
+    const k=sm((G-84.2)/1.8);cp=V(L(.75,.5,k),L(1.58,1.6,k),L(.05,.15,k));ca=PORTA.clone().add(V(0,-.3,0)).lerp(cabecaCaio().add(V(0,-.2,0)),sm((G-84.6)/.8));fov=L(40,42,k);cp.add(tr(G,.012+.02*Math.max(0,1-(G-84.2)/.4),1.6));
   }else if(G<91.1){ // 14 · "Mano, se isso for pegadinha…": aberto → POV do celular do Caio (REC) → dois
     if(G<87.6){const k=sm((G-86)/1.6);cp=V(L(.7,.55,k),L(1.75,1.7,k),L(2.7,2.4,k));ca=V(.55,1.42,-.4);fov=40;cp.add(tr(G,.008));}
-    else if(G<89.3){const k=sm((G-87.6)/1.7);const c=PC.maos.dir.getWorldPosition(V(0,0,0)).lerp(PC.maos.esq.getWorldPosition(V(0,0,0)),.5).add(V(0,.03,0));c.y+=.12;const d=S.clone().sub(c).normalize();cp=c.addScaledVector(d,.04);ca=S.clone().lerp(faceW(),.45);fov=L(52,40,k);cp.add(tr(G,.008,2.2));roll=ruido(G,3)*.02;rec=1;}
+    else if(G<89.3){const k=sm((G-87.6)/1.7);const c=PC.maos.dir.getWorldPosition(V(0,0,0)).add(V(0,.05,0));c.y+=.12;const d=S.clone().sub(c).normalize();cp=c.addScaledVector(d,.04);ca=S.clone().lerp(faceW(),.45);fov=L(52,40,k);cp.add(tr(G,.008,2.2));roll=ruido(G,3)*.02;rec=1;}
     else{const k=sm((G-89.3)/1.8);cp=V(L(-1.0,-.85,k),L(1.6,1.62,k),L(1.45,1.2,k));ca=V(.5,1.5,-.4);fov=36;cp.add(tr(G,.008));}
   }else if(G<97.3){ // 15 · montagem "em uma hora" (7:35 → 8:35)
     if(G<92.3){const k=sm5((G-91.1)/.3);cp=V(.52,1.74,-1.3).lerp(V(.54,1.8,-1.65),k);ca=RELOGIO.clone().add(V(0,-.07,0));fov=34;roll=.05;}
@@ -404,12 +404,13 @@ window.renderAt=t=>{
   }else if(G<100.2){ // 16 · placa REGRA 1 sobre a cozinha desfocada
     const k=sm((G-97.3)/2.9);cp=V(L(.4,.3,k),1.7,L(2.5,2.3,k));ca=V(.2,1.4,-.6);fov=38;regra=1;
   }else if(G<103.5){ // 17 · close frontal: o Caio estala os dedos, o Téo desvia o olho → a colher cai; volta a olhar → ela para
-    const p=sm5((G-101.6)/.2);cp=V(L(-.2,-.14,sm((G-100.2)/3.3)),1.74,L(.95,.7,sm((G-100.2)/3.3)));ca=V(.22,1.58,-.66);fov=L(40,34,p);cp.add(tr(G,.006+.012*Math.max(0,1-Math.abs(G-101.55)/.3),1.4));
-  }else if(G<105.0){ // 18 · extreme close nos olhos e na colher: "Se eu fecho o olho…"
+    if(G<100.95){cp=V(-.18,1.74,.9);ca=V(.15,1.6,-.62);fov=36;cp.add(tr(G,.005));}
+    else{const k=sm((G-100.95)/2.55),p=sm5((G-101.8)/.2);cp=V(L(.12,.06,k),1.7,L(.95,.78,k));ca=V(.14,1.6,-.55);fov=L(34,30,p);cp.add(tr(G,.004+.01*Math.max(0,1-Math.abs(G-101.8)/.3),1.4));}
+  }else if(G<105.15){ // 18 · extreme close nos olhos e na colher: "Se eu fecho o olho…"
     const k=sm((G-103.5)/1.5),face=faceW();cp=face.clone().add(V(L(-.16,-.12,k),L(.08,.06,k),L(1.05,.85,k)));ca=face.clone().lerp(S,.4).add(V(0,.02,0));fov=L(28,24,k);cp.add(tr(G,.003));
   }else if(G<107.4){ // 19 · corte para a mesa: a colher cai na tigela (105.25), olhos fechados até 106.6
-    const k=sm((G-106.0)/1.2);cp=V(L(.38,.2,k),L(1.22,1.62,k),L(.58,.95,k));ca=V(.02,L(1.08,1.5,k),L(-.18,-.6,k));fov=L(30,34,k);
-    const imp=Math.max(0,1-Math.abs(G-105.25)/.18);cp.add(tr(G,.004+.02*imp,3));
+    const k=sm((G-105.85)/.6);cp=V(L(.38,.12,k),L(1.22,1.66,k),L(.58,1.0,k));ca=V(.02,L(1.08,1.55,k),L(-.18,-.62,k));fov=L(30,34,k);
+    const imp=Math.max(0,1-Math.abs(G-105.38)/.18);cp.add(tr(G,.004+.02*imp,3));
   }else{ // 20 · os dois, plano aberto: "…acabou."
     const k=sm((G-107.4)/1.6);cp=V(L(.95,.85,k),L(1.62,1.6,k),L(2.35,2.15,k));ca=V(.4,1.38,-.6);fov=38;cp.add(tr(G,.005));
   }
