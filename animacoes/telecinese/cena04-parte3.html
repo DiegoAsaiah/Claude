@@ -414,7 +414,11 @@ const WC_N=[159.1,163.4,164.6,168.4],WC_O=[148.2,150.4,151.0,155.5];
 const LANCE0=168.4,LANCE1=177.5,DESL=LANCE1-160.1;let BT=null;const bt=b=>155.5+b;
 /* falas novas da Lara (mais curtas): depois do insert das janelas o tempo antigo pula 2.09 s (corte esconde o salto) */
 const INS0=163.75,INS1=164.15,PULO=2.09;
-function WC(G){if(G>=LANCE1){const n=G-DESL;return n<INS1?n:n+PULO;}if(G>=LANCE0)return 155.5+(G-LANCE0);if(G<=WC_N[0])return WC_O[0]+(G-WC_N[0]);for(let i=0;i<WC_N.length-1;i++)if(G<=WC_N[i+1])return L(WC_O[i],WC_O[i+1],(G-WC_N[i])/(WC_N[i+1]-WC_N[i]));return G-13;}
+/* OLHADA DA LARA (etapa 4): o insert antigo (0,6 s em 177.65–178.25) vira uma batida de 3,1 s com relógio próprio LB; o mundo quase para e depois pula para 178.25 (o corte volta ao Téo). */
+const OLH0=177.65,OLH_N=4.6,OLH_AND=3.65,OLH_FIM=OLH0+.08+(OLH_N-OLH_AND); /* vira .5 · séria 1.0 · sorriso pleno 1.2 · vira p/ frente .6 · anda ~1 s (o mundo volta a andar) */let LB=null;const L3=(a,b,k)=>a.clone().lerp(b,k);
+function WC0(G){if(G>=LANCE1){const n=G-DESL;const t=n<INS1?n:n+PULO;if(t<OLH0)return t;if(t<OLH0+OLH_N){const b=t-OLH0;return OLH0+.08*Math.min(b,OLH_AND)/OLH_AND+Math.max(0,b-OLH_AND);}return t-OLH_N+(OLH_FIM-OLH0);}if(G>=LANCE0)return 155.5+(G-LANCE0);if(G<=WC_N[0])return WC_O[0]+(G-WC_N[0]);for(let i=0;i<WC_N.length-1;i++)if(G<=WC_N[i+1])return L(WC_O[i],WC_O[i+1],(G-WC_N[i])/(WC_N[i+1]-WC_N[i]));return G-13;}
+function LBde(G){if(G<LANCE1)return null;const n=G-DESL;const t=n<INS1?n:n+PULO;return t>=OLH0&&t<OLH0+OLH_N?t-OLH0:null;}
+const WC=WC0;
 const NO_COR=G=>G>=159.1;
 
 // ---------- objetos ----------
@@ -592,7 +596,9 @@ function posLara(G){
   if(G<155.5){const u=(G-150.4)/5.1;return [V(L(.75,.62,u),0,L(1.9,-3.4,u)),Math.PI,.75];}
   if(G<158.3)return [V(.62,0,-3.4),Math.PI,0];
   if(G<168.4){const ry=G<167.9?L(Math.PI,Math.PI+2.27,sm((G-158.3)/.7)):L(Math.PI+2.27,Math.PI,sm((G-167.9)/.5));return [V(.62,0,-3.4),ry,0];}
-  const u=(G-168.4)/9,olha=Math.sin(cl((G-177.5)/.9)*Math.PI);
+  const u=(G-168.4)/9;let olha=Math.sin(cl((G-177.5)/.9)*Math.PI);
+  if(LB!==null)olha=1.6*sm(LB/.5)*(1-sm((LB-3.05)/.6)); /* vira para trás, segura, volta para frente */
+  else if(G>=OLH0&&G<179)olha=0;
   return [V(L(.62,.35,u),0,L(-3.4,-12.5,u)),Math.PI+1.4*olha,.7*(1-olha*.6)];}
 function estadoLara(G){const P=POSE0();P.olhar=larT(G);const hd=mirar(lara,P.olhar,.45);P.faceX=hd.fx;P.faceY=hd.fy;P.breathe=.012*Math.sin(G*2.3);
   P.piscar=[152.3,154.2,157.9,160.3,162.0,164.9,168.9,172.5,175.8];P.mCurve=.25;P.browUp=.3;const [,,pa]=posLara(G);P.passoAmp=pa;P.passo=G*6.5;
@@ -619,7 +625,13 @@ function estadoLara(G){const P=POSE0();P.olhar=larT(G);const hd=mirar(lara,P.olh
   P.mOpen=Math.max(P.mOpen,fala(G,[[158.48,159.27],[162.63,162.93],[163.2,163.99],[166.33,167.88]],.3));
   if(G>165.4&&G<166.9){P.mCurve=.55;P.mOpen=Math.max(P.mOpen,.06*Math.abs(Math.sin(G*14)));} // risadinha
   if(G>167.05&&G<168.4){P.mCurve=.5;P.browUp=.55;} // meio sorriso irônico
-  if(G>177.5&&G<178.4){P.mCurve=.55;P.browUp=.5;} /* olhada por cima do ombro: meio sorriso */
+  if(LB!==null){const b=LB;P.olhar=b<3.1?faceW():V(0,1.5,-14);const hd5=mirar(lara,P.olhar,.45);P.faceX=hd5.fx;P.faceY=hd5.fy;
+    P.semPiscar=true;const bl=Math.max(0,1-Math.abs(b-1.2)/.09);
+    const ser=sm((b-.35)/.3)*(1-sm((b-1.45)/.3)),sor=sm((b-1.5)/.35);
+    P.mCurve=L(.2,0,ser);P.browUp=L(.3,.15,ser);P.browDet=.3*ser;P.eyeOpen=.95-.1*ser;
+    if(sor>0){P.mCurve=L(P.mCurve,.6,sor);P.browUp=L(P.browUp,.55,sor);P.browDet=L(P.browDet,0,sor);P.roll=.06*sor*(1-sm((b-3.05)/.5));P.eyeOpen=L(P.eyeOpen,.85,sor);}
+    P.eyeOpen*=1-.93*bl;P.mOpen=0;} /* séria, avaliando... e o sorrisinho: ela sabe que não foi o vento */
+  else if(G>177.5&&G<178.4){P.mCurve=.55;P.browUp=.5;}
   if(G>167.95&&G<168.7){P.armR=[[167.95,lara.localToWorld(V(.08,.96,.19))],[168.2,cabL.localToWorld(V(.14,0,.02))],[168.55,cabL.localToWorld(V(.14,0,.02))],[168.7,lara.localToWorld(V(.08,.96,.19))]];P.modeR='palma';} // põe o fone
   return P;}
 function estadoFone(G){const k=sm((G-168.15)/.35);const R=.145;
@@ -733,7 +745,7 @@ const CAM_DBG=(new URLSearchParams(location.search).get('cam')||'').split(',').f
 let RUBOR=null;{const m=new THREE.MeshBasicMaterial({color:'#ff6f7d',transparent:true,opacity:0,depthWrite:false});RUBOR=[-1,1].map(s=>{const d=new THREE.Mesh(new THREE.CircleGeometry(.05,20),m);d.position.set(s*.105,-.06,.175);d.rotation.y=s*.5;cabK.add(d);return d;});RUBOR.m=m;}
 function prepara(G){
   const corr=NO_COR(G);const alvo=corr?cor:coz;if(teoK.parent!==alvo)alvo.add(teoK);mochila.visible=corr;
-  BT=corr&&G>=LANCE0&&G<LANCE1?G-LANCE0:null;
+  BT=corr&&G>=LANCE0&&G<LANCE1?G-LANCE0:null;LB=corr?LBde(G):null;
   const T=corr?WC(G):G;
   const pt=posTeo(T);teoK.position.copy(pt.p);teoK.position.y=-.22*(pt.ag||0)*ESC_T-.47*(pt.se||0)*ESC_T;teoK.rotation.y=pt.ry;
   caio.visible=!corr;celCaio.visible=!corr;
@@ -774,7 +786,7 @@ function camCorredor(T){if(BT!==null)return camLance(BT);let cp,ca,fov=36;
   else if(T<162.3){teoK.updateMatrixWorld(true);const f=faceW();cp=teoK.localToWorld(V(.22,1.33,.85));ca=f;fov=30;}
   else if(T>=INS0&&T<INS1){cp=V(.2,1.6,-3.0);ca=V(-1.66,1.75,-4.6);fov=40;} /* as janelas FECHADAS (antes do "Dentro do prédio") */
   else if(T<169.9){teoK.updateMatrixWorld(true);cp=teoK.localToWorld(V(-.72,1.6,-1.0));ca=cabL.localToWorld(V(0,-.1,0));fov=32;}
-  else if(T>=177.65&&T<178.25){lara.updateMatrixWorld(true);const h=cabL.localToWorld(V(0,0,0));cp=V(lara.position.x-1.15,h.y+.03,lara.position.z+.6);ca=h.clone().add(V(0,-.05,0));fov=28;} /* insert: ela olha para trás */
+  else if(LB!==null){lara.updateMatrixWorld(true);const hv=cabL.localToWorld(V(0,0,0)),h=hv.clone().sub(lara.position).add(posLara(OLH0+.08)[0]),d=faceW().sub(h).setY(0).normalize(),lat=V(-d.z,0,d.x);cp=h.clone().addScaledVector(d,1.6).addScaledVector(lat,-.35).add(V(0,.02,0));ca=L3(h.clone().add(V(0,-.05,0)),hv.clone().add(V(0,-.25,0)),sm((LB-OLH_AND)/.8));fov=L(30,26,sm(LB/3))+8*sm((LB-OLH_AND)/.9);} /* câmera parada: ela se afasta andando */ /* insert: ela olha para trás */
   else{const k=sm((T-169.9)/10);cp=V(L(-.2,-.1,k),L(1.6,1.68,k),L(-.6,.5,k));ca=V(-.4,1.3,-3.6);fov=40;}
   cp.add(tr(T,.006));return {cp,ca,fov};}
 window.renderAt=t=>{
@@ -801,7 +813,7 @@ window.renderAt=t=>{
   camK.position.copy(cp);camK.up.set(0,1,0);camK.lookAt(ca);camK.fov=fov;camK.updateProjectionMatrix();camAtual.copy(cp);
   camK.updateMatrixWorld(true);PK.anima(T);poderCabelo(ET.poder||0);
   {if(!window._brL){window._brL=[];PL.grupo.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshBasicMaterial&&o.material.color.getHexString()==='dedad0'&&!window._brL.includes(o.material))window._brL.push(o.material);});}
-   const ins=NO_COR(G)&&BT===null&&T>=177.65&&T<178.25;window._brL.forEach(m=>m.color.set(ins?'#fbfaf6':'#dedad0'));} /* insert da Lara: branco do olho mais claro no close */if(NO_COR(G)){PL.anima(T);figs.forEach(f=>f.P.anima(T));}else PC.anima(G);
+   const ins=LB!==null;window._brL.forEach(m=>m.color.set(ins?'#fbfaf6':'#dedad0'));} /* insert da Lara: branco do olho mais claro no close */if(NO_COR(G)){PL.anima(T);figs.forEach(f=>f.P.anima(T));}else PC.anima(G);
   if(BT!==null&&BT>3.7&&BT<6.45)maoForma(PK.maos.dir,'aponta');if(BT===null&&NO_COR(G)&&T>174.1&&T<175.05)maoForma(PK.maos.dir,'plana');if(!NO_COR(G)&&G>127.5&&G<128.4)maoForma(PC.maos.dir,'plana');
   renderCena(NO_COR(G)?cor:coz);
   // placa REGRA 2: igual à REGRA 1 (mesma entrada, escala, espaçamento, faixa e flash)
