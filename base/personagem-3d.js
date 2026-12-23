@@ -58,7 +58,7 @@ const CORES = {
 };
 
 export function criaPersonagem3D(atuacao, opts = {}) {
-  const C = CORES[opts.estilo || 'stick'];
+  const C = opts.cores ? { ...CORES[opts.estilo || 'stick'], ...opts.cores } : CORES[opts.estilo || 'stick']; // opts.cores: paleta própria (figurantes)
   const OL = opts.contorno ?? 0.007;
   const TEO = !!C.toon;
   const PISC = listaPiscadas(opts.semente ?? [...(opts.estilo || 'x')].reduce((h, c) => h * 31 + c.charCodeAt(0), 7) % 1000);
@@ -493,9 +493,15 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       // andar (opcional): P.passo = fase em radianos, P.passoAmp = 0..1
       const pa = P.passoAmp || 0, ph = (P.passo || 0) + (s > 0 ? 0 : Math.PI);
       if (pa) { A.z += Math.sin(ph) * .13 * pa; A.y += Math.max(0, Math.cos(ph)) * .06 * pa; }
-      const [K] = ik(H, A, .26, .26, new THREE.Vector3(s * .1, 0, 1));
+      // sentado no chão (opcional): P.senta = 0..1. Quem chama baixa o grupo ~.47 (em escala 1); os pés vão para a frente com os joelhos para cima
+      const se = P.senta || 0;
+      if (se) A.lerp(new THREE.Vector3(s * .13, .56, .4), se);
+      // agachar (opcional): P.agacha = 0..1. Quem chama baixa o grupo .22×agacha (em escala 1); o pé fica no chão e o joelho dobra para a frente
+      const ag = P.agacha || 0;
+      if (ag) { A.y += .22 * ag; A.z += .02 * ag; }
+      const [K] = ik(H, A, .26, .26, new THREE.Vector3(s * .1, se * 1.2, 1).normalize());
       osso(L.coxa, H, K); osso(L.canela, K, A); L.joelho.position.copy(K);
-      L.pe.position.set(s * .085, pa ? A.y - .09 : 0, pa ? A.z - .005 : 0); L.pe.rotation.y = s * .12;
+      L.pe.position.set(s * .085 + (se ? (A.x - s * .085) : 0), (pa || se || ag) ? A.y - .09 : 0, (pa || se || ag) ? A.z - .005 : 0); L.pe.rotation.y = s * .12;
     }
 
     // vapor (sai da boca)
