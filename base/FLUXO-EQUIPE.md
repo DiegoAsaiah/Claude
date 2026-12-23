@@ -52,3 +52,5 @@ Página: "Estúdio ao vivo · Telecinese" (artifact a52b7502-81bc-4b9d-8919-4d58
 - Coleção `sons`: efeitos para aprovar ({momento, t, opcoes:[{nome, arquivo:"sfx/x.mp3"}], escolha}).
 - Coleção `notas`: anotações do Asaiah com o segundo exato. Ler a cada passo e resolver.
 - Arquivos da página: revisao/ (rodar revisao/montar.sh antes de atualizar).
+- Atualizar SEMPRE o mesmo link do Estúdio (https://claude.ai/artifact/MPxh6F2zQMuaTZ81RxCWyX), sem pedir:
+  a cada passo da equipe (diário) e a cada mudança de cena ou som (arquivos). O Asaiah fica sempre lá dentro.
