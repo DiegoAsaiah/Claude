@@ -60,3 +60,11 @@ Página: "Estúdio ao vivo · Telecinese" (artifact a52b7502-81bc-4b9d-8919-4d58
 - Os dois olhos olham juntos para a mesma direção: nunca vesgo nem um para cada lado.
 - Piscar natural a cada 2,5–5 s (0,12–0,15 s), às vezes piscada dupla; sem piscar em momentos de esforço/poder e no quadro da miniatura.
 - A revisão confere o olhar em todos os quadros.
+
+## Ritmo e lógica das cenas (regra do Asaiah, vale para todos e para a revisão)
+- Feito para olho humano, não para robô: cada take precisa de tempo para a pessoa entender o contexto.
+- Toda ação segue a cadeia: CAUSA → alguém PERCEBE (olha) → REAÇÃO no rosto → CONSEQUÊNCIA.
+  Ex.: caderno cai → Téo olha, Lara olha → caderno para → Lara estranha → mostra o Téo com o dedo → caderno volta → ela olha para ele, para a mão → ele esconde → "Foi você?".
+- Reação de rosto: 0,8–1,5 s visível (sério → sorriso são duas batidas, não uma).
+- Nada importante em menos de ~0,6 s. Se a dúvida for "rápido demais?", deixe mais longo.
+- A revisão reprova take apressado mesmo que esteja tecnicamente certo.
