@@ -1,8 +1,9 @@
 # Passagem entre partes (ler antes de começar)
 
 ## Onde estamos
-- Partes 1–3 aprovadas: 0:00–3:19 (global 0–199.1). Capítulo 1 fechado.
-- Próxima: parte 4 = Capítulo 2 "OS TESTES" (roteiro.md), começa no global 199.1.
+- Partes 1–4 aprovadas: 0:00–5:19 (global 0–318.55). Capítulos 1 e 2 fechados.
+- Próxima: parte 5 = Capítulo 3 "O MUNDO DESCOBRE" (roteiro.md, PLANO_PARTE5.md), começa no global 318.55.
+- Parte 4: fonte em fonte-cena05/ (monta.sh), estilo 'neide' + base/pegada.js para segurar objetos.
 
 ## Arquivos
 - Regras da equipe: base/FLUXO-EQUIPE.md (ritmo, olhos, lógica do mundo, fluxo por parte). Cabelo: guia-cabelo.md.
