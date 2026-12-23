@@ -54,13 +54,31 @@ const CORES = {
     tenis: '#ffffff', sola: '#e86a8a', contorno: '#0d0d10', pupila: '#2a1a10', boca: '#5a1e1e', bochecha: '#f29a9a', toon: true, cabeloTipo: 'longo' },
   // Dra. Helena: cientista, cabelo grisalho curto, jaleco
   helena: { pele: '#e8c4a6', cabelo: '#9c9ca4', cabeloFundo: '#8a8a92', moletom: '#eef0f2', moletomEsc: '#9aa3ad', calca: '#3a3f4a',
-    tenis: '#2a2a2e', sola: '#111114', contorno: '#0d0d10', pupila: '#1c1c1c', boca: '#4a2020', bochecha: '#e0a090', toon: true, cabeloTipo: 'preso', oculos: true }
+    tenis: '#2a2a2e', sola: '#111114', contorno: '#0d0d10', pupila: '#1c1c1c', boca: '#4a2020', bochecha: '#e0a090', toon: true, cabeloTipo: 'preso', oculos: true },
+  // Dona Neide (vizinha, ~65 anos, alívio cômico): baixinha e redonda, bobs coloridos, lenço, roupão florido lilás,
+  // óculos de leitura na corrente. Três versões para o Asaiah escolher (rosto, bobs, lenço e roupão diferentes).
+  // neide = op1: rosto redondo, lenço amarrado em laço no alto, bobs rosa/amarelo/azul/verde, roupão lilás de margaridas
+  neide: { pele: '#f6c6b4', cabelo: '#b9b9c2', cabeloFundo: '#9d9da6', moletom: '#c7a3e6', moletomEsc: '#8e62b8', calca: '#f6c6b4',
+    tenis: '#ff9fc6', sola: '#e0779f', contorno: '#0d0d10', pupila: '#1c1414', boca: '#5a1e24', bochecha: '#ff8f9a', toon: true, cabeloTipo: 'bobs',
+    neide: { rosto: 'redondo', lenco: 'laco', corLenco: '#e8574f', bolinhas: '#ffffff', bobs: ['#ff7eb6', '#ffd84a', '#6ec3ff', '#7fdc7a'],
+      floral: 'margarida', gola: '#f4eefa', oculos: '#c0392b', batom: '#c23a5a', sobK: 1.8 } },
+  // op2: rosto de pera (bochechas caídas e papada), lenço de vovó amarrado sob o queixo, bobs pastel, roupão lilás escuro de rosas
+  neide2: { pele: '#f3bfae', cabelo: '#c4c4cc', cabeloFundo: '#a6a6ae', moletom: '#a57bd0', moletomEsc: '#6d4596', calca: '#f3bfae',
+    tenis: '#b48ee0', sola: '#7d55a8', contorno: '#0d0d10', pupila: '#1c1414', boca: '#5a1e24', bochecha: '#ff8a96', toon: true, cabeloTipo: 'bobs',
+    neide: { rosto: 'pera', lenco: 'queixo', corLenco: '#3f8f7a', bolinhas: '#f6e27a', bobs: ['#f7a8c8', '#a8d8f7', '#f7e3a8', '#c8b4f0'],
+      floral: 'rosa', gola: '#ffffff', oculos: '#7a4a24', batom: '#b8324e', sobK: 1.9 } },
+  // op3: rosto oval de maçãs altas, faixa fina na testa com nó do lado, bobs neon por cima de tudo, roupão lilás claro de florzinhas
+  neide3: { pele: '#f8cbbb', cabelo: '#aeb0ba', cabeloFundo: '#93959e', moletom: '#dcc5f3', moletomEsc: '#7b4fae', calca: '#f8cbbb',
+    tenis: '#ffe07a', sola: '#e0b23a', contorno: '#0d0d10', pupila: '#1c1414', boca: '#5a1e24', bochecha: '#ff94a2', toon: true, cabeloTipo: 'bobs',
+    neide: { rosto: 'oval', lenco: 'faixa', corLenco: '#ff5fa2', bolinhas: null, bobs: ['#ff4fa0', '#ffe23a', '#31d8ff', '#ff8a2a', '#9cff4a'],
+      floral: 'florzinha', gola: '#7b4fae', oculos: '#d4a637', batom: '#d0306a', sobK: 2.0 } }
 };
 
 export function criaPersonagem3D(atuacao, opts = {}) {
   const C = opts.cores ? { ...CORES[opts.estilo || 'stick'], ...opts.cores } : CORES[opts.estilo || 'stick']; // opts.cores: paleta própria (figurantes)
   const OL = opts.contorno ?? 0.007;
   const TEO = !!C.toon;
+  const NE = C.neide || null; // Dona Neide: corpo redondo, roupão, bobs, lenço, óculos na corrente
   const PISC = listaPiscadas(opts.semente ?? [...(opts.estilo || 'x')].reduce((h, c) => h * 31 + c.charCodeAt(0), 7) % 1000);
 
   // ---------- materiais ----------
@@ -75,6 +93,26 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     bochecha: new THREE.MeshBasicMaterial({ color: C.bochecha, transparent: true, opacity: .35, depthWrite: false }),
     dentroCapuz: toon(C.moletomEsc, { side: THREE.BackSide })
   };
+  if (NE) { // estampa florida do roupão (canvas repetido)
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+    g.fillStyle = C.moletom; g.fillRect(0, 0, 256, 256);
+    let sd = 11; const rnd = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
+    const flor = (x, y, r, pet, cor, miolo, n = 5) => { for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2;
+      g.fillStyle = cor; g.beginPath(); g.ellipse(x + Math.cos(a) * r * .6, y + Math.sin(a) * r * .6, r * pet, r * .42, a, 0, 7); g.fill(); }
+      g.fillStyle = miolo; g.beginPath(); g.arc(x, y, r * .32, 0, 7); g.fill(); };
+    const folha = (x, y, a) => { g.fillStyle = '#6fae6a'; g.beginPath(); g.ellipse(x, y, 9, 4, a, 0, 7); g.fill(); };
+    const desenha = (x, y) => {
+      if (NE.floral === 'margarida') { folha(x + 14, y + 10, .6); flor(x, y, 17, .62, '#ffffff', '#f5c531', 7); }
+      else if (NE.floral === 'rosa') { folha(x - 16, y + 8, -.5); folha(x + 15, y + 9, .5);
+        g.fillStyle = '#f27aa3'; g.beginPath(); g.arc(x, y, 15, 0, 7); g.fill(); g.strokeStyle = '#c24a78'; g.lineWidth = 2.5;
+        g.beginPath(); for (let a = 0; a < 12; a += .3) { const rr = 2 + a * 1.05; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.stroke(); }
+      else { flor(x, y, 10, .6, ['#8a4fc8', '#ff7fb3', '#ffffff'][Math.floor(rnd() * 3)], '#ffd84a', 5); }
+    };
+    const n = NE.floral === 'florzinha' ? 22 : 9;
+    for (let i = 0; i < n; i++) { const x = rnd() * 256, y = rnd() * 256; for (const dx of [-256, 0, 256]) for (const dy of [-256, 0, 256]) desenha(x + dx, y + dy); }
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(3, 2);
+    M.moletom.map = tx; M.moletom.color.set('#ffffff');
+  }
   const olCache = {};
   function matContorno(w) {
     if (olCache[w]) return olCache[w];
@@ -132,15 +170,17 @@ export function criaPersonagem3D(atuacao, opts = {}) {
   });
 
   // tronco (moletom) — torno com perfil arredondado
-  const perfil = [[0, -.08], [.148, -.08], [.158, -.05], [.156, .1], [.152, .28], [.15, .4], [.128, .475], [.07, .5], [0, .505]].map(p => new THREE.Vector2(p[0], p[1]));
+  const perfil = (NE ? [[0, -.08], [.17, -.08], [.19, -.02], [.198, .1], [.19, .25], [.172, .38], [.14, .46], [.075, .5], [0, .505]]
+    : [[0, -.08], [.148, -.08], [.158, -.05], [.156, .1], [.152, .28], [.15, .4], [.128, .475], [.07, .5], [0, .505]]).map(p => new THREE.Vector2(p[0], p[1]));
   const torsoGeo = new THREE.LatheGeometry(perfil, 40); torsoGeo.computeVertexNormals();
-  const torso = malha(torsoGeo, M.moletom, tronco); torso.scale.z = .72;
+  const torso = malha(torsoGeo, M.moletom, tronco); torso.scale.z = NE ? .8 : .72;
   const barra = malha(new THREE.TorusGeometry(.152, .022, 10, 40), M.escuro, tronco, { ol: .005 }); barra.rotation.x = Math.PI / 2; barra.scale.y = .72; barra.position.y = -.06;
   // bolso canguru
   const bs = new THREE.Shape(); bs.moveTo(-.105, 0); bs.lineTo(-.075, .1); bs.lineTo(.075, .1); bs.lineTo(.105, 0); bs.closePath();
   const bolsoGeo = new THREE.ExtrudeGeometry(bs, { depth: .012, bevelEnabled: true, bevelThickness: .006, bevelSize: .006, bevelSegments: 2 });
   const bolso = malha(bolsoGeo, M.moletom, tronco, { ol: .004 }); bolso.position.set(0, .015, .098); bolso.rotation.x = -.06;
   const bolsoFundo = malha(new THREE.PlaneGeometry(.15, .012), M.escuro, tronco, { ol: 0 }); bolsoFundo.position.set(0, .105, .118);
+  if (NE) { bolso.visible = bolsoFundo.visible = false; barra.position.y = .1; barra.scale.set(1.32, 1.06, 1.0); }
   if (C.simbolo) {
     const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d');
     g.fillStyle = C.camiseta; g.fillRect(0, 0, 256, 256);
@@ -235,6 +275,11 @@ export function criaPersonagem3D(atuacao, opts = {}) {
         const fim = frente ? .16 + rnd() * .1 : (c < -.3 ? -1.55 : -1.0 + (c + .3) * .9) - rnd() * .1;
         fio(th, 1.5 - (i % 3) * .12, fim, frente ? Math.sign(Math.sin(th) || 1) * (.55 + rnd() * .25) : (rnd() - .5) * .08, .011 + rnd() * .004, frente ? .05 : .03, frente ? 1 : .25); }
       for (let i = 0; i < 24; i++) { const th = rnd() * Math.PI * 2; fio(th, 1.4, .8 + rnd() * .3, (rnd() - .5) * 1, .008, .1); }
+      } else if (estiloFio === 'bobs') {
+      // Neide: cabelo grisalho curtinho e ondulado rente à cabeça (os bobs ficam por cima, no alto)
+      for (let i = 0; i < 340; i++) { const th = rnd() * Math.PI * 2, c = Math.cos(th);
+        const e0 = .45 + rnd() * .75; const e1 = Math.max(c > .55 ? .8 : limite(c) + .04, e0 - .3 - rnd() * .15);
+        fio(th, e0, e1, (rnd() - .5) * .4, .009 + rnd() * .003, .03 + rnd() * .04, 2.2); }
       } else if (estiloFio === 'preso') {
       // cabelo puxado para trás, preso num rabo de cavalo
       const nó = pt(Math.PI, .85, HR * 1.12);
@@ -287,6 +332,86 @@ export function criaPersonagem3D(atuacao, opts = {}) {
   topete.position.set(-.01, HR * 1.05, .02); topete.rotation.set(0, Math.PI / 2, Math.PI * .1);
   }
 
+  // ---------- Dona Neide: rosto, bobs, lenço, roupão, óculos na corrente ----------
+  if (NE) {
+    const pele = M.pele, tn = c => toon(c);
+    // casca sobre a cabeça: mantém só os triângulos cujo centro (direção normalizada v) passa no filtro
+    const casca = (r, filtro, mat, ol = .006) => { const g = new THREE.SphereGeometry(HR * r, 64, 40); const P = g.attributes.position, ix = g.index.array, ok = [], v = new THREE.Vector3(), a = new THREE.Vector3();
+      for (let i = 0; i < ix.length; i += 3) { v.set(0, 0, 0); for (let j = 0; j < 3; j++) v.add(a.fromBufferAttribute(P, ix[i + j])); v.normalize(); if (filtro(v)) ok.push(ix[i], ix[i + 1], ix[i + 2]); }
+      g.setIndex(ok); g.computeVertexNormals(); const m = malha(g, mat, cabeca, { ol }); return m; };
+    const dirSup = (th, el) => new THREE.Vector3(Math.sin(th) * Math.cos(el), Math.sin(el), Math.cos(th) * Math.cos(el));
+    // rosto: redondo (largo), pera (bochechas caídas + papada) ou oval (alto, maçãs altas)
+    if (NE.rosto === 'redondo') { cabeca.scale.set(1.1, .96, 1.0);
+      for (const s of [-1, 1]) { const b = malha(esf(.05, 20, 14), pele, cabeca, { ol: .0025 }); b.position.set(s * .1, -.055, .135); b.scale.set(1, .85, .7); } }
+    else if (NE.rosto === 'pera') { cabeca.scale.set(1.0, 1.0, 1.0);
+      for (const s of [-1, 1]) { const b = malha(esf(.07, 20, 14), pele, cabeca, { ol: .005 }); b.position.set(s * .112, -.095, .085); b.scale.set(.9, 1, .9); }
+      const pap = malha(esf(.1, 24, 16), pele, cabeca, { ol: .006 }); pap.position.set(0, -.155, .045); pap.scale.set(1.15, .62, .95); }
+    else { cabeca.scale.set(.96, 1.06, 1.0);
+      for (const s of [-1, 1]) { const b = malha(esf(.036, 18, 12), pele, cabeca, { ol: .003 }); b.position.set(s * .098, -.03, .15); b.scale.set(1, .8, .6); } }
+    naris.scale.set(1.25, 1.05, 1.0);
+    // brincos de pérola
+    for (const s of [-1, 1]) { const b = new THREE.Mesh(esf(.012, 12, 10), new THREE.MeshStandardMaterial({ color: '#fbf6ee', roughness: .25, metalness: .1 })); b.position.set(s * HR * .99, -.06, -.005); cabeca.add(b); }
+    // bobs: rolinho de cabelo grisalho enrolado num bob colorido (as pontas coloridas aparecem dos dois lados)
+    const bobM = NE.bobs.map(tn), cabM = cabeloTeo;
+    const bob = (th, el, k, r = 1.0) => { const d = dirSup(th, el), e = new THREE.Vector3(Math.cos(th), 0, -Math.sin(th)); const g = new THREE.Group();
+      g.position.copy(d).multiplyScalar(HR * r + .028); g.quaternion.setFromUnitVectors(UP, e); cabeca.add(g);
+      malha(new THREE.CylinderGeometry(.029, .029, .092, 18), bobM[k % bobM.length], g, { ol: .003 });
+      malha(new THREE.CylinderGeometry(.0325, .0325, .026, 18), cabM, g, { ol: .002 }); // mecha grisalha enrolada no meio
+      for (const sd of [-1, 1]) { const tp = new THREE.Mesh(new THREE.CircleGeometry(.013, 12), new THREE.MeshBasicMaterial({ color: '#3a3a40' })); tp.position.y = sd * .0465; tp.rotation.x = -sd * Math.PI / 2; g.add(tp); }
+      return g; };
+    let kb = 0;
+    // lenço (estampa de bolinhas opcional)
+    let lencoM = tn(NE.corLenco);
+    if (NE.bolinhas) { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = NE.corLenco; g.fillRect(0, 0, 128, 128); g.fillStyle = NE.bolinhas;
+      for (let y = 0; y < 128; y += 32) for (let x = 0; x < 128; x += 32) { g.beginPath(); g.arc(x + ((y / 32) % 2) * 16 + 8, y + 8, 5, 0, 7); g.fill(); }
+      const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(6, 4); lencoM = new THREE.MeshToonMaterial({ map: tx, gradientMap: gm, side: THREE.DoubleSide }); }
+    else lencoM.side = THREE.DoubleSide;
+    const laco = (pos, esc, rotZ = 0) => { const g = new THREE.Group(); g.position.copy(pos); g.rotation.z = rotZ; cabeca.add(g);
+      for (const s of [-1, 1]) { const o = malha(esf(.045, 18, 12), lencoM, g, { ol: .004 }); o.position.set(s * .045 * esc, .005, 0); o.scale.set(1.1 * esc, .7 * esc, .45 * esc); o.rotation.z = s * .35; }
+      const n = malha(esf(.022, 14, 10), lencoM, g, { ol: .004 }); n.scale.setScalar(esc); return g; };
+    if (NE.lenco === 'laco') {
+      // cobre a nuca e o alto de trás; laço grande no alto da testa; os bobs da frente aparecem
+      casca(1.2, v => v.y > -.45 && v.z < .02 + .16 * v.y, lencoM);
+      for (let i = 0; i < 4; i++) bob(-.66 + i * .44, .78, kb++, 1.02);
+      for (let i = 0; i < 3; i++) bob(-.44 + i * .44, 1.08, kb++, 1.04);
+      laco(dirSup(0, 1.18).multiplyScalar(HR * 1.22), 1.25, 0);
+    } else if (NE.lenco === 'queixo') {
+      // lenço de vovó: cobre cabeça e orelhas, emoldura o rosto e amarra embaixo do queixo; a fileira da frente de bobs escapa na testa
+      casca(1.2, v => v.y > -.62 && !(v.z > .3 && v.y < .66), lencoM);
+      for (let i = 0; i < 5; i++) bob(-.72 + i * .36, .86, kb++, 1.12);
+      for (const s of [-1, 1]) { const c = new THREE.CatmullRomCurve3([new THREE.Vector3(s * HR * .86, -HR * .55, HR * .1), new THREE.Vector3(s * HR * .62, -HR * 1.0, HR * .38), new THREE.Vector3(s * .02, -HR * 1.12, HR * .55)]);
+        malha(new THREE.TubeGeometry(c, 12, .02, 8), lencoM, cabeca, { ol: .003 }); }
+      const n = laco(new THREE.Vector3(0, -HR * 1.14, HR * .58), .9, 0);
+      for (const s of [-1, 1]) { const p = malha(new THREE.ConeGeometry(.026, .09, 10), lencoM, n, { ol: .003 }); p.position.set(s * .025, -.05, 0); p.rotation.z = Math.PI + s * .3; p.scale.z = .4; }
+    } else {
+      // faixa fina na linha do cabelo com nó do lado; bobs neon cobrindo o alto todo
+      const faixa = v => Math.abs(v.y - (.52 + .2 * v.z)) < .1;
+      casca(1.16, faixa, lencoM, .004);
+      laco(dirSup(1.35, .5).multiplyScalar(HR * 1.2), .9, -.6);
+      for (const [el, n, r] of [[.9, 7, 1.0], [1.2, 5, 1.02], [1.45, 2, 1.03]]) for (let i = 0; i < n; i++) { const th = (i / n) * Math.PI * 2 + el; bob(th, el, kb++, r); }
+    }
+    // roupão: gola xale (V) com debrum, colo de pele, faixa amarrada na cintura, saia até o joelho
+    const golaM = tn(NE.gola);
+    for (const s of [-1, 1]) { const c = new THREE.CatmullRomCurve3([new THREE.Vector3(s * .02, .5, -.07), new THREE.Vector3(s * .09, .495, -.01), new THREE.Vector3(s * .105, .44, .1), new THREE.Vector3(s * .06, .33, .152), new THREE.Vector3(s * .012, .2, .163)]);
+      const t = malha(new THREE.TubeGeometry(c, 24, .022, 8), golaM, tronco, { ol: .004 }); t.scale.set(1, 1, 1); }
+    { const sh = new THREE.Shape(); sh.moveTo(-.085, .0); sh.lineTo(.085, .0); sh.lineTo(.0, -.17); sh.closePath();
+      const colo = malha(new THREE.ShapeGeometry(sh), pele, tronco, { ol: 0 }); colo.position.set(0, .485, .118); colo.rotation.x = -.42; }
+    for (const s of [-1, 1]) { const p = malha(new THREE.CapsuleGeometry(.013, .1, 4, 8), M.escuro, tronco, { ol: .003 }); p.position.set(.06 + s * .022, .03, .168); p.rotation.z = s * .18; }
+    { const n = malha(esf(.022, 12, 10), M.escuro, tronco, { ol: .003 }); n.position.set(.06, .1, .168); n.scale.set(1.2, .9, .7); }
+    { const sp = [[.226, -.34], [.214, -.23], [.2, -.1], [.19, .02]].map(p => new THREE.Vector2(p[0], p[1]));
+      const saia = malha(new THREE.LatheGeometry(sp, 40), M.moletom, tronco, { ol: .006 }); saia.scale.z = .8; saia.material = M.moletom;
+      const barraS = malha(new THREE.TorusGeometry(.226, .012, 8, 40), golaM, tronco, { ol: .003 }); barraS.rotation.x = Math.PI / 2; barraS.scale.y = .8; barraS.position.y = -.34; }
+    // óculos de leitura pendurados no peito, presos numa correntinha dourada que passa por trás do pescoço
+    { const oM = tn(NE.oculos), lente = new THREE.MeshStandardMaterial({ color: '#dff0ff', transparent: true, opacity: .35, roughness: .05 });
+      const oc = new THREE.Group(); oc.position.set(0, .335, .172); oc.rotation.x = -.25; tronco.add(oc);
+      for (const s of [-1, 1]) { const ar = malha(new THREE.TorusGeometry(.027, .0045, 8, 24), oM, oc, { ol: .0015 }); ar.position.x = s * .033; ar.scale.y = .8;
+        const l = new THREE.Mesh(new THREE.CircleGeometry(.025, 20), lente); l.position.x = s * .033; l.scale.y = .8; oc.add(l); }
+      const ponte = malha(new THREE.TorusGeometry(.009, .003, 6, 10, Math.PI), oM, oc, { ol: 0 }); ponte.position.y = .006;
+      const ouro = new THREE.MeshStandardMaterial({ color: '#e8c25a', metalness: .7, roughness: .3 });
+      for (const s of [-1, 1]) { const c = new THREE.CatmullRomCurve3([new THREE.Vector3(s * .058, .335, .17), new THREE.Vector3(s * .085, .4, .14), new THREE.Vector3(s * .072, .48, .05), new THREE.Vector3(s * .04, .51, -.045), new THREE.Vector3(0, .515, -.06)]);
+        const m = new THREE.Mesh(new THREE.TubeGeometry(c, 24, .0022, 5), ouro); tronco.add(m); } }
+  }
+
   // olhos
   const olhos = [-1, 1].map(s => {
     const n = new THREE.Vector3(s * .068, .012, 0); n.z = Math.sqrt(HR * HR - n.x * n.x - n.y * n.y);
@@ -299,14 +424,15 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     const anel = new THREE.Mesh(new THREE.RingGeometry(.012, .017, 24), poderM); anel.position.z = .0035; anel.visible = !!C.anel; pup.add(anel);
     const br = new THREE.Mesh(esf(.0055, 10, 8), M.brilho); br.position.set(.008, .009, .0045); pup.add(br);
     const sob = new THREE.Group(); piv.add(sob);
-    const so = malha(new THREE.CapsuleGeometry(.008, .05, 4, 10), M.cabelo, sob, { ol: .003 }); so.rotation.z = Math.PI / 2;
+    const so = malha(new THREE.CapsuleGeometry(NE ? .0115 : .008, NE ? .06 : .05, 4, 10), NE ? toon(NE.sob || '#6c6a74') : M.cabelo, sob, { ol: .003 }); so.rotation.z = Math.PI / 2;
     sob.position.set(0, .085, .03);
     return { s, olho, pup, sob, branco, anel };
   });
   // boca (tubo refeito a cada quadro) + boca aberta
   let bocaM = null;
   const bocaAb = malha(esf(1, 20, 14), M.boca, cabeca, { ol: 0 });
-  const bocaLinha = new THREE.MeshBasicMaterial({ color: C.contorno });
+  const bocaLinha = new THREE.MeshBasicMaterial({ color: NE ? NE.batom : C.contorno });
+  if (NE) M.boca.color.set('#7a1f30');
   function boca(curv, ab) {
     if (bocaM) { cabeca.remove(bocaM); bocaM.geometry.dispose(); }
     const pts = [];
@@ -441,8 +567,9 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       o.pup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), nrm);
       o.pup.visible = ab > .2;
       const s = o.s;
-      o.sob.position.y = .074 + P.browUp * .02 - P.browDet * .008 + (1 - ab) * -.01;
-      o.sob.rotation.z = -s * P.browSad * .38 + s * P.browDet * .32;
+      const sk = NE ? NE.sobK : 1; // Neide: sobrancelhas bem mais expressivas
+      o.sob.position.y = .074 + (P.browUp * .02 - P.browDet * .008) * sk + (1 - ab) * -.01 + (NE ? .006 : 0);
+      o.sob.rotation.z = (-s * P.browSad * .38 + s * P.browDet * .32) * (NE ? sk * .8 : 1) + (NE ? s * (P.browArco || 0) * .3 : 0);
     }
     boca(P.mCurve, P.mOpen);
     if (TEO) {
@@ -456,7 +583,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     const h = P.hood;
     capuzPiv.rotation.x = -(1 - h) * 2.05;
     capuz.scale.setScalar(.88 + .12 * h); capuz.visible = h > .03;
-    gola.visible = true;
+    gola.visible = !NE;
 
     // ombros e braços
     tronco.updateMatrixWorld(true); cabeca.updateMatrixWorld(true);
