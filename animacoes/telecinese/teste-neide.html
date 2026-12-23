@@ -56,26 +56,26 @@ function cel1Pose(){const g=N1.grupo;g.updateWorldMatrix(true,true);const C=g.lo
   const n=cam1.position.clone().sub(C).normalize().addScaledVector(lado,-.75).normalize();
   const u=V(.12,1,0);u.addScaledVector(n,-u.dot(n)).normalize();const f=new THREE.Vector3().crossVectors(u,n);if(f.dot(lado)<0)f.negate();
   const p=poseMao(C,u,n,f);return {...p,C,u,n};}
-// celular do corpo inteiro: na mão direita, na frente do peito, tela virada para o rosto dela (ela lê)
-function cel2Pose(){const g=N2.grupo;g.updateWorldMatrix(true,true);const C=g.localToWorld(V(.07,1.02,.3));const cab=acharCabeca(g).getWorldPosition(V(0,0,0));
+// celular do corpo inteiro: na MESMA mão da janela (rig esq), na frente do peito, tela virada para o rosto dela (ela lê)
+function cel2Pose(){const g=N2.grupo;g.updateWorldMatrix(true,true);const C=g.localToWorld(V(-.07,1.02,.3));const cab=acharCabeca(g).getWorldPosition(V(0,0,0));
   const n=cab.clone().sub(C).normalize();const u=V(0,1,0);u.addScaledVector(n,-u.dot(n)).normalize();const f=new THREE.Vector3().crossVectors(u,n).applyAxisAngle(n,0).negate();
-  const lado=g.localToWorld(V(-1,1.02,.3)).sub(g.localToWorld(V(0,1.02,.3)));if(f.dot(lado)<0)f.negate();const p=poseMao(C,u,n,f);return {...p,C,u,n};}
+  const lado=g.localToWorld(V(1,1.02,.3)).sub(g.localToWorld(V(0,1.02,.3)));if(f.dot(lado)<0)f.negate();const p=poseMao(C,u,n,f);return {...p,C,u,n};}
 window.renderAt=t=>{
   // janela: desconfiada, "Eu vi, hein!", apontando para fora (ou com o celular na orelha)
   st1=base();st1.olhar=V(.6,1.3,3);st1.browUp=.55;st1.browDet=.55;st1.browArco=.6;st1.eyeOpen=.8;st1.mCurve=-.05;st1.mOpen=.35;st1.faceX=.12;st1.faceY=.02;
   st1.armR=[[0,V(.2,1.06,.1)]];st1.armL=[[0,V(-.2,1.06,.1)]];st1.modeR=st1.modeL='relax';
   st2=base();st2.olhar=V(.8,1.3,3.6);st2.mCurve=.35;st2.browUp=.4;st2.armL=[[0,V(-.17,.58,.12)]];st2.modeL='grip';
-  if(CEL){st2.olhar=V(.22,1.15,.32);st2.armR=[[0,V(.22,1.08,.32)]];st2.modeR='grip';st2.mOpen=.2;}
+  if(CEL){st2.olhar=V(-.22,1.15,.32);st2.armL=[[0,V(-.22,1.08,.32)]];st2.armR=[[0,V(.17,.58,.12)]];st2.modeL=st2.modeR='grip';st2.mOpen=.2;st2.poloL=V(-.25,-1,-.1);}
   if(!CEL){N1.anima(t);N2.anima(t);}
   else{
     // JANELA: celular na orelha esquerda. Pose do celular presa à cabeça; a mão sai dela (palma nas costas do aparelho,
     // dedos subindo e dobrando por cima da borda da frente) e os dedos fecham até encostar, sem atravessar.
-    st1.poloL=V(-.25,-1,-.1);st1.mOpen=.25;st1.eyeOpen=.8;st1.olhar=V(.6,1.3,3);st1.modeL='grip';st2.modeR='grip';st2.mOpen=.2;
+    st1.poloL=V(-.25,-1,-.1);st1.mOpen=.25;st1.eyeOpen=.8;st1.olhar=V(.6,1.3,3);st1.modeL='grip';st2.modeL='grip';st2.mOpen=.2;
     N1.anima(t);N2.anima(t);
-    const c1p=cel1Pose(),c2p=cel2Pose();st1.armL=[[0,c1p.punho]];st2.armR=[[0,c2p.punho]];st2.olhar=c2p.C.clone();
+    const c1p=cel1Pose(),c2p=cel2Pose();st1.armL=[[0,c1p.punho]];st2.armL=[[0,c2p.punho]];st2.olhar=c2p.C.clone();
     N1.anima(t);N2.anima(t);
-    for(const [P,mao,cel,pose] of [[N1,N1.maos.esq,cel1,cel1Pose()],[N2,N2.maos.dir,cel2,c2p]]){ajustaMao(mao,pose.q);colocaNaMao(mao,cel,pose.u,pose.n);fechaDedos(mao,cel,CEL_H,P===N1?obst1:[]);}
-    if(CHK){const w1=N1.maos.esq.getWorldPosition(V(0,0,0)),w2=N2.maos.dir.getWorldPosition(V(0,0,0));console.log('alvo1',c1p.punho.toArray().map(x=>x.toFixed(3)),'mao1',w1.toArray().map(x=>x.toFixed(3)),'alvo2',c2p.punho.toArray().map(x=>x.toFixed(3)),'mao2',w2.toArray().map(x=>x.toFixed(3)),'cel1',cel1.getWorldPosition(V(0,0,0)).toArray().map(x=>x.toFixed(3)));const f1=folga(N1.maos.esq,cel1,CEL_H,obst1),f2=folga(N2.maos.dir,cel2,CEL_H,[]);console.log('CHK t='+t.toFixed(2)+' janela dedos/celular='+(f1.mao*1000).toFixed(2)+'mm dedos/rosto='+(f1.maoObst*1000).toFixed(2)+'mm celular/rosto='+(f1.objObst*1000).toFixed(2)+'mm | corpo dedos/celular='+(f2.mao*1000).toFixed(2)+'mm');}
+    for(const [P,mao,cel,pose] of [[N1,N1.maos.esq,cel1,cel1Pose()],[N2,N2.maos.esq,cel2,c2p]]){ajustaMao(mao,pose.q);colocaNaMao(mao,cel,pose.u,pose.n);fechaDedos(mao,cel,CEL_H,P===N1?obst1:[]);}
+    if(CHK){const w1=N1.maos.esq.getWorldPosition(V(0,0,0)),w2=N2.maos.esq.getWorldPosition(V(0,0,0));console.log('alvo1',c1p.punho.toArray().map(x=>x.toFixed(3)),'mao1',w1.toArray().map(x=>x.toFixed(3)),'alvo2',c2p.punho.toArray().map(x=>x.toFixed(3)),'mao2',w2.toArray().map(x=>x.toFixed(3)),'cel1',cel1.getWorldPosition(V(0,0,0)).toArray().map(x=>x.toFixed(3)));const f1=folga(N1.maos.esq,cel1,CEL_H,obst1),f2=folga(N2.maos.esq,cel2,CEL_H,[]);console.log('CHK t='+t.toFixed(2)+' janela dedos/celular='+(f1.mao*1000).toFixed(2)+'mm dedos/rosto='+(f1.maoObst*1000).toFixed(2)+'mm celular/rosto='+(f1.objObst*1000).toFixed(2)+'mm | corpo dedos/celular='+(f2.mao*1000).toFixed(2)+'mm');}
   }
   r.setScissorTest(true);const w1=Math.round(W*.64);
   r.setViewport(0,0,w1,H);r.setScissor(0,0,w1,H);r.clear();r.render(c1,cam1);
