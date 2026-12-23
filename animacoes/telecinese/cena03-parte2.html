@@ -290,7 +290,7 @@ const TC=(G)=>{
     const k=Math.min(sm((G-100.95)/.4),1-sm((G-101.75)/.3));const meio=cabK.localToWorld(V(0,.03,.2)).lerp(colher.position,.55);armR=meio.lerp(caio.localToWorld(V(.2,.85,.15)),1-k);}
   if(G>107.6){armL=[[107.6,armL],[108.1,'rest']];}
   const ar=x=>Array.isArray(x)?x:[[0,x]];
-  return {olhar:G<85.6?colher.position:olharC(G),piscar:[86.2,101.8],bodyX:0,slouch:.05+(G>100.95&&G<102.1?.35:0),shrug:.1+.3*espanto,roll:0,breathe:.012*Math.sin(G*2.6),
+  return {olhar:G<85.6?colher.position:olharC(G),piscar:[86.2,101.8],semPiscar:G>102.3&&G<105.2,bodyX:0,slouch:.05+(G>100.95&&G<102.1?.35:0),shrug:.1+.3*espanto,roll:0,breathe:.012*Math.sin(G*2.6),
     faceY:hd.fy,faceX:hd.fx,nod:fal*.05,eyeOpen:L(1.05,1.2,espanto),pupX:0,pupY:0,browUp:L(.55,1,espanto),browDet:0,browSad:0,
     mCurve:L(.55,.1,espanto),slouchX:0,mOpen:Math.max(fal,espanto*.45),hood:0,armR:ar(armR),armL:ar(armL),modeR:'grip',modeL:'grip',
     passo:G*11,passoAmp:cl(v/1.2),vapor:-1,gotaCai:-1,gota:-1};};
@@ -370,7 +370,7 @@ function regraColher(G,P){const w=pesoRegra(G);if(w<=0)return P;
     F=alvo.clone().addScaledVector(des,esc);if(w<1||ok(F))break; // durante a subida/queda vale o caminho
     lat*=.5;esc*=.6;if(it===5)window_falhas.push(G.toFixed(2));}
   // close do "Se eu fecho o olho…" (103.5–105.05): 1,5 cm mais baixo para não cobrir a boca enquanto ele fala
-  const baixa=.015*Math.min(sm((G-103.35)/.15),1-sm((G-105.05)/.15));if(baixa>0)F.y-=baixa;
+  const baixa=.045*Math.min(sm((G-103.35)/.15),1-sm((G-105.05)/.15));if(baixa>0)F.y-=baixa;
   return w<1?P.clone().lerp(F,w):F;}
 const tr=(G,a,f=1)=>V(ruido(G*f,1)*a,ruido(G*f,4)*a,ruido(G*f,7)*a*.5);
 const faceW=()=>{teoK.updateMatrixWorld(true);return cabK.localToWorld(V(0,0,0));};
