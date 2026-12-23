@@ -68,8 +68,8 @@ Falas: g01 3,9–19,8 · g02 21,5–27,7 · g03 29,2–38,5 · g04 40,8–50,3.
 | E10 | 16,0–20,5 | close no Téo, caminhões e soldados atrás | **passos de soldados** no asfalto molhado (botas, ritmo marchado) + **equipamento** batendo (fivelas, rádios) + armas sendo engatilhadas (som metálico, **sem laser**: os lasers só aparecem depois de 28,9 s) | Pedido do Asaiah: tudo que aparece tem som. O exército fica ameaçador | -18 dB |
 | E11 | 19,8–21,45 (anel azul 20,85–21,45) | close extremo → borrão → anel azul sai do olho do Téo e abre a cozinha (flash 21,05–21,2) | a chuva some num **whoosh/brilho subindo** que acompanha o anel e termina num **sino suave de "memória"** em ~21,2 (no flash) | Liga o poder do Téo à lembrança; o sino resolve antes da fala em 21,48 | -6 dB até 21,2, cauda do sino a -18 dB por baixo da fala |
 | E11b | 21,35–23,0 | cartão "3 DIAS ANTES" | **tique bem suave** (opcional) em 21,35, antes da fala em 21,48 | Marca o salto no tempo sem pisar na voz | -20 dB; cortar se brigar com "Três" |
-| E12 | 21,5–23,35 | Téo na bancada, cereal; **colher escorrega da borda e cai na tigela (22,9–23,2)** | mastigar cereal leve; **tlim da colher na tigela em 23,2** + quiquinho metálico até 23,35 | É o objeto-chave; o tlim fica logo depois da micro-brecha 23,01–23,16, só em agudo | -14 dB, filtrado acima de 3 kHz para não brigar com "a coisa mais pesada" |
-| E12b | 23,3–23,7 | colher **treme** na tigela | chocalhar fino de metal na porcelana | Anuncia o poder antes da flutuação | -20 dB |
+| E12 | 21,5–23,35 | Téo na bancada, cereal; **colher escorrega da borda da mesa (22,85–22,98) e cai no CHÃO, fora do quadro (impacto 23,2)** | mastigar cereal leve; **colher batendo no piso em 23,2** (metal no azulejo) + quiquinho metálico até 23,35; leve raspar na borda em 22,85 | É o objeto-chave; o tlim fica logo depois da micro-brecha 23,01–23,16, só em agudo | -14 dB, filtrado acima de 3 kHz para não brigar com "a coisa mais pesada" |
+| E12b | 23,3–23,7 | colher **treme** no chão | chocalhar fino de metal no piso | Anuncia o poder antes da flutuação | -20 dB |
 | E13 | 23,55–28,9 | **colher flutuando** (a partir de 23,55) e girando (giro forte 28,3–28,9) | **brilho/zumbido fino da colher** (versão "pequena" do som do campo de força, aguda e delicada) + leve tilintar quando gira | Liga a colher ao ônibus: mesmo poder, escala oposta (é a piada do "era uma colher") | -16 dB; a ironia vem da fala, não do efeito |
 | E14 | 28,6–29,2 (pico ~28,9) | o mesmo anel azul leva de volta à ponte | **whoosh reverso** que acompanha o anel e despeja de volta a chuva e as sirenes em 28,9 | Espelha a entrada (E11); termina antes da fala em 29,18 | -6 dB até 29,1, depois o ambiente volta ao nível normal |
 | E15 | 31,5–34,0 | caminhões e viaturas em fila na ponte | **sirenes de polícia** (2–3, desafinadas entre si) se aproximando + **motor de caminhão** reduzindo marcha + **freio a ar** | O texto fala em "exército inteiro atrás de mim" (31,8–33,6): o som confirma | -16 dB; picos de sirene em 30,7 e 31,6 (brechas) |
@@ -113,7 +113,7 @@ Falas: g01 3,9–19,8 · g02 21,5–27,7 · g03 29,2–38,5 · g04 40,8–50,3.
 5. **E18 · Rebobinar** (38,5–40,8 s): fita voltando.
 6. **E21 · Batida do "DIA 1"** (50,3–52,0 s).
 
-Ambiente (chuva, vento, cozinha) e detalhes pequenos (colher na tigela, passos) usam uma opção só, a não ser que o Asaiah peça mais.
+Ambiente (chuva, vento, cozinha) e detalhes pequenos (colher no chão, passos) usam uma opção só, a não ser que o Asaiah peça mais.
 
 ---
 
