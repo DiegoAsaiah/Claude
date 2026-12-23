@@ -409,7 +409,7 @@ const fala=(G,jan,amp=.32)=>{for(const[a,b]of jan)if(G>a&&G<b){const e=Math.min(
 const MORD=[123.8,124.3,124.8,125.3,125.8,126.3];
 const nMord=G=>MORD.filter(m=>G>=m).length;
 // corredor: tempo novo → tempo da etapa 1
-const WC_N=[159.1,163.4,164.6,168.8,169.8,171.0,171.3],WC_O=[148.2,150.4,151.0,155.5,156.6,158.25,158.3];
+const WC_N=[159.1,163.4,164.6,168.4,169.2,170.8,171.3],WC_O=[148.2,150.4,151.0,155.5,156.6,158.25,158.3];
 function WC(G){if(G>=171.3)return G-13;if(G<=WC_N[0])return WC_O[0]+(G-WC_N[0]);for(let i=0;i<WC_N.length-1;i++)if(G<=WC_N[i+1])return L(WC_O[i],WC_O[i+1],(G-WC_N[i])/(WC_N[i+1]-WC_N[i]));return G-13;}
 const NO_COR=G=>G>=159.1;
 
@@ -569,7 +569,7 @@ function posLara(G){
   if(G<158.3)return [V(.62,0,-3.4),Math.PI,0];
   if(G<168.4){const ry=G<167.9?L(Math.PI,Math.PI+2.27,sm((G-158.3)/.7)):L(Math.PI+2.27,Math.PI,sm((G-167.9)/.5));return [V(.62,0,-3.4),ry,0];}
   const u=(G-168.4)/9,olha=Math.sin(cl((G-177.5)/.9)*Math.PI);
-  return [V(L(.62,.35,u),0,L(-3.4,-12.5,u)),Math.PI+1.0*olha,.7*(1-olha*.6)];}
+  return [V(L(.62,.35,u),0,L(-3.4,-12.5,u)),Math.PI+1.4*olha,.7*(1-olha*.6)];}
 function estadoLara(G){const P=POSE0();P.olhar=larT(G);const hd=mirar(lara,P.olhar,.45);P.faceX=hd.fx;P.faceY=hd.fy;P.breathe=.012*Math.sin(G*2.3);
   P.piscar=[152.3,154.2,157.9,160.3,162.0,164.9,168.9,172.5,175.8];P.mCurve=.25;P.browUp=.3;const [,,pa]=posLara(G);P.passoAmp=pa;P.passo=G*6.5;
   lara.updateMatrixWorld(true);
@@ -582,17 +582,18 @@ function estadoLara(G){const P=POSE0();P.olhar=larT(G);const hd=mirar(lara,P.olh
   P.mOpen=Math.max(P.mOpen,fala(G,[[158.48,159.27],[162.47,162.99],[163.65,164.65],[166.4,167.88]],.3));
   if(G>165.4&&G<166.9){P.mCurve=.55;P.mOpen=Math.max(P.mOpen,.06*Math.abs(Math.sin(G*14)));} // risadinha
   if(G>167.05&&G<168.4){P.mCurve=.5;P.browUp=.55;} // meio sorriso irônico
+  if(G>177.5&&G<178.4){P.mCurve=.55;P.browUp=.5;} /* olhada por cima do ombro: meio sorriso */
   if(G>167.95&&G<168.7){P.armR=[[167.95,lara.localToWorld(V(.08,.96,.19))],[168.2,cabL.localToWorld(V(.14,0,.02))],[168.55,cabL.localToWorld(V(.14,0,.02))],[168.7,lara.localToWorld(V(.08,.96,.19))]];P.modeR='palma';} // põe o fone
   return P;}
 function estadoFone(G){const k=sm((G-168.15)/.35);const R=.145;
   fone.children.forEach(c=>{if(c.geometry.type==='TorusGeometry'){c.rotation.set(L(-Math.PI/2+.35,0,k),0,0);c.position.set(0,L(1.095,1.31,k),L(0,-.01,k));c.scale.setScalar(L(1,1.42,k));}
-    else{const s=Math.sign(c.position.x)||c.userData.s||1;c.userData.s=s;c.position.set(s*L(R-.005,.205,k),L(1.075,1.3,k),L(.06,0,k));c.rotation.set(L(.3,0,k),0,L(s*1.25,s*Math.PI/2,k));}});}
+    else{const s=Math.sign(c.position.x)||c.userData.s||1;c.userData.s=s;c.position.set(s*L(R-.005,.215,k),L(1.075,1.235,k),L(.06,-.035,k));c.rotation.set(L(.3,0,k),0,L(s*1.25,s*Math.PI/2,k));}});}
 // ---------- figurantes (Gc) ----------
 const FIG_ROTAS=[
   {par:true,p:V(1.22,0,-6.6),ry:-Math.PI/2+.5},
   {par:true,p:V(1.05,0,-7.45),ry:-Math.PI/2-.4},
   {x:-1.05,z0:3.2,dir:-1,t0:143,v:1.05},
-  {x:.15,z0:-.2,dir:-1,t0:148.2,v:.95},
+  {x:-1.18,z0:-.2,dir:-1,t0:148.2,v:.95},
   {x:1.22,z0:-11.3,dir:1,t0:148.6,v:1.12}];
 const voltaZ=z=>{if(z>-20&&z<8)return z;return -20+(((z+20)%28)+28)%28;}; // quem sai do corredor volta lá no fundo (longe da câmera)
 function estadoFigs(G){figs.forEach((f,i)=>{const R=FIG_ROTAS[i],g=f.P.grupo;const P=POSE0();P.breathe=.012*Math.sin(G*2+i);
@@ -612,10 +613,10 @@ function estadoCaderno(G){lara.updateMatrixWorld(true);
   if(G<155.55){peito();return;}
   const base=lara.localToWorld(V(.12,.04,.4));
   if(G<156.0){const e=G-155.55;peito();const p0=caderno.position.clone();caderno.position.set(L(p0.x,base.x,e/.45),p0.y-4.9*e*e,L(p0.z,base.z,e/.45));caderno.rotation.set(-.15+e*5,lara.rotation.y,e*3);
-    if(caderno.position.y<.14){caderno.position.y=.14;}return;}
-  if(G<156.6){caderno.position.copy(base).setY(.14);caderno.rotation.set(-1.2,lara.rotation.y,.3);return;}
+    if(caderno.position.y<.22){caderno.position.y=.22;}return;}
+  if(G<156.6){caderno.position.copy(base).setY(.22+.01*Math.sin(G*9));caderno.rotation.set(-1.2+.05*Math.sin(G*7),lara.rotation.y,.3);return;} /* para no ar, ~10 cm do chão */
   if(G<158.25){const u=sm((G-156.6)/1.65),mao=PL.maos.dir.getWorldPosition(V(0,0,0));
-    caderno.position.copy(base.setY(.14).lerp(mao.add(V(0,.05,0)),u));caderno.rotation.set(L(-1.2,-.4,u)+Math.sin(G*2)*.08,lara.rotation.y+Math.sin(G*1.5)*.2*u,L(.3,0,u));return;}
+    caderno.position.copy(base.setY(.22).lerp(mao.add(V(0,.05,0)),u));caderno.rotation.set(L(-1.2,-.4,u)+Math.sin(G*2)*.08,lara.rotation.y+Math.sin(G*1.5)*.2*u,L(.3,0,u));return;}
   peito();}
 
 // ---------- esquema de giz (EFEITO_energia) ----------
@@ -649,28 +650,30 @@ function icone(tipo,cx,cy,prog){
 function seta(pts,prog,cor=AZ){giz(pts,prog,cor,8);if(prog>=1){const a=pts[pts.length-1],b=pts[pts.length-2],an=Math.atan2(a[1]-b[1],a[0]-b[0]);
   giz([[a[0]-Math.cos(an-.5)*30,a[1]-Math.sin(an-.5)*30],a,[a[0]-Math.cos(an+.5)*30,a[1]-Math.sin(an+.5)*30]],1,cor,8);}}
 const tela3D=v=>{const p=v.clone().project(camK);return [(p.x*.5+.5)*1920,(-p.y*.5+.5)*1080];};
-function desenhaEnergia(G){gx.clearRect(0,0,W,H);let vis=0;
+function desenhaEnergia(G){gx.setTransform(1,0,0,1,0,0);gx.clearRect(0,0,W,H);let vis=0;
+  const esc=(k,ax,ay,bx,by)=>{gx.setTransform(k,0,0,k,(bx-k*ax)*PX,(by-k*ay)*PX);}; /* amplia o esquema (celular) */
   if(G>=134.0&&G<139.6){vis=sm((G-134.0)/.25); // plano 11: o tanque cheio e a energia saindo de mim
+    esc(1.6,1380,630,1250,540);
     const cx=1380,cy=560,s=1.25;bonecoGiz(cx,cy,s,cl((G-134.3)/1.0));tanque(cx,cy-20*s,s,sm((G-135.9)/1.2),cl((G-135.3)/.4));
     textoGiz('NÃO VEM DO NADA',cx,920,54,sm((G-136.3)/.3));
     if(G>138.07){const u=cl((G-138.07)/1.0);seta([[cx,cy-30*s],[cx+4,cy-100*s],[cx+14*s,cy-150*s],[cx+120*s,cy-170*s],[cx+260*s,cy-175*s]],u);}}
   else if(G>=139.6&&G<143.4){vis=1; // plano 12: braço × sem braço, o tanque baixa o MESMO tanto
-    const s=1.0,l=[620,600],d=[1300,600];const k=sm((G-140.2)/.8),k2=sm((G-141.6)/.8);
+    esc(1.7,1025,495,960,540);const s=1.0,l=[620,600],d=[1300,600];const k=sm((G-140.2)/.8),k2=sm((G-141.6)/.8);
     bonecoGiz(l[0],l[1],s,cl((G-139.7)/.6),{bracoDcima:true});giz(ret(l[0]+60,l[1]-300-40*k,90,80),cl((G-140.0)/.4));tanque(l[0],l[1]-20,s,1-.25*k,1);
     const semBraco=G>142.3;bonecoGiz(d[0],d[1],s,cl((G-140.6)/.6),{bracoD:semBraco?0:1});giz(ret(d[0]+150,d[1]-120-180*k2,90,80),cl((G-140.9)/.4));tanque(d[0],d[1]-20,s,1-.25*k2,1);
     if(G>141.3)seta([[d[0]+20,d[1]-155],[d[0]+120,d[1]-170-90*k2],[d[0]+170,d[1]-150-180*k2]],cl((G-141.3)/.4));
     puf(d[0]+100,d[1]-20,cl((G-142.3)/.5));
     giz([[960,330],[960,860]],cl((G-139.7)/.5),'rgba(250,250,245,.35)',4);}
   else if(G>=143.4&&G<147.9){vis=1-sm((G-147.6)/.3); // plano 13: quanto mais pesado, mais o corpo paga
-    const X=[520,960,1400],tipos=['colher','liq','gel'],niv=[.8,.5,.1];
+    esc(1.9,960,555,960,540);const X=[620,960,1300],tipos=['colher','liq','gel'],niv=[.8,.5,.1];
     X.forEach((x,i)=>{const t0=143.5+i*.7;icone(tipos[i],x,430,cl((G-t0)/.5));const p=cl((G-t0-.3)/.3);
       tanque(x,700,1.4,L(1,niv[i],sm((G-t0-.6)/.5)),p,i===2&&G>145.6?(G-145.6):0);});
-    if(G>146.95){const u=sm((G-146.95)/.25);gx.save();gx.translate(1400*PX,700*PX);gx.rotate(-.06);gx.scale(u,u);gx.fillStyle='#fbf8ee';gx.fillRect(-170*PX,-70*PX,340*PX,140*PX);
+    if(G>146.95){const u=sm((G-146.95)/.25);gx.save();gx.translate(1110*PX,805*PX);gx.rotate(-.06);gx.scale(u*.75,u*.75);gx.fillStyle='#fbf8ee';gx.fillRect(-170*PX,-70*PX,340*PX,140*PX);
       gx.fillStyle='#1d2330';gx.font=`900 ${46*PX}px 'Inter Display','Inter',sans-serif`;gx.textAlign='center';gx.fillText('CONTA:',0,-8*PX);gx.fillText('6 PÃES',0,44*PX);gx.restore();}}
   else if(G>=150.4&&G<153.7){vis=Math.min(sm((G-150.4)/.2),1-sm((G-153.4)/.3)); // plano 14: a energia troca de lugar: pão → barriga → olho → geladeira
     teoK.updateMatrixWorld(true);const a=tela3D(paoMao.position),b=tela3D(teoK.localToWorld(V(0,.78,.22))),c=tela3D(cabK.localToWorld(V(.05,.02,.17))),d=tela3D(GEL_C.clone().add(V(-.3,.2,.1)));
     seta([a,[L(a[0],b[0],.5)-40,L(a[1],b[1],.5)],b,[L(b[0],c[0],.5)+50,L(b[1],c[1],.5)],c,[L(c[0],d[0],.5),Math.min(c[1],d[1])-120],d],cl((G-150.5)/2.6));}
-  cvE.style.opacity=vis.toFixed(3);}
+  gx.setTransform(1,0,0,1,0,0);cvE.style.opacity=vis.toFixed(3);}
 
 // =====================================================================================
 // renderAt
@@ -709,6 +712,7 @@ function camCorredor(T){let cp,ca,fov=36;
   else if(T<162.3){teoK.updateMatrixWorld(true);const f=faceW();cp=teoK.localToWorld(V(.22,1.33,.85));ca=f;fov=30;}
   else if(T<166.75||(T>=167.15&&T<169.9)){teoK.updateMatrixWorld(true);cp=teoK.localToWorld(V(-.72,1.6,-1.0));ca=cabL.localToWorld(V(0,-.1,0));fov=32;}
   else if(T<167.15){cp=V(.2,1.6,-3.0);ca=V(-1.66,1.75,-4.6);fov=40;} // as janelas FECHADAS
+  else if(T>=177.65&&T<178.25){lara.updateMatrixWorld(true);const h=cabL.localToWorld(V(0,0,0));cp=V(lara.position.x-1.15,h.y+.03,lara.position.z+.6);ca=h.clone().add(V(0,-.05,0));fov=28;} /* insert: ela olha para trás */
   else{const k=sm((T-169.9)/10);cp=V(L(-.2,-.1,k),L(1.6,1.68,k),L(-.6,.5,k));ca=V(-.4,1.3,-3.6);fov=40;}
   cp.add(tr(T,.006));return {cp,ca,fov};}
 window.renderAt=t=>{
