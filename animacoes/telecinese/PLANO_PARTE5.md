@@ -77,3 +77,6 @@ Total aproximado: **~155 s**. O motor (re-gancho) entra perto de 6:24 e o Vargas
 - **Continuidade:** Téo troca o pijama pelo moletom antes do Vargas (b13); casquinha no nariz até o laboratório; o carro do vídeo vazado é o mesmo da parte 4; o vídeo é o REC do Caio, de perto.
 - **Re-gancho 6:00:** a parte 4 terminou em 5:18 (o roteiro previa o cap. 3 em 4:20), então o exército chega perto de 6:24–6:29. Para não esfriar, o ronco do motor entra ainda no quadro-negro (b12) e a transição b9 encurtou. Não bloqueia; só informação para o Asaiah (o vídeo deve passar de 12 min).
 - **Gancho final:** g33 já termina em "mas"; a batida 25 continua pendente do Asaiah.
+
+## Revisão da animação
+- **APROVADA (revisão)** no commit d06abfe, conferida com quadros próprios (base/captura.mjs) em todos os cortes e closes. Falta a revisão do som.
