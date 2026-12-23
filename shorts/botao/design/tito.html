@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head><style>body{margin:0;background:#eae6df}</style>
+<script type="importmap">{"imports":{"three":"/base/node_modules/three/build/three.module.js"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+import { criaPersonagem3D } from '/base/personagem-3d.js';
+const q=new URLSearchParams(location.search),W=+q.get('w')||1080,H=+q.get('h')||1920;
+const r=new THREE.WebGLRenderer({antialias:true});r.setSize(W,H);r.setClearColor('#eae6df');document.body.appendChild(r.domElement);
+const cena=new THREE.Scene();cena.add(new THREE.HemisphereLight('#fff','#888',1.4));const sol=new THREE.DirectionalLight('#fff',2.2);sol.position.set(2,4,3);cena.add(sol);
+const cam=new THREE.PerspectiveCamera(30,W/H,.1,50);
+// Tito: 3 opções (paletas + cabelo). Rosto animado: sorriso maroto, olhando a câmera.
+export const OPCOES={
+ 1:{cabelo:'fios',cores:{cabeloTipo:'liso',cabeloFundo:'#a8401a',pele:'#f2c9a8',cabelo:'#e2602a',moletom:'#2f6fe0',moletomEsc:'#1c3f86',calca:'#2b2f3a',tenis:'#ff3b3b',sola:'#ffffff',bochecha:'#ff8a70',toon:true,contorno:'#0d0d10',pupila:'#121214',boca:'#2a1010'}},
+ 2:{cabelo:'fios',cores:{cabeloTipo:'cachos',cabeloFundo:'#0d0906',pele:'#8d5a3b',cabelo:'#17100b',moletom:'#ffc531',moletomEsc:'#b8860b',calca:'#3a4a72',tenis:'#ffffff',sola:'#2f7fd6',bochecha:'#c76a50',toon:true,contorno:'#0d0d10',pupila:'#120c08',boca:'#2a100a'}},
+ 3:{cabelo:'fios',cores:{cabeloTipo:'cachos',cabeloFundo:'#2e1a10',pele:'#f6dcc4',cabelo:'#6a3e22',moletom:'#3fb37a',moletomEsc:'#1f6b45',calca:'#f2efe8',tenis:'#2b2b30',sola:'#ffd23a',bochecha:'#f29a9a',toon:true,contorno:'#0d0d10',pupila:'#1c120c',boca:'#3a1414'}}};
+const ops=(q.get('op')||'1,2,3').split(',');const close=q.get('close')==='1';
+const Ps=[];
+ops.forEach((o,i)=>{const alvoOlho=new THREE.Vector3(0,1.3,6);
+ const atu=(t,tk)=>({bodyX:0,slouch:0,shrug:0,roll:.05,breathe:Math.sin(t*2)*.01,faceY:0,faceX:0,nod:0,eyeOpen:.95,pupX:0,pupY:0,olhar:alvoOlho,
+  semPiscar:true,mCurve:1,mOpen:.04,browUp:.4,browArco:.3,browDet:0,browSad:0,armL:[[0,"rest"]],armR:[[0,"rest"]],hood:0,agacha:0,senta:0,passo:0,passoAmp:0,poder:0,vapor:0,gota:-1,gotaCai:-1});
+ const P=criaPersonagem3D(atu,{estilo:'stick',cabelo:OPCOES[o].cabelo,cores:OPCOES[o].cores,semente:i+3,camPos:()=>cam.position});
+ P.grupo.position.x=(i-(ops.length-1)/2)*.75;cena.add(P.grupo);Ps.push(P);});
+const box=new THREE.Box3();cena.children.forEach(c=>{});
+window.renderAt=t=>{Ps.forEach(P=>P.anima(t));box.setFromObject(cena);
+ if(close){const y=box.max.y-.42;cam.position.set(0,y,2.9);cam.lookAt(0,y,0);}else{const c=box.getCenter(new THREE.Vector3());const h=Math.max(box.max.y-box.min.y,(box.max.x-box.min.x)*H/W);cam.position.set(0,c.y,h*1.75);cam.lookAt(c);}
+ r.render(cena,cam);console.log("box",JSON.stringify(box.min),JSON.stringify(box.max));};
+window.renderAt(0);window.pronto=true;
+</script></body></html>
