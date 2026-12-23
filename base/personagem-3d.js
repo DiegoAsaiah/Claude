@@ -84,7 +84,7 @@ const CORES = {
   vargas2: { pele: '#c99470', cabelo: '#8e9093', cabeloFundo: '#7d7f83', moletom: '#4d5833', moletomEsc: '#3c4528', calca: '#465030',
     tenis: '#1c1c1f', sola: '#0e0e10', contorno: '#0d0d10', pupila: '#1c1a18', boca: '#3a1a14', bochecha: '#c07a60', toon: true, cabeloTipo: 'militar',
     vargas: { perfil: [[0, -.08], [.14, -.08], [.148, -.05], [.143, .1], [.148, .28], [.153, .4], [.13, .475], [.07, .5], [0, .505]],
-      cab: [.94, 1.1, .98], rosto: 'comprido', cabelo: 'repartido', bigode: 'fino', corBigode: '#55575b', sob: '#55575b', farda: 'fechada', cabeca: 'hexagono',
+      cab: [.94, 1.1, .98], rosto: 'comprido', cabelo: 'repartido', bigode: 'fino', corBigode: '#55575b', sob: '#55575b', farda: 'fechada', cabeca: 'triangulo',
       cinto: '#141414', botao: '#8d8a78', oculos: 'reto', armacao: '#141416', lente: '#0f1114', fita: false, quepe: '#47522f', faixa: '#141414', rest: .205 } },
   // op3: atarracado de barriga, rosto largo com papada, bigodão grisalho, careca no alto e laterais grisalhas, camisa de campanha sem gravata
   vargas3: { pele: '#dba283', cabelo: '#c4c5c7', cabeloFundo: '#b8babd', moletom: '#6b7445', moletomEsc: '#565e36', calca: '#5a6239',
