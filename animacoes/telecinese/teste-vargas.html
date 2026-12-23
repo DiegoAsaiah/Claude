@@ -1,0 +1,45 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+.r{position:fixed;top:18px;color:#fff;font:800 28px Inter,sans-serif;text-shadow:0 2px 6px #000a}</style>
+<script type="importmap">{"imports":{"three":"../../base/node_modules/three/build/three.module.js","three/addons/":"../../base/node_modules/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+// Folha de visual do Coronel Vargas: ?v=vargas|vargas2|vargas3 (esquerda: rosto sem óculos, de quepe; direita: corpo inteiro de óculos escuros)
+// ?trio=1: as três opções lado a lado (corpo inteiro, quepe, sem óculos). &chk=1: loga abertura de olho e alvo
+import * as THREE from 'three';
+import { criaPersonagem3D } from '../../base/personagem-3d.js';
+const q=new URLSearchParams(location.search);const VAR=q.get('v')||'vargas',TRIO=q.get('trio')==='1';
+const W=innerWidth||1280,H=innerHeight||720;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;
+r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.1;r.autoClear=false;document.body.appendChild(r.domElement);
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const gm=new THREE.DataTexture(new Uint8Array([110,190,255]),3,1,THREE.RedFormat);gm.minFilter=gm.magFilter=THREE.NearestFilter;gm.needsUpdate=true;
+const toon=c=>new THREE.MeshToonMaterial({color:c,gradientMap:gm});
+const base=()=>({olhar:null,piscar:[],semPiscar:true,bodyX:0,slouch:0,shrug:0,roll:0,breathe:0,faceY:0,faceX:0,nod:0,eyeOpen:.8,pupX:0,pupY:0,browUp:.1,browDet:.3,browSad:0,mCurve:-.06,mOpen:0,hood:0,armR:[[0,'rest']],armL:[[0,'rest']],modeR:'relax',modeL:'relax',vapor:-1,gotaCai:-1,gota:-1,poder:0,oculosEsc:1,quepe:1});
+function cena(fundo,chao){const c=new THREE.Scene();c.background=new THREE.Color(fundo);c.add(new THREE.HemisphereLight('#e8eeff','#45506a',1.4));
+  const s=new THREE.DirectionalLight('#fff2e0',2.3);s.position.set(2,4,3);s.castShadow=true;s.shadow.mapSize.set(2048,2048);Object.assign(s.shadow.camera,{left:-3,right:3,top:3,bottom:-3});s.shadow.bias=-.0004;s.shadow.normalBias=.02;c.add(s);
+  const m=new THREE.Mesh(new THREE.CircleGeometry(4,48),toon(chao));m.rotation.x=-Math.PI/2;m.receiveShadow=true;c.add(m);return c;}
+const rot=(t,x)=>{const d=document.createElement('div');d.className='r';d.textContent=t;d.style.left=x+'px';document.body.appendChild(d);};
+const NOME={vargas:'Coronel Vargas · opção 1',vargas2:'Coronel Vargas · opção 2',vargas3:'Coronel Vargas · opção 3'};
+let render;
+if(!TRIO){
+  const c1=cena('#2f3a36','#3b4640'),c2=cena('#394566','#46557a');
+  const cam1=new THREE.PerspectiveCamera(26,(W*.64)/H,.05,30),cam2=new THREE.PerspectiveCamera(26,(W*.36)/H,.05,30);
+  cam1.position.set(.25,1.42,2.5);cam1.lookAt(0,1.3,0);cam2.position.set(.55,.95,4.6);cam2.lookAt(0,.84,0);
+  let st1=base(),st2=base();st2.eyeOpen=.72;
+  const P1=criaPersonagem3D(()=>st1,{estilo:VAR,camPos:()=>cam1.position});c1.add(P1.grupo);P1.grupo.rotation.y=.12;
+  const P2=criaPersonagem3D(()=>st2,{estilo:VAR,camPos:()=>cam2.position});c2.add(P2.grupo);P2.grupo.rotation.y=.35;
+  rot(NOME[VAR]+' · sem óculos e sem quepe',24);rot('corpo inteiro · óculos e quepe',W*.64+24);
+  render=t=>{st1=base();st1.oculosEsc=0;st1.quepe=0;st1.eyeOpen=.72;st1.olhar=cam1.position.clone();st1.faceX=.08;
+    st2=base();st2.eyeOpen=.72;st2.olhar=cam2.position.clone();st2.armR=[[0,"rest"]];st2.olhar=V(0,1.3,3);
+    P1.anima(t);P2.anima(t);
+    r.setScissorTest(true);const w1=Math.round(W*.64);
+    r.setViewport(0,0,w1,H);r.setScissor(0,0,w1,H);r.clear();r.render(c1,cam1);
+    r.setViewport(w1,0,W-w1,H);r.setScissor(w1,0,W-w1,H);r.clear();r.render(c2,cam2);r.setScissorTest(false);};
+}else{
+  const c=cena('#394566','#46557a');const cam=new THREE.PerspectiveCamera(24,W/H,.05,30);cam.position.set(0,1.0,5.2);cam.lookAt(0,.86,0);
+  const sts=[base(),base(),base()];const Ps=['vargas','vargas2','vargas3'].map((e,i)=>{const P=criaPersonagem3D(()=>sts[i],{estilo:e,camPos:()=>cam.position});P.grupo.position.x=(i-1)*.78;P.grupo.rotation.y=(1-i)*.12;c.add(P.grupo);return P;});
+  ['opção 1','opção 2','opção 3'].forEach((t,i)=>rot(t,W*(i/3)+W/6-60));
+  render=t=>{sts.forEach((s,i)=>{Object.assign(s,base());s.oculosEsc=0;s.olhar=cam.position.clone();});Ps.forEach(P=>P.anima(t));r.clear();r.render(c,cam);};
+}
+window.renderAt=t=>render(t);
+window.pronto=true;
+</script></body></html>

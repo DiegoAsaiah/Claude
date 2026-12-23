@@ -1,1 +1,2 @@
 revisao|Revisei o plano do capítulo 3: ajustei o tempo das falas e a lógica do teste das caixas.
+animacao|Criei três opções de visual para o Coronel Vargas, com óculos escuros e quepe, para o Asaiah escolher.
