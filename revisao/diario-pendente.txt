@@ -3,3 +3,4 @@ animacao|Três versões da Dona Neide prontas para o Asaiah escolher, e uma dela
 som|Vozes da parte 4 prontas: Téo, Caio e Dona Neide em ritmo natural, sem arrastar.
 som|Efeitos da parte 4 planejados: 5 sons com 3 opções para o Asaiah escolher e 16 sons novos.
 animacao|Parte 4 montada: testes das latas, o carro, a vizinha e o fim com o celular do Caio.
+som|A trilha de efeitos da parte 4 está montada no tempo da animação aprovada, com as escolhas do Asaiah.
