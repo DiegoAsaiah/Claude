@@ -1,0 +1,4 @@
+som|Gerei 18 sons novos (uma versão de cada): chuva, vento, rio, cidade ao longe, cozinha, derrapagem, pisca-alerta, interior do ônibus, passos e equipamento, caminhões, transição de memória, colher caindo no chão, sopro reverso, laser, sirenes com Doppler, helicóptero, trovão e coração. Estão na lista 2 para o Asaiah aprovar.
+som|A colher agora cai no chão (fora do quadro), não na tigela, igual ao roteiro. O plano de som foi atualizado.
+som|Montei a trilha completa de efeitos de 0 a 52 s com as 6 escolhas do Asaiah. Ela abaixa sozinha quando o Téo fala, e nenhum efeito passa de -12 dB em cima da voz. Fica separada, fora da mixagem final.
+animacao|Órbita 42–48 s: câmera para em ângulo menor (2.4 rad) para o tabuleiro não cortar o escudo; teto do carro preto escurecido (não lê mais como caixa marrom).
