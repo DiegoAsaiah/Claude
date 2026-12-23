@@ -94,7 +94,7 @@ li .x{overflow-wrap:anywhere;white-space:pre-line;padding-top:10px}
 {
 const VIDEOS=[{id:"parte1",nome:"Parte 1 · 0:00–0:52 (gancho + abertura)",dur:52}];
 const FALAS=[["g01",3.6],["g02",21.2],["g03",28.9],["g04",40.5]].map(([n,t])=>({t,url:"animacoes/telecinese/audio/AUDIO_"+n+"_teo.mp3",buf:null,src:null}));
-const AMB=[{url:"sfx/amb-chuva.mp3",faixas:[[0,20.9],[28.9,52]],vol:.55,buf:null,src:null,ini:0}];
+const AMB=[{url:"sfx/amb-chuva-antiga.mp3",faixas:[[0,20.9],[28.9,52]],vol:.5,buf:null,src:null,ini:0}];
 const TRILHA={url:"animacoes/telecinese/audio/AUDIO_sfx_parte1.mp3",buf:null,src:null};
 let ac=null,ganho=null;
 function ligaAudio(){if(ac){if(ac.state!=="running")ac.resume();return;}
