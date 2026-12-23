@@ -74,6 +74,7 @@ window.renderAt=t=>{
   // primeiro posiciona a câmera (os personagens usam a posição dela para o contorno/olhar)
   camK.position.copy(c.cp||V(0,1.6,3));camK.lookAt(c.ca||V(0,1,0));
   prepara(tw);c=camDe(t); // de novo, com os personagens no lugar
+  if(c.cp.distanceTo(camK.position)>.05){camK.position.copy(c.cp);camK.lookAt(c.ca);prepara(tw);c=camDe(t);} // corte/primeiro quadro: refaz com a câmera certa (pupilas)
   if(CAM_DBG.length){c.cp=V(CAM_DBG[0],CAM_DBG[1],CAM_DBG[2]);c.ca=V(CAM_DBG[3],CAM_DBG[4],CAM_DBG[5]);c.fov=CAM_DBG[6]||38;}
   c.cp.add(tr(t,.004));camK.position.copy(c.cp);if(UPX)camK.up.copy(UPX);else camK.up.set(0,1,0);UPX=null;camK.lookAt(c.ca);camK.fov=c.fov;camK.updateProjectionMatrix();camK.updateMatrixWorld(true);
   const {k,b}=c;let filtro=c.filtro,esc=c.esc;

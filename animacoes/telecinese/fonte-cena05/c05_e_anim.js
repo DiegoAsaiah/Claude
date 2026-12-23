@@ -147,9 +147,9 @@ function estadoCaio(t){const [k,b]=batida(t);const P=POSE0();P.olhar=olharCaio(t
   if(t>=B.b21){P.mCurve=.42;P.browSad=0;P.browUp=.5;P.armR=[[0,frente(.15,.66,.35)]];P.semPiscar=t<B.b21+2.2;}
   if(k==='b20'||k==='b21'){P.olhar=faceT().add(V(0,-.35,0));if(k==='b21'){const fim=BF.b21-B.b21;P.olhar.lerp(frC(.5,1.45,3),sm((b-(fim-.7))/.5));}const h2=mirar(caio,P.olhar,.45);P.faceX=h2.fx;P.faceY=h2.fy;} // olho no olho
   if(k==='b22'){ // vibra → olha (0,8 s) → luz da tela no rosto → vira a tela para baixo → sorriso segurado (1,2 s) → preto
-    if(b>=.25&&b<2.45)P.olhar=celH.position.clone();else if(b>=2.45)P.olhar=frC(.35,1.5,3);
+    if(b>=.25&&b<2.45)P.olhar=celH.position.clone();else P.olhar=frC(.35,1.5,3);
     const h2=mirar(caio,P.olhar,.45);P.faceX=h2.fx;P.faceY=h2.fy;
-    P.mCurve=b<.25?.42:b<2.45?L(.42,.1,sm((b-.3)/.4)):L(.1,.5,sm((b-2.6)/.4));P.eyeOpen=b>=1.0&&b<2.3?1.1:1;P.browUp=b>=1.0&&b<2.3?.65:.4;P.browDet=b>=2.6?.25:0;P.semPiscar=b>2.7;}
+    P.mCurve=b<.25?.42:b<2.45?L(.42,.1,sm((b-.3)/.4)):L(.1,.5,sm((b-2.6)/.4));P.eyeOpen=b>=1.0&&b<2.3?1.1:1;P.browUp=b>=1.0&&b<2.3?.65:.4;P.browDet=b>=2.6?.25:0;P.semPiscar=b>2.7||b<.45;}
   return P;}
 // ---------- celular do Caio (com a pegada: os dedos fecham até encostar) ----------
 // modo: null = no bolso · {alvo} = filmando/iluminando o alvo (lente aponta para ele, tela para o Caio) · 'mao' = só segurando (a mão manda)
