@@ -107,6 +107,6 @@ neide.position.set(CASA_X+.42,.2,-7.0);neide.rotation.y=-Math.PI/2;neide.visible
 const cabN=acharCabeca(neide);
 // celular antigo da Dona Neide (o da folha de visual): tijolinho com antena, tela verde, teclado
 const celN=new THREE.Group();{caixa(.055,.13,.025,'#3c4149',[0,0,0],celN,.003);const ant=new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,.045,8),toon('#2a2d33'));ant.position.set(.018,.085,0);celN.add(ant);
-  const t=new THREE.Mesh(new THREE.PlaneGeometry(.038,.03),new THREE.MeshBasicMaterial({color:'#9fd68a'}));t.position.set(0,.032,.0131);celN.add(t);
+  const t=new THREE.Mesh(new THREE.PlaneGeometry(.038,.03),new THREE.MeshBasicMaterial({color:'#c4f0a8'}));t.position.set(0,.032,.0131);celN.add(t);const aro=new THREE.PointLight('#d8f5c8',.04,.12,2);aro.position.set(0,.03,.04);celN.add(aro);
   for(let y=0;y<4;y++)for(let x=0;x<3;x++){const k=new THREE.Mesh(new THREE.BoxGeometry(.011,.007,.004),toon('#d9dde2'));k.position.set((x-1)*.015,-.008-y*.012,.013);celN.add(k);}}
 cena.add(celN);celN.visible=false;const CELN_H=[.0275,.065,.0125];
