@@ -43,7 +43,7 @@ let st1=base(),st2=base();
 const N1=criaPersonagem3D(()=>st1,{estilo:VAR,camPos:()=>cam1.position});c1.add(N1.grupo);N1.grupo.position.set(0,.18,-.36);
 const N2=criaPersonagem3D(()=>st2,{estilo:VAR,camPos:()=>cam2.position});c2.add(N2.grupo);N2.grupo.rotation.y=.35;
 // celular antigo (tijolinho com antena, tela verde, teclado)
-function celVelho(){const g=new THREE.Group();caixa(.055,.13,.025,'#6f7680',[0,0,0],g,.003);const ant=new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,.045,8),toon('#2a2d33'));ant.position.set(.018,.085,0);g.add(ant);
+function celVelho(){const g=new THREE.Group();caixa(.055,.13,.025,'#3c4149',[0,0,0],g,.003);const ant=new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,.045,8),toon('#2a2d33'));ant.position.set(.018,.085,0);g.add(ant);
   const t=new THREE.Mesh(new THREE.PlaneGeometry(.038,.03),new THREE.MeshBasicMaterial({color:'#9fd68a'}));t.position.set(0,.032,.0131);g.add(t);
   for(let y=0;y<4;y++)for(let x=0;x<3;x++){const k=new THREE.Mesh(new THREE.BoxGeometry(.011,.007,.004),toon('#d9dde2'));k.position.set((x-1)*.015,-.008-y*.012,.013);g.add(k);}return g;}
 const cel1=celVelho(),cel2=celVelho();c1.add(cel1);c2.add(cel2);cel1.visible=cel2.visible=CEL;
@@ -51,13 +51,11 @@ const CEL_H=[.0275,.065,.0125],CHK=q.get('chk')==='1';
 const cab1=acharCabeca(N1.grupo),obst1=[];cab1.traverse(o=>{if(o.isMesh&&o.geometry.type==='SphereGeometry'&&o.geometry.parameters.radius>.03&&!o.material.isMeshBasicMaterial&&o.material.side!==THREE.BackSide)obst1.push(o);});
 // celular da janela: na mão esquerda, na altura do peito, erguido e virado 3/4 para a câmera (como quem vai ligar ou gravar);
 // cotovelo dobrado junto do corpo; a palma nas costas do aparelho e os dedos dobrando pela borda até encostar
-function cel1Pose(){const g=N1.grupo;g.updateWorldMatrix(true,true);const C=g.localToWorld(V(-.1,1.0,.3));
-  const lado=g.localToWorld(V(1,0,0)).sub(g.localToWorld(V(0,0,0))).normalize();
-  const n=cam1.position.clone().sub(C).normalize().addScaledVector(lado,-.75).normalize();
-  const u=V(.12,1,0);u.addScaledVector(n,-u.dot(n)).normalize();const f=new THREE.Vector3().crossVectors(u,n);if(f.dot(lado)<0)f.negate();
-  const p=poseMao(C,u,n,f);return {...p,C,u,n};}
+// janela: a MESMA pose do corpo inteiro (aprovada pelo Asaiah): perto do ombro/peito alto, tela virada para o rosto dela
+function cel1Pose(){return celPoseDe(N1.grupo);}
 // celular do corpo inteiro: na MESMA mão da janela (rig esq), na frente do peito, tela virada para o rosto dela (ela lê)
-function cel2Pose(){const g=N2.grupo;g.updateWorldMatrix(true,true);const C=g.localToWorld(V(-.07,1.02,.3));const cab=acharCabeca(g).getWorldPosition(V(0,0,0));
+function cel2Pose(){return celPoseDe(N2.grupo);}
+function celPoseDe(g){g.updateWorldMatrix(true,true);const C=g.localToWorld(V(-.07,1.02,.3));const cab=acharCabeca(g).getWorldPosition(V(0,0,0));
   const n=cab.clone().sub(C).normalize();const u=V(0,1,0);u.addScaledVector(n,-u.dot(n)).normalize();const f=new THREE.Vector3().crossVectors(u,n).applyAxisAngle(n,0).negate();
   const lado=g.localToWorld(V(1,1.02,.3)).sub(g.localToWorld(V(0,1.02,.3)));if(f.dot(lado)<0)f.negate();const p=poseMao(C,u,n,f);return {...p,C,u,n};}
 window.renderAt=t=>{

@@ -407,9 +407,10 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       for (const s of [-1, 1]) { const ar = malha(new THREE.TorusGeometry(.027, .0045, 8, 24), oM, oc, { ol: .0015 }); ar.position.x = s * .033; ar.scale.y = .8;
         const l = new THREE.Mesh(new THREE.CircleGeometry(.025, 20), lente); l.position.x = s * .033; l.scale.y = .8; oc.add(l); }
       const ponte = malha(new THREE.TorusGeometry(.009, .003, 6, 10, Math.PI), oM, oc, { ol: 0 }); ponte.position.y = .006;
-      const ouro = new THREE.MeshStandardMaterial({ color: '#e8c25a', metalness: .7, roughness: .3 });
-      for (const s of [-1, 1]) { const c = new THREE.CatmullRomCurve3([new THREE.Vector3(s * .058, .335, .17), new THREE.Vector3(s * .085, .4, .14), new THREE.Vector3(s * .072, .48, .05), new THREE.Vector3(s * .04, .51, -.045), new THREE.Vector3(0, .515, -.06)]);
-        const m = new THREE.Mesh(new THREE.TubeGeometry(c, 24, .0022, 5), ouro); tronco.add(m); } }
+      // correntinha: sai da ponta de cada haste, sobe pelo colo (por cima da pele, por dentro do V da gola) e some por baixo da gola atrás do pescoço
+      const ouro = toon('#e2b446');
+      for (const s of [-1, 1]) { const c = new THREE.CatmullRomCurve3([new THREE.Vector3(s * .06, .338, .18), new THREE.Vector3(s * .054, .4, .17), new THREE.Vector3(s * .046, .46, .142), new THREE.Vector3(s * .05, .5, .075), new THREE.Vector3(s * .056, .52, -.02), new THREE.Vector3(0, .53, -.062)]);
+        malha(new THREE.TubeGeometry(c, 40, .0034, 6), ouro, tronco, { ol: .0012 }); } }
   }
 
   // olhos
