@@ -126,7 +126,7 @@ function estadoVargas(t){const [k,b]=batida(t);const P=POSE0();P.oculosEsc=1;P.q
   P.olhar=faceT();
   const ps=posVargas(t);P.passoAmp=ps.pa;P.passo=ps.ph;
   if(k==='b14'){P.olhar=b<4.6?V(-1.2,1.4,1.0):JANELA.clone();if(b>4.6){P.eyeOpen=.75;P.browDet=.5;}
-    P.armR=[[bt('b14',3.6),frente(.2,.85,.15)],[bt('b14',3.95),frente(.12,1.95,.05)],[bt('b14',4.35),frente(.12,1.95,.05)],[bt('b14',4.75),'rest']];P.modeR='grip';}
+    }
   if(k==='b15'||k==='b16'){P.olhar=faceT();P.eyeOpen=.8;P.oculosEsc=1;
     const OC=cabV.localToWorld(V(.04,.0,.3));
     P.armR=[[bt('b15',.9),'rest'],[bt('b15',1.3),OC],[bt('b15',1.45),OC],[bt('b15',1.95),frente(.14,1.0,.3)]];P.modeR='grip';
@@ -143,7 +143,7 @@ function tabPose(t){const [k,b]=batida(t);vargas.updateMatrixWorld(true);const f
   const u=fw.clone().addScaledVector(n,-fw.dot(n)).normalize();const up=V(0,1,0);const fd=up.clone().addScaledVector(n,-up.dot(n)).normalize();
   return {...poseMao(C,u,n,fd,V(0,-.055,.02)),C,u,n};}
 // ---------- Helena ----------
-function estadoHelena(t){const [k,b]=batida(t);const P=POSE0();P.olhar=faceT();const hd=mirar(helena,P.olhar,.45);P.faceX=hd.fx;P.faceY=hd.fy;P.mCurve=.2;P.browUp=.4;P.breathe=.01*Math.sin(t*2);
+function estadoHelena(t){const [k,b]=batida(t);const P=POSE0();P.olhar=faceT();const hd=mirar(helena,P.olhar,.45);P.faceX=hd.fx;P.faceY=hd.fy;P.mCurve=.2;P.browUp=.12;P.breathe=.01*Math.sin(t*2);
   helena.updateMatrixWorld(true);const frente=(x,y,z)=>helena.localToWorld(V(x,y,z));
   if(k==='b17'){P.mCurve=L(.1,.38,sm((b-1.0)/.5));P.mOpen=fala(t,'h01',.3);if(t>F.h01&&t<F.h01+D.h01)P.nod=.03*Math.sin((t-F.h01)*4);
     if(b>5.5&&b<8.4){P.armR=[[bt('b17',5.5),'rest'],[bt('b17',5.9),frente(.2,1.05,.32)]];P.modeR='palma';}}
@@ -153,7 +153,7 @@ function estadoHelena(t){const [k,b]=batida(t);const P=POSE0();P.olhar=faceT();c
   const escreve=(k==='b18'&&b>3)||(k==='b19'&&b<4.6)||(k==='b20'&&b<3.0);
   if(escreve){const pr=pranH.getWorldPosition(V());P.armR=[[0,pr.clone().add(V(Math.sin(t*9)*.02,.02+Math.sin(t*13)*.01,.03))]];P.modeR='grip';}
   if(k==='b20'){P.olhar=b<3?pranH.getWorldPosition(V()):faceT();if(b>3){P.eyeOpen=1.12;P.browUp=.75;P.mCurve=.1;P.mOpen=.04;}}
-  if(k==='b21'){P.olhar=b<1.3?MON_P:faceT();P.eyeOpen=1.15;P.browUp=.8;P.mCurve=.05;
+  if(k==='b21'){P.olhar=b<1.3?MON_P:faceT();P.eyeOpen=1.05;P.browUp=.35;P.mCurve=.05;
     const OC=cabH.localToWorld(V(.05,.01,.28));P.armR=[[bt('b21',1.4),'rest'],[bt('b21',1.75),OC],[bt('b21',1.85),OC],[bt('b21',2.3),frente(.12,1.0,.3)]];P.modeR='grip';
     P.mOpen=fala(t,'h02',.22);if(b>4.0)P.mCurve=.25;}
   if(k==='b22'){P.armR=[[0,frente(.12,1.0,.3)]];P.modeR='grip';P.mCurve=.25;if(b>1.0&&b<1.6)P.nod=.25*pulso(b,1.0,.55);if(b>4.2)P.mCurve=.35;}

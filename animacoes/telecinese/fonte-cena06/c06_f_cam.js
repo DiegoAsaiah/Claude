@@ -86,7 +86,7 @@ const QD={x0:.07,y0:.08,x1:.93,y1:.92};
 function giz(gz,pts,u,lw=6){if(u<=0)return;let tot=0;for(let i=1;i<pts.length;i++)tot+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);let fal=tot*cl(u);
   gz.lineWidth=lw*PX;gz.lineCap=gz.lineJoin='round';gz.beginPath();gz.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length&&fal>0;i++){const [ax,ay]=pts[i-1],[bx,by]=pts[i];const d=Math.hypot(bx-ax,by-ay);const f=Math.min(1,fal/d);gz.lineTo(ax+(bx-ax)*f,ay+(by-ay)*f);fal-=d;}gz.stroke();}
 const circ=(cx,cy,r,a0=0,a1=Math.PI*2,n=40)=>[...Array(n+1)].map((_,i)=>{const a=a0+(a1-a0)*i/n;return [cx+Math.cos(a)*r,cy+Math.sin(a)*r];});
-function texto(gz,s,x,y,px,u,al='center'){if(u<=0)return;gz.font=`900 ${Math.round(px*PX)}px "Inter Display",Inter,sans-serif`;gz.textAlign=al;gz.textBaseline='middle';const w=gz.measureText(s).width;
+function texto(gz,s,x,y,px,u,al='center',mx=0){if(u<=0)return;gz.font=`900 ${Math.round(px*PX)}px "Inter Display",Inter,sans-serif`;gz.textAlign=al;gz.textBaseline='middle';let w=gz.measureText(s).width;if(mx&&w>mx){px*=mx/w;gz.font=`900 ${Math.round(px*PX)}px "Inter Display",Inter,sans-serif`;w=gz.measureText(s).width;}
   const x0=al==='center'?x-w/2:x;gz.save();gz.beginPath();gz.rect(x0-4,y-px*PX,(w+8)*cl(u),px*2*PX);gz.clip();gz.fillText(s,x,y);gz.restore();}
 // bonequinho do Téo (cabelo espetado) em (cx, pé em fy), altura hh
 function boneco(gz,cx,fy,hh,u,brilho=0){const r=hh*.13,hy=fy-hh+r;giz(gz,circ(cx,hy,r),u*4);
@@ -99,8 +99,8 @@ function caixaForca(gz,i,x,y,w,h,u,esc=1){const pts=[[x,y],[x+w,y],[x+w,y+h],[x,
   if(i===1){giz(gz,[[cx-R*1.1,cy-R*.8],[cx-R*1.1,cy+R*.3],...circ(cx-R*.5,cy+R*.3,R*.6,Math.PI,0,14),[cx+R*.1,cy-R*.8]],ic);giz(gz,[[cx+R*1.2,cy-R],[cx+R*.6,cy+R*.1],[cx+R*1.2,cy],[cx+R*.7,cy+R*1.1]],ic);}
   if(i>=2){giz(gz,circ(cx,cy,R*.3),ic);giz(gz,circ(cx,cy,R*1.1).map(([a,b])=>[cx+(a-cx),cy+(b-cy)*.38]),ic);giz(gz,circ(cx,cy,R*1.1).map(([a,b])=>[cx+(a-cx)*.38,cy+(b-cy)]),ic);
     if(i===2){giz(gz,[[cx-R*.75,cy],[cx-R*.38,cy]],ic-.3);giz(gz,[[cx+R*.75,cy],[cx+R*.38,cy]],ic-.3);}else{giz(gz,[[cx+R*.35,cy-R*.2],[cx+R*1.0,cy-R*.75]],ic-.3);giz(gz,circ(cx+R*1.1,cy-R*.85,R*.12),ic-.3);}}
-  const L1=[['GRAVIDADE',''],['ELETRO-','MAGNETISMO'],['FORÇA','FORTE'],['FORÇA','FRACA']][i];const px=38*esc;
-  if(L1[1]){texto(gz,L1[0],cx,y+h*.74,px,lb);texto(gz,L1[1],cx,y+h*.74+px*1.05*PX,px,lb-.3);}else texto(gz,L1[0],cx,y+h*.8,px,lb);}
+  const L1=[['GRAVIDADE',''],['ELETRO-','MAGNETISMO'],['FORÇA','FORTE'],['FORÇA','FRACA']][i];const mx=w*.86;const px=Math.min(38*esc,h*.11/PX);
+  if(L1[1]){texto(gz,L1[0],cx,y+h*.7,px,lb,'center',mx);texto(gz,L1[1],cx,y+h*.7+px*1.1*PX,px,lb-.3,'center',mx);}else texto(gz,L1[0],cx,y+h*.78,px,lb,'center',mx);}
 function desenhaQuadro(gz,k,b){const X=f=>f*W,Y=f=>f*H;let sx=0,sy=0;if(k==='b12'&&b>DB('b12')-1.6){const a=sm((b-(DB('b12')-1.6))/1.2);sx=Math.sin(b*67)*2.5*a*PX;sy=Math.sin(b*83)*2*a*PX;}
   gz.save();gz.translate(sx,sy);gz.fillStyle='#7a5432';gz.fillRect(X(QD.x0-.018),Y(QD.y0-.03),X(QD.x1-QD.x0+.036),Y(QD.y1-QD.y0+.06));
   const gr=gz.createRadialGradient(X(.5),Y(.5),0,X(.5),Y(.5),X(.55));gr.addColorStop(0,'#2f5a46');gr.addColorStop(1,'#1f3d30');gz.fillStyle=gr;gz.fillRect(X(QD.x0),Y(QD.y0),X(QD.x1-QD.x0),Y(QD.y1-QD.y0));
@@ -113,7 +113,7 @@ function desenhaQuadro(gz,k,b){const X=f=>f*W,Y=f=>f*H;let sx=0,sy=0;if(k==='b12
       texto(gz,'MINHA VIDA',X(.27),Y(.86),44,(b-3.9)/.6);giz(gz,[[X(.37),Y(.5)],[X(.53),Y(.5)],[X(.51),Y(.47)],[X(.53),Y(.5)],[X(.51),Y(.53)]],(b-5.2)/.5);texto(gz,'A CIÊNCIA INTEIRA',X(.68),Y(.8),44,(b-5.8)/.8);}
   if(k==='b11'||k==='b12'){const enc=k==='b12'?sm(b/.8):0;const bw=.17,gap=.03;
     if(k==='b11'){texto(gz,'AS 4 FORÇAS DA FÍSICA',X(.5),Y(.2),58,(b-.6)/1.2);giz(gz,[[X(.32),Y(.255)],[X(.68),Y(.255)]],(b-1.7)/.5);}
-    const t0=[4.9,6.3,7.5,8.5];for(let i=0;i<4;i++){const u=k==='b12'?1:(b-t0[i])/1.0;if(u<=0)continue;const es=L(1,.6,enc);const w=X(bw)*es,h=Y(.32)*es;const x=L(X(.105+i*(bw+gap)),X(.27+i*(bw*.6+.02)),enc),y=L(Y(.33),Y(.11),enc);caixaForca(gz,i,x,y,w,h,u,es);}
+    const t0=[4.9,6.3,7.5,8.5];for(let i=0;i<4;i++){const u=k==='b12'?2:(b-t0[i])/1.0;if(u<=0)continue;const es=L(1,.6,enc);const w=X(bw)*es,h=Y(.32)*es;const x=L(X(.105+i*(bw+gap)),X(.27+i*(bw*.6+.02)),enc),y=L(Y(.33),Y(.11),enc);caixaForca(gz,i,x,y,w,h,u,es);}
     if(k==='b11'){giz(gz,[[X(.505),Y(.69)],[X(.505),Y(.72)],[X(.865),Y(.72)],[X(.865),Y(.69)]],(b-8.6)/.5);texto(gz,'DENTRO DO ÁTOMO',X(.685),Y(.79),42,(b-8.9)/.7);}
     if(k==='b12'){const voa=sm((b-9.9)/1.0);const bn=boneco(gz,X(.2),Y(.85),Y(.36),(b-.8)/1.2,sm((b-10.9)/.4));
       const cx=X(.62),cy=Y(.74),cw=X(.2),chh=Y(.09),lev=(b>3.8?Y(.03)*sm((b-3.8)/.5):0);
@@ -121,8 +121,8 @@ function desenhaQuadro(gz,k,b){const X=f=>f*W,Y=f=>f*H;let sx=0,sy=0;if(k==='b12
       giz(gz,circ(cx+cw*.22,cy+chh*.7-lev,chh*.32),(b-2.7)/.3);giz(gz,circ(cx+cw*.78,cy+chh*.7-lev,chh*.32),(b-2.9)/.3);
       giz(gz,[bn.mao,[cx-X(.02),cy+chh*.2]],(b-3.0)/.6);for(let j=0;j<3;j++)giz(gz,circ(bn.mao[0]+X(.06+j*.07),bn.mao[1]+Y(.02),Y(.03+j*.01),-.9,.9,8),(b-3.3-j*.15)/.3);
       gz.save();gz.globalAlpha=1-sm((b-6.8)/.4);texto(gz,'?',X(.46),Y(.55),190,(b-4.2)/.5);for(let i=0;i<4;i++)giz(gz,[[X(.355+i*.122),Y(.32)],[X(.44+i*.012),Y(.43)]],(b-5.0-i*.12)/.4,4);gz.restore();
-      if(b>7.0){const bx=L(X(.43),bn.hx,voa),by=L(Y(.36),bn.hy,voa),es=1-voa*.95;const bw2=X(.14)*es,bh=Y(.2)*es;gz.save();gz.globalAlpha=1-sm((voa-.85)/.15);gz.setLineDash([14*PX*es,10*PX*es]);
-        giz(gz,[[bx-bw2/2,by-bh/2],[bx+bw2/2,by-bh/2],[bx+bw2/2,by+bh/2],[bx-bw2/2,by+bh/2],[bx-bw2/2,by-bh/2]],(b-7.0)/.6);gz.setLineDash([]);texto(gz,'5ª?',bx,by,70*es,(b-7.6)/.6);gz.restore();}}}
+      if(b>7.0){const bx=L(X(.84),bn.hx,voa),by=L(Y(.206),bn.hy,voa),es=1-voa*.95;const bw2=X(.1)*es,bh=Y(.192)*es;gz.save();gz.globalAlpha=1-sm((voa-.85)/.15);gz.setLineDash([14*PX*es,10*PX*es]);
+        giz(gz,[[bx-bw2/2,by-bh/2],[bx+bw2/2,by-bh/2],[bx+bw2/2,by+bh/2],[bx-bw2/2,by+bh/2],[bx-bw2/2,by-bh/2]],(b-7.0)/.6);gz.setLineDash([]);texto(gz,'5ª?',bx,by,60*es,(b-7.6)/.6,'center',bw2*.8);gz.restore();}}}
   gz.restore();}
 // ---------- inserts (celular / tablet) ----------
 const cvU=$('EFEITO_ui');cvU.width=W;cvU.height=H;const ui=cvU.getContext('2d');
@@ -187,7 +187,7 @@ function prepara(tw){const [k,b]=batida(tw);
   if(rua&&k==='b8'&&b>2.65&&b<3.9)maoForma(figs[1].P.maos.esq,'aponta');
   // óculos e quepe do Vargas
   if((k==='b15'&&b>=1.4)||k==='b16')naMao(PV.vargas.oculos,PV.maos.dir,V(0,-.075,.05),0,Math.PI,0);else volta(PV.vargas.oculos,OC0);
-  if(k==='b14'&&b>=2.35&&b<4.32)naMao(PV.vargas.quepe,PV.maos.dir,V(0,-.1,.09),-1.2,0,0);else volta(PV.vargas.quepe,QP0);
+  volta(PV.vargas.quepe,QP0);
   // óculos da Helena
   const semOc=(k==='b21'&&b>=1.8)||tw>=B.b22;oculosH.forEach(o=>o.visible=!semOc);oculosMao.visible=semOc&&lab_;if(oculosMao.visible){if(oculosMao.parent!==PH.maos.dir)PH.maos.dir.add(oculosMao);oculosMao.position.set(0,-.07,.05);oculosMao.rotation.set(.3,0,0);oculosMao.scale.setScalar(1);}
   poderCabelo(moletom?(ET.poder||0):0);
@@ -211,7 +211,7 @@ function camDe(t){const [k,b]=batida(t);let cp,ca,fov=40,esc=0,flash=0;const fT=
   case 'b10':case 'b11':case 'b12':cp=V(0,1.6,8);ca=V(0,1.6,0);break;
   case 'b13':cp=V(-.5,Y1+1.65,-1.25);ca=V(.85,Y1+1.35,-.5);fov=42;break;
   case 'b14':if(b<2.3){cp=V(4.2,3.4,12.2);ca=V(-.9,.7,4.6);fov=44;}else if(b<3.3){cp=V(-.15,.38,2.9);ca=V(-.78,.35,4.2);fov=42;}
-    else if(b<4.6){cp=V(-.25,.95,1.7);ca=V(-.8,1.75,3.45);fov=42;}else if(b<5.8){const f=fV(),d=JANELA.clone().sub(f).normalize();cp=f.clone().addScaledVector(d,1.15).add(V(.18,0,0));ca=f;fov=32;}
+    else if(b<4.6){cp=V(.45,.9,2.0);ca=V(-.8,1.75,3.45);fov=42;}else if(b<5.8){const f=fV(),d=JANELA.clone().sub(f).normalize();cp=f.clone().addScaledVector(d,1.15).add(V(.18,0,0));ca=f;fov=32;}
     else{cp=V(-.25,Y1+1.62,-1.45);ca=V(1.0,Y1+1.5,-.7);fov=40;}break;
   case 'b15':if(b<1.6){cp=V(-1.18,1.78,-1.5);ca=add(fV(),V(0,-.12,0));fov=42;}else if(b<4.4||b>=6.0){const f=fV(),d=fT().sub(f).normalize();cp=f.clone().addScaledVector(d,.9).add(V(.12,0,0));ca=f;fov=34;}
     else{const f=fT(),d=fV().sub(f).normalize();cp=f.clone().addScaledVector(d,.8).add(V(-.1,0,0));ca=f;fov=34;}break;
@@ -220,10 +220,10 @@ function camDe(t){const [k,b]=batida(t);let cp,ca,fov=40,esc=0,flash=0;const fT=
   case 'b18':if(b<4.0){const f=fT();cp=add(f,V(.3,-.05,-.85));ca=f;fov=32;}else{cp=LABP(-.5,2.05,2.6);ca=LABP(.35,1.15,0);fov=40;}break;
   case 'b19':if(b<4.5){cp=LABP(-2.0,1.6,1.55);ca=LABP(-.1,1.35,.7);fov=44;}else if(b<5.6){cp=LABP(0,1.6,2.3);ca=LABP(1.35,1.4,.35);fov=38;}else{cp=LABP(-.9,1.75,-1.2);ca=fV();fov=36;}break;
   case 'b20':cp=LABP(-.8,1.75,3.0);ca=LABP(.45,1.2,0);fov=46;break;
-  case 'b21':if(b<1.4){cp=LABP(-.8,1.75,3.0);ca=LABP(.45,1.2,0);fov=46;}else{const f=fH(),d=fT().sub(f).normalize();cp=f.clone().addScaledVector(d,.85);ca=f;fov=32;}break;
+  case 'b21':if(b<1.4){cp=LABP(-.8,1.75,3.0);ca=LABP(.45,1.2,0);fov=46;}else{const f=fH(),d=fT().sub(f).normalize();const dh=fT().sub(f);dh.y=0;dh.normalize();const sd=V(-dh.z,0,dh.x);cp=f.clone().addScaledVector(dh,.6).addScaledVector(sd,-.3).add(V(0,.03,0));cp.addScaledVector(cp.clone().sub(f).normalize(),.45);ca=add(f,V(0,-.06,0));fov=40;}break;
   case 'b22':if(b<4.2){cp=LABP(-1.2,1.7,3.3);ca=LABP(.5,1.45,1.1);fov=40;}else{const f=fT();cp=add(f,V(-.25,-.02,-.8));ca=f;fov=32;}break;
   case 'b23':{const f=fT(),u=sm(b/DB('b23'));cp=add(f,V(L(-.3,-.18,u),-.03,L(-.9,-.66,u)));ca=f;fov=32;break;}
-  case 'b24':{const u=sm(b/6);const f=fV();cp=LABP(L(-.35,-.6,u),L(1.95,2.05,u),L(-2.72,-2.98,u));ca=add(f,V(0,-.15*u,0));fov=34;break;}
+  case 'b24':{const u=sm(b/6);const f=fV(),d=fT().sub(f);d.y=0;d.normalize();cp=f.clone().addScaledVector(d,L(1.5,1.1,u)).add(V(.1,.02,0));ca=add(f,V(0,-.1*u,0));fov=34;break;}
   case 'b25':{const f=fV();cp=add(f,V(.2,0,.75));ca=f;fov=32;esc=sm((b-3.0)/.4);break;}
   default:cp=V(0,1.6,8);ca=V(0,1.6,0);esc=1;}
   if(t>=FIM)esc=1;
@@ -235,7 +235,7 @@ window.renderAt=t=>{
   prepara(t);c=camDe(t);
   if(c.cp.distanceTo(camK.position)>.05){camK.position.copy(c.cp);camK.lookAt(c.ca);prepara(t);c=camDe(t);} // corte/primeiro quadro: refaz com a câmera certa (pupilas)
   if(CAM_DBG.length){c.cp=V(CAM_DBG[0],CAM_DBG[1],CAM_DBG[2]);c.ca=V(CAM_DBG[3],CAM_DBG[4],CAM_DBG[5]);c.fov=CAM_DBG[6]||38;}
-  if(c.k==='b8'||c.k==='b14'||c.k==='b15'||c.k==='b16')figs.forEach(f=>{if(!f.P.grupo.visible)return;const p=f.P.grupo.position;if(Math.hypot(p.x-c.cp.x,p.z-c.cp.z)<1.6){f.P.grupo.visible=false;f.ch.visible=false;}}); // figurante colado na lente sai do quadro
+  if(c.k==='b8'||c.k==='b14'||c.k==='b15'||c.k==='b16')figs.forEach(f=>{if(!f.P.grupo.visible)return;const p=f.P.grupo.position;const pv_=vargas.position;if(Math.hypot(p.x-c.cp.x,p.z-c.cp.z)<1.6||((c.k==='b15'||c.k==='b16')&&Math.hypot(p.x-pv_.x,p.z-pv_.z)<2.2)){f.P.grupo.visible=false;f.ch.visible=false;}}); // figurante colado na lente sai do quadro
   c.cp.add(tr(t,.004));camK.position.copy(c.cp);camK.up.set(0,1,0);camK.lookAt(c.ca);camK.fov=c.fov;camK.updateProjectionMatrix();camK.updateMatrixWorld(true);
   const {k,b}=c;
   {const e=$('TEXTO_dia');e.style.opacity=k==='b1'?(sm((b-.2)/.3)*(1-sm((b-1.9)/.35))).toFixed(3):0;}
