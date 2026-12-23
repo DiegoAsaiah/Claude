@@ -13,24 +13,24 @@ Regras: nenhum efeito cobre fala (ducking -5 dB sob voz); nada que soe como chuv
 ## Sons com 3 opções
 | id | momento | t global aprox. | estado |
 |---|---|---|---|
-| celular-madeira | Celular vibrando sem parar na cômoda (b2) | 321.0 | pendente (ElevenLabs ocupado) |
-| multidao-rua | Multidão na rua com repórteres (b8) | 354.0 | pendente |
-| motor-carros | Motor dos carros pretos chegando (b12–14) | 383.0 | pendente |
-| amb-lab | Laboratório: zumbido de luz e ar-condicionado (loop) (b17) | 405.5 | op1 pronto; op2/op3 pendentes |
-| caixa-sobe | Caixa sobe e desce na mesa do laboratório (b19) | 422.0 | op1 pronto; op2/op3 pendentes |
+| celular-madeira | Celular vibrando sem parar na cômoda (b2) | 321.0 | op1/op2/op3 prontos |
+| multidao-rua | Multidão na rua com repórteres (b8) | 354.0 | op1/op2/op3 prontos |
+| motor-carros | Motor dos carros pretos chegando (b12–14) | 383.0 | op1/op2/op3 prontos |
+| amb-lab | Laboratório: zumbido de luz e ar-condicionado (loop) (b17) | 405.5 | op1/op2/op3 prontos |
+| caixa-sobe | Caixa sobe e desce na mesa do laboratório (b19) | 422.0 | op1/op2/op3 prontos |
 
-## Sons com 1 opção (todos pendentes)
+## Sons com 1 opção
 | id | momento | t global aprox. |
 |---|---|---|
 | notificacoes | Notificações empilhando (b3) | 324.0 |
 | carimbo-fake | Carimbo "É FAKE?" na montagem (b5) | 339.0 |
 | chamada-caixa-postal | Toque de chamada 3x + caixa postal (b7) | 347.5 |
 | cortina | Cortina abrindo e fechando (b8) | 353.0 |
-| giz-quadro | Giz riscando o quadro-negro (b9–12) | 360.0 |
+| giz-risca_op1 (reuso, parte 4) | Giz riscando o quadro-negro (b9–12) | 360.0 |
 | porta-abre | Porta da casa abrindo (b15) | 395.5 |
-| botas-asfalto | Botas no asfalto, porta do carro (b14) | 389.5 |
+| botas-asfalto | Botas no asfalto, porta do carro (b14) — PENDENTE (créditos do ElevenLabs acabaram) | 389.5 |
 | bip-certo | Bip do computador "✔" (b19–21) | 423.5 |
-| celular-bolso2 | Vibração do celular no bolso (b22) | 434.5 |
+| celular-bolso (reuso, parte 4) | Vibração do celular no bolso (b22) | 434.5 |
 | tablet-bloqueia | Clique de bloqueio da tela do tablet (b25) | 471.0 |
 
 ## Reuso (sem custo)
@@ -39,3 +39,5 @@ Regras: nenhum efeito cobre fala (ducking -5 dB sob voz); nada que soe como chuv
 | campo-zumbido (op1) | caixas subindo, b19–21, ~421–434 |
 | engolir | Téo engole seco diante do Vargas, b15, ~396 |
 | celular-bolso (parte 4) | alternativa para a vibração no bolso, b22 |
+
+Notas: bip-certo e tablet-bloqueia foram sintetizados (ffmpeg, sem IA) porque os créditos do ElevenLabs acabaram. Carimbo, bip e tablet ficam pelo pico (-1 dB).

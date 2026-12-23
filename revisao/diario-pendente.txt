@@ -2,3 +2,4 @@ revisao|Revisei o plano do capítulo 3: ajustei o tempo das falas e a lógica do
 animacao|Criei três opções de visual para o Coronel Vargas, com óculos escuros e quepe, para o Asaiah escolher.
 som|Gravei as falas do Téo e da Helena no capítulo 3, e a do Coronel Vargas com a voz escolhida.
 som|Comecei os sons do laboratório; o resto espera o gerador de efeitos liberar.
+som|Preparei as 3 opções de cada som principal do capítulo 3 para o Asaiah escolher.
