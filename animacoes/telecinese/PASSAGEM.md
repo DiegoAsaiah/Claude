@@ -20,3 +20,9 @@
 - Cabelo do Téo: preto com o poder desligado, azul com o poder ligado, mais azul quanto maior o esforço.
 - Ritmo para olho humano: causa → olha → reage (0,8–1,5 s) → consequência.
 - Mais movimento, com tremor e zoom moderados. Nunca exportar nem publicar sem a palavra exata dele.
+
+## Decisões do Asaiah
+- Dona Neide: opção 1 (estilo neide), segurando o celular antigo, sem atravessar a mão.
+- Gancho do fim da parte 4: opção A (celular do Caio vibra, tela acende, ele vira para baixo e sorri).
+- Cartão de abertura da parte 4: "MESMO DIA · 17h40".
+- Duração: pode passar de 12 min (14–15 min ok), priorizar ritmo legível.
