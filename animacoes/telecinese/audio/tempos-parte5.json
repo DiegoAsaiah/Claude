@@ -1,0 +1,368 @@
+{
+ "_nota": "Parte 5 (cap. 3, O MUNDO DESCOBRE). dur e segs (trechos de fala relativos ao arquivo, silencedetect -35 dB, 0,1 s) finais. inicio/fim/fala_global vazios: a animação preenche. Vozes: Téo=Puck, Helena=Sulafat, Vargas=Algenib (escolha do Asaiah). Modelos: lite (g25-g32 exceto g30c), 3.8-flash (g30c, g33), 3.1-flash-preview (h01, h02, v01), por cota. 12 ms iniciais cortados (clique). loudnorm -16, pico -3.",
+ "inicio_parte": 318.55,
+ "AUDIO_g25_teo.mp3": {
+  "batida": "3",
+  "texto": "DIA 2. 6 da manhã. Tinha um vídeo meu levantando o carro com 4 milhões de visualizações.",
+  "inicio": null,
+  "dur": 6.4,
+  "fim": null,
+  "segs": [
+   [
+    0.0,
+    0.943
+   ],
+   [
+    1.171,
+    1.979
+   ],
+   [
+    2.343,
+    4.278
+   ],
+   [
+    4.425,
+    4.642
+   ],
+   [
+    4.772,
+    6.4
+   ]
+  ],
+  "fala_global": []
+ },
+ "AUDIO_g26_teo.mp3": {
+  "batida": "4",
+  "texto": "Às 9, eram 40 milhões.",
+  "inicio": null,
+  "dur": 2.247,
+  "fim": null,
+  "segs": [
+   [
+    0.0,
+    0.688
+   ],
+   [
+    0.837,
+    2.247
+   ]
+  ],
+  "fala_global": []
+ },
+ "AUDIO_g27_teo.mp3": {
+  "batida": "6",
+  "texto": "E o vídeo não era da Dona Neide. Era de perto, em boa qualidade, com o meu rosto bem no meio.",
+  "inicio": null,
+  "dur": 6.504,
+  "fim": null,
+  "segs": [
+   [
+    0.0,
+    2.017
+   ],
+   [
+    2.413,
+    2.673
+   ],
+   [
+    2.808,
+    3.2
+   ],
+   [
+    3.611,
+    4.742
+   ],
+   [
+    4.847,
+    6.504
+   ]
+  ],
+  "fala_global": []
+ },
+ "AUDIO_g28_teo.mp3": {
+  "batida": "7",
+  "texto": "Eu liguei pro Caio. Ele não atendeu.",
+  "inicio": null,
+  "dur": 2.273,
+  "fim": null,
+  "segs": [
+   [
+    0.0,
+    0.885
+   ],
+   [
+    1.486,
+    2.273
+   ]
+  ],
+  "fala_global": []
+ },
+ "AUDIO_g29_teo.mp3": {
+  "batida": "8",
+  "texto": "Metade da internet dizia que era montagem. A outra metade já tava na minha porta.",
+  "inicio": null,
+  "dur": 4.389,
+  "fim": null,
+  "segs": [
+   [
+    0.0,
+    2.302
+   ],
+   [
+    2.599,
+    4.389
+   ]
+  ],
+  "fala_global": []
+ },
+ "AUDIO_g30a_teo.mp3": {
+  "batida": "10",
+  "texto": "E aí eu entendi: um ser humano movendo coisas com a mente não muda só a minha vida. Muda a ciência inteira.",
+  "inicio": null,
+  "dur": 6.949,
+  "fim": null,
+  "segs": [
+   [
+    0.0,
+    0.955
+   ],
+   [
+    1.164,
+    4.978
+   ],
+   [
+    5.373,
+    6.949
+   ]
+  ],
+  "fala_global": []
+ },
+ "AUDIO_g30b_teo.mp3": {
+  "batida": "11",
+  "texto": "A física conhece quatro forças que movem tudo no universo: a gravidade, o eletromagnetismo e duas que só agem dentro do átomo.",
+  "inicio": null,
+  "dur": 8.647,
+  "fim": null,
+  "segs": [
+   [
+    0.0,
+    0.87
+   ],
+   [
+    1.014,
+    2.285
+   ],
+   [
+    2.521,
+    3.373
+   ],
+   [
+    3.962,
+    4.718
+   ],
+   [
+    4.951,
+    6.127
+   ],
+   [
+    6.472,
+    8.647
+   ]
+  ],
+  "fala_global": []
+ },
+ "AUDIO_g30c_teo.mp3": {
+  "batida": "12",
+  "texto": "Se eu levantava um carro sem tocar, ou eu usava uma dessas de um jeito que ninguém imaginava… ou existia uma quinta força. Morando dentro da minha cabeça.",
+  "inicio": null,
+  "dur": 11.363,
+  "fim": null,
+  "segs": [
+   [
+    0.0,
+    1.923
+   ],
+   [
+    2.689,
+    5.813
+   ],
+   [
+    6.169,
+    6.514
+   ],
+   [
+    6.667,
+    7.449
+   ],
+   [
+    7.58,
+    8.355
+   ],
+   [
+    9.669,
+    11.363
+   ]
+  ],
+  "fala_global": []
+ },
+ "AUDIO_g31_teo.mp3": {
+  "batida": "18",
+  "texto": "É o teste que os cientistas usam pra pegar mentiroso. Até então, ninguém que dizia ter poder tinha passado.",
+  "inicio": null,
+  "dur": 6.06,
+  "fim": null,
+  "segs": [
+   [
+    0.0,
+    0.148
+   ],
+   [
+    0.26,
+    2.786
+   ],
+   [
+    2.984,
+    3.101
+   ],
+   [
+    3.431,
+    6.06
+   ]
+  ],
+  "fala_global": []
+ },
+ "AUDIO_g32_teo.mp3": {
+  "batida": "23",
+  "texto": "No meio do teste mais importante da história da ciência, a única coisa que eu conseguia pensar era: ela sabe meu número?",
+  "inicio": null,
+  "dur": 8.385,
+  "fim": null,
+  "segs": [
+   [
+    0.0,
+    0.514
+   ],
+   [
+    0.614,
+    3.442
+   ],
+   [
+    3.695,
+    6.091
+   ],
+   [
+    6.479,
+    7.085
+   ],
+   [
+    7.425,
+    8.385
+   ]
+  ],
+  "fala_global": []
+ },
+ "AUDIO_g33_teo.mp3": {
+  "batida": "24",
+  "texto": "Mas o Coronel não tava olhando pra mim como cientista. Ele tava fazendo contas.",
+  "inicio": null,
+  "dur": 4.624,
+  "fim": null,
+  "segs": [
+   [
+    0.0,
+    0.848
+   ],
+   [
+    0.995,
+    2.814
+   ],
+   [
+    2.992,
+    3.68
+   ],
+   [
+    3.785,
+    4.311
+   ]
+  ],
+  "fala_global": []
+ },
+ "AUDIO_h01_helena.mp3": {
+  "batida": "17",
+  "texto": "Primeiro, a gente precisa provar que não é truque. Teste cego: você não sabe qual caixa tem o objeto, eu também não. Só o computador sabe.",
+  "inicio": null,
+  "dur": 10.188,
+  "fim": null,
+  "segs": [
+   [
+    0.267,
+    0.914
+   ],
+   [
+    1.018,
+    2.782
+   ],
+   [
+    2.888,
+    3.018
+   ],
+   [
+    3.12,
+    3.205
+   ],
+   [
+    3.699,
+    4.472
+   ],
+   [
+    4.937,
+    7.284
+   ],
+   [
+    7.49,
+    8.221
+   ],
+   [
+    8.617,
+    9.83
+   ]
+  ],
+  "fala_global": []
+ },
+ "AUDIO_h02_helena.mp3": {
+  "batida": "21",
+  "texto": "Dez… de dez…",
+  "inicio": null,
+  "dur": 1.881,
+  "fim": null,
+  "segs": [
+   [
+    0.198,
+    1.593
+   ]
+  ],
+  "fala_global": []
+ },
+ "AUDIO_v01_vargas.mp3": {
+  "batida": "15",
+  "texto": "Téo. Você não está preso. Mas eu recomendo muito que venha com a gente.",
+  "inicio": null,
+  "dur": 5.042,
+  "fim": null,
+  "segs": [
+   [
+    0.276,
+    0.571
+   ],
+   [
+    1.004,
+    2.104
+   ],
+   [
+    2.469,
+    4.715
+   ]
+  ],
+  "fala_global": []
+ }
+}
