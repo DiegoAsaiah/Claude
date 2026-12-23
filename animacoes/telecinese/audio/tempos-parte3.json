@@ -1,5 +1,5 @@
 {
- "_nota": "Parte 3 (resto do cap.1). Tempos globais em segundos. inicio=onde o arquivo começa; segs=trechos de fala relativos ao arquivo (silencedetect -35 dB, 0,15 s); fala_global=em tempo global. Lara: a versão Kore é o padrão para o tempo; as versões Aoede (AUDIO_l01_lara_aoede.mp3 2,80 s, AUDIO_l02_lara_aoede.mp3 4,68 s) cabem nos mesmos inícios. Buracos de ação planejados: REGRA 2 em 132.0–134.0, notebook em 169.2–171.2, piada depois de 'Dentro do prédio' em 181.4–182.6.",
+ "_nota": "Parte 3 (resto do cap.1). Tempos globais em segundos. inicio=onde o arquivo começa; segs=trechos de fala relativos ao arquivo (silencedetect -35 dB, 0,15 s); fala_global=em tempo global. Lara: a versão Kore é o padrão para o tempo; as versões Aoede (AUDIO_l01_lara_aoede.mp3 2,80 s, AUDIO_l02_lara_aoede.mp3 4,68 s) cabem nos mesmos inícios. Buracos de ação planejados: REGRA 2 em 132.0–134.0, notebook em 169.2–171.2, piada depois de 'Dentro do prédio' em 181.4–182.6. ATUALIZADO: Lara = Aoede (escolha do Asaiah), takes novos mais rápidos; as entradas Kore saíram. A parte 3 vai ganhar ~4–6 s antes do \"Foi você?\" (batida do caderno); os tempos daqui em diante mudam quando a animação mandar o deslocamento. DESLOCAMENTO: batida do caderno nova; l01 agora começa em 175.24 (fala 175.55–176.67) e tudo a partir do g17 andou +4.4 s. Fim da parte em 197.5. FINAL: g18 em 184.91 (antigo +2.31); fim da parte 195.5.",
  "inicio_parte": 109.0,
  "AUDIO_g12_teo.mp3": {
   "inicio": 109.4,
@@ -255,27 +255,36 @@
    ]
   ]
  },
- "AUDIO_l01_lara_kore.mp3": {
-  "inicio": 171.2,
-  "dur": 1.437,
-  "fim": 172.64,
+ "AUDIO_l01_lara_aoede.mp3": {
+  "inicio": 175.24,
+  "dur": 1.85,
+  "fim": 177.09,
   "segs": [
    [
-    0.279,
-    1.074
+    0.31,
+    0.77
+   ],
+   [
+    0.99,
+    1.43
    ]
   ],
   "fala_global": [
    [
-    171.48,
-    172.27
+    175.55,
+    176.01
+   ],
+   [
+    176.23,
+    176.67
    ]
-  ]
+  ],
+  "texto": "Foi você?"
  },
  "AUDIO_g17_teo.mp3": {
-  "inicio": 173.0,
+  "inicio": 177.4,
   "dur": 1.829,
-  "fim": 174.83,
+  "fim": 179.23,
   "segs": [
    [
     0.266,
@@ -284,64 +293,57 @@
   ],
   "fala_global": [
    [
-    173.27,
-    174.44
+    177.67,
+    178.84
    ]
   ]
  },
- "AUDIO_l02_lara_kore.mp3": {
-  "inicio": 175.3,
-  "dur": 6.087,
-  "fim": 181.39,
+ "AUDIO_l02_lara_aoede.mp3": {
+  "inicio": 179.7,
+  "dur": 3.79,
+  "fim": 183.49,
   "segs": [
    [
-    0.169,
-    0.686
+    0.33,
+    0.63
    ],
    [
-    1.348,
-    2.348
+    0.9,
+    1.69
    ],
    [
-    3.122,
-    3.341
+    1.94,
+    2.79
    ],
    [
-    4.073,
-    4.529
-   ],
-   [
-    4.694,
-    5.579
+    2.96,
+    3.49
    ]
   ],
   "fala_global": [
    [
-    175.47,
-    175.99
+    180.03,
+    180.33
    ],
    [
-    176.65,
-    177.65
+    180.6,
+    181.39
    ],
    [
-    178.42,
-    178.64
+    181.64,
+    182.49
    ],
    [
-    179.37,
-    179.83
-   ],
-   [
-    179.99,
-    180.88
+    182.66,
+    183.19
    ]
-  ]
+  ],
+  "texto": "Tá. | O vento. | Dentro do | prédio."
  },
  "AUDIO_g18_teo.mp3": {
-  "inicio": 182.6,
+  "inicio": 184.91,
   "dur": 9.927,
-  "fim": 192.53,
+  "fim": 194.84,
   "segs": [
    [
     0.282,
@@ -358,18 +360,18 @@
   ],
   "fala_global": [
    [
-    182.88,
-    185.85
+    185.19,
+    188.16
    ],
    [
-    186.84,
-    187.8
+    189.15,
+    190.11
    ],
    [
-    189.09,
-    192.19
+    191.4,
+    194.5
    ]
   ]
  },
- "fim_parte": 193.1
+ "fim_parte": 195.5
 }
