@@ -23,7 +23,7 @@ body{margin:0;background:#000;overflow:hidden}canvas{display:block}
 import * as THREE from 'three';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { criaPersonagem3D } from '../../base/personagem-3d.js';
+import { criaPersonagem3D, trilhaOlhar } from '../../base/personagem-3d.js';
 const W=innerWidth||1920,H=innerHeight||1080,PX=W/1920;
 const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
 r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.15;document.body.appendChild(r.domElement);
@@ -247,10 +247,10 @@ const vidroGotas=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.96),new THREE.MeshB
 const embT=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const gr=g.createRadialGradient(64,64,4,64,64,62);gr.addColorStop(0,'rgba(235,240,255,.55)');gr.addColorStop(.6,'rgba(220,230,250,.25)');gr.addColorStop(1,'rgba(220,230,250,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);})();
 const embacado=new THREE.Mesh(new THREE.PlaneGeometry(.34,.4),new THREE.MeshBasicMaterial({map:embT,transparent:true,opacity:0,depthWrite:false}));embacado.position.set(0,0,.002);vidro.add(embacado);
 // Lara (cabelo castanho longo, moletom amarelo) com a mão espalmada no vidro
-const TL=(t,k)=>({bodyX:0,slouch:.05,shrug:.15,roll:-.05,breathe:.02*Math.sin(t*3.4),faceY:-.32+Math.sin(t*.9)*.03,faceX:-.38+Math.sin(t*.7)*.04,nod:0,
-  eyeOpen:1,pupX:-.3,pupY:.45,browUp:.7,browDet:0,browSad:.9,mCurve:-.45,mOpen:.18+.06*Math.sin(t*5),hood:0,
+const TL=(t,k)=>({olhar:cabT?cabT.localToWorld(V(0,.02,.15)):undefined,bodyX:0,slouch:.05,shrug:.15,roll:-.05,breathe:.02*Math.sin(t*3.4),faceY:-.32+Math.sin(t*.9)*.03,faceX:-.38+Math.sin(t*.7)*.04,nod:0,
+  eyeOpen:1,pupX:0,pupY:0,browUp:.7,browDet:0,browSad:.9,mCurve:-.45,mOpen:.18+.06*Math.sin(t*5),hood:0,
   armR:[[0,'frente']],armL:[[0,'rest']],modeR:'empurra',modeL:'relax',vapor:-1,gotaCai:-1,gota:-1,poder:0});
-const PL=criaPersonagem3D(TL,{estilo:'lara'});const lara=PL.grupo;lara.scale.setScalar(1.1);lara.rotation.y=Math.PI/2;lara.position.set(.40,.30,.62);obj.add(lara);lara.visible=false;
+const PL=criaPersonagem3D(TL,{estilo:'lara',camPos:()=>camV});const lara=PL.grupo;lara.scale.setScalar(1.1);lara.rotation.y=Math.PI/2;lara.position.set(.40,.30,.62);obj.add(lara);lara.visible=false;
 
 // ---------- campo de força azul (igual à cena 01) ----------
 const campoU={uT:{value:0},uOn:{value:1},uHit:{value:V(1,0,0)},uE:{value:-1}};
@@ -275,16 +275,20 @@ const fais=new THREE.Points(faisG,new THREE.PointsMaterial({color:'#9fd4ff',size
 const TX=2.55,TZ=8.2;
 // pulso G: tremor do braço (mistura mínima entre 'frente' e 'palma' que oscila)
 const tremor=(G,a)=>{const x=cl(.08+a*(.5+.5*Math.sin(G*31)*Math.sin(G*13.7+1)));return [[G-x,'frente'],[G+(1-x),'palma']];};
-const T=(G,k)=>{
+// olhar do Téo na ponte (tempos globais): Lara na janela → ônibus no campo → olhada rápida para os soldados atrás → helicóptero → câmera (fala com quem assiste) → ônibus
+const camV=V(0,0,0);
+const busC=g=>{const B=estadoBus(g);return V(B.bx,B.y+1.4,B.bz);};
+const olharB=trilhaOlhar([[0,g=>obj.localToWorld(V(.93,1.72,.5))],[16.1,busC],[32.0,V(-.5,1.6,15.5)],[32.55,busC],[34.0,V(-7,8.5,17)],[34.45,busC],[34.95,()=>camV.clone()],[36.5,()=>teo.localToWorld(V(2.6,.9,4.8))]]);
+const T=(G,k)=>{const Gg=G+2.1;const ol={olhar:olharB(Gg),semPiscar:(Gg>16.3&&Gg<20.7)||Gg<12.2,piscar:[31.98,32.53,33.98,34.93].map(x=>x-2.1)};
   const forca=kf(G,[[12,.3],[15.6,.35],[16.4,1],[20.4,1],[20.6,.5],[28.9,.5],[29.5,.6],[38.9,.6],[40,.8],[51,.8]]);   // esforço
   const triste=kf(G,[[33.6,0],[35.4,.85],[38.9,.85],[39.6,.25]]);
-  return {bodyX:Math.sin(G*41)*2.2*forca,slouch:-.05+.06*forca,shrug:.12*forca+Math.sin(G*27)*.04*forca,roll:Math.sin(G*.8)*.03,breathe:.012*Math.sin((G-2.1)*2.2),
+  return {...ol,bodyX:Math.sin(G*41)*2.2*forca,slouch:-.05+.06*forca,shrug:.12*forca+Math.sin(G*27)*.04*forca,roll:Math.sin(G*.8)*.03,breathe:.012*Math.sin((G-2.1)*2.2),
   faceY:kf(G,[[36.5,0],[38.2,.16],[39.2,0]])-.04*forca,faceX:Math.sin(G*23)*.008*forca,nod:0,
   eyeOpen:L(1,.78,triste)-.12*forca*(1-triste),pupX:0,pupY:kf(G,[[36.5,0],[38.2,.35],[39.2,0]]),browUp:0,browDet:L(1,.45,triste),browSad:L(.2,.75,triste),
   mCurve:L(-.5,-.85,forca)*(1-triste)+(-.35)*triste,mOpen:G<12.6?L(.25,.15,sm((G-12)/.6)):(.15+.035*Math.sin(G*37)*Math.sin(G*11))*(1-triste)+.02*triste,hood:0,
   armR:tremor(G,.11*forca),armL:[[0,'rest']],modeR:'empurra',modeL:'relax',vapor:-1,gotaCai:-1,gota:-1,
   poder:G<33.6?1:.88+.12*Math.sin(G*9)*Math.sin(G*3.3)};};
-const P=criaPersonagem3D(T,{estilo:'teo'});const teo=P.grupo;teo.scale.setScalar(1.25);teo.position.set(TX,.18,TZ);teo.rotation.y=Math.PI+.12;cena.add(teo);
+const P=criaPersonagem3D(T,{estilo:'teo',camPos:()=>camV});const teo=P.grupo;teo.scale.setScalar(1.25);teo.position.set(TX,.18,TZ);teo.rotation.y=Math.PI+.12;cena.add(teo);
 const cabT=acharCabeca(teo);
 function haloT2(){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(.35,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);}
 // dentes cerrados, sangue no nariz e suor (presos na cabeça)
@@ -451,12 +455,13 @@ const colher=new THREE.Group();colher.scale.setScalar(1.25);coz.add(colher);
 const brilhoT=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.15,'rgba(255,250,230,.6)');gr.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);g.fillStyle='rgba(255,255,255,.9)';g.fillRect(62,8,4,112);g.fillRect(8,62,112,4);return new THREE.CanvasTexture(c);})();
 const brilho=new THREE.Sprite(new THREE.SpriteMaterial({map:brilhoT,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));brilho.scale.setScalar(.05);coz.add(brilho);
 // Téo do passado: poder desligado, boca cheia, olho arregalado
+const olharK=trilhaOlhar([[0,V(0,1.02,-.16)],[23.18,G=>posColher(G).clone().add(V(0,.02,0))]]);
 const TK=(G,k)=>{const ch=G<23.5?Math.max(0,Math.sin((G-21)*9)):0;const choque=kf(G,[[23.4,0],[23.9,1]]);
-  return {bodyX:0,slouch:L(.12,-.04,choque),shrug:kf(G,[[23.4,0],[23.7,.5],[24.6,.15]]),roll:0,breathe:.012*Math.sin(G*2.2),
+  return {olhar:olharK(G),semPiscar:G>23.3&&G<25.4,piscar:[23.16,25.9],bodyX:0,slouch:L(.12,-.04,choque),shrug:kf(G,[[23.4,0],[23.7,.5],[24.6,.15]]),roll:0,breathe:.012*Math.sin(G*2.2),
   faceY:L(.22,0,choque)+kf(G,[[24,0],[26.3,-.2]])*choque,faceX:L(.15,0,choque),nod:0,
-  eyeOpen:L(.78,1.18,choque),pupX:0,pupY:kf(G,[[23.6,.5],[24.6,.1],[26.3,-.3]]),browUp:L(.1,1,choque),browDet:0,browSad:0,
+  eyeOpen:L(.78,1.18,choque),pupX:0,pupY:kf(G,[[26.2,0],[26.8,.18]]),browUp:L(.1,1,choque),browDet:0,browSad:0,
   mCurve:L(.1,-.15,choque),mOpen:0,hood:0,armR:[[0,'palma']],armL:[[0,'rest']],modeR:'relax',modeL:'relax',vapor:-1,gotaCai:-1,gota:-1,poder:0,_ch:ch};};
-const PK=criaPersonagem3D(TK,{estilo:'teo'});const teoK=PK.grupo;teoK.scale.setScalar(1.25);teoK.position.set(0,0,-.82);coz.add(teoK);
+const PK=criaPersonagem3D(TK,{estilo:'teo',camPos:()=>camK.position});const teoK=PK.grupo;teoK.scale.setScalar(1.25);teoK.position.set(0,0,-.82);coz.add(teoK);
 const cabK=acharCabeca(teoK);
 const bochM=new THREE.MeshToonMaterial({color:'#f3e8e0',gradientMap:new THREE.DataTexture(new Uint8Array([125,195,255]),3,1,THREE.RedFormat)});bochM.gradientMap.needsUpdate=true;
 const bochechas=[-1,1].map(s=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.046,20,14),bochM);m.position.set(s*.1,-.072,.118);cabK.add(m);m.add(new THREE.Mesh(m.geometry,contorno(.0045)));return m;});
@@ -477,6 +482,7 @@ function renderPonte(G,cp,ca,fov,extra){
   const tA=G;                                           // relógio da cena 01 (continua)
   const B=estadoBus(tA);bus.position.set(B.bx,B.y,B.bz);bus.rotation.set(B.tx,B.yaw,B.rl);
   campoU.uT.value=tA;campoU.uOn.value=5;campoU.uE.value=tA-TT+.25;campo.scale.set(2.4+Math.sin(tA*3)*.03,2.9+Math.sin(tA*2.6)*.03,5.2);
+  camV.copy(cp);P.anima(G-2.1);teo.updateMatrixWorld(true);
   bus.updateMatrixWorld();campoU.uHit.value.copy(bus.worldToLocal(teo.position.clone().add(V(0,1.5,0))).sub(campo.position).divide(campo.scale).normalize());
   faisS.forEach((q,i)=>{const th=q[0]+tA*q[2]*.5,ph=q[1]+Math.sin(tA*q[2]+q[3])*.15;faisP[i*3]=Math.sin(ph)*Math.cos(th)*2.42;faisP[i*3+1]=1.45+Math.cos(ph)*2.92;faisP[i*3+2]=Math.sin(ph)*Math.sin(th)*5.22;});faisG.attributes.position.needsUpdate=true;
   azul.intensity=5+1.5*Math.sin(tA*15);azul.position.set(B.bx+2.2,B.y+1.5,B.bz+1);
@@ -522,8 +528,8 @@ function renderCozinha(G,cp,ca,fov){
   for(let i=0;i<240;i++){const a=i*7.31,u=((G*.03+i*.0137)%1);poeiraP[i*3]=-2.6+((i*.618)%1)*2.4+Math.sin(G*.3+a)*.05;poeiraP[i*3+1]=.9+((i*.377)%1)*1.8+u*.3;poeiraP[i*3+2]=-1.9+((i*.271)%1)*1.8;}poeiraG.attributes.position.needsUpdate=true;
   vapores.forEach((v,i)=>{const u=((G*.35+i/6)%1);v.position.set(.5+Math.sin(G*1.3+i*2)*.02*u*3,1.09+u*.32,.18+Math.cos(G+i)*.015);v.scale.setScalar(.05+u*.11);v.material.opacity=.32*Math.sin(u*Math.PI);});
   segundo.rotation.z=-Math.floor(G)*Math.PI/30;
-  PK.anima(G);
   camK.position.copy(cp);camK.lookAt(ca);camK.fov=fov;camK.updateProjectionMatrix();
+  PK.anima(G);
   r.render(coz,camK);
 }
 
@@ -554,7 +560,7 @@ window.renderAt=t=>{
       filtro=k3>0?`blur(${(((k3*9).toFixed(2))*PX).toFixed(2)}px) brightness(${(1-k3*.25).toFixed(2)})`:'none';flash=sm((G-21.05)/.15)*.32;
     }
     if(G<12.75){const k=(G-12)/.75;filtro=`blur(${(((Math.sin(k*Math.PI)*2.2).toFixed(2))*PX).toFixed(2)}px)`;}
-    if(lara.visible)PL.anima(G);
+    camV.copy(cp);if(lara.visible)PL.anima(G);
     renderPonte(G,cp,ca,fov,ex);
   }
   // ---------- 21.2–28.9 cozinha (memória) ----------

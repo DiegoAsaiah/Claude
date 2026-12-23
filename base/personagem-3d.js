@@ -13,6 +13,33 @@ export function tk(t, keys) {
   return keys[keys.length - 1][1];
 }
 
+// ---------- olhar e piscar ----------
+// trilhaOlhar(keys): keys = [[t0, alvo], ...]; alvo = THREE.Vector3 (mundo) ou função t => Vector3.
+// Troca de alvo = sacada rápida (~0.08 s); parado num alvo = micro-movimentos. Determinístico em t.
+export function trilhaOlhar(keys, sac = .08) {
+  const val = (a, t) => (typeof a === 'function' ? a(t) : a).clone();
+  return t => {
+    let i = 0; while (i < keys.length - 1 && t >= keys[i + 1][0]) i++;
+    const [t0, a] = keys[i]; let p = val(a, t);
+    if (i > 0 && t - t0 < sac) { const u = sm((t - t0) / sac); p = val(keys[i - 1][1], t).lerp(p, u); }
+    const d = p.distanceTo(new THREE.Vector3()) * 0 + 1;
+    p.x += Math.sin(t * 7.3 + i) * .004 * d + Math.sin(t * 13.1) * .002; p.y += Math.sin(t * 5.9 + i * 2) * .003 + Math.sin(t * 11.7) * .0015;
+    return p;
+  };
+}
+// piscadas naturais: intervalo irregular 2.5–5 s, ~0.13 s cada, às vezes dupla. Lista determinística por semente.
+function listaPiscadas(seed) {
+  let x = (seed * 9301 + 49297) % 233280; const rnd = () => (x = (x * 9301 + 49297) % 233280) / 233280;
+  const L = []; let t = .6 + rnd() * 2;
+  while (t < 400) { L.push(t); if (rnd() < .2) L.push(t + .26); t += 2.5 + rnd() * 2.5; }
+  return L;
+}
+function fechamento(t, lista, dur = .13) {
+  let f = 0;
+  for (const b of lista) { const e = t - b; if (e < 0) break; if (e < dur) f = Math.max(f, Math.sin(Math.PI * e / dur)); }
+  return f;
+}
+
 const CORES = {
   stick: { pele: '#b9805a', cabelo: '#3b2416', moletom: '#1f8c8c', moletomEsc: '#0f5560', calca: '#3a4a72',
     tenis: '#c9c4ba', sola: '#3a3a3a', contorno: '#17110d', pupila: '#151515', boca: '#4a1c14', bochecha: '#e0705a' },
@@ -34,6 +61,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
   const C = CORES[opts.estilo || 'stick'];
   const OL = opts.contorno ?? 0.007;
   const TEO = !!C.toon;
+  const PISC = listaPiscadas(opts.semente ?? [...(opts.estilo || 'x')].reduce((h, c) => h * 31 + c.charCodeAt(0), 7) % 1000);
 
   // ---------- materiais ----------
   const gm = new THREE.DataTexture(new Uint8Array([125, 195, 255]), 3, 1, THREE.RedFormat);
@@ -267,9 +295,9 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     const branco = malha(esf(1, 28, 20), M.branco, olho, { ol: .006 / .05 }); branco.scale.set(.05, .062, .03);
     branco.userData.ol.material = matContorno(.12);
     const pup = new THREE.Group(); olho.add(pup);
-    const pp = new THREE.Mesh(esf(.021, 18, 12), M.pupila); pp.scale.z = .5; pup.add(pp);
-    const anel = new THREE.Mesh(new THREE.RingGeometry(.012, .017, 24), poderM); anel.position.z = .011; anel.visible = !!C.anel; pup.add(anel);
-    const br = new THREE.Mesh(esf(.0055, 10, 8), M.brilho); br.position.set(.008, .009, .01); pup.add(br);
+    const pp = new THREE.Mesh(esf(.021, 18, 12), M.pupila); pp.scale.z = .22; pp.position.z = -.0015; pup.add(pp);
+    const anel = new THREE.Mesh(new THREE.RingGeometry(.012, .017, 24), poderM); anel.position.z = .0035; anel.visible = !!C.anel; pup.add(anel);
+    const br = new THREE.Mesh(esf(.0055, 10, 8), M.brilho); br.position.set(.008, .009, .0045); pup.add(br);
     const sob = new THREE.Group(); piv.add(sob);
     const so = malha(new THREE.CapsuleGeometry(.008, .05, 4, 10), M.cabelo, sob, { ol: .003 }); so.rotation.z = Math.PI / 2;
     sob.position.set(0, .085, .03);
@@ -375,10 +403,41 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     cabecaPiv.position.y = .55 + sh * .5 - P.slouch * .02 + P.breathe * .25; // a cabeça sobe junto com o peito
     cabecaPiv.rotation.set(P.faceY * .55 + P.slouch * .25 + P.nod * .22, P.faceX * .9, -P.roll * 1.3);
     // olhos e sobrancelhas
-    const ab = Math.max(.08, P.eyeOpen);
+    // olhar: um único alvo/direção para os dois olhos (olhar paralelo, sem vesgo)
+    let gx = P.pupX || 0, gy = P.pupY || 0;
+    if (P.olhar) {
+      grupo.updateWorldMatrix(true, true);
+      const alvo = cabeca.worldToLocal(P.olhar.clone()).sub(new THREE.Vector3(0, .012, .17));
+      const yaw = Math.atan2(alvo.x, Math.max(.02, alvo.z)), pit = Math.atan2(alvo.y, Math.hypot(alvo.x, Math.max(.02, alvo.z)));
+      gx += yaw / .6; gy += -pit / .45;
+    }
+    gx = Math.max(-1, Math.min(1, gx)); gy = Math.max(-1, Math.min(1, gy));
+    // piscar: automático e irregular; extra em P.piscar (lista de tempos); nunca quando P.semPiscar
+    const fe = P.semPiscar ? 0 : Math.max(fechamento(t, PISC), P.piscar ? fechamento(t, P.piscar) : 0);
+    const ab = Math.max(.08, P.eyeOpen * (1 - .93 * fe));
     for (const o of olhos) {
       o.olho.scale.set(1, ab, 1);
-      o.pup.position.set(P.pupX * .022, -P.pupY * .026, .026);
+      // pupila presa na superfície do olho (elipsoide .05 x .062 x .03).
+      // Com câmera: o deslocamento é a MESMA fração da largura/altura que cada olho tem NA TELA (máx. 45% do raio),
+      // então os dois olhos andam igual em 2D (sem vesgo/divergente de qualquer ângulo).
+      const ax = .05, ay = .062, az = .03; let px, py, pz;
+      const camP = opts.camPos ? opts.camPos() : null;
+      if (camP) {
+        const piv = o.olho.parent; piv.updateWorldMatrix(true, false);
+        const vd = piv.worldToLocal(camP.clone()).normalize();
+        const up = piv.worldToLocal(cabeca.localToWorld(new THREE.Vector3(0, 1, 0))).sub(piv.worldToLocal(cabeca.localToWorld(new THREE.Vector3())));
+        const rt = new THREE.Vector3().crossVectors(up, vd).normalize(), us = new THREE.Vector3().crossVectors(vd, rt).normalize();
+        const hw = Math.hypot(ax * rt.x, ay * rt.y, az * rt.z), hh = Math.hypot(ax * us.x, ay * us.y, az * us.z);
+        const orig = rt.clone().multiplyScalar(gx * .45 * hw).addScaledVector(us, -gy * .45 * hh);
+        const A = (vd.x / ax) ** 2 + (vd.y / ay) ** 2 + (vd.z / az) ** 2, B = 2 * (orig.x * vd.x / ax / ax + orig.y * vd.y / ay / ay + orig.z * vd.z / az / az),
+          Cq = (orig.x / ax) ** 2 + (orig.y / ay) ** 2 + (orig.z / az) ** 2 - 1, D = Math.max(0, B * B - 4 * A * Cq);
+        const sR = (-B + Math.sqrt(D)) / (2 * A); const q = orig.addScaledVector(vd, sR); px = q.x; py = q.y; pz = q.z;
+      } else {
+        const ux = gx * .45, uy = -gy * .45; px = ux * ax; py = uy * ay; pz = az * Math.sqrt(Math.max(.05, 1 - ux * ux - uy * uy));
+      }
+      const nrm = new THREE.Vector3(px / (ax * ax), py / (ay * ay), pz / (az * az)).normalize();
+      o.pup.position.set(px, py, pz).addScaledVector(nrm, .0012);
+      o.pup.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), nrm);
       o.pup.visible = ab > .2;
       const s = o.s;
       o.sob.position.y = .074 + P.browUp * .02 - P.browDet * .008 + (1 - ab) * -.01;
