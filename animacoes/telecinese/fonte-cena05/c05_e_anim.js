@@ -3,7 +3,7 @@
 // ESTADOS POR QUADRO. Tudo é função de t (tempo da página). k,b = batida atual e tempo dentro dela.
 // =====================================================================================
 const bt=(k,x=0)=>B[k]+x;
-const luzTela=new THREE.PointLight('#8fb8ff',0,.7,2);cena.add(luzTela); // a tela acesa ilumina o rosto
+const luzTela=new THREE.PointLight('#2f6bff',0,.8,1.5);cena.add(luzTela); // a tela acesa ilumina o rosto
 const gy=x=>(x>4.6&&x<6.4)||(x>13.2&&x<15)?.14:0; // altura do chão (calçadas)
 const angL=(a,b,u)=>{let d=((b-a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;return a+d*u;};
 const pulso=(b,a,d)=>Math.sin(cl((b-a)/d)*Math.PI); // sobe e desce entre a e a+d
@@ -259,7 +259,7 @@ function prepara(tw){
     PK.anima(tw);PC.anima(tw);if(neide.visible)PN.anima(tw);}
   // pegadas
   const m=celModo(tw);celH.visible=!!m;
-  luzTela.intensity=0;if(m&&(m.tela==='notif'||m.lendo)){cel.updateWorldMatrix(true,false);luzTela.position.copy(cel.localToWorld(V(0,0,-.06)));luzTela.intensity=m.tela==='notif'?.12*(1-(m.vira||0)):.15*(1-(m.vira||0));}
+  luzTela.intensity=0;if(m&&(m.tela==='notif'||m.lendo)){cel.updateWorldMatrix(true,false);luzTela.position.copy(cel.localToWorld(V(0,0,-.06)));luzTela.intensity=m.tela==='notif'?.9*(1-(m.vira||0)):.15*(1-(m.vira||0));}
   if(m){const mao=PC.maos.esq;let pose=null;if(m.alvo)pose=celPose(tw,m);else if(m.lendo)pose=celLendo(tw,m);
     if(pose){ajustaMao(mao,pose.q);colocaNaMao(mao,celH,pose.u,pose.n,CEL_OFS);}
     else{if(celH.parent!==mao)mao.add(celH);celH.position.copy(CEL_OFS);celH.quaternion.setFromAxisAngle(V(0,0,1),Math.PI/2);}

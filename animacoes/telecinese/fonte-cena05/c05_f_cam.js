@@ -52,7 +52,7 @@ function camDe(t){const [k,b]=batida(t);let cp,ca,fov=38,esc=0,filtro='none',fre
   case 'b18':cp=V(3.5,1.65,2.8);ca=V(8.6,.85,-1.3);fov=46;break;
   case 'b19':case 'b20':cp=V(8.5,1.25,.34);ca=V(5.72,.85,.34);fov=40;if(k==='b20'&&b>1.0&&b<3.3){const f=faceC();cp=f.clone().add(V(.75,.03,-.55));ca=f;fov=30;}break;
   case 'b21':{const f=faceC();const u=sm(b/3.5);cp=f.clone().add(V(L(1.05,.62,u),.03,L(-.75,-.45,u)));ca=f;fov=30;break;}
-  case 'b22':{const f=faceC();celH.updateWorldMatrix(true,false);const cw=celH.getWorldPosition(V());const m=f.clone().add(V(0,-.27,0));cp=m.clone().add(V(.8,.02,-.56));ca=m;fov=40;esc=sm((b-(BF.b22-B.b22-.25))/.25);break;} // gancho A (Asaiah): o celular vibra, ele lê, vira a tela para baixo e sorri
+  case 'b22':{const f=faceC();celH.updateWorldMatrix(true,false);const cw=celH.getWorldPosition(V());const m=f.clone().add(V(0,-.17,0));cp=m.clone().add(V(.76,.0,-.54));ca=m;fov=42;esc=sm((b-(BF.b22-B.b22-.25))/.25);break;} // gancho A (Asaiah): o celular vibra, ele lê, vira a tela para baixo e sorri
   default:cp=V(3.5,1.65,2.8);ca=V(8.6,.85,-1.3);esc=1;}
   if(k==='b23')esc=1;
   return {cp,ca,fov,esc,filtro,freeze,k,b};}
