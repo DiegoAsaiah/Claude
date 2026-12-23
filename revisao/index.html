@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão ao vivo</title>
+<meta name="claude:search" content="Página de revisão de animação 3D ao vivo: a cena roda no navegador, sem vídeo gravado, com avanço quadro a quadro, velocidade lenta e linha do tempo. A pessoa pausa em qualquer momento e escreve uma anotação presa ao segundo exato; as anotações aparecem numa lista e como marcas na linha do tempo. Visual noturno azul-escuro, como uma sala de edição.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1628;--ink:#eaf3ff;--sub:#8fb3d9;--line:#1d3557;--acc:#5aa8ff;--pink:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:16px}
+h1{font-weight:300;font-size:clamp(28px,5vw,44px);line-height:1.05;margin:4px 0 4px}
+p.sub{color:var(--sub);margin:0 0 14px}
+select,button,textarea{font:inherit;color:var(--ink)}
+select{background:#0f2340;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%;margin-bottom:12px;font-size:16px}
+.tela{position:relative;background:#000;border-radius:14px;overflow:hidden}
+.tela{aspect-ratio:16/9}iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}#c2{visibility:hidden}.rew{position:absolute;right:12px;top:10px;font-weight:600;font-size:22px;color:#fff;text-shadow:0 0 6px #000;display:none}
+.tempo{position:absolute;left:10px;top:10px;background:#000a;padding:4px 10px;border-radius:8px;font-variant-numeric:tabular-nums;font-size:15px}
+.linha{position:relative;height:44px;margin:10px 0 6px;cursor:pointer;touch-action:none}
+.trilho{position:absolute;left:0;right:0;top:19px;height:6px;border-radius:3px;background:var(--line)}
+.feito{position:absolute;left:0;top:19px;height:6px;border-radius:3px;background:var(--acc)}
+.cab{position:absolute;top:12px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--ink)}
+.marca{position:absolute;top:4px;width:4px;height:36px;margin-left:-2px;border-radius:2px;background:var(--pink)}
+.marca.ok{background:#3a5a80}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.ctl button,.b{min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#0f2340;cursor:pointer}
+.ctl button.on{background:var(--acc);color:#04101f;border-color:var(--acc)}
+.b.prim{background:var(--pink);border-color:var(--pink);color:#1a0610;font-weight:600}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.nota{display:grid;gap:8px;margin:14px 0;padding:14px;border-radius:14px;background:#0f2340}
+.nota[hidden]{display:none}
+textarea{width:100%;min-height:90px;background:#0a1628;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px}
+h2{font-weight:600;font-size:20px;margin:22px 0 8px}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px;border-radius:12px;background:#0f2340}
+li.ok{opacity:.55}
+li .t{font-variant-numeric:tabular-nums;color:var(--acc);font-weight:600;background:none;border:0;padding:0;min-height:44px;cursor:pointer}
+li .x{overflow-wrap:anywhere;white-space:pre-line;padding-top:10px}
+.aviso{color:var(--sub);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Revisão ao vivo</h1>
+<p class="sub">A animação 3D roda aqui no navegador, sem gerar vídeo. Pause onde quiser, toque em <b>Anotar aqui</b> e escreva o que mudar. A anotação fica presa ao segundo exato.</p>
+<select id="qual" aria-label="Qual vídeo"></select>
+<div class="tela"><iframe id="c1" title="Gancho" src="animacoes/telecinese/cena01-gancho.html"></iframe><iframe id="c2" title="Parte 1" src="animacoes/telecinese/cena02-parte1.html"></iframe><div class="rew" id="rew">◀◀ REW</div><div class="tempo" id="tempo">carregando a cena 3D…</div></div>
+<div class="linha" id="linha" aria-label="Linha do tempo"><div class="trilho"></div><div class="feito" id="feito"></div><div id="marcas"></div><div class="cab" id="cab"></div></div>
+<div class="ctl">
+ <button id="play" aria-label="Tocar ou pausar">▶ Tocar</button>
+ <button id="q-" aria-label="Voltar um quadro">◀ quadro</button>
+ <button id="q+" aria-label="Avançar um quadro">quadro ▶</button>
+ <button id="s-" aria-label="Voltar um segundo">−1 s</button>
+ <button id="s+" aria-label="Avançar um segundo">+1 s</button>
+ <button data-vel="0.25">0,25×</button><button data-vel="0.5">0,5×</button><button data-vel="1" class="on">1×</button>
+ <button id="som" aria-label="Ligar ou desligar a voz">🔊 Voz</button>
+ <button class="b prim" id="anotar">Anotar aqui</button>
+</div>
+<div class="nota" id="caixa" hidden>
+ <div>Anotação em <b id="emT">0,00 s</b></div>
+ <textarea id="texto" placeholder="Ex.: a mão está muito baixa, o cabo passa na frente do rosto…"></textarea>
+ <div class="ctl"><button class="b prim" id="salvar">Salvar anotação</button><button class="b" id="cancelar">Cancelar</button></div>
+</div>
+<h2>Anotações</h2>
+<p class="aviso" id="estado">Carregando anotações…</p>
+<ul id="lista"></ul>
+</main>
+<script>
+{
+const VIDEOS=[{id:"parte1",nome:"Parte 1 · 0:00–0:52 (gancho + abertura)",dur:52}];
+const FALAS=[["g01",3.6],["g02",21.2],["g03",28.9],["g04",40.5]].map(([n,t])=>({t,a:new Audio("animacoes/telecinese/audio/AUDIO_"+n+"_teo.mp3")}));
+const FPS=30,$=i=>document.getElementById(i);
+const fmt=t=>t.toFixed(2).replace(".",",")+" s";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let notas=[],db=null,atual="parte1",tNota=0,T=0,tocando=false,vel=1,som=true,pronto=[false,false],ult=0;
+const DUR=52;
+$("qual").innerHTML=VIDEOS.map(x=>`<option value="${x.id}">${esc(x.nome)}</option>`).join("");
+[$("c1"),$("c2")].forEach((f,i)=>f.addEventListener("load",()=>{const w=f.contentWindow,ok=()=>{if(w.pronto&&w.renderAt){pronto[i]=true;mostra();}else setTimeout(ok,200);};ok();}));
+function quadro(t){
+ // rebobinar: 39,2–40,4 s mostra 39→33 s de trás pra frente
+ let tt=t,rw=false;if(t>=39.2&&t<40.4){rw=true;tt=39-(t-39.2)/1.2*6;}
+ const i=tt<12?0:1,f=[$("c1"),$("c2")][i];
+ $("c1").style.visibility=i?"hidden":"visible";$("c2").style.visibility=i?"visible":"hidden";
+ $("rew").style.display=rw?"block":"none";f.style.filter=rw?"saturate(.6) contrast(1.3) hue-rotate(-10deg)":"";
+ if(pronto[i])try{f.contentWindow.renderAt(i?tt-12:tt);}catch(e){}
+}
+function mostra(){const p=T/DUR*100;$("feito").style.width=p+"%";$("cab").style.left=p+"%";$("tempo").textContent=pronto[0]&&pronto[1]?fmt(T):"carregando a cena 3D…";quadro(T);}
+function paraSom(){FALAS.forEach(f=>f.a.pause());}
+function sincSom(){FALAS.forEach(f=>{const d=T-f.t,len=f.a.duration||99;if(tocando&&som&&vel===1&&d>=0&&d<len){if(f.a.paused){try{f.a.currentTime=d;}catch(e){}f.a.play().catch(()=>{});}}else if(!f.a.paused)f.a.pause();});}
+function loop(now){if(!tocando)return;const dt=Math.min(.25,(now-ult)/1000);ult=now;T+=dt*vel;if(T>=DUR){T=DUR;tocando=false;$("play").textContent="▶ Tocar";paraSom();}mostra();sincSom();if(tocando)requestAnimationFrame(loop);}
+const vai=t=>{tocando=false;$("play").textContent="▶ Tocar";paraSom();T=Math.max(0,Math.min(DUR,Math.round(t*FPS)/FPS));mostra();};
+$("play").onclick=()=>{if(tocando){vai(T);return;}if(T>=DUR)T=0;tocando=true;$("play").textContent="❚❚ Pausar";ult=performance.now();requestAnimationFrame(loop);};
+$("q-").onclick=()=>vai(T-1/FPS);$("q+").onclick=()=>vai(T+1/FPS);
+$("s-").onclick=()=>vai(T-1);$("s+").onclick=()=>vai(T+1);
+$("som").onclick=()=>{som=!som;$("som").textContent=som?"🔊 Voz":"🔇 Voz";if(!som)paraSom();};
+document.querySelectorAll("[data-vel]").forEach(b=>b.onclick=()=>{vel=+b.dataset.vel;if(vel!==1)paraSom();document.querySelectorAll("[data-vel]").forEach(c=>c.classList.toggle("on",c===b));});
+const L=$("linha");let arr=false;
+const pos=e=>{const r=L.getBoundingClientRect();vai((e.clientX-r.left)/r.width*DUR);};
+L.addEventListener("pointerdown",e=>{arr=true;L.setPointerCapture(e.pointerId);pos(e);});
+L.addEventListener("pointermove",e=>arr&&pos(e));L.addEventListener("pointerup",()=>arr=false);
+addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA")return;if(e.key==="ArrowLeft")$("q-").click();if(e.key==="ArrowRight")$("q+").click();if(e.key===" "){e.preventDefault();$("play").click();}});
+$("anotar").onclick=()=>{vai(T);tNota=T;$("emT").textContent=fmt(tNota);$("caixa").hidden=false;$("texto").focus();};
+$("cancelar").onclick=()=>{$("caixa").hidden=true;$("texto").value="";};
+$("salvar").onclick=async()=>{const txt=$("texto").value.trim();if(!txt)return;
+ if(!db){$("estado").textContent="Não deu para salvar: abra a página logado no Claude.";return;}
+ const id="n"+Date.now();$("salvar").disabled=true;
+ try{await db.doc("notas/"+id).set({video:atual,t:Math.round(tNota*100)/100,texto:txt,feito:false,criado:new Date().toISOString()});$("caixa").hidden=true;$("texto").value="";}
+ catch(e){$("estado").textContent="Não salvou. Tente de novo.";}
+ $("salvar").disabled=false;};
+function desenha(){const ns=notas.filter(n=>n.video===atual).sort((a,b)=>a.t-b.t);
+ $("marcas").innerHTML=ns.map(n=>`<div class="marca${n.feito?" ok":""}" style="left:${Math.min(100,(+n.t)/DUR*100)}%"></div>`).join("");
+ $("lista").innerHTML=ns.map(n=>`<li class="${n.feito?"ok":""}"><button class="t" data-t="${+n.t}">${esc(fmt(+n.t))}</button><div class="x">${esc(n.texto)}</div><button class="b" data-ok="${esc(n.id)}">${n.feito?"Reabrir":"Resolvido"}</button></li>`).join("");
+ if(db)$("estado").textContent=ns.length?ns.filter(n=>!n.feito).length+" anotação(ões) aberta(s).":"Nenhuma anotação ainda.";}
+$("lista").onclick=async e=>{const t=e.target.closest("[data-t]"),o=e.target.closest("[data-ok]");
+ if(t)vai(+t.dataset.t);
+ if(o&&db){const n=notas.find(x=>x.id===o.dataset.ok);if(n)try{await db.doc("notas/"+n.id).update({feito:!n.feito});}catch(_){}}};
+const timer=setTimeout(()=>{if(!db)$("estado").textContent="Anotações indisponíveis aqui: abra a página no Claude, logado.";},10000);
+claude.use("db").then(d=>{if(!d){clearTimeout(timer);$("estado").textContent="Anotações indisponíveis aqui: abra a página no Claude, logado.";return;}
+ db=d;db.collection("notas").onSnapshot(s=>{clearTimeout(timer);notas=s.docs.map(x=>({id:x.id,...x.data()}));desenha();},()=>{clearTimeout(timer);$("estado").textContent="Não deu para carregar as anotações.";});});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('textarea').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
