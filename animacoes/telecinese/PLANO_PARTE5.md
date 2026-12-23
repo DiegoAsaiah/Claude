@@ -80,3 +80,4 @@ Total aproximado: **~155 s**. O motor (re-gancho) entra perto de 6:24 e o Vargas
 
 ## Revisão da animação
 - **APROVADA (revisão)** no commit d06abfe, conferida com quadros próprios (base/captura.mjs) em todos os cortes e closes. Falta a revisão do som.
+- **SFX APROVADO (revisão)** no commit d856a52: deixas conferidas contra as batidas e níveis medidos por trecho.
