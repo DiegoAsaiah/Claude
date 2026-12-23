@@ -427,7 +427,10 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     const sob = new THREE.Group(); piv.add(sob);
     const so = malha(new THREE.CapsuleGeometry(NE ? .0115 : .008, NE ? .06 : .05, 4, 10), NE ? toon(NE.sob || '#6c6a74') : M.cabelo, sob, { ol: .003 }); so.rotation.z = Math.PI / 2;
     sob.position.set(0, .085, .03);
-    return { s, olho, pup, sob, branco, anel };
+    // pálpebra fechada: linha escura fina (sem branco aparecendo)
+    const fech = new THREE.Mesh(new THREE.CapsuleGeometry(.0042, .068, 4, 8), new THREE.MeshBasicMaterial({ color: C.contorno || '#0d0d10' }));
+    fech.rotation.z = Math.PI / 2; fech.position.set(0, -.004, .03); fech.visible = false; piv.add(fech);
+    return { s, olho, pup, sob, branco, anel, fech };
   });
   // boca (tubo refeito a cada quadro) + boca aberta
   let bocaM = null;
@@ -503,6 +506,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       case 'boch': return new THREE.Vector3(Hc.x + s * .175, Hc.y - .04, Hc.z + .1);
       case 'frente': return new THREE.Vector3(s * .1, .55, .44);
       case 'tempora': return new THREE.Vector3(Hc.x + s * .17, Hc.y + .03, Hc.z + .06);
+      case 'abre': return new THREE.Vector3(s * .4, .42, .14); // susto: braços abertos para cima
       case 'bolso': return new THREE.Vector3(s * .055, .06, .1);
     }
   }
@@ -542,9 +546,14 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     gx = Math.max(-1, Math.min(1, gx)); gy = Math.max(-1, Math.min(1, gy));
     // piscar: automático e irregular; extra em P.piscar (lista de tempos); nunca quando P.semPiscar
     const fe = P.semPiscar ? 0 : Math.max(fechamento(t, PISC), P.piscar ? fechamento(t, P.piscar) : 0);
-    const ab = Math.max(.015, P.eyeOpen * (1 - .93 * fe));
+    const ab0 = P.eyeOpen * (1 - .93 * fe);
     for (const o of olhos) {
-      o.olho.scale.set(1, ab, 1);
+      // P.eyeOpenL / P.eyeOpenR (opcionais) multiplicam um olho só (abrir um olho de cada vez)
+      const lado = o.s < 0 ? P.eyeOpenL : P.eyeOpenR;
+      const ab = ab0 * (lado ?? 1);
+      const fechado = ab < .14;
+      o.olho.visible = !fechado; o.fech.visible = fechado;
+      o.olho.scale.set(1, Math.max(.14, ab), 1);
       // pupila presa na superfície do olho (elipsoide .05 x .062 x .03).
       // Com câmera: o deslocamento é a MESMA fração da largura/altura que cada olho tem NA TELA (máx. 45% do raio),
       // então os dois olhos andam igual em 2D (sem vesgo/divergente de qualquer ângulo).

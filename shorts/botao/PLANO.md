@@ -17,13 +17,13 @@ O botão também "reage" (luz pisca), mas não tem rosto.
 | 3 | 3,0–4,0 | Aperta. | botão | clique |
 | 4 | 4,0–7,5 | Cai um pato de borracha do teto na cabeça dele. Ele olha para cima, depois para o pato no chão. Reação: confuso → acha graça. | teto → pato | "quack", plof |
 | 5 | 7,5–9,0 | Olha de novo para o botão. Aperta. | botão | "Mais um." · clique |
-| 6 | 9,0–13,5 | A gravidade inverte: Tito e o pato flutuam devagar. Ele olha as mãos, depois a câmera, assustado → animado. | mãos → câmera | "Uau!" · whoosh |
-| 7 | 13,5–15,0 | Cai de volta no chão (de bunda). Olha o botão, desconfiado. | botão | tum |
-| 8 | 15,0–16,5 | Aperta mesmo assim. | botão | clique |
+| 6 | 9,0–13,3 | A gravidade inverte: Tito e o pato flutuam devagar. Ele olha as mãos, depois a câmera, assustado → animado. | mãos → câmera | "Uau!" · whoosh |
+| 7 | 13,3–15,8 | Susto no ar (13,3–13,6, braços abrem), cai acelerando e senta de bunda no chão (14,0, quique + poeira; o pato cai junto). Olha o botão, desconfiado (14,3–15,1). Apoia as mãos e levanta (15,1–15,8). | chão → botão | tum |
+| 8 | 15,8–16,6 | Aperta mesmo assim (clique 16,25). | botão | clique |
 | 9 | 16,5–21,5 | Aparecem 10 cópias do Tito ao redor. Todas olham para ele ao mesmo tempo. Ele olha uma, depois outra. Reação: medo. | cópias ↔ Tito | "...Oi?" · pop pop pop |
 | 10 | 21,5–24,0 | Todas as cópias apontam para o botão juntas. | botão | "Aperta!" (coro) |
 | 11 | 24,0–25,5 | Tito aperta, olhos fechados. | — | clique |
-| 12 | 25,5–29,0 | Tudo some num flash branco. Silêncio. Sala vazia, só o pato no chão. Tito abre um olho, depois o outro, alívio. | pato → câmera | "Ufa." |
+| 12 | 25,5–29,0 | Tudo some num flash branco. Silêncio. Sala vazia, só o pato no chão. Tito abre um olho (26,2), depois o outro (26,6), alívio. | pato → câmera | "Ufa." |
 | 13 | 29,0–32,0 | A plaquinha troca para "APERTE DE NOVO". Tito olha, olha a câmera, o dedo vai devagar... corta no mesmo close da batida 1 (loop). | placa → câmera → botão | zumbido |
 
 ## Falas (4 vozes curtas)
