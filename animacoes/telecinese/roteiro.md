@@ -51,7 +51,7 @@
 ### 0:45 – 2:40 · CAPÍTULO 1: A COLHER
 *Cozinha de manhã. Téo atrasado, comendo cereal.*
 
-**TÉO:** Terça-feira, 7 e 12 da manhã. Eu tava atrasado pra faculdade, e a colher caiu no chão.
+**TÉO:** Terça-feira, 7 e 12 da manhã. Eu tava atrasado pra faculdade, e a colher saiu da tigela.
 **TÉO:** Eu olhei pra ela e pensei: "Sobe." E ela subiu.
 *A colher flutua, gira devagar. Téo congela com a boca cheia.*
 **TÉO:** Primeiro eu achei que tava sonhando. Depois achei que era o ventilador. O ventilador tava desligado.

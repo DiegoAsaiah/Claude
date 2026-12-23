@@ -54,3 +54,9 @@ Página: "Estúdio ao vivo · Telecinese" (artifact a52b7502-81bc-4b9d-8919-4d58
 - Arquivos da página: revisao/ (rodar revisao/montar.sh antes de atualizar).
 - Atualizar SEMPRE o mesmo link do Estúdio (https://claude.ai/artifact/MPxh6F2zQMuaTZ81RxCWyX), sem pedir:
   a cada passo da equipe (diário) e a cada mudança de cena ou som (arquivos). O Asaiah fica sempre lá dentro.
+
+## Olhos vivos (pedido do Asaiah)
+- Os olhos de todos os personagens olham sempre para o que está acontecendo (objeto, perigo, outro personagem, câmera quando fala com o público).
+- Os dois olhos olham juntos para a mesma direção: nunca vesgo nem um para cada lado.
+- Piscar natural a cada 2,5–5 s (0,12–0,15 s), às vezes piscada dupla; sem piscar em momentos de esforço/poder e no quadro da miniatura.
+- A revisão confere o olhar em todos os quadros.
