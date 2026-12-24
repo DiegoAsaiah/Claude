@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sons do Invisível</title>
+<meta name="claude:search" content="Página para ouvir e escolher os sons de um short animado: despertador, música de fundo, som de sumir e voz de uma senhora. Cada opção tem um botão de tocar e um botão de escolher.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff7d6,#16233d);--ink:light-dark(#1b2a4a,#f4f1e4);--card:light-dark(#ffffff,#1f3156);--ac:#2f6fe4;--sun:#ffc531}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--ac);color:#fff;padding:28px 16px 34px}
+header div,main{max-width:900px;margin:auto}
+h1{font:800 clamp(32px,7vw,50px)/1.05 'Baloo 2',sans-serif;margin:0}
+h1 span{color:var(--sun)}
+header p{margin:8px 0 0;max-width:60ch}
+main{padding:16px}
+h2{font:800 26px/1.1 'Baloo 2',sans-serif;margin:28px 0 4px}
+.d{margin:0 0 12px;opacity:.8}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.o{background:var(--card);border-radius:18px;padding:14px;border:3px solid transparent}
+.o.on{border-color:var(--sun)}
+.o b{display:block;font:600 19px 'Baloo 2',sans-serif}
+.o small{display:block;opacity:.75;margin-bottom:10px}
+button{font:700 16px Nunito,sans-serif;min-height:44px;border-radius:12px;border:0;padding:0 14px;cursor:pointer}
+.p{background:var(--ac);color:#fff}.c{background:transparent;color:var(--ink);border:2px solid currentColor;margin-left:6px}
+.on .c{background:var(--sun);color:#1b2a4a;border-color:var(--sun)}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#res{position:sticky;bottom:0;background:var(--ink);color:var(--bg);padding:14px 16px;margin:28px -16px -16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#res span{flex:1 1 220px}
+#res button{background:var(--sun);color:#1b2a4a}
+</style></head><body>
+<header><div><h1>Sons do <span>Invisível</span></h1><p>Toque cada opção e escolha uma de cada grupo. No fim, copie a lista e me mande no chat.</p></div></header>
+<main id="m"></main>
+<script>
+{
+const G=[
+ {k:'Despertador',d:'Toca no começo do vídeo, quando a coberta se levanta.',o:[['1','Digital','bip-bip de relógio digital','despertador1'],['2','Sineta','despertador antigo de campainha','despertador2'],['3','Trrim de desenho','toque engraçado de desenho','despertador3']]},
+ {k:'Música',d:'Fundo do vídeo inteiro (37,5 s), emenda no loop.',o:[['1','Pizzicato + marimba','cordas beliscadas e marimba','musica1'],['2','Ukulele + glock','ukulele com sininhos','musica2'],['3','Assobio com swing','assobio alegre, emenda mais lisa','musica3']]},
+ {k:'Neide some',d:'Brilho quando a Dona Neide fica invisível.',o:[['1','Brilho 1','','brilho1'],['2','Brilho 2','','brilho2'],['3','Brilho 3','','brilho3']]},
+ {k:'Voz da Neide',d:'Disfarce de senhora, testado na sua gravação do "Aperta". Compare com a voz do Tito.',o:[['B','Disfarce B','o mais diferente do Tito','neide_B'],['C','Disfarce C','','neide_C'],['D','Disfarce D','mais grave e lenta, tremor leve','neide_D'],['ref','Voz do Tito','só referência (não escolher)','tito']]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let sel={};try{sel=JSON.parse(localStorage.getItem('selInv')||'{}')}catch(e){}
+const m=document.getElementById('m');
+m.innerHTML=G.map((g,i)=>`<h2>${esc(g.k)}</h2><p class="d">${esc(g.d)}</p><div class="g">${g.o.map(o=>`<div class="o" data-g="${i}" data-v="${esc(o[0])}"><b>${esc(o[1])}</b><small>${esc(o[2]||'\u00a0')}</small><button class="p" data-a="${o[3]}">▶ Tocar</button>${o[0]==='ref'?'':'<button class="c">Escolher</button>'}</div>`).join('')}</div>`).join('')+`<div id="res"><span id="t"></span><button id="cp">Copiar escolhas</button></div>`;
+const au=new Audio();let cur=null;
+const txt=()=>G.map((g,i)=>g.k+': '+(sel[i]||'—')).join(' · ');
+const draw=()=>{document.querySelectorAll('.o').forEach(e=>e.classList.toggle('on',sel[e.dataset.g]===e.dataset.v));document.getElementById('t').textContent=txt()};
+m.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=b.closest('.o');
+ if(b.classList.contains('p')){if(cur===b&&!au.paused){au.pause();b.textContent='▶ Tocar';return}
+  if(cur)cur.textContent='▶ Tocar';au.src='a/'+b.dataset.a+'.mp3';au.currentTime=0;au.play().then(()=>{b.textContent='■ Parar';cur=b}).catch(()=>{})}
+ else if(b.classList.contains('c')){sel[o.dataset.g]=o.dataset.v;try{localStorage.setItem('selInv',JSON.stringify(sel))}catch(e){}draw()}
+ else if(b.id==='cp'){navigator.clipboard.writeText(txt()).then(()=>{b.textContent='Copiado!'}).catch(()=>{b.textContent='Copie o texto ao lado'})}});
+au.addEventListener('ended',()=>{if(cur)cur.textContent='▶ Tocar'});
+draw();
+}
+</script></body></html>

@@ -7,6 +7,7 @@ Dica de gravação: falar mais devagar e com sorriso, final de frase descendo ("
 | A | neide-disfarce/neide_A.mp3 | senhora calma: tom +2 st, formante preservado, menos grave | 1,04 s · -17,2 LUFS |
 | B | neide-disfarce/neide_B.mp3 | vovó de desenho: tom +3 st com formante deslocado (voz "menor"), 8% mais lenta, nasal 1,8 kHz | 1,15 s · -17,2 LUFS |
 | C | neide-disfarce/neide_C.mp3 | senhora com voz trêmula: +2,4 st, 5% mais lenta, tremolo 6 Hz (idade), sala pequena | 1,12 s · -17,2 LUFS |
+| D | neide-disfarce/neide_D.mp3 | (revisão) senhora mais GRAVE que o Tito: pitch 1,10 formante deslocado, 12% mais lenta, tremor 5,5 Hz | 1,20 s · -17,2 LUFS |
 
 Comandos (da raiz do repo; trocar IN/OUT):
 ```
