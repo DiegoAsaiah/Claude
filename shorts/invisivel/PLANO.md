@@ -21,7 +21,7 @@ Sons do mundo: passarinhos lá fora, despertador, chinelo no piso, água da torn
 ## Batidas
 | # | Tempo | O que acontece | Quem olha | Fala / som |
 |---|---|---|---|---|
-| 1 | 0,0–2,5 | GANCHO: close na cama. Despertador toca. A coberta se levanta sozinha e um braço de pijama sem mão desliga o despertador. Título na tela: "…ACORDASSE INVISÍVEL?" entra junto com o despertador (completa a frase "E se você…" do fim = loop); "E SE VOCÊ" pequeno em cima, "ACORDASSE INVISÍVEL?" grande (grande, dentro da área segura). | — | despertador · plim · whoosh do título |
+| 1 | 0,0–2,5 | GANCHO: close na cama. Despertador toca. A coberta se levanta sozinha e um braço de pijama sem mão desliga o despertador. Título na tela: "…ACORDASSE INVISÍVEL?" entra junto com o despertador (completa a frase "E se você…" do fim = loop); "E SE VOCÊ" pequeno em cima, "ACORDASSE INVISÍVEL?" grande (grande, dentro da área segura). | Tito (Achird, levemente abafado, como debaixo da coberta): "…acordasse invisível?" (0,0–1,7) | despertador (−8 dB sob a fala) · plim · whoosh do título |
 | 2 | 2,5–5,0 | Plano aberto do quarto: Tito (translúcido) senta, espreguiça, boceja de olhos fechados, calça os chinelos (os chinelos "andam"). | — → chinelos | bocejo · passos de chinelo |
 | 3 | 5,0–7,5 | Banheiro. Ele escova os dentes de olhos meio abertos. A escova flutua no espelho. | escova | torneira · escovando |
 | 4 | 7,5–10,5 | Ele olha o espelho: no reflexo só o pijama e a escova. Para de escovar (0,6 s). Olha o espelho → olha as mãos (translúcidas) → olha o espelho de novo. Reação: olhos arregalados (1 s). | espelho → mãos → espelho | silêncio (torneira continua) |
@@ -52,5 +52,5 @@ despertador · música de fundo (comédia leve, manhã) · brilho/sumir (virada 
 
 ## Loop (escolhido pelo dono: B + C)
 - O último quadro (batida 13) e o primeiro (batida 1) têm o mesmo enquadramento, luz e posição da coberta e do despertador.
-- A fala "E se você…" corta seco e o despertador e o título "…ACORDASSE INVISÍVEL?" entram no quadro 0: na repetição, a frase se completa.
+- A fala "E se você…" corta seco e no quadro 0 o Tito continua "…acordasse invisível?", junto com o despertador e o título "…ACORDASSE INVISÍVEL?" entram no quadro 0: na repetição, a frase se completa.
 - Teste antes da animação inteira: rascunho só de 34,0–37,5 + 0,0–2,5 emendados, tocando em loop.

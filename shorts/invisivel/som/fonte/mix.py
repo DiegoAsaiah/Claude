@@ -29,7 +29,7 @@ loop(fx,load('efeitos/torneira_loop.mp3'),5.0,12.0,-18,0.15,0.08)
 tq=load('efeitos/tique_taque_loop.mp3')
 loop(fx,tq,14.5,18.0,-22,0.2,0.1); loop(fx,tq,18.0,22.5,-16,0.1,0.1); loop(fx,tq,22.5,32.5,-22,0.1,0.1); loop(fx,tq,32.5,34.0,-14,0.05,0.05); loop(fx,tq,34.0,36.0,-24,0.05,0.4)
 E=lambda n: load('efeitos/'+n+'.mp3')
-put(fx,load('opcoes/despertador1.mp3'),0.0,-6,dur=1.8,fi=0,fo=0.04)  # entra no quadro 0, fade 40 ms no plim
+put(fx,load('opcoes/despertador1.mp3'),0.0,-6,dur=1.8,fi=0,fo=0.04)  # baixa ~8 dB sob a fala (ducking abaixo)  # entra no quadro 0, fade 40 ms no plim
 put(fx,E('whoosh_titulo'),0.1,-8); put(fx,E('coberta_levanta'),0.8,-8); put(fx,E('plim'),1.8,-6)
 put(fx,E('chinelo_passos'),3.8,-9); put(fx,E('escovando'),5.3,-12,fo=0.15); put(fx,E('escova_tlec'),10.9,-4)
 put(fx,E('ponta_pes'),14.5,-10); put(fx,E('xicara_tlim'),16.2,-8); put(fx,E('gole'),17.0,-8)
@@ -38,16 +38,19 @@ put(fx,E('xicara_tlim'),21.8,-10); put(fx,E('jornal_farfalhar'),23.0,-7); put(fx
 put(fx,load('efeitos/xicara_tlim.mp3','highpass=f=2500'),25.5,-18)
 put(fx,load('opcoes/brilho3.mp3'),30.7,-5,fo=0.4)  # termina 32,53 com fade
 put(fx,E('corrida_chinelos'),34.0,-6); put(fx,E('plof_cama'),35.7,-4); put(fx,E('coberta_levanta'),35.75,-8)
-# vozes (Gemini)
+# vozes (Gemini v2: Tito=Achird, Neide=Sulafat; sem rubberband)
+ac=load('voz/acordasse.wav','lowpass=f=3000')
+put(vox,ac,0.0,0,fi=0)   # continua o 'E se voce...' do fim (loop)
 put(vox,load('voz/cade.wav'),10.7,0)
-put(vox,load('voz/perai.wav','rubberband=tempo=0.6:pitch=1:formant=preserved,loudnorm=I=-17:TP=-2'),13.4,0,fo=0.03)
+put(vox,load('voz/perai.wav'),13.4,0,fo=0.03)
 put(vox,load('voz/bomdia.wav'),26.95,0)
 put(vox,load('voz/achou.wav'),29.75,0)
 ev=load('voz/esevoce.wav','lowpass=f=1800,lowpass=f=1800,volume=-3dB')
-put(vox,ev,37.5-0.85,0,dur=0.85,fo=0.003)   # corte seco em 37,5
+put(vox,ev,(N-len(ev))/SR,0,fo=0.003)   # termina em 37,5 (sem mudanca de tempo)
 # ducking: -5 dB sob fala (envoltoria com ataque/soltura)
 env=np.abs(vox).max(1); k=int(0.15*SR); env=np.convolve(env>0.003,np.ones(k)/k,'same')
-duck=db(-5*np.clip(env*3,0,1))[:,None]
+dd=np.full(N,-5.0); dd[:int(2.0*SR)]=-8.0   # -8 dB no inicio (despertador sob 'acordasse invisivel')
+duck=db(dd*np.clip(env*3,0,1))[:,None]
 out=(mus+fx)*duck+vox
 out[:int(0.004*SR)]*=np.linspace(0,1,int(0.004*SR))[:,None]*0+1  # inicio ja comeca no despertador
 wavfile.write('/tmp/claude-0/s/594668530630/scratchpad/pre.wav',SR,out.astype(np.float32))
