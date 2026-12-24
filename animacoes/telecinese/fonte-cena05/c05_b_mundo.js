@@ -132,8 +132,9 @@ const casa=new THREE.Group();cena.add(casa);
 {const mat=new THREE.MeshToonMaterial({map:casaT.t,gradientMap:gm});
  // fachada com o vão da janela (z −7.6…−6.4, y 1.25…2.25) e da porta (z −2.6…−1.6, y 0…2.1)
  const pe=(z0,z1,y0,y1)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.25,y1-y0,z1-z0),mat);m.position.set(CASA_X+.125,(y0+y1)/2,(z0+z1)/2);m.castShadow=m.receiveShadow=true;casa.add(m);m.add(new THREE.Mesh(m.geometry,contorno(.01)));};
- pe(-13,-7.6,0,3.2);pe(-7.6,-6.4,0,1.25);pe(-7.6,-6.4,2.25,3.2);pe(-6.4,-2.6,0,3.2);pe(-2.6,-1.6,2.1,3.2);pe(-1.6,3,0,3.2);
- caixa(7,3.2,16,'#e2b8ae',[CASA_X+3.7,1.6,-5],casa,0);
+ pe(-13,-7.7,0,3.2);pe(-7.7,-6.3,0,1.34);pe(-7.7,-6.3,2.6,3.2);pe(-6.3,-2.6,0,3.2);pe(-2.6,-1.6,2.1,3.2);pe(-1.6,3,0,3.2);
+ caixa(5.5,3.2,16,'#e2b8ae',[CASA_X+4.45,1.6,-5],casa,0);caixa(1.5,3.2,4.7,'#e2b8ae',[CASA_X+.95,1.6,-10.65],casa,0);caixa(1.5,3.2,8.7,'#e2b8ae',[CASA_X+.95,1.6,-1.35],casa,0); // casa oca atrás da janela: a sala da Dona Neide
+ caixa(1.5,.05,2.6,'#8a6a50',[CASA_X+.95,.6,-7],casa,0);caixa(1.5,.05,2.6,'#f0e0c8',[CASA_X+.95,2.78,-7],casa,0);
  const tl=new THREE.Mesh(new THREE.CylinderGeometry(.01,4.6,1.7,4,1),toon('#b0553a'));tl.rotation.y=Math.PI/4;tl.scale.set(1.15,1,2.6);tl.position.set(CASA_X+3.4,4.05,-5);casa.add(tl);tl.add(new THREE.Mesh(tl.geometry,contorno(.015)));
  caixa(.35,.12,16.4,'#9a4a32',[CASA_X-.05,3.25,-5],casa,.01);
  // porta e muretinha com portão
@@ -145,15 +146,15 @@ const casa=new THREE.Group();cena.add(casa);
  const N=tela(128,64);N.g.fillStyle='#2f4a62';N.g.fillRect(0,0,128,64);N.g.fillStyle='#fff';N.g.font='bold 40px sans-serif';N.g.textAlign='center';N.g.fillText('47',64,48);N.t.needsUpdate=true;
  const np=new THREE.Mesh(new THREE.PlaneGeometry(.3,.15),new THREE.MeshBasicMaterial({map:N.t}));np.rotation.y=-Math.PI/2;np.position.set(CASA_X-.01,2.35,-2.1);casa.add(np);}
 // janela: moldura branca, peitoril, vidro aberto, dentro uma sala quente; cortina florida em duas bandas que correm nas argolas
-{const b='#ffffff';caixa(.18,.07,1.32,b,[CASA_X-.02,2.27,-7],casa,.008);caixa(.3,.06,1.38,b,[CASA_X-.06,1.23,-7],casa,.008);caixa(.18,1.02,.07,b,[CASA_X-.02,1.75,-7.63],casa,.008);caixa(.18,1.02,.07,b,[CASA_X-.02,1.75,-6.37],casa,.008);
- caixa(.06,1.3,2.2,'#7a4e3e',[CASA_X+1.6,1.6,-7],casa,0); // parede do fundo da sala
+{const b='#ffffff';caixa(.18,.07,1.52,b,[CASA_X-.02,2.62,-7],casa,.008);caixa(.36,.07,1.6,b,[CASA_X-.08,1.33,-7],casa,.008);caixa(.18,1.27,.07,b,[CASA_X-.02,1.975,-7.73],casa,.008);caixa(.18,1.27,.07,b,[CASA_X-.02,1.975,-6.27],casa,.008);
+ caixa(.06,2.3,2.6,'#7a4e3e',[CASA_X+1.6,1.65,-7],casa,0); // parede do fundo da sala
  const q=new THREE.Mesh(new THREE.PlaneGeometry(.5,.36),new THREE.MeshBasicMaterial({color:'#c9a06a'}));q.rotation.y=-Math.PI/2;q.position.set(CASA_X+1.56,1.95,-7.3);casa.add(q);}
 const salaLuz=new THREE.PointLight('#ffc98a',0,4,1.5);salaLuz.position.set(CASA_X+.9,2.1,-7);casa.add(salaLuz);
 const tvLuz=new THREE.PointLight('#7fa8ff',0,4,1.5);tvLuz.position.set(CASA_X+1.2,1.4,-6.6);casa.add(tvLuz);
 const cortT=tela(128,128);{const g=cortT.g;g.fillStyle='#f6e7d0';g.fillRect(0,0,128,128);for(let i=0;i<10;i++){const x=(i*37)%128,y=(i*53)%128;g.fillStyle=['#e86a8a','#f2b632','#9b6fd0'][i%3];for(let k=0;k<5;k++){const a=k*1.256;g.beginPath();g.arc(x+Math.cos(a)*6,y+Math.sin(a)*6,5,0,7);g.fill();}g.fillStyle='#fff3a0';g.beginPath();g.arc(x,y,3,0,7);g.fill();}cortT.t.wrapS=cortT.t.wrapT=THREE.RepeatWrapping;cortT.t.repeat.set(1.5,3);}
-const cortinas=[-1,1].map(s=>{const g=new THREE.PlaneGeometry(.66,1.0,18,1);const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getX(i)*28)*.02);g.computeVertexNormals();
-  const m=new THREE.Mesh(g,new THREE.MeshToonMaterial({map:cortT.t,gradientMap:gm,side:THREE.DoubleSide}));m.rotation.y=-Math.PI/2;m.position.set(CASA_X+.22,1.75,-7+s*.3);casa.add(m);m.userData.s=s;return m;});
-caixa(.03,.03,1.5,'#c9a26a',[CASA_X+.22,2.24,-7],casa,0);
+const cortinas=[-1,1].map(s=>{const g=new THREE.PlaneGeometry(.75,1.25,18,1);const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getX(i)*28)*.02);g.computeVertexNormals();
+  const m=new THREE.Mesh(g,new THREE.MeshToonMaterial({map:cortT.t,gradientMap:gm,side:THREE.DoubleSide}));m.rotation.y=-Math.PI/2;m.position.set(CASA_X+.22,1.97,-7+s*.3);casa.add(m);m.userData.s=s;return m;});
+caixa(.03,.03,1.6,'#c9a26a',[CASA_X+.22,2.58,-7],casa,0);
 // ---------- casas vizinhas e fundo da rua ----------
 [[CASA_X+3.5,-19,'#d9e0b8',3],[CASA_X+3.5,9,'#b8d4e0',3.4],[-3,12,'#e6d3a8',3]].forEach(([x,z,c,h])=>{caixa(7,h,10,c,[x,h/2,z],cena,.02);});
 caixa(2,1.4,4,'#7d93a8',[11.8,.7,-30],cena,.02); // um carro lá longe

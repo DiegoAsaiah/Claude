@@ -3,7 +3,7 @@
 // ESTADOS POR QUADRO. Tudo é função de t (tempo da página). k,b = batida atual e tempo dentro dela.
 // =====================================================================================
 const bt=(k,x=0)=>B[k]+x;
-const luzTela=new THREE.PointLight('#2f6bff',0,.8,1.5);cena.add(luzTela); // a tela acesa ilumina o rosto
+const luzTela=new THREE.PointLight('#5a8cff',0,.42,2);cena.add(luzTela); // a tela acesa ilumina o rosto
 const gy=x=>(x>4.6&&x<6.4)||(x>13.2&&x<15)?.14:0; // altura do chão (calçadas)
 const angL=(a,b,u)=>{let d=((b-a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;return a+d*u;};
 const pulso=(b,a,d)=>Math.sin(cl((b-a)/d)*Math.PI); // sobe e desce entre a e a+d
@@ -147,7 +147,7 @@ function estadoCaio(t){const [k,b]=batida(t);const P=POSE0();P.olhar=olharCaio(t
   if(t>=B.b21){P.mCurve=.42;P.browSad=0;P.browUp=.5;P.armR=[[0,frente(.15,.66,.35)]];P.semPiscar=t<B.b21+2.2;}
   if(k==='b20'||k==='b21'){P.olhar=faceT().add(V(0,-.35,0));if(k==='b21'){const fim=BF.b21-B.b21;P.olhar.lerp(frC(.5,1.45,3),sm((b-(fim-.7))/.5));}const h2=mirar(caio,P.olhar,.45);P.faceX=h2.fx;P.faceY=h2.fy;} // olho no olho
   if(k==='b22'){ // vibra → olha (0,8 s) → luz da tela no rosto → vira a tela para baixo → sorriso segurado (1,2 s) → preto
-    if(b>=.25&&b<2.45)P.olhar=celH.position.clone();else P.olhar=frC(.35,1.5,3);
+    {const cw=frC(-.03,.92,.34),up=frC(.35,1.5,3);const w=sm((b-.3)/.8)*(1-sm((b-2.75)/.7));P.olhar=up.lerp(cw,w);} // suave: desce até o celular e volta (sem saltos)
     const h2=mirar(caio,P.olhar,.45);P.faceX=h2.fx;P.faceY=h2.fy;
     P.mCurve=b<.25?.42:b<2.45?L(.42,.1,sm((b-.3)/.4)):L(.1,.5,sm((b-2.6)/.4));P.eyeOpen=b>=1.0&&b<2.3?1.1:1;P.browUp=b>=1.0&&b<2.3?.65:.4;P.browDet=b>=2.6?.25:0;P.semPiscar=b>2.7||b<.45;}
   return P;}
@@ -173,12 +173,12 @@ function celPose(t,m){caio.updateMatrixWorld(true);const f=faceC();const lado=ca
   const u=V(0,1,0);u.addScaledVector(n,-u.dot(n)).normalize();const fd=new THREE.Vector3().crossVectors(u,n);if(fd.dot(lado)<0)fd.negate();
   return {...poseMao(C,u,n,fd,CEL_OFS),C,u,n};}
 function celLendo(t,m){caio.updateMatrixWorld(true);const f=faceC();const lado=caio.localToWorld(V(1,0,0)).sub(caio.position).normalize();
-  const C=caio.localToWorld(m.alto?V(-.04,1.02,.34):V(-.02,.68,.34)).lerp(caio.localToWorld(V(-.13,.5,.12)),m.sai||0);if(m.vira)C.lerp(caio.localToWorld(V(-.07,.6,.3)),m.vira);const n=f.clone().sub(C).normalize();if(m.vira)n.lerp(V(0,-1,0),m.vira).normalize();const u=caio.localToWorld(V(0,0,1)).sub(caio.position).normalize();u.addScaledVector(n,-u.dot(n)).normalize();
+  const C=caio.localToWorld(m.alto?V(-.03,.92,.34):V(-.02,.68,.34)).lerp(caio.localToWorld(V(-.13,.5,.12)),m.sai||0);if(m.vira)C.lerp(caio.localToWorld(V(-.07,.6,.3)),m.vira);const n=f.clone().sub(C).normalize();if(m.vira)n.lerp(V(0,-1,0),m.vira).normalize();const u=caio.localToWorld(V(0,0,1)).sub(caio.position).normalize();u.addScaledVector(n,-u.dot(n)).normalize();
   const fd=new THREE.Vector3().crossVectors(u,n);if(fd.dot(lado)<0)fd.negate();return {...poseMao(C,u,n,fd,CEL_OFS),C,u,n};}
 // ---------- Dona Neide (na janela, só na batida 16): aponta com a direita e segura o celular antigo com a esquerda ----------
 function estadoNeide(t){const P=POSE0();const b=t-B.b16;P.olhar=TEO_CARRO.clone().lerp(CAIO_FILM,.5).add(V(0,1.5,0));const hd=mirar(neide,P.olhar,.5);P.faceX=hd.fx;P.faceY=hd.fy;
   P.browUp=.55;P.browDet=.6;P.browArco=.7;P.eyeOpen=.78;P.mCurve=-.1;P.mOpen=fala(t,'n01',.38);P.breathe=.01*Math.sin(t*2);
-  neide.updateMatrixWorld(true);const ap=neide.localToWorld(V(.2,1.25,.5)).lerp(P.olhar,.08);
+  neide.updateMatrixWorld(true);const ap=neide.localToWorld(V(.3,1.22,.4)).lerp(P.olhar,.04);P.poloR=V(.6,-1,-.3); // cotovelo dobrado, mão acima do peitoril
   P.armR=[[bt('b16',.9),neide.localToWorld(V(.2,1.0,.15))],[bt('b16',1.25),ap]];P.modeR='relax';P.poloL=V(-.25,-1,-.1);
   if(t>=F.n01&&t<F.n01+D.n01){P.nod=.06*Math.sin((t-F.n01)*9);P.browArco=.9;}
   return P;}
@@ -228,7 +228,7 @@ function estadoPassaros(t){const v0=bt('b12',3.4);passaros.forEach((g,i)=>{const
   if(c<0){g.position.set(x0,fioCurva(z0)+.07,z0);g.rotation.x=0;asas.forEach((a,s)=>a.rotation.z=(s?-1:1)*.15);g.children[0].rotation.y=Math.sin(t*3+f)*.3;g.visible=true;return;}
   if(c>4){g.visible=false;return;}g.visible=true;const dir=V(Math.sin(f*3)*.8,1,i%2?.6:-.6).normalize();g.position.set(x0,fioCurva(z0)+.07,z0).addScaledVector(dir,c*3.5+c*c*1.5);
   asas.forEach((a,s)=>a.rotation.z=(s?-1:1)*Math.sin(c*38+f)*1.1);g.rotation.x=-.4;});}
-function estadoCortina(t){const ab=sm((t-bt('b16',.6))/.55)*(t<B.b17?1:1);cortinas.forEach(m=>{const s=m.userData.s;m.position.z=-7+s*(.3+.3*ab);m.scale.x=1-.5*ab;});
+function estadoCortina(t){const ab=sm((t-bt('b16',.6))/.55)*(t<B.b17?1:1);cortinas.forEach(m=>{const s=m.userData.s;m.position.z=-7+s*(.36+.3*ab);m.scale.x=1-.5*ab;});
   neide.visible=t>=bt('b16',.6)&&t<B.b17;celN.visible=neide.visible;}
 // luz: dia → anoitecer → noite
 const C_=c=>new THREE.Color(c);
@@ -243,10 +243,11 @@ function estadoLuz(t){const n=noiteDe(t),p=posteDe(t);
 // =====================================================================================
 // PREPARA (posiciona tudo para o tempo tw)
 // =====================================================================================
+const _q_=new URLSearchParams(location.search);const POLX=+(_q_.get('px')||-1.4),POLY=+(_q_.get('py')||0),POLZ=+(_q_.get('pz')||.6);
 const CAM_DBG=(new URLSearchParams(location.search).get('cam')||'').split(',').filter(x=>x!=='').map(Number);
 function prepara(tw){
   const pt=posTeo(tw);teo.position.copy(pt.p);teo.rotation.y=pt.ry;const pc=posCaio(tw);caio.position.copy(pc.p);caio.rotation.y=pc.ry;
-  neide.position.set(CASA_X+.3,.55,-7.0);neide.rotation.y=-Math.PI/2;
+  neide.position.set(CASA_X+.18,.63,-7.0);neide.rotation.y=-Math.PI/2;
   estadoLuz(tw);mato(tw);estadoCortina(tw);estadoPassaros(tw);
   // dois passes: o primeiro posiciona os corpos, o segundo usa as posições (alvos de mão/olhar) atualizadas
   for(let pass=0;pass<2;pass++){estadoLatas(tw);estadoCarro(tw);ET=estadoTeo(tw);EC=estadoCaio(tw);
@@ -259,7 +260,7 @@ function prepara(tw){
     PK.anima(tw);PC.anima(tw);if(neide.visible)PN.anima(tw);}
   // pegadas
   const m=celModo(tw);celH.visible=!!m;
-  luzTela.intensity=0;if(m&&(m.tela==='notif'||m.lendo)){cel.updateWorldMatrix(true,false);luzTela.position.copy(cel.localToWorld(V(0,0,-.06)));luzTela.intensity=m.tela==='notif'?.9*(1-(m.vira||0)):.15*(1-(m.vira||0));}
+  luzTela.intensity=0;if(m&&(m.tela==='notif'||m.lendo)){cel.updateWorldMatrix(true,false);luzTela.position.copy(cel.localToWorld(V(0,0,-.06)));luzTela.intensity=m.tela==='notif'?.3*(1-(m.vira||0)):.15*(1-(m.vira||0));}
   if(m){const mao=PC.maos.esq;let pose=null;if(m.alvo)pose=celPose(tw,m);else if(m.lendo)pose=celLendo(tw,m);
     if(pose){ajustaMao(mao,pose.q);colocaNaMao(mao,celH,pose.u,pose.n,CEL_OFS);}
     else{if(celH.parent!==mao)mao.add(celH);celH.position.copy(CEL_OFS);celH.quaternion.setFromAxisAngle(V(0,0,1),Math.PI/2);}
@@ -275,7 +276,7 @@ function prepara(tw){
   // caderninho e caneta (batidas 6 e 8): na mão esquerda do Caio; a caneta na direita
   const cadOn=(tw>=B.b6+1.0&&tw<B.b7)||(tw>=B.b8&&tw<B.b9);cad.visible=caneta.visible=cadOn;barra16.visible=false;
   if(cadOn){caio.updateMatrixWorld(true);cad.position.copy(caio.localToWorld(V(-.02,.86,.33)));cad.rotation.set(0,0,0,'YXZ');cad.rotation.set(.55,caio.rotation.y+Math.PI,0,'YXZ');
-    if(INSERT_CAD(tw)){cad.position.copy(caio.localToWorld(V(0,1.08,.44)));const f=caio.localToWorld(V(0,0,1)).sub(caio.position).normalize();const zl=V(0,-1,0),xl=V().crossVectors(f,zl).normalize();
+    if(INSERT_CAD(tw)){cad.position.copy(caio.localToWorld(V(0,1.04,.37)));const f=caio.localToWorld(V(0,0,1)).sub(caio.position).normalize();const zl=V(0,-1,0),xl=V().crossVectors(f,zl).normalize();
       cad.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xl,f,zl));cad.scale.setScalar(1.6);}else cad.scale.setScalar(1);
     let prog=0,bar=null,esc=null;if(k==='b6'){prog=cl((b-1.7)/.55);if(b>2.3)prog=1+cl((b-2.3)/.5);if(b>2.85)prog=2+cl((b-2.85)/.55);}
     if(k==='b8'){prog=3;const a=b-A8;bar=[sm((a-.3)/.8),sm((a-1.4)/.9),sm((a-2.5)/1.4),sm((a-4.1)/.6)];}
@@ -285,7 +286,12 @@ function prepara(tw){
     if(k==='b6'&&prog>=3)px=470;const tip=cad.localToWorld(V(-.071+px/512*.142,.002,-.1+py/720*.2));
     const ax=cad.localToWorld(V(1,.5,-.2)).sub(cad.position).normalize();caneta.quaternion.setFromUnitVectors(V(0,1,0),ax);caneta.position.copy(tip).addScaledVector(ax,.075);
     if(false){barra16.visible=true;if(barra16.parent!==cad){cad.add(barra16);barra16.rotation.x=-Math.PI/2;}barra16.position.set(-.071+370/512*.142+.0097,.0015,-.1+640/720*.2);barra16.scale.set(.0194/.026*1,L(.02,.62,esc),1);}
-    for(let pass=0;pass<1;pass++){EC.armL=[[0,cad.localToWorld(INSERT_CAD(tw)?V(-.074,-.03,.1):V(-.03,-.03,.05))]];EC.modeL='palma';if(INSERT_CAD(tw)){caneta.visible=false;EC.armR=[[0,cad.localToWorld(V(.074,-.03,.1))]];EC.modeR='palma';}else{EC.armR=[[0,caneta.position.clone().addScaledVector(ax,.02)]];EC.modeR='grip';}PC.anima(tw);}}
+    if(INSERT_CAD(tw)){caneta.visible=false; // segura pelas laterais: palma nas costas do caderno, dedos atrás, polegar na borda da frente
+      const fw=cad.localToWorld(V(0,1,0)).sub(cad.position).normalize(),xw=cad.localToWorld(V(1,0,0)).sub(cad.position).normalize(),up=V(0,1,0);
+      const PG=s=>{const C=cad.localToWorld(V(s*.067,-.02,.035));const dir=up.clone().addScaledVector(xw,-s*.25).normalize();return poseMao(C,up,fw,dir,V(0,-.03,.014));};
+      const gL=PG(1),gR=PG(-1);EC.armL=[[0,gL.punho]];EC.modeL='grip';EC.armR=[[0,gR.punho]];EC.modeR='grip';EC.poloL=V(.4,-1,-.3);EC.poloR=V(-.4,-1,-.3);PC.anima(tw);
+      for(const [mao,g,sz] of [[PC.maos.esq,gL,1],[PC.maos.dir,gR,-1]]){ajustaMao(mao,g.q);fechaDedos(mao,cad,[.075,.006,.105],[],{polegar:false});const pol=mao.children.find(c=>c.userData&&c.userData.segs&&c.position.y>=-.05);if(pol){pol.rotation.set(POLX,POLY,sz*POLZ);pol.userData.segs[0].rotation.set(-.4,0,0);}}}
+    else{EC.armL=[[0,cad.localToWorld(V(-.03,-.03,.05))]];EC.modeL='palma';EC.armR=[[0,caneta.position.clone().addScaledVector(ax,.02)]];EC.modeR='grip';PC.anima(tw);}}
   // Téo: suor, veia, sangue, gelo
   const [kk,bb]=[k,b];const sOn=(k==='b5'&&b>.8&&b<5)||((k==='b12'&&b>1.5)||k==='b13'||(k==='b14'&&b<1.5));
   suor.forEach((s,i)=>{s.visible=sOn;const ph=((tw*.35+i*.33)%1);s.position.copy(s.userData.p).add(V(0,-.06*ph,.0));});
