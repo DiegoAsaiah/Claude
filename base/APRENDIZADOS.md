@@ -37,3 +37,20 @@
 - Vozes Gemini TTS (base/voz-gemini.py): SEM instrução de estilo (o modelo inventa falas); emoção vem da pontuação. Cota ~10 pedidos/dia por modelo. O modelo "lite" deixa um clique nos primeiros 10 ms: cortar. Transcrever cada take para conferir. -16 a -18 LUFS.
 - Efeitos: ElevenLabs. O CDN é bloqueado: baixar pelo fallback_download_url (storage.googleapis.com).
 - Mixagem: efeitos baixam 5 dB sob fala, com limitador.
+
+## Aprendido no Short "O Botão Proibido" (dez/2026)
+- Cabelo: seguir animacoes/telecinese/guia-cabelo.md (cabelo:'fios', cabeloTipo, cabeloFundo escuro). Ele cobra se esquecer.
+- Apertar botão: mão virada para baixo, dedo indicador reto (modo 'aperta'). Apontar: modo 'aponta'.
+- Queda: ir direto ao chão/sentado, nunca "travar em pé" antes de cair.
+- Reação a algo atrás: virar tronco + cabeça, acenar com mão aberta, esperar a resposta, depois voltar à ação. Nada de pose estranha de braço pra frente/pra cima.
+- Usar subagentes desde o começo (animação, som, edição, revisão). Ele reclama quando não uso.
+- Vozes TTS (Gemini) ficaram robóticas e com sotaque de Portugal: ele preferiu gravar a própria voz.
+- Estúdio de gravação (artifact com microfone): só gravar e enviar a voz crua. Efeitos no navegador ficaram robóticos e pesados. Não republicar a página enquanto ele grava (ela recarrega).
+- Disfarce de voz bom: ffmpeg rubberband. Escolhido "C": pitch=1.26:formant=preserved:pitchq=quality + equalizer 3 kHz +3 dB + loudnorm -18. Coro: 6 camadas ±1 st, 8–25 ms, -13 dB + camada seca -2 dB.
+- Baixar os takes: db_list da coleção takes + read_asset (WAV em base64 no texto).
+- Gemini TTS: cotas acabam rápido (3.8-flash, 2.5-flash-preview). Transcrição com gemini-3.5-flash-lite funciona.
+- ElevenLabs: créditos acabaram; efeitos foram sintetizados (som/fonte/sintese.py).
+- Final: 1080x1920, 60 fps, CRF 16, AAC 320k (~21 MB/32 s). Cabe no git.
+- Taisly precisa de link público: usar raw.githubusercontent.com com o hash do commit (o repo é público).
+- "Pode baixar" não é "pode exportar"; perguntar.
+- Comandos /guardar e /lembrar ficam em .claude/skills (precisam ir para o main para valer em toda conversa).
