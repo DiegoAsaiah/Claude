@@ -17,8 +17,8 @@ canvas{width:100%;height:90px;background:var(--card);border-radius:12px;display:
 <header><div><h1>Estúdio de gravação</h1><p>Grave a fala, disfarce a voz e envie para o Claude.</p></div></header>
 <main>
 <h2>Seus takes com disfarce novo (sem robô)</h2>
-<p>Fiz com uma ferramenta melhor, aqui do meu lado. Ouça e me diga a letra: <b>A</b> = um pouco mais agudo, <b>B</b> = bem mais agudo (desenho), <b>C</b> = mais agudo mantendo o timbre. Falta o "Mais um.".</p>
-<div style="overflow-x:auto"><table style="border-collapse:collapse"><tr><th></th><th>Cru</th><th>A</th><th>B</th><th>C</th></tr><tr><th>Uau!</th><td><audio controls preload="none" src="opcoes/uau_cru.mp3"></audio></td><td><audio controls preload="none" src="opcoes/uau_A.mp3"></audio></td><td><audio controls preload="none" src="opcoes/uau_B.mp3"></audio></td><td><audio controls preload="none" src="opcoes/uau_C.mp3"></audio></td></tr><tr><th>...Oi?</th><td><audio controls preload="none" src="opcoes/oi_cru.mp3"></audio></td><td><audio controls preload="none" src="opcoes/oi_A.mp3"></audio></td><td><audio controls preload="none" src="opcoes/oi_B.mp3"></audio></td><td><audio controls preload="none" src="opcoes/oi_C.mp3"></audio></td></tr><tr><th>Aperta!</th><td><audio controls preload="none" src="opcoes/aperta_cru.mp3"></audio></td><td><audio controls preload="none" src="opcoes/aperta_A.mp3"></audio></td><td><audio controls preload="none" src="opcoes/aperta_B.mp3"></audio></td><td><audio controls preload="none" src="opcoes/aperta_C.mp3"></audio></td></tr><tr><th>Ufa.</th><td><audio controls preload="none" src="opcoes/ufa_cru.mp3"></audio></td><td><audio controls preload="none" src="opcoes/ufa_A.mp3"></audio></td><td><audio controls preload="none" src="opcoes/ufa_B.mp3"></audio></td><td><audio controls preload="none" src="opcoes/ufa_C.mp3"></audio></td></tr></table></div>
+<p>Fiz com uma ferramenta melhor, aqui do meu lado. Ouça e me diga a letra: <b>A</b> = um pouco mais agudo, <b>B</b> = bem mais agudo (desenho), <b>C</b> = mais agudo mantendo o timbre. </p>
+<div style="overflow-x:auto"><table style="border-collapse:collapse"><tr><th></th><th>Cru</th><th>A</th><th>B</th><th>C</th></tr><tr><th>Mais um.</th><td><audio controls preload="none" src="opcoes/mais1_cru.mp3"></audio></td><td><audio controls preload="none" src="opcoes/mais1_A.mp3"></audio></td><td><audio controls preload="none" src="opcoes/mais1_B.mp3"></audio></td><td><audio controls preload="none" src="opcoes/mais1_C.mp3"></audio></td></tr><tr><th>Uau!</th><td><audio controls preload="none" src="opcoes/uau_cru.mp3"></audio></td><td><audio controls preload="none" src="opcoes/uau_A.mp3"></audio></td><td><audio controls preload="none" src="opcoes/uau_B.mp3"></audio></td><td><audio controls preload="none" src="opcoes/uau_C.mp3"></audio></td></tr><tr><th>...Oi?</th><td><audio controls preload="none" src="opcoes/oi_cru.mp3"></audio></td><td><audio controls preload="none" src="opcoes/oi_A.mp3"></audio></td><td><audio controls preload="none" src="opcoes/oi_B.mp3"></audio></td><td><audio controls preload="none" src="opcoes/oi_C.mp3"></audio></td></tr><tr><th>Aperta!</th><td><audio controls preload="none" src="opcoes/aperta_cru.mp3"></audio></td><td><audio controls preload="none" src="opcoes/aperta_A.mp3"></audio></td><td><audio controls preload="none" src="opcoes/aperta_B.mp3"></audio></td><td><audio controls preload="none" src="opcoes/aperta_C.mp3"></audio></td></tr><tr><th>Ufa.</th><td><audio controls preload="none" src="opcoes/ufa_cru.mp3"></audio></td><td><audio controls preload="none" src="opcoes/ufa_A.mp3"></audio></td><td><audio controls preload="none" src="opcoes/ufa_B.mp3"></audio></td><td><audio controls preload="none" src="opcoes/ufa_C.mp3"></audio></td></tr></table></div>
 <style>td,th{padding:6px;text-align:left}audio{width:180px}</style>
 <h2>1. Escolha a fala</h2>
 <div class="row" id="falas"></div>
@@ -27,13 +27,10 @@ canvas{width:100%;height:90px;background:var(--card);border-radius:12px;display:
 <div class="row"><button id="rec">● Gravar</button><button id="ouvirCru" disabled>▶ Ouvir cru</button></div>
 <p id="msg"></p>
 <canvas id="onda"></canvas>
-<h2>3. Disfarce a voz (prévia simples; o disfarce final eu faço)</h2>
-<div class="row" id="presets"></div>
-<div id="ctls"></div>
-<div class="row"><button id="ouvir" disabled>▶ Ouvir com efeitos</button><button id="ouvirOrig">▶ Voz atual do Tito</button></div>
-<h2>4. Envie</h2>
+<div class="row"><button id="ouvirOrig">▶ Voz atual do Tito</button></div><div hidden><div id="presets"></div><div id="ctls"></div><button id="ouvir"></button></div>
+<h2>3. Envie</h2>
 <div class="row"><button id="enviar" disabled>Enviar este take para o Claude</button></div>
-<p class="mut">O take vai junto com os ajustes. Pode gravar e enviar quantas vezes quiser; eu uso o último de cada fala. Fale em português do Brasil, natural, do seu jeito.</p>
+<p class="mut">Mande sua voz normal: o disfarce eu faço aqui, sem robô. Pode gravar e enviar quantas vezes quiser; eu uso o último de cada fala. Fale em português do Brasil, natural, do seu jeito.</p>
 <div id="enviados"></div>
 </main>
 <script>{
@@ -113,8 +110,8 @@ async function lista(){if(!db)return;try{const q=await db.collection('takes').or
 $('enviar').onclick=async()=>{
   if(!cru)return;if(!assets||!db){$('msg').textContent='O envio não funciona nesta visualização. Abra a página no claude.ai.';return;}
   $('enviar').disabled=true;$('msg').textContent='Enviando…';
-  try{const r=await processa();const txt=new Blob([b64(wav(r))],{type:'text/plain'});const a=await assets.upload(txt);
-    const crutxt=new Blob([b64(wav(cru))],{type:'text/plain'});const a2=await assets.upload(crutxt);
+  try{const r=cru;const txt=new Blob([b64(wav(r))],{type:'text/plain'});const a=await assets.upload(txt);
+    const a2=a;
     const id='t'+Date.now();await db.doc('takes/'+id).set({fala,asset:a.id,assetCru:a2.id,ajustes:{...v},dur:+r.duration.toFixed(2),quando:new Date().toISOString()});
     $('msg').textContent='Enviado! Pode me avisar no chat.';lista();}
   catch(e){$('msg').textContent='Não consegui enviar: '+(e.message||e.name);}
