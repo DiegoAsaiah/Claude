@@ -182,7 +182,8 @@ const CS = .78; // escala do controle
 const CTRL_MESA = { p: V(NX + .19, NT + .01, NZ - .17), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, .5)) };
 function poeCtrlMundo(p, qq) { if (ctrl.parent !== cena) cena.add(ctrl); ctrl.position.copy(p); ctrl.quaternion.copy(qq); ctrl.scale.setScalar(CS); ctrl.updateMatrixWorld(true); }
 function poeCtrlLocal(pai, M) { if (ctrl.parent !== pai) pai.add(ctrl); M.decompose(ctrl.position, ctrl.quaternion, ctrl.scale); ctrl.updateMatrixWorld(true); }
-const M_MAO = new THREE.Matrix4().compose(V(0, -.068, .032), new THREE.Quaternion(), V(CS, CS, CS)); // deitado na palma, botão perto do punho
+// deitado na palma: costas na palma, botões para cima, PONTA para a frente (para os dedos), ⏸ onde o polegar alcança
+const M_MAO = new THREE.Matrix4().compose(V(0, -.05, .03), new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), Math.PI), V(CS, CS, CS));
 let M_MAOB = null; // na mão da manga: calculado para casar com a posição no criado-mudo (sem pulo)
 
 // ======================================================================= COZINHA (x = 40)
@@ -244,13 +245,16 @@ const fumT = canvasTex(64, 64, g => { const rr = g.createRadialGradient(32, 32, 
 const vapor = [...Array(6)].map(() => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: fumT, transparent: true, depthWrite: false, opacity: 0 })); cena.add(s); return s; });
 // bule (origem no centro do corpo; bico para +x, alça em -x)
 const bule = new THREE.Group(); cena.add(bule);
+const buleBarra = new THREE.Mesh(new THREE.BoxGeometry(.016, .05, .016), new THREE.MeshBasicMaterial({ visible: false })); const BARRA_H = [.008, .025, .008];
 { const c = obj(new THREE.SphereGeometry(.07, 22, 16), '#3f8fd8', bule, .007); c.scale.set(1, .95, 1);
   const base = obj(new THREE.CylinderGeometry(.05, .055, .02, 20), '#2f6fb0', bule, .004); base.position.y = -.062;
   const tampa = obj(new THREE.SphereGeometry(.035, 16, 8, 0, 6.283, 0, 1.4), '#2f6fb0', bule, .004); tampa.position.y = .055;
   obj(new THREE.SphereGeometry(.01, 8, 6), '#f2c440', bule, .002).position.y = .092;
   for (let i = 0; i < 5; i++) { const pt = obj(new THREE.SphereGeometry(.008, 8, 6), '#ffffff', bule, 0); const a = i / 5 * 6.283; pt.position.set(Math.cos(a) * .069, .005, Math.sin(a) * .069); pt.scale.set(.5, 1, 1); }
   const bico = obj(new THREE.CylinderGeometry(.009, .018, .09, 12), '#3f8fd8', bule, .004); bico.position.set(.075, .02, 0); bico.rotation.z = -1.0;
-  const alca = obj(new THREE.TorusGeometry(.038, .009, 8, 18, Math.PI * 1.2), '#2f6fb0', bule, .004); alca.position.set(-.07, .005, 0); alca.rotation.z = Math.PI * .4; }
+  const alca = obj(new THREE.TorusGeometry(.038, .009, 8, 18, Math.PI * 1.2), '#2f6fb0', bule, .004); alca.position.set(-.07, .005, 0); alca.rotation.z = Math.PI * .4;
+  // barra da alça (invisível): é nela que a mão da Neide fecha os dedos
+  buleBarra.position.set(-.106, .008, 0); bule.add(buleBarra); }
 const BICO_L = V(.115, .045, 0), ALCA_L = V(-.105, .01, 0);
 const BULE_DESPEJA = { p: V(KX - .585, 1.02, -.42), rz: -.62 }, BULE_MESA = { p: V(KX - .55, .855, -.66), rz: 0 };
 // jato de café: tubo do bico até a xícara (fica PARADO no ar com o tempo)
@@ -293,7 +297,7 @@ const CAMV = () => cam.position.clone();
 const BASE = { bodyX: 0, slouch: 0, shrug: 0, roll: 0, breathe: 0, faceY: 0, faceX: 0, nod: 0, eyeOpen: 1, pupX: 0, pupY: 0, mCurve: 0, mOpen: 0, browUp: 0, browArco: 0, browDet: 0, browSad: 0,
   armL: [[0, 'rest']], armR: [[0, 'rest']], hood: 0, agacha: 0, senta: 0, passo: 0, passoAmp: 0, poder: 0, vapor: -1, gota: -1, gotaCai: -1 };
 const G = { tito: { ...BASE }, neide: { ...BASE } };
-const tito = criaPersonagem3D(() => G.tito, { estilo: 'stick', cabelo: 'fios', cores: COR, semente: 5, camPos: CAMV }); cena.add(tito.grupo);
+const tito = criaPersonagem3D(() => G.tito, { estilo: 'stick', cabelo: 'fios', cores: COR, semente: 5, camPos: CAMV, dedos: 1.45 }); cena.add(tito.grupo);
 const hex = c => new THREE.Color(c).getHex();
 const listraP = listras('#2f62c0', '#a9c8f4', 5, [5, 1]);
 let tTronco = null, tCab = null; const pesT = [];
@@ -377,7 +381,9 @@ function polegar(mao, alvoMao) { const pol = mao.children.find(c => c.userData &
 const dirBR = V(CTRL_MESA.p.x - BASE_M.x, 0, CTRL_MESA.p.z - BASE_M.z).normalize();
 const TOCA = CTRL_MESA.p.clone().add(V(0, .045, 0)).addScaledVector(dirBR, -.05);
 const ROSTO = V(-.5, .86, -.42);
-const NAO = 0; let M_MAOE = null;
+const NAO = 0;
+// deitado (mão esquerda fechada perto do rosto): punho fechado em volta do controle, PONTA saindo por cima do indicador, botões/⏸ virados para o rosto
+const M_MAOE = new THREE.Matrix4().compose(V(.075, -.06, .022), new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 0, -1), V(1, 0, 0), V(0, -1, 0))), V(CS, CS, CS));
 
 function estadoTito(t) {
   cup2Mao = false; lingua = false; const g = tito.grupo, P = { ...BASE, olhar: olharT(t) }; let pos = V(0, -50, 0), quat = quatY(0);
@@ -388,7 +394,7 @@ function estadoTito(t) {
     pos = DEIT.clone(); quat = QUAT_DEIT.clone(); P.faceX = -.55; P.faceY = -.15;
     const fim = t >= 59.1;
     if (!fim) { P.eyeOpen = tk(t, [[0, .8], [1.6, .8], [1.9, 1.15], [2.9, 1.1]]); P.browUp = tk(t, [[1.6, 0], [1.9, .8]]); P.mCurve = tk(t, [[0, .25], [1.6, .25], [1.9, .5]]);
-      P.mOpen = fala(t, .4, 1.25); P.semPiscar = t > 1.5; }
+      P.mOpen = fala(t, .4, 1.66); P.semPiscar = t > 1.5; }
     else { P.eyeOpen = tk(t, [[60.9, .95], [61.6, .5], [62.0, .5], [62.35, .85], [63.98, .85], [64.15, .8]]); P.mCurve = tk(t, [[61.4, .1], [62.4, .1], [62.6, .45], [63.9, .45], [64.15, .25]]);
       P.browArco = tk(t, [[62.3, 0], [62.6, .6], [63.9, .6], [64.15, 0]]); P.mOpen = fala(t, 63.2, 63.98); P.semPiscar = t > 62.2;
       if (t < 59.9) { P.modeL = 'grip'; P.armL = [[0, LT(-.2, .7, .25)]]; } }
@@ -468,15 +474,15 @@ function estadoTito(t) {
     if (t >= 44.5) { // volta o ar: ofegante, roxo passando
       P.semPiscar = t < 46; P.eyeOpen = tk(t, [[44.5, 1.3], [45.5, .8], [47.0, .9]]); P.browSad = .5; P.browUp = .3; P.mCurve = -.1;
       P.mOpen = t < 47.0 ? .45 + .25 * Math.sin(t * 9) : .1; P.breathe = t < 48.5 ? (.03 + .03 * Math.sin(t * 9)) * (1 - sm((t - 47) / 1.5)) : 0; P.slouch = tk(t, [[44.5, .5], [49.4, .3], [50, 0]]); P.faceY = tk(t, [[44.5, .25], [45.4, -.1]]);
-      P.armR = [[44.5, LT(.06, .62, .32)], [45.2, LT(.1, .55, .28)]]; P.modeR = 'palma'; ctrlModo = 'mao';
+      P.armR = [[44.5, LT(.06, .62, .32)], [45.2, LT(.2, .55, .3)]]; P.modeR = 'palma'; ctrlModo = 'mao';
       if (t < 44.9) { const h = BTN_LOCAL.clone().applyMatrix4(M_MAO); polAlvo = h.add(V(0, 0, .02 * tk(t, [[44.5, 0], [44.8, 1]]))); }
       if (t >= 49.4) { P.mCurve = tk(t, [[49.6, .1], [49.9, .5]]); P.browSad = .45; P.browUp = .4; P.armL = [[49.6, 'rest'], [50.0, 'nuca']]; P.mOpen = fala(t, 49.8, 51.91);
-        P.armR = [[0, LT(.1, .82, .3)]]; }
+        P.armR = [[0, LT(.2, .82, .32)]]; }
       if (t >= 52.4) { P.armL = [[52.4, 'nuca'], [52.8, 'rest']]; P.mCurve = .3; }
       if (t >= 53.3) { P.eyeOpen = tk(t, [[53.4, .9], [53.7, 1.2]]); P.browUp = .8; P.mCurve = tk(t, [[53.4, .3], [53.7, -.1], [54.4, .2]]); P.faceY = tk(t, [[53.3, 0], [53.6, .25], [54.3, .25], [54.5, 0]]); }
       if (t >= 55.0) { P.mOpen = fala(t, 55.0, 56.21); P.mCurve = .35; P.browSad = .3; P.eyeOpen = 1;
         const bw = tTronco.localToWorld(BOLSO.clone().add(V(0, .12, .06)));
-        P.armR = [[55.3, LT(.1, .82, .3)], [55.9, bw], [56.3, bw], [56.8, 'rest']]; P.modeR = t < 56.3 ? 'palma' : undefined; if (t >= 56.1) ctrlModo = 'bolso'; else ctrlModo = 'mao'; } }
+        P.armR = [[55.3, LT(.2, .82, .32)], [55.9, bw], [56.3, bw], [56.8, 'rest']]; P.modeR = t < 56.3 ? 'palma' : undefined; if (t >= 56.1) ctrlModo = 'bolso'; else ctrlModo = 'mao'; } }
     if (t >= 30.6 && t < 43.5) ctrlModo = t < 31.15 ? 'cai' : 'chao';
   }
   // rosto roxo + bochechas
@@ -561,6 +567,9 @@ window.renderAt = t => {
   // ---- câmera ----
   // ---- personagens ----
   const st = estadoTito(t);
+  { const pe = tito.maos.esq.children.find(c => c.userData && c.userData.segs && c.position.y >= -.05); // polegar esquerdo volta ao normal (o loop 64,2 = 0 não pode herdar a pegada)
+    if (!pe.userData.p0) pe.userData.p0 = { p: pe.position.clone(), q: pe.quaternion.clone(), q2: pe.userData.segs[0].quaternion.clone() };
+    pe.position.copy(pe.userData.p0.p); pe.quaternion.copy(pe.userData.p0.q); pe.userData.segs[0].quaternion.copy(pe.userData.p0.q2); }
   tito.anima(t); pesT.forEach(pe => pe.rotation.x = .45 * (G.tito.ponta || 0)); chinPe.forEach(ch => ch.visible = true);
   // manga
   manga.visible = false; if (manga.visible) poeManga(mangaEstado.fim);
@@ -568,8 +577,12 @@ window.renderAt = t => {
   // controle
   const maoD = tito.maos.dir;
   if (st.ctrlModo === 'mesa') poeCtrlMundo(CTRL_MESA.p, CTRL_MESA.q);
-  else if (st.ctrlModo === 'maoE') { if (!M_MAOE) { estadoTito(0); tito.anima(0); tito.grupo.updateMatrixWorld(true); const mt = new THREE.Matrix4().compose(CTRL_MESA.p, CTRL_MESA.q, V(CS, CS, CS));
-      M_MAOE = tito.maos.esq.matrixWorld.clone().invert().multiply(mt); estadoTito(t); tito.anima(t); } poeCtrlLocal(tito.maos.esq, M_MAOE); }
+  else if (st.ctrlModo === 'maoE') { const mE = tito.maos.esq; mE.updateWorldMatrix(true, false);
+    // pega no criado-mudo (0,9→1,25) e devolve (60,55→60,9) deslizando entre mesa e palma; no meio: mesma pegada da mão direita
+    const u = t < 30 ? sm((t - .9) / .35) : 1 - sm((t - 60.55) / .35);
+    const ini = mE.matrixWorld.clone().invert().multiply(new THREE.Matrix4().compose(CTRL_MESA.p, CTRL_MESA.q, V(CS, CS, CS)));
+    const a = { p: V(), q: new THREE.Quaternion(), s: V() }, b = { p: V(), q: new THREE.Quaternion(), s: V() }; ini.decompose(a.p, a.q, a.s); M_MAOE.decompose(b.p, b.q, b.s);
+    poeCtrlLocal(mE, new THREE.Matrix4().compose(a.p.lerp(b.p, u), a.q.slerp(b.q, u), V(CS, CS, CS))); }
   else if (st.ctrlModo === 'mao') { poeCtrlLocal(maoD, M_MAO); fechaDedos(maoD, ctrlCorpo, [.026, .085, .011], [], { polegar: false }); }
   else if (st.ctrlModo === 'pega') { if (!ctrlPega) ctrlPega = true; maoD.updateWorldMatrix(true, false);
     const ini = maoD.matrixWorld.clone().invert().multiply(new THREE.Matrix4().compose(CHAO_CTRL, new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, .8)), V(CS, CS, CS)));
@@ -591,6 +604,10 @@ window.renderAt = t => {
   const aperto = (t > 8.05 && t < 8.35) || (t > 44.35 && t < 44.65) ? .004 : 0; btn.position.z = .015 - aperto; btnFace.position.z = .0192 - aperto;
   // neide e cozinha
   estadoNeide(t); if (neide.grupo.visible) neide.anima(parado(t) ? PAUSA : t);
+  // bule na mão da Neide: a alça vai até a palma (o bule acompanha a mão, sem flutuar) e os dedos fecham em volta da barra da alça
+  if (neide.grupo.visible && t <= 46.9) { const mN = neide.maos.dir; mN.updateWorldMatrix(true, false); bule.updateMatrixWorld(true);
+    const dentro = mN.localToWorld(V(0, -.06, .03)), barra = buleBarra.getWorldPosition(V()); bule.position.addScaledVector(dentro.sub(barra), t < 46.2 ? 1 : 1 - sm((t - 46.2) / .7)); bule.updateMatrixWorld(true);
+    fechaDedos(mN, buleBarra, BARRA_H, [], { polegar: true }); }
   if (K) { poeJato(); const k0 = t >= PLAY ? Math.min(JSEG, Math.floor(sm((t - PLAY) / .4) * JSEG * 1.05)) : 0; jato.visible = jatoO.visible = t < PLAY + .4;
     jato.geometry.setDrawRange(k0 * JRAD * 6, (JSEG - k0) * JRAD * 6); jatoO.geometry.setDrawRange(k0 * JRAD * 6, (JSEG - k0) * JRAD * 6);
     cafNivel.position.y = .02 + .012 * sm((t - PLAY) / .5);
@@ -602,6 +619,7 @@ window.renderAt = t => {
   const C = pl[2](t); cam.position.copy(C.p); cam.lookAt(C.a); if (cam.fov !== C.f) { cam.fov = C.f; cam.updateProjectionMatrix(); }
   // repete o olhar com a câmera nova (evita olho branco no 1º quadro do corte)
   G.tito.olhar = olharT(t); tito.anima(t); if (st.polAlvo) polegar(maoD, st.polAlvo); if (st.ctrlModo === 'mao') fechaDedos(maoD, ctrlCorpo, [.026, .085, .011], [], { polegar: false });
+  if (st.ctrlModo === 'maoE' && (t < 30 ? t > 1.2 : t < 60.6)) { fechaDedos(tito.maos.esq, ctrlCorpo, [.026, .085, .011], [], { polegar: false }); polegar(tito.maos.esq, BTN_LOCAL.clone().applyMatrix4(M_MAOE)); }
   // ---- título ----
   const ti = tk(t, [[0, 1], [2.75, 1], [3.0, 0]]); tit.style.opacity = t < 3 ? ti : 0; tit.style.transform = `scale(${1 + .03 * Math.sin(Math.min(1, t / .5) * Math.PI)})`;
   // ---- congelado (azul/dessaturado), escuro, flash ----

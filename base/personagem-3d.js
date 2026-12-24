@@ -77,6 +77,7 @@ const CORES = {
 export function criaPersonagem3D(atuacao, opts = {}) {
   const C = opts.cores ? { ...CORES[opts.estilo || 'stick'], ...opts.cores } : CORES[opts.estilo || 'stick']; // opts.cores: paleta própria (figurantes)
   const OL = opts.contorno ?? 0.007;
+  const DED = opts.dedos ?? 1; // opts.dedos: escala do comprimento/grossura dos dedos (1 = padrão)
   const TEO = !!C.toon;
   const NE = C.neide || null; // Dona Neide: corpo redondo, roupão, bobs, lenço, óculos na corrente
   const PISC = listaPiscadas(opts.semente ?? [...(opts.estilo || 'x')].reduce((h, c) => h * 31 + c.charCodeAt(0), 7) % 1000);
@@ -473,15 +474,15 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     for (let i = 0; i < 4; i++) {
       const d = new THREE.Group(); d.position.set((i - 1.5) * .019, -.064, 0); mao.add(d);
       // 3 falanges, cada uma com articulação própria (dobra em gancho)
-      const Ls = [.021, .015, .012].map(l => l * (1 - Math.abs(i - 1.3) * .08)); let pai = d; d.userData.segs = [];
+      const Ls = [.021, .015, .012].map(l => l * DED * (1 - Math.abs(i - 1.3) * .08)); let pai = d; d.userData.segs = [];
       Ls.forEach((L, k) => { const j = k === 0 ? d : new THREE.Group(); if (k) { j.position.y = -Ls[k - 1]; pai.add(j); d.userData.segs.push(j); }
-        const f = malha(new THREE.CapsuleGeometry(.0075 - k * .0006, L, 4, 8), M.pele, j, { ol: .0035 }); f.position.y = -L / 2; pai = j; });
+        const f = malha(new THREE.CapsuleGeometry((.0075 - k * .0006) * (1 + (DED - 1) * .35), L, 4, 8), M.pele, j, { ol: .0035 }); f.position.y = -L / 2; pai = j; });
       dedos.push(d);
     }
     const pol = new THREE.Group(); pol.position.set(-.036, -.03, .008); mao.add(pol);
-    const pm = malha(new THREE.CapsuleGeometry(.0085, .014, 4, 8), M.pele, pol, { ol: .0035 }); pm.position.y = -.009;
-    const pol2 = new THREE.Group(); pol2.position.y = -.017; pol.add(pol2); pol.userData.segs = [pol2];
-    const pm2 = malha(new THREE.CapsuleGeometry(.0078, .011, 4, 8), M.pele, pol2, { ol: .0035 }); pm2.position.y = -.007;
+    const pm = malha(new THREE.CapsuleGeometry(.0085, .014 * DED, 4, 8), M.pele, pol, { ol: .0035 }); pm.position.y = -.009;
+    const pol2 = new THREE.Group(); pol2.position.y = -.017 - .014 * (DED - 1); pol.add(pol2); pol.userData.segs = [pol2];
+    const pm2 = malha(new THREE.CapsuleGeometry(.0078, .011 * DED, 4, 8), M.pele, pol2, { ol: .0035 }); pm2.position.y = -.007;
     return { s, sup, ant, cot, punho, mao, dedos, pol };
   });
 

@@ -31,3 +31,11 @@
 16. Loop: quadro 64,1 = quadro 0 (cama/despertador/controle na mão); título só no quadro 0 em diante.
 - Novo rascunho: `rascunho/rascunho.mp4`, `rascunho/rascunho-com-som.mp4` (64,2 s), `rascunho/folha2.png`. som/ não mexido.
 - Revisar: close do controle no play (44–45) com manga cobrindo parte; careta sem língua (desliguei, ficava solta).
+
+## Rodada 3 — mão/controle, braço, bule (fix-mao)
+- Dedos maiores: `criaPersonagem3D(..., { dedos: 1.45 })` só no Tito desta cena (opção nova em base/personagem-3d.js, padrão 1 = outros shorts iguais).
+- Controle na mão direita (sentado 3–11,5, chão→mão 43,5, play 44,5, cozinha até o bolso 56,1): `M_MAO` girado 180° — costas na palma, botões/⏸ para cima, ponta para a frente (dedos), dedos fecham por baixo/lados (fechaDedos).
+- Deitado (0,9–1,25 pega; 60,0–60,9 devolve): `M_MAOE` novo — punho fechado no controle, ponta saindo por cima, ⏸ virado pro rosto/câmera; desliza mesa↔mão sem pulo. Polegar esquerdo é restaurado a cada quadro (loop 64,2 = 0 conferido, diferença zero).
+- Braço direito do Tito com o controle (45,2–55,3) afastado do tronco (não entra mais no pijama).
+- Neide: bule acompanha a mão (alça na palma) e os dedos fecham na barra da alça (`buleBarra`, invisível) antes/durante/depois do play; solta em 46,2–46,9 indo pra mesa.
+- Folha: `rascunho/fix-mao.png`. som/ não mexido. Revisar: polegar exatamente sobre o ⏸ no close 7,3–8,6 (às vezes fica atrás do controle).
