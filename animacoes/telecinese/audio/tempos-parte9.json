@@ -1,0 +1,32 @@
+{
+ "AUDIO_g55_teo.mp3": {
+  "batida": "b2",
+  "texto": "Uma semana depois, a Dra. Helena me mandou um vídeo. Uma menina de 9 anos, em Osaka, no Japão, girando um lápis sem tocar.",
+  "inicio": 827.31,
+  "dur": 8.62,
+  "fim": 835.93,
+  "estimada": false
+ },
+ "AUDIO_g56_teo.mp3": {
+  "batida": "b6",
+  "texto": "Eu fui o primeiro. Mas não ia ser o único.",
+  "inicio": 838.71,
+  "dur": 2.85,
+  "fim": 841.56,
+  "estimada": false
+ },
+ "AUDIO_g57_teo.mp3": {
+  "batida": "b9",
+  "texto": "E se você acordasse amanhã com esse poder… contaria pro seu melhor amigo? Me fala aqui nos comentários. E o Caio merece perdão?",
+  "inicio": 845.31,
+  "dur": 7.99,
+  "fim": 853.3,
+  "estimada": false
+ },
+ "_parte": {
+  "inicio": 826.31,
+  "dur": 47.5,
+  "fim": 873.81,
+  "tela_final_inicio": 853.81
+ }
+}
