@@ -1,6 +1,6 @@
 import subprocess,numpy as np,json,sys,os
-# PARTE 6 (cena07): faixa de efeitos global 477.52 -> 633.02. Batidas de tempos-parte6.json; eventos de fonte-cena07 (c07_e_anim.js, c07_f_cam.js).
-R=48000; T0=477.52; T=155.5; N=int(R*T)
+# PARTE 6 (cena07): faixa de efeitos global 477.52 -> fim_parte do JSON. Batidas de tempos-parte6.json; eventos de fonte-cena07 (c07_e_anim.js, c07_f_cam.js).
+R=48000; T0=477.52; T=json.load(open("/home/user/claude/animacoes/telecinese/audio/tempos-parte6.json"))["fim_parte"]-T0; N=int(R*T)
 S='/home/user/claude/revisao/sfx/'; A='/home/user/claude/animacoes/telecinese/audio/'
 ESC={'porta-sozinha':'op1','vidro-racha':'op1','porta-trancada':'op1'}   # ESCOLHAS DO ASAIAH (op1 = provisório até ele escolher). Rodar: python3 stem6.py vidro-racha=op2
 for a in sys.argv[1:]:
@@ -100,7 +100,7 @@ place(cut(pe,1.5,3.5),b('b21',3.4),peak=-31,fi=0.05,fo=0.6,pan=(0.4,0.8))
 # b22: maçaneta treme + moldura estala (pelo poder: b 0.6 -> 12.0, sobe em 2.2 s), zumbido
 g37=TJ['AUDIO_g37_teo.mp3']['inicio']; fimP=g37+11.4
 mt=L('macaneta-treme_op1'); mtr=np.zeros((N,2),np.float32)
-place(mt,b('b22',0.6),fimP+0.4,rms=-30,fi=2.2,fo=0.6,loop=True,dst=mtr,pan=0.3); mix+=mtr
+place(mt,b('b22',0.6),fimP+0.4,rms=-32,fi=2.2,fo=0.6,loop=True,dst=mtr,pan=0.3,cap=-22); mix+=mtr
 zumb(b('b22',0.6),fimP+0.6,-33,2.2,0.7)
 # b23-b24: tique do relógio baixo; b25: tique alto + pulso grave a cada número (b 0.6 + n)
 rl=L('relogio-tictac'); place(rl,b('b23',0.0),b('b25',0.5),rms=-40,fi=0.5,fo=0.1,loop=True)
