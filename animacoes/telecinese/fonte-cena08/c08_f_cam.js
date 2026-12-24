@@ -34,7 +34,7 @@ function prepara(t){const [k,b]=batida(t);const lg=lugar(t);const dentro=lg==='a
   EXT.forEach(o=>o.visible=!dentro);adj.visible=dentro;adjCar.visible=lg==='adj';asf.visible=asf2.visible=passa.visible=lg==='adj';
   // comboio
   const cp=CARP(t);COMBOIO.preto.g.position.copy(cp);COMBOIO.pes[0].g.position.set(-1.45,0,carZ(t)+9.6);COMBOIO.pes[1].g.position.set(1.45,0,carZ(t)+13.4);
-  COMBOIO.porta.rotation.y=t<B.b11+2.3?0:1.0*sm((t-B.b11-2.3)/.7);COMBOIO.update(t,t>B.b6+.5);
+  COMBOIO.porta.rotation.y=portaCarro(t);COMBOIO.update(t,t>B.b6+.5);
   // trecho: inclina (b7), ponta quebra (b8), toco quebra (b13)
   const th=tiltT(t);let ty=0,trx=th;if(t>tCai()){const e=t-tCai();trx=th-e*.35;ty=-3*e*e;}trecho.rotation.x=trx;trecho.position.y=Math.max(-40,ty)+((k==='b6'&&b>.2)?Math.sin(t*70)*.012:0);
   if(t>tPonta()){const e=t-tPonta();ponta.position.set(0,-1*e*e*4.9*0-4.9*e*e*.0,0);ponta.rotation.x=-.5*sm(e/1.2);ponta.position.y=Math.max(-40,-4.9*e*e);ponta.position.z=-.6*e;}else{ponta.position.set(0,0,0);ponta.rotation.x=0;}
@@ -120,7 +120,7 @@ function camDe(t){const [k,b]=batida(t);let cp,ca,fov=38,esc=0,lento=1;const cz=
   case 'b18':if(b<2.7){cp=V(.2,3.6,12.2);ca=V(-1.1,.2,6.3);fov=46;} /* porta de trás vista da ponte: campo só na borda */else if(b<5.3){cp=V(6.5,7.5,17);ca=V(-1.2,-1,7);fov=40;}else{cp=V(1.9,1.5,4.9);ca=V(-.6,1.0,6.5);fov=44;}break; /* por trás do Caio: ele puxa cada um pela mão */
   case 'b19':{if(t<tLaraSai()+1.0){cp=V(1.9,1.5,4.9);ca=V(-.6,1.0,6.5);fov=44;break;}const f=fL();const d=fT().sub(f).setY(0).normalize();cp=add(f,d.clone().multiplyScalar(.95).addScaledVector(V(-d.z,0,d.x),.25));ca=add(f,V(0,-.04,0));fov=34;break;}
   case 'b21':cp=add(TEO_STOP,V(2.2,1.25,-2.3));ca=add(teo.position,V(-.3,.8,0));fov=44;break;
-  case 'b22':{const f=fT();cp=add(f,V(0,.02,0));ca=fL();fov=46;esc=0;break;}
+  case 'b22':{const f=fT(),l=fL();const d=f.clone().sub(l);d.y=0;d.normalize();cp=l.clone().addScaledVector(d,1.15).add(V(0,.05,0));ca=l;fov=40;esc=0;break;} /* nota 109.3: POV recuado 1,15 m, Lara de frente para a câmera */
   case 'b23':cp=V(0,1,20);ca=V(0,1,0);esc=1;break;
   }
   if(t>=FIM)esc=1;

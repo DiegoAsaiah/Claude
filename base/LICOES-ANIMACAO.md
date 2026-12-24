@@ -146,3 +146,6 @@ Tudo que já deu errado neste projeto e como evitar. Uma linha por item. Ao corr
 - **Forçar uma porta**: 2 trancos falhos (porta −0,07 rad, corpo para trás) e no 3º ela abre com desaceleração e um leve balanço.
 - **Campo/esfera que envolve o veículo**: se alguém precisa alcançar a porta, encolha o campo naquele eixo durante a ação.
 - **Mudança na base**: prove com diferença zero (`compare -metric AE`) em 2 quadros de cada parte, renderizando com o arquivo antigo (`git show <commit>~1:arquivo`). O `git stash` não serve se a mudança já estiver commitada.
+- **Braço atravessando o banco (rodada 3)**: não basta a mão estar livre. O braço inteiro (ombro → cotovelo → mão) precisa de um caminho livre. Ponha chaves intermediárias: subir na frente do peito e passar POR CIMA do encosto. Confira todos os quadros do gesto a 15 fps, não só a pose final.
+- **Atravessou a porta**: a folha abre TODA (≈1,5 rad) antes de o boneco se mexer. Se a folha aberta bloqueia o caminho seguinte (correr para a frente), ele a empurra de volta antes. Verifique com uma câmera de cima (`&cam=x,y,z,alvoX,alvoY,alvoZ,fov`: posição + ponto olhado, não ângulos).
+- **Rosto de lado em POV**: um POV colado no rosto de quem olha deixa o outro rosto enorme e cortado. Recue a câmera ~1 m na linha entre os dois e faça o personagem girar o corpo para o outro (`RY(p, alvo)`) no fim do movimento.

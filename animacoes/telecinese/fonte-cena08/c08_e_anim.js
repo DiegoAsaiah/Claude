@@ -18,6 +18,8 @@ const busW=t=>{const s=estadoBus(t);return V(s.x,s.y+1.4,s.z);};
 // chão: pista y=0, calçada (borda a LARG/2−1,1 do eixo) y=.18. Ponte mais larga (nota 58.6): o Téo fica na calçada, 1 m mais para fora que no gancho
 const CALC=LARG/2-1.1,chao=x=>.18*sm((Math.abs(x)-CALC+.12)/.2);
 const TEO_STOP=V(3.5,.18,8.2);                // onde o gancho mostra o Téo (na calçada)
+// nota 52.6 (atravessou a porta): a porta abre TODA (1,5 rad) antes do Téo se mexer; já de pé ele a empurra de volta (mão na beira) antes de correr para −z, senão a folha fica no caminho
+function portaCarro(t){const a=1.5*sm((t-B.b11-2.0)/.6);const e=t-B.b11-2.8;return a-1.25*sm((e-1.15)/.5);}
 const tSai=()=>B.b11+2.8,tRun0=()=>B.b12+.2,tRun1=()=>BF.b12-.4;
 const DOOR_P=t=>V(1.55,0,carZ(t)).add(V(.8*ESC_CAR+.15,0,-.25*ESC_CAR+.55*ESC_CAR));
 const noChao=p=>{p.y=chao(p.x);return p;};
@@ -106,7 +108,7 @@ function posLara(t){if(t<B.b11)return {p:PA(-2.45,1.25-.47*ESC_L,.05),ry:Math.PI
   if(e<AJ.fim){const r=saida(e,LARA_EDGE,true);return {p:r.p,ry:r.ry,se:0,ag:r.ag||0,onde:'ext',mao:r.a};}
   const ryT=RY(LARA_EDGE,TEO_STOP);
   if(t<B.b21+.2)return {p:LARA_EDGE.clone(),ry:angL(.35,ryT,sm((e-AJ.fim)/.5)),se:0,ag:0,onde:'ext'};
-  const u=sm((t-B.b21-.2)/2.4);const fim=noChao(TEO_STOP.clone().add(V(-.3,0,-.6)));const p=LARA_EDGE.clone().lerp(fim,u);noChao(p);return {p,ry:ryT,se:0,pa:u<.95?1:0,ph:t*9,ag:sm((t-B.b21-2.4)/.4)*.7,onde:'ext'};}
+  const u=sm((t-B.b21-.2)/2.4);const fim=noChao(TEO_STOP.clone().add(V(-.3,0,-.6)));const p=LARA_EDGE.clone().lerp(fim,u);noChao(p);const ryF=angL(ryT,RY(p,posTeo(t).p),sm((t-B.b21-2.0)/.5));return {p,ry:ryF,se:0,pa:u<.95?1:0,ph:t*9,ag:sm((t-B.b21-2.4)/.4)*.7,onde:'ext'};}
 function estadoLara(t){const [k,b]=batida(t);const P=POSE0();const ps=posLara(t);P.senta=ps.se||0;P.cadeira=ps.onde==='adj'?1:(ps.cd||0);P.agacha=ps.ag||0;P.passoAmp=ps.pa||0;P.passo=ps.ph||0;
   P.olhar=PA(-.5,1.1,-2.0);P.eyeOpen=.8;P.mCurve=.05;P.roll=.1;P.breathe=.01*Math.sin(t*2.1);
   lara.updateMatrixWorld(true);const fr=(x,y,z)=>lara.localToWorld(V(x,y,z));
@@ -134,8 +136,8 @@ function estadoVargas(t){const [k,b]=batida(t);const P=POSE0();P.oculosEsc=0;P.q
   if(k==='b6'||k==='b7'||k==='b8'||k==='b9'){P.eyeOpen=1.0;P.browUp=.4;P.browDet=.6;}
   if(k==='b10'||k==='b11'){const hd=mirar(vargas,faceT(),.9);P.faceX=hd.fx;P.faceY=hd.fy;}
   P.giro=VGIRO;if(VGIRO>.05)P.faceX=Math.max(P.faceX,.2*VGIRO/.75);
-  if(k==='b10'){P.olhar=null;P.pupX=-.3;P.pupY=0;P.mOpen=fala(t,'v04',.38);P.browDet=.9;P.eyeOpen=.95;const ap=PA(.12,1.45,-.78).add(V(0,.03*Math.sin(t*9)*sm((b-1.2)/.3),.04*Math.sin(t*9)*sm((b-1.2)/.3)));P.armR=[[bt('b10',.5),fr(.15,.6,.3)],[bt('b10',1.1),ap]];P.modeR='aponta';P.poloR=V(1,-.4,-.3);} /* mão pelo vão entre os bancos, por cima do encosto (não atravessa o apoio de cabeça) */ // R2.2: olhar fixo para a esquerda da tela (onde está o Téo), os dois olhos iguais
-  if(k==='b11'){P.olhar=faceT();P.browDet=.9;P.mOpen=b<1.4?.1:0;P.armR=[[0,PA(.12,1.45,-.78)],[bt('b11',2.0),PA(.1,1.4,-.7)],[bt('b11',2.5),PA(.25,1.35,-.4)]];P.modeR='palma';P.poloR=V(1,-.4,-.3);}
+  if(k==='b10'){P.olhar=null;P.pupX=-.3;P.pupY=0;P.mOpen=fala(t,'v04',.38);P.browDet=.9;P.eyeOpen=.95;const ap=PA(.3,1.82,-.6).add(V(0,.03*Math.sin(t*9)*sm((b-1.2)/.3),.04*Math.sin(t*9)*sm((b-1.2)/.3)));P.armR=[[bt('b10',.5),fr(.15,.6,.3)],[bt('b10',.8),fr(.22,1.25,.32)],[bt('b10',1.0),fr(.3,1.7,.05)],[bt('b10',1.2),ap]]; /* nota 46.2: o braço sobe na frente do peito e passa POR CIMA do encosto, nunca atravessa */P.modeR='aponta';P.poloR=V(1,.1,.3);} /* mão pelo vão entre os bancos, por cima do encosto (não atravessa o apoio de cabeça) */ // R2.2: olhar fixo para a esquerda da tela (onde está o Téo), os dois olhos iguais
+  if(k==='b11'){P.olhar=faceT();P.browDet=.9;P.mOpen=b<1.4?.1:0;P.armR=[[0,PA(.3,1.82,-.6)],[bt('b11',2.0),PA(.3,1.86,-.55)],[bt('b11',2.5),PA(.35,1.75,-.3)]];P.modeR='palma';P.poloR=V(1,.1,.3);}
   return P;}
 function estadoSold(t){const [k,b]=batida(t);const P=POSE0();P.quepe=1;P.oculosEsc=0;P.senta=1;P.eyeOpen=.7;P.browDet=.15;P.mCurve=-.05;P.olhar=PA(-.4,1.0,-6);
   sold.updateMatrixWorld(true);const fr=(x,y,z)=>sold.localToWorld(V(x,y,z));P.armR=[[0,fr(.18,.85,.42)]];P.armL=[[0,fr(-.18,.85,.42)]];P.modeR=P.modeL='grip';return P;}

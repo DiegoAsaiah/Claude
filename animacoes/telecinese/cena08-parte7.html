@@ -474,6 +474,8 @@ const busW=t=>{const s=estadoBus(t);return V(s.x,s.y+1.4,s.z);};
 // chão: pista y=0, calçada (borda a LARG/2−1,1 do eixo) y=.18. Ponte mais larga (nota 58.6): o Téo fica na calçada, 1 m mais para fora que no gancho
 const CALC=LARG/2-1.1,chao=x=>.18*sm((Math.abs(x)-CALC+.12)/.2);
 const TEO_STOP=V(3.5,.18,8.2);                // onde o gancho mostra o Téo (na calçada)
+// nota 52.6 (atravessou a porta): a porta abre TODA (1,5 rad) antes do Téo se mexer; já de pé ele a empurra de volta (mão na beira) antes de correr para −z, senão a folha fica no caminho
+function portaCarro(t){const a=1.5*sm((t-B.b11-2.0)/.6);const e=t-B.b11-2.8;return a-1.25*sm((e-1.15)/.5);}
 const tSai=()=>B.b11+2.8,tRun0=()=>B.b12+.2,tRun1=()=>BF.b12-.4;
 const DOOR_P=t=>V(1.55,0,carZ(t)).add(V(.8*ESC_CAR+.15,0,-.25*ESC_CAR+.55*ESC_CAR));
 const noChao=p=>{p.y=chao(p.x);return p;};
@@ -562,7 +564,7 @@ function posLara(t){if(t<B.b11)return {p:PA(-2.45,1.25-.47*ESC_L,.05),ry:Math.PI
   if(e<AJ.fim){const r=saida(e,LARA_EDGE,true);return {p:r.p,ry:r.ry,se:0,ag:r.ag||0,onde:'ext',mao:r.a};}
   const ryT=RY(LARA_EDGE,TEO_STOP);
   if(t<B.b21+.2)return {p:LARA_EDGE.clone(),ry:angL(.35,ryT,sm((e-AJ.fim)/.5)),se:0,ag:0,onde:'ext'};
-  const u=sm((t-B.b21-.2)/2.4);const fim=noChao(TEO_STOP.clone().add(V(-.3,0,-.6)));const p=LARA_EDGE.clone().lerp(fim,u);noChao(p);return {p,ry:ryT,se:0,pa:u<.95?1:0,ph:t*9,ag:sm((t-B.b21-2.4)/.4)*.7,onde:'ext'};}
+  const u=sm((t-B.b21-.2)/2.4);const fim=noChao(TEO_STOP.clone().add(V(-.3,0,-.6)));const p=LARA_EDGE.clone().lerp(fim,u);noChao(p);const ryF=angL(ryT,RY(p,posTeo(t).p),sm((t-B.b21-2.0)/.5));return {p,ry:ryF,se:0,pa:u<.95?1:0,ph:t*9,ag:sm((t-B.b21-2.4)/.4)*.7,onde:'ext'};}
 function estadoLara(t){const [k,b]=batida(t);const P=POSE0();const ps=posLara(t);P.senta=ps.se||0;P.cadeira=ps.onde==='adj'?1:(ps.cd||0);P.agacha=ps.ag||0;P.passoAmp=ps.pa||0;P.passo=ps.ph||0;
   P.olhar=PA(-.5,1.1,-2.0);P.eyeOpen=.8;P.mCurve=.05;P.roll=.1;P.breathe=.01*Math.sin(t*2.1);
   lara.updateMatrixWorld(true);const fr=(x,y,z)=>lara.localToWorld(V(x,y,z));
@@ -590,8 +592,8 @@ function estadoVargas(t){const [k,b]=batida(t);const P=POSE0();P.oculosEsc=0;P.q
   if(k==='b6'||k==='b7'||k==='b8'||k==='b9'){P.eyeOpen=1.0;P.browUp=.4;P.browDet=.6;}
   if(k==='b10'||k==='b11'){const hd=mirar(vargas,faceT(),.9);P.faceX=hd.fx;P.faceY=hd.fy;}
   P.giro=VGIRO;if(VGIRO>.05)P.faceX=Math.max(P.faceX,.2*VGIRO/.75);
-  if(k==='b10'){P.olhar=null;P.pupX=-.3;P.pupY=0;P.mOpen=fala(t,'v04',.38);P.browDet=.9;P.eyeOpen=.95;const ap=PA(.12,1.45,-.78).add(V(0,.03*Math.sin(t*9)*sm((b-1.2)/.3),.04*Math.sin(t*9)*sm((b-1.2)/.3)));P.armR=[[bt('b10',.5),fr(.15,.6,.3)],[bt('b10',1.1),ap]];P.modeR='aponta';P.poloR=V(1,-.4,-.3);} /* mão pelo vão entre os bancos, por cima do encosto (não atravessa o apoio de cabeça) */ // R2.2: olhar fixo para a esquerda da tela (onde está o Téo), os dois olhos iguais
-  if(k==='b11'){P.olhar=faceT();P.browDet=.9;P.mOpen=b<1.4?.1:0;P.armR=[[0,PA(.12,1.45,-.78)],[bt('b11',2.0),PA(.1,1.4,-.7)],[bt('b11',2.5),PA(.25,1.35,-.4)]];P.modeR='palma';P.poloR=V(1,-.4,-.3);}
+  if(k==='b10'){P.olhar=null;P.pupX=-.3;P.pupY=0;P.mOpen=fala(t,'v04',.38);P.browDet=.9;P.eyeOpen=.95;const ap=PA(.3,1.82,-.6).add(V(0,.03*Math.sin(t*9)*sm((b-1.2)/.3),.04*Math.sin(t*9)*sm((b-1.2)/.3)));P.armR=[[bt('b10',.5),fr(.15,.6,.3)],[bt('b10',.8),fr(.22,1.25,.32)],[bt('b10',1.0),fr(.3,1.7,.05)],[bt('b10',1.2),ap]]; /* nota 46.2: o braço sobe na frente do peito e passa POR CIMA do encosto, nunca atravessa */P.modeR='aponta';P.poloR=V(1,.1,.3);} /* mão pelo vão entre os bancos, por cima do encosto (não atravessa o apoio de cabeça) */ // R2.2: olhar fixo para a esquerda da tela (onde está o Téo), os dois olhos iguais
+  if(k==='b11'){P.olhar=faceT();P.browDet=.9;P.mOpen=b<1.4?.1:0;P.armR=[[0,PA(.3,1.82,-.6)],[bt('b11',2.0),PA(.3,1.86,-.55)],[bt('b11',2.5),PA(.35,1.75,-.3)]];P.modeR='palma';P.poloR=V(1,.1,.3);}
   return P;}
 function estadoSold(t){const [k,b]=batida(t);const P=POSE0();P.quepe=1;P.oculosEsc=0;P.senta=1;P.eyeOpen=.7;P.browDet=.15;P.mCurve=-.05;P.olhar=PA(-.4,1.0,-6);
   sold.updateMatrixWorld(true);const fr=(x,y,z)=>sold.localToWorld(V(x,y,z));P.armR=[[0,fr(.18,.85,.42)]];P.armL=[[0,fr(-.18,.85,.42)]];P.modeR=P.modeL='grip';return P;}
@@ -721,7 +723,7 @@ function prepara(t){const [k,b]=batida(t);const lg=lugar(t);const dentro=lg==='a
   EXT.forEach(o=>o.visible=!dentro);adj.visible=dentro;adjCar.visible=lg==='adj';asf.visible=asf2.visible=passa.visible=lg==='adj';
   // comboio
   const cp=CARP(t);COMBOIO.preto.g.position.copy(cp);COMBOIO.pes[0].g.position.set(-1.45,0,carZ(t)+9.6);COMBOIO.pes[1].g.position.set(1.45,0,carZ(t)+13.4);
-  COMBOIO.porta.rotation.y=t<B.b11+2.3?0:1.0*sm((t-B.b11-2.3)/.7);COMBOIO.update(t,t>B.b6+.5);
+  COMBOIO.porta.rotation.y=portaCarro(t);COMBOIO.update(t,t>B.b6+.5);
   // trecho: inclina (b7), ponta quebra (b8), toco quebra (b13)
   const th=tiltT(t);let ty=0,trx=th;if(t>tCai()){const e=t-tCai();trx=th-e*.35;ty=-3*e*e;}trecho.rotation.x=trx;trecho.position.y=Math.max(-40,ty)+((k==='b6'&&b>.2)?Math.sin(t*70)*.012:0);
   if(t>tPonta()){const e=t-tPonta();ponta.position.set(0,-1*e*e*4.9*0-4.9*e*e*.0,0);ponta.rotation.x=-.5*sm(e/1.2);ponta.position.y=Math.max(-40,-4.9*e*e);ponta.position.z=-.6*e;}else{ponta.position.set(0,0,0);ponta.rotation.x=0;}
@@ -807,7 +809,7 @@ function camDe(t){const [k,b]=batida(t);let cp,ca,fov=38,esc=0,lento=1;const cz=
   case 'b18':if(b<2.7){cp=V(.2,3.6,12.2);ca=V(-1.1,.2,6.3);fov=46;} /* porta de trás vista da ponte: campo só na borda */else if(b<5.3){cp=V(6.5,7.5,17);ca=V(-1.2,-1,7);fov=40;}else{cp=V(1.9,1.5,4.9);ca=V(-.6,1.0,6.5);fov=44;}break; /* por trás do Caio: ele puxa cada um pela mão */
   case 'b19':{if(t<tLaraSai()+1.0){cp=V(1.9,1.5,4.9);ca=V(-.6,1.0,6.5);fov=44;break;}const f=fL();const d=fT().sub(f).setY(0).normalize();cp=add(f,d.clone().multiplyScalar(.95).addScaledVector(V(-d.z,0,d.x),.25));ca=add(f,V(0,-.04,0));fov=34;break;}
   case 'b21':cp=add(TEO_STOP,V(2.2,1.25,-2.3));ca=add(teo.position,V(-.3,.8,0));fov=44;break;
-  case 'b22':{const f=fT();cp=add(f,V(0,.02,0));ca=fL();fov=46;esc=0;break;}
+  case 'b22':{const f=fT(),l=fL();const d=f.clone().sub(l);d.y=0;d.normalize();cp=l.clone().addScaledVector(d,1.15).add(V(0,.05,0));ca=l;fov=40;esc=0;break;} /* nota 109.3: POV recuado 1,15 m, Lara de frente para a câmera */
   case 'b23':cp=V(0,1,20);ca=V(0,1,0);esc=1;break;
   }
   if(t>=FIM)esc=1;
