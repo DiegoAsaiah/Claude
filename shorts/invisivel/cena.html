@@ -561,6 +561,14 @@ window.renderAt = t => {
   let pl = PLANOS[0]; for (const p of PLANOS) if (t >= p[0]) pl = p;
   for (const k in salas) salas[k].visible = k === pl[1]; espelho.visible = pl[1] === 'B'; agua.visible = pl[1] === 'B'; escova.visible = pl[1] === 'B';
   paredeEsp.visible = !(t >= 8.4 && t < 14.5); espelho.visible = espelho.visible && paredeEsp.visible;
+  // transparência por cômodo: na cozinha (parede amarela) pele/cabelo mais transparentes e borda mais forte; banheiro 5,0–8,4 mão sem mancha
+  { const K = pl[1] === 'K', B = pl[1] === 'B' && t >= 5 && t < 8.4;
+    peleT.uniforms.a.value = K ? .02 : .2; peleT.uniforms.ra.value = K ? 1.0 : .62; peleT.uniforms.rc.value.set(K ? '#7fdcff' : '#d2f6ff');
+    cabT.uniforms.a.value = K ? .1 : .3; cabT.uniforms.ra.value = K ? .8 : .35; cabT.uniforms.rc.value.set(K ? '#7fdcff' : '#d2f6ff'); cabFundoT.uniforms.a.value = K ? .12 : .55;
+    maoT.uniforms.a.value = K ? .22 : B ? .16 : .42; olMao.opacity = K ? .55 : B ? .2 : .75;
+    if (!window._olAnte) { window._olAnte = []; const ante = tito.maos.dir.parent; ante.traverse(o => { if (o.isMesh && o.material && o.material.side === THREE.BackSide && o.material !== olMao && !tito.maos.dir.getObjectById(o.id)) window._olAnte.push(o); }); }
+    const pm = tito.maos.dir.getWorldPosition(new THREE.Vector3()), wp = new THREE.Vector3();
+    for (const o of window._olAnte) o.visible = !(B && o.parent.getWorldPosition(wp).distanceTo(pm) < .12); }
   relogio.visible = xic.visible = jornal.visible = pl[1] === 'K'; vapor.forEach(v => v.visible = pl[1] === 'K');
   const C = pl[2](t); cam.position.copy(C.p); cam.lookAt(C.a); if (cam.fov !== C.f) { cam.fov = C.f; cam.updateProjectionMatrix(); }
   // ---- quarto: coberta, despertador, manga, chinelos no chão ----

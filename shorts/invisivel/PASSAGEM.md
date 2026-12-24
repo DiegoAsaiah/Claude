@@ -32,3 +32,9 @@ Página de escolha de sons: https://claude.ai/artifact/RcQWExZYQ6bwAANA5GhLTb (s
 - B: a partir de 29,8 a cabeça da Neide volta ao centro (faceX 0, roll 0) → bobs centralizados sobre a gola, alinhados com os óculos.
 - C: banheiro 5,0–8,4 câmera mira mais à esquerda (BX-.45): rosto inteiro, dedos claros aparecem; punho ainda um pouco escuro.
 - Rascunho refeito (540x960, 15 fps, 563 quadros) + rascunho/fix3-folha.png (5,5 7,0 8,0 30,5 31,0 31,5 32,0 32,4).
+
+## Fix 4 — 24/12 (tempos e loop mantidos)
+- Cozinha (plano 'K'): transparência por cômodo no renderAt. Pele a .2→.02 com borda forte azul-clara (#7fdcff, ra 1,0), cabelo a .3→.1 (borda .8), cabelo de fundo .55→.12, mãos .42→.22; rosto/pupilas e pijama opacos. Outros cômodos voltam aos valores antigos.
+- Banheiro 5,0–8,4: mancha escura no punho era o contorno (BackSide) do antebraço/manga visto de ponta; escondido só perto da mão direita nesse trecho; contorno da mão .2.
+- Ressalva: pele translúcida sobre parede amarela ainda puxa para amarelo (é a parede atravessando); a borda azul é o que agora separa o Tito do fundo.
+- Folha rascunho/fix4-folha.png (6,0 16,0 20,0 26,0 33,0); rascunho-completo.mp4 refeito (540x960, 15 fps, 563 quadros). 1080p NÃO gerado (aguarda dono).
