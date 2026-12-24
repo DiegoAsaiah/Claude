@@ -39,3 +39,13 @@
 - Braço direito do Tito com o controle (45,2–55,3) afastado do tronco (não entra mais no pijama).
 - Neide: bule acompanha a mão (alça na palma) e os dedos fecham na barra da alça (`buleBarra`, invisível) antes/durante/depois do play; solta em 46,2–46,9 indo pra mesa.
 - Folha: `rascunho/fix-mao.png`. som/ não mexido. Revisar: polegar exatamente sobre o ⏸ no close 7,3–8,6 (às vezes fica atrás do controle).
+
+## Rodada 4 — notas do Estúdio (fix-notas)
+1. 7,05: sentado (3–11,5) a mão direita gira (`GRIP.giro -1`, `M_MAOS`), controle de face pra cima, dedos fechando na lateral, polegar no ⏸ (7,2–8,6). Depois de 43,5 continua `M_MAO`.
+2. 21,95: careta — cotovelo esquerdo vai pra trás (`poloL`) + ponto intermediário 20,62; não entra mais no bule.
+3. Neide congelada: pupila calculada de um ponto fixo (`NEIDE_CAMF`) entre 8,2 e 44,5 — não mexe nos cortes.
+4. 25,5–27,2: ponta do indicador encosta na gota (`TOQ_FIX`, ajustado numericamente; gota parada).
+5–6. Chão: controle caído ao lado da perna direita (`CHAO_CTRL` novo), braços procurando por fora das pernas (cotovelos pra fora), mão com o controle 44–49 por fora do joelho.
+7. 59,1–60: mão esquerda sai pela borda perto do rosto; mão direita escondida sob a coberta enquanto deitado.
+8. Chamada "VOCÊ APERTARIA O BOTÃO? / COMENTA: SIM ou NÃO ▼" (`#com`, balão vermelho), 57,5–62,3 com pulinho e fade; seta em CSS.
+- `personagem-3d.js` agora devolve `bracos` (só leitura). Quadro 64,2 = 0 conferido (diferença zero). Folha: `rascunho/fix-notas.png`. Estúdio remontado. som/ não mexido.

@@ -670,5 +670,5 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     }
   }
   // mãos para segurar objetos: maos.dir (s>0) / maos.esq (s<0) são os grupos das mãos
-  return { grupo, anima, maos: { dir: bracos.find(b => b.s > 0).mao, esq: bracos.find(b => b.s < 0).mao } };
+  return { grupo, anima, bracos, maos: { dir: bracos.find(b => b.s > 0).mao, esq: bracos.find(b => b.s < 0).mao } };
 }
