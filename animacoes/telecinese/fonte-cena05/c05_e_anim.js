@@ -3,7 +3,7 @@
 // ESTADOS POR QUADRO. Tudo é função de t (tempo da página). k,b = batida atual e tempo dentro dela.
 // =====================================================================================
 const bt=(k,x=0)=>B[k]+x;
-const luzTela=new THREE.PointLight('#5a8cff',0,.42,2);cena.add(luzTela); // a tela acesa ilumina o rosto
+const luzTela=new THREE.PointLight('#5a8cff',0,.32,2.5);cena.add(luzTela); // a tela acesa ilumina o rosto
 const gy=x=>(x>4.6&&x<6.4)||(x>13.2&&x<15)?.14:0; // altura do chão (calçadas)
 const angL=(a,b,u)=>{let d=((b-a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;return a+d*u;};
 const pulso=(b,a,d)=>Math.sin(cl((b-a)/d)*Math.PI); // sobe e desce entre a e a+d
@@ -282,7 +282,7 @@ function prepara(tw){
     if(k==='b8'){prog=3;const a=b-A8;bar=[sm((a-.3)/.8),sm((a-1.4)/.9),sm((a-2.5)/1.4),sm((a-4.1)/.6)];}
     desenhaCaderno(prog,bar);
     // ponta da caneta: onde está escrevendo
-    const lin=Math.min(2,Math.floor(prog)),ul=prog-Math.floor(prog);let px=90+380*ul,py=150+lin*80+Math.sin(tw*40)*8;if(bar){const i=bar[1]<1?(bar[0]<1?0:1):2;px=[165,285,405][i];py=640-[30,120,480][i]*Math.min(1,i===2?(esc||0):bar[i]);py=Math.max(py,20);}
+    const lin=Math.min(2,Math.floor(prog)),ul=prog-Math.floor(prog);let px=90+380*ul,py=150+lin*80+Math.sin(tw*40)*8;if(bar){const i=bar[1]<1?(bar[0]<1?0:1):2;px=[165,285,405][i];py=640-[14,54,215][i]*Math.min(1,i===2?(esc||0):bar[i]);py=Math.max(py,20);}
     if(k==='b6'&&prog>=3)px=470;const tip=cad.localToWorld(V(-.071+px/512*.142,.002,-.1+py/720*.2));
     const ax=cad.localToWorld(V(1,.5,-.2)).sub(cad.position).normalize();caneta.quaternion.setFromUnitVectors(V(0,1,0),ax);caneta.position.copy(tip).addScaledVector(ax,.075);
     if(false){barra16.visible=true;if(barra16.parent!==cad){cad.add(barra16);barra16.rotation.x=-Math.PI/2;}barra16.position.set(-.071+370/512*.142+.0097,.0015,-.1+640/720*.2);barra16.scale.set(.0194/.026*1,L(.02,.62,esc),1);}

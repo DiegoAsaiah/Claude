@@ -94,10 +94,10 @@ function desenhaCaderno(prog,bar){const g=CADT.g;g.fillStyle='#fbf8ee';g.fillRec
   const lin=[['5 m','✓','#1a8a3a'],['10 m','~','#c07a10'],['20 m','✗','#c0201c']];
   lin.forEach(([a,b,c],i)=>{const u=cl(prog-i);if(u<=0)return;g.save();g.beginPath();g.rect(0,0,90+380*u,720);g.clip();g.fillStyle='#1f3a8a';g.font='bold 54px "Comic Sans MS","Segoe Print",cursive';g.fillText(a,90,170+i*80);
     g.fillStyle=c;g.font='bold 64px "Comic Sans MS","Segoe Print",cursive';g.fillText(b,300,172+i*80);g.restore();});
-  if(bar){const base=650,bx=[130,250,370],h=[34,135,540];bar.slice(0,3).forEach((u,i)=>{if(u<=0)return;g.fillStyle='#2a5ad8';const hh=h[i]*u;g.fillRect(bx[i],base-Math.min(hh,base-10),70,Math.min(hh,base-10));
+  if(bar){const base=650,bx=[130,250,370],h=[14,54,215];bar.slice(0,3).forEach((u,i)=>{if(u<=0)return;g.fillStyle='#2a5ad8';const hh=h[i]*u;g.fillRect(bx[i],base-Math.min(hh,base-10),70,Math.min(hh,base-10));
       g.fillStyle='#1f3a8a';g.font='bold 34px "Comic Sans MS",cursive';g.fillText(['1×','4×','16×'][i],bx[i]+(i==2?0:10),base-Math.min(hh,base-10)-12);});
     g.fillStyle='#1f3a8a';g.font='bold 30px "Comic Sans MS",cursive';['5 m','10 m','20 m'].forEach((s,i)=>g.fillText(s,bx[i]+4,base+40));g.fillRect(110,base,360,4);
-    if(bar[3]>0){g.strokeStyle='#c0201c';g.lineWidth=6;g.beginPath();g.ellipse(398,base-540-24,52,34,-.15,-Math.PI/2,-Math.PI/2+Math.PI*2*bar[3]);g.stroke();}}
+    if(bar[3]>0){g.strokeStyle='#c0201c';g.lineWidth=6;g.beginPath();g.ellipse(398,base-215-24,52,34,-.15,-Math.PI/2,-Math.PI/2+Math.PI*2*bar[3]);g.stroke();}}
   CADT.t.needsUpdate=true;}
 desenhaCaderno(0,null);
 // ---------- Dona Neide (opção 1, escolhida pelo Asaiah) ----------
