@@ -69,7 +69,7 @@ function estadoTeo(t){const [k,b]=batida(t);const P=POSE0();P.olhar=olharTeo(t);
   const ps=posTeo(t);P.passoAmp=ps.pa;P.passo=ps.ph;P.senta=ps.se;
   const pw=poderTeo(t);P.poder=pw;P.semPiscar=pw>.3||k==='b11'||k==='b14'||k==='b15'||k==='b22';
   teo.updateMatrixWorld(true);const fr=(x,y,z)=>teo.localToWorld(V(x,y,z));
-  const colo=[[0,fr(.1,.62,.32)]],coloL=[[0,fr(-.1,.62,.32)]];
+  const colo=[[0,fr(.11,.8,.17)]],coloL=[[0,fr(-.11,.8,.17)]]; // mãos apoiadas nos joelhos (antes atravessavam a canela)
   if(t<B.b8){P.armR=colo;P.armL=coloL;P.modeR=P.modeL='relax';P.eyeOpen=.62;P.browSad=.25;P.slouch=.25;}
   if(k==='b3'){const s=sm((b-6.2)/.4)*(1-sm((b-7.8)/.5));P.browUp=L(.2,1,s);P.eyeOpen=L(.62,.95,s);}
   if(k==='b5'){P.eyeOpen=.8;P.browSad=.5;P.mCurve=-.15;P.armL=[[bt('b5',.2),fr(-.1,.62,.32)],[bt('b5',.6),cabK.localToWorld(V(.02,-.06,.3))],[bt('b5',1.1),cabK.localToWorld(V(.02,-.06,.3))],[bt('b5',1.4),cabK.localToWorld(V(-.04,-.2,.42))]];P.modeL='aponta';
@@ -104,11 +104,12 @@ function estadoTeo(t){const [k,b]=batida(t);const P=POSE0();P.olhar=olharTeo(t);
 function estadoHelena(t){const [k,b]=batida(t);const P=POSE0();P.olhar=faceT();P.mCurve=.05;P.browUp=.15;P.breathe=.01*Math.sin(t*2);P.eyeOpen=.9;
   const ps=posHelena(t);P.senta=ps.se;P.passoAmp=ps.pa||0;P.passo=ps.ph||0;
   helena.updateMatrixWorld(true);const fr=(x,y,z)=>helena.localToWorld(V(x,y,z));
+  const REST=fr(.27,.6,.05),RESTL=fr(-.27,.6,.05);if(!P.senta){P.armR=[[0,REST]];P.armL=[[0,RESTL]];P.modeR=P.modeL='relax';} // mãos soltas fora do jaleco
   if(k==='b3'){P.olhar=(b<1.0||b>11.5)?faceT():MON_C();P.mOpen=fala(t,'h03',.3);P.browDet=.25;
-    if(b>.8&&b<11.5){P.armR=[[bt('b3',.8),'rest'],[bt('b3',1.3),MON_C().add(V(-.25,-.05,.25))]];P.modeR='aponta';}}
+    if(b>.8&&b<11.5){P.armR=[[bt('b3',.8),REST],[bt('b3',1.3),MON_C().add(V(-.25,-.05,.25))]];P.modeR='aponta';}}
   if(k==='b6'){P.mOpen=fala(t,'h04',.28);P.mCurve=-.05;P.browSad=.35;
-    if(b<1.4){const OC=cabH.localToWorld(V(.05,.01,.28));P.armR=[[bt('b6',.2),'rest'],[bt('b6',.55),OC],[bt('b6',.7),OC],[bt('b6',1.2),fr(.12,1.0,.3)]];P.modeR='grip';}
-    else{P.armR=[[0,fr(.12,1.0,.3)]];P.modeR='grip';P.armL=[[bt('b6',1.4),'rest'],[bt('b6',1.7),cadeira.localToWorld(V(0,1.15,-.19))],[bt('b6',2.4),cadeira.localToWorld(V(0,1.15,-.19))],[bt('b6',2.8),fr(-.1,.55,.3)]];P.modeL='grip';}}
+    if(b<1.4){const OC=cabH.localToWorld(V(.05,.01,.28));P.armR=[[bt('b6',.2),REST],[bt('b6',.55),OC],[bt('b6',.7),OC],[bt('b6',1.2),fr(.12,1.0,.3)]];P.modeR='grip';}
+    else{P.armR=[[0,fr(.12,1.0,.3)]];P.modeR='grip';P.armL=[[bt('b6',1.4),RESTL],[bt('b6',1.7),cadeira.localToWorld(V(0,1.15,-.19))],[bt('b6',2.4),cadeira.localToWorld(V(0,1.15,-.19))],[bt('b6',2.8),fr(-.1,.55,.3)]];P.modeL='grip';}}
   if(t>=B.b7){P.armR=[[0,fr(.1,.6,.3)]];P.modeR='grip';P.armL=[[0,fr(-.1,.55,.3)]];P.browSad=.3;}
   return P;}
 // ---------- Vargas ----------
@@ -147,5 +148,5 @@ function celPoseTeo(){teo.updateMatrixWorld(true);const f=faceT();const C=teo.lo
 function celOrelha(P,cab,mao){const C=cab.localToWorld(V(.24,-.07,.06));const n=cab.localToWorld(V(-1,0,0)).sub(cab.localToWorld(V())).normalize();
   const u=cab.localToWorld(V(0,1,-.5)).sub(cab.localToWorld(V())).normalize();u.addScaledVector(n,-u.dot(n)).normalize();const fd=cab.localToWorld(V(0,0,1)).sub(cab.localToWorld(V())).normalize();
   return {...poseMao(C,u,n,fd,CEL_OFS),C,u,n};}
-function copoPose(){teo.updateMatrixWorld(true);const C=PK.maos.esq.getWorldPosition(V());const u=V(0,1,0);const n=teo.localToWorld(V(-1,0,0)).sub(teo.position).normalize();const fd=teo.localToWorld(V(0,0,1)).sub(teo.position).normalize();
+function copoPose(){teo.updateMatrixWorld(true);const C=PK.maos.esq.getWorldPosition(V());const u=V(0,1,0);const n=teo.localToWorld(V(1,0,0)).sub(teo.position).normalize();const fd=teo.localToWorld(V(0,0,1)).sub(teo.position).normalize();
   return {...poseMao(C,u,n,fd,V(0,-.05,.05)),C,u,n};}
