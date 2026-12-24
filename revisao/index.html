@@ -17,12 +17,18 @@ p.sub{color:var(--sub);margin:0 0 14px}
 select,button,textarea{font:inherit;color:var(--ink)}
 select{background:#0f2340;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%;margin-bottom:12px;font-size:16px}
 .tela{position:relative;background:#000;border-radius:14px;overflow:hidden}
-.tela{aspect-ratio:16/9}iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;background:#000;transform-origin:0 0;pointer-events:none}#c2,#c3,#c4,#c5,#c6{visibility:hidden}.rew{position:absolute;right:12px;top:10px;font-weight:600;font-size:22px;color:#fff;text-shadow:0 0 6px #000;display:none}
+.tela{aspect-ratio:16/9}iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;background:#000;transform-origin:0 0;pointer-events:none}.tela iframe{visibility:hidden}.tela iframe.vis{visibility:visible}.rew{position:absolute;right:12px;top:10px;font-weight:600;font-size:22px;color:#fff;text-shadow:0 0 6px #000;display:none}
 .tempo{position:absolute;left:10px;top:10px;background:#000a;padding:4px 10px;border-radius:8px;font-variant-numeric:tabular-nums;font-size:15px}
-.linha{position:relative;height:44px;margin:10px 0 6px;cursor:pointer;touch-action:none}
-.trilho{position:absolute;left:0;right:0;top:19px;height:6px;border-radius:3px;background:var(--line)}
-.feito{position:absolute;left:0;top:19px;height:6px;border-radius:3px;background:var(--acc)}
-.cab{position:absolute;top:12px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--ink)}
+.linha{position:relative;height:48px;margin:8px 0 6px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.trilho{position:absolute;left:0;right:0;top:21px;height:6px;border-radius:3px;background:var(--line)}
+.feito{position:absolute;left:0;right:0;top:21px;height:6px;border-radius:3px;background:var(--acc);transform-origin:0 0;transform:scaleX(0);will-change:transform}
+.cab{position:absolute;left:0;top:14px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--ink);will-change:transform;transition:width .1s,height .1s,top .1s,margin .1s}
+.linha.arr .cab,.linha:hover .cab{width:26px;height:26px;top:11px;margin-left:-13px}
+.dica{position:absolute;left:0;bottom:44px;background:var(--ink);color:#04101f;font-weight:600;font-size:14px;padding:2px 8px;border-radius:6px;font-variant-numeric:tabular-nums;pointer-events:none;white-space:nowrap}
+.dica[hidden]{display:none}
+.partes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.partes button{min-height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:#0b1d36;color:var(--ink);cursor:pointer;font-size:14px}
+.partes button span{color:var(--sub);font-variant-numeric:tabular-nums}.partes button:disabled{opacity:.4;cursor:default}
 .marca{position:absolute;top:4px;width:4px;height:36px;margin-left:-2px;border-radius:2px;background:var(--pink)}
 .marca.ok{background:#3a5a80}
 .ctl{display:flex;flex-wrap:wrap;gap:8px}
@@ -61,8 +67,9 @@ li .x{overflow-wrap:anywhere;white-space:pre-line;padding-top:10px}
 <h1>Revisão ao vivo</h1>
 <p class="sub">A animação 3D roda aqui no navegador, sem gerar vídeo. Pause onde quiser, toque em <b>Anotar aqui</b> e escreva o que mudar. A anotação fica presa ao segundo exato.</p>
 <select id="qual" aria-label="Qual vídeo"></select>
-<div id="palco"><div class="tela" id="tela"><iframe id="c1" title="Gancho" src="animacoes/telecinese/cena01-gancho.html"></iframe><iframe id="c2" title="Parte 1" src="animacoes/telecinese/cena02-parte1.html"></iframe><iframe id="c3" title="Parte 2" style="visibility:hidden"></iframe><iframe id="c4" title="Parte 3" style="visibility:hidden"></iframe><iframe id="c5" title="Parte 4" style="visibility:hidden"></iframe><iframe id="c6" title="Parte 5" style="visibility:hidden"></iframe><div class="rew" id="rew">◀◀ REW</div><div class="tempo" id="tempo">carregando a cena 3D…</div></div>
-<div class="linha" id="linha" aria-label="Linha do tempo"><div class="trilho"></div><div class="feito" id="feito"></div><div id="marcas"></div><div class="cab" id="cab"></div></div>
+<div id="palco"><div class="tela" id="tela"><iframe id="c1" title="Gancho"></iframe><iframe id="c2" title="Parte 1"></iframe><iframe id="c3" title="Parte 2"></iframe><iframe id="c4" title="Parte 3"></iframe><iframe id="c5" title="Parte 4"></iframe><iframe id="c6" title="Parte 5"></iframe><div class="rew" id="rew">◀◀ REW</div><div class="tempo" id="tempo">carregando a cena 3D…</div></div>
+<div class="linha" id="linha" aria-label="Linha do tempo"><div class="trilho"></div><div class="feito" id="feito"></div><div id="marcas"></div><div class="cab" id="cab"></div><div class="dica" id="dica" hidden></div></div>
+<div class="partes" id="partes" aria-label="Ir para a parte"></div>
 <div class="ctl">
  <button id="play" aria-label="Tocar ou pausar">▶ Tocar</button>
  <button id="q-" aria-label="Voltar um quadro">◀ quadro</button>
@@ -87,7 +94,7 @@ li .x{overflow-wrap:anywhere;white-space:pre-line;padding-top:10px}
 <ul id="diario"></ul>
 <button class="b" id="maisDiario" hidden>Ver mais</button>
 <h2>Anotações</h2>
-<p class="aviso">A voz e os sons tocam na velocidade 1×.</p>
+<p class="aviso">A voz e os sons tocam na velocidade 1×. Teclado: espaço toca/pausa, ← → pulam 5 s, Shift + ← → (ou , .) andam um quadro.</p>
 <p class="aviso" id="estado">Carregando anotações…</p>
 <ul id="lista"></ul>
 </main>
@@ -95,44 +102,110 @@ li .x{overflow-wrap:anywhere;white-space:pre-line;padding-top:10px}
 {
 const VIDEOS=[{id:"parte1",nome:"Partes 1 a 5 · 0:00–7:58 (gancho e capítulos 1, 2 e 3)",dur:477.52}];
 const FALAS=[["g01_teo",3.6],["g02_teo",21.2],["g03_teo",28.9],["g04_teo",40.5],["g05_teo",52.4],["g06_teo",61.0],["g07_teo",66.6],["g08_teo",75.0],["c01_caio",85.0],["g09_teo",91.8],["g10_teo",99.2],["g11_teo",107.25],["g12_teo",109.4],["g13_teo",118.8],["c02_caio",125.6],["g14_teo",134.0],["g15_teo",148.4],["g16_teo",160.2],["l01_lara_aoede",175.24],["g17_teo",177.4],["l02_lara_aoede",179.7],["g18_teo",184.91],["g19_teo",204.20],["g20a_teo",213.50],["g20b_teo",216.90],["g20c_teo",221.40],["g21a_teo",233.20],["g21b_teo",241.67],["c03_caio",247.53],["c04_caio",268.66],["n01_neide",281.38],["g22_teo",286.84],["t01_teo",299.92],["c05_caio",303.85],["g23_teo",309.15],["g24_teo",312.95],["g25_teo",325.35],["g26_teo",333.65],["g27_teo",342.85],["g28_teo",351.35],["g29_teo",356.85],["g30a_teo",363.45],["g30b_teo",371.55],["g30c_teo",381.35],["v01_vargas",405.16],["h01_helena",416.10],["g31_teo",427.49],["h02_helena",449.60],["g32_teo",458.78],["g33_teo",468.52]].map(([n,t])=>({t,url:"animacoes/telecinese/audio/AUDIO_"+n+".mp3",buf:null,src:null}));
-const AMB=[{url:"sfx/amb-chuva-antiga.mp3",faixas:[[0,20.9],[28.9,52]],vol:.5,buf:null,src:null,ini:0}];
-const TRILHAS=[{url:"animacoes/telecinese/audio/AUDIO_sfx_parte1.mp3",ini:0,buf:null,src:null},{url:"animacoes/telecinese/audio/AUDIO_sfx_parte2.mp3",ini:52,buf:null,src:null},{url:"animacoes/telecinese/audio/AUDIO_sfx_parte3.mp3",ini:109,buf:null,src:null},{url:"animacoes/telecinese/audio/AUDIO_sfx_parte4.mp3",ini:199.1,buf:null,src:null},{url:"animacoes/telecinese/audio/AUDIO_sfx_parte5.mp3",ini:318.55,buf:null,src:null}];
-let ac=null,ganho=null;
-function ligaAudio(){if(ac){if(ac.state!=="running")ac.resume();return;}
- const AC=window.AudioContext||window.webkitAudioContext;ac=new AC();ganho=ac.createGain();ganho.gain.value=+$("volume").value;ganho.connect(ac.destination);
- const b=ac.createBuffer(1,1,22050),x=ac.createBufferSource();x.buffer=b;x.connect(ganho);x.start(0);
- [...FALAS,...AMB,...TRILHAS].forEach(f=>fetch(f.url).then(r=>{if(!r.ok)throw 0;return r;}).then(r=>r.arrayBuffer()).then(a=>new Promise((ok,no)=>ac.decodeAudioData(a,ok,no))).then(d=>{f.buf=d;}).catch(()=>{}));}
 const FPS=30,$=i=>document.getElementById(i);
 const fmt=t=>t.toFixed(2).replace(".",",")+" s";
+const mmss=t=>{t=Math.max(0,t);const m=Math.floor(t/60),s=t-m*60;return m+":"+(s<10?"0":"")+s.toFixed(1).replace(".",",");};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let notas=[],db=null,atual="parte1",tNota=0,T=0,tocando=false,vel=1,som=true,pronto=[false,false,false,false,false,false],ult=0;
-let DUR=52;const CEN=[["c1",0],["c2",12],["c3",52],["c4",109],["c5",199.1],["c6",318.55]];
-fetch("animacoes/telecinese/cena03-parte2.html",{method:"HEAD"}).then(r=>{if(r.ok){$("c3").src="animacoes/telecinese/cena03-parte2.html";DUR=109;ajusta();mostra();fetch("animacoes/telecinese/cena04-parte3.html",{method:"HEAD"}).then(q=>{if(q.ok){$("c4").src="animacoes/telecinese/cena04-parte3.html";DUR=199.1;ajusta();mostra();fetch("animacoes/telecinese/cena05-parte4.html",{method:"HEAD"}).then(z=>{if(z.ok){$("c5").src="animacoes/telecinese/cena05-parte4.html";DUR=318.55;ajusta();mostra();fetch("animacoes/telecinese/cena06-parte5.html",{method:"HEAD"}).then(y=>{if(y.ok){$("c6").src="animacoes/telecinese/cena06-parte5.html";DUR=477.52;ajusta();mostra();}}).catch(()=>{});}}).catch(()=>{});}}).catch(()=>{});}}).catch(()=>{});
-$("qual").innerHTML=VIDEOS.map(x=>`<option value="${x.id}">${esc(x.nome)}</option>`).join("");
-const espera=setInterval(()=>{[$("c1"),$("c2"),$("c3"),$("c4"),$("c5"),$("c6")].forEach((f,i)=>{try{const w=f.contentWindow;if(!pronto[i]&&w&&w.pronto&&w.renderAt){pronto[i]=true;mostra();}}catch(e){}});if(pronto.every(Boolean))clearInterval(espera);},300);
-function quadro(t){
+let notas=[],db=null,atual="parte1",tNota=0,T=0,tocando=false,vel=1,mudo=false;
+// ---------- partes (iframes) ----------
+const CEN=[["c1",0],["c2",12],["c3",52],["c4",109],["c5",199.1],["c6",318.55]];
+const ARQ=["cena01-gancho","cena02-parte1","cena03-parte2","cena04-parte3","cena05-parte4","cena06-parte5"];
+const NOME=["Gancho","Parte 1","Parte 2","Parte 3","Parte 4","Parte 5"];
+const FIM=[12,52,109,199.1,318.55,477.52];
+const FR=CEN.map(([id])=>$(id));
+const existe=[true,true,false,false,false,false],carregada=FR.map(()=>false),pronto=FR.map(()=>false),ultT=FR.map(()=>null);
+let DUR=52,visivel=-1,rwAtivo=false;
+const parteDe=t=>{let i=0;while(i<5&&t>=CEN[i+1][1])i++;return i;};
+function calcDur(){let k=0;while(k<6&&existe[k])k++;DUR=FIM[k-1];desenhaPartes();barra();desenha();pede();}
+Promise.all([2,3,4,5].map(i=>fetch("animacoes/telecinese/"+ARQ[i]+".html",{method:"HEAD"}).then(r=>{existe[i]=r.ok;}).catch(()=>{}))).then(calcDur);
+function carrega(i){if(i<0||i>5||!existe[i]||carregada[i])return;carregada[i]=true;pronto[i]=false;ultT[i]=null;FR[i].src="animacoes/telecinese/"+ARQ[i]+".html";}
+function descarrega(i){if(!carregada[i])return;carregada[i]=false;pronto[i]=false;ultT[i]=null;FR[i].src="about:blank";}
+// Só mantém a parte atual e as vizinhas carregadas (cada cena tem seu próprio WebGL, pesado).
+function gerencia(){const c=parteDe(T);carrega(c);
+ for(let i=0;i<6;i++){if(carregada[i]&&!pronto[i])try{const w=FR[i].contentWindow;if(w&&w.pronto&&w.renderAt&&w.location.href.indexOf(ARQ[i])>=0){pronto[i]=true;if(i!==c){try{w.renderAt(0);}catch(e){}ultT[i]=0;}pede();}}catch(e){}}
+ // pré-carrega a próxima assim que a atual está pronta (ou 0 = gancho, que usa 1 logo em seguida)
+ if(pronto[c]||c===0)carrega(c+1);
+ // a anterior só fica se já estava (para voltar rápido); o resto sai
+ for(let i=0;i<6;i++)if(i<c-1||i>c+1)descarrega(i);}
+setInterval(gerencia,150);gerencia();
+// ---------- quadro ----------
+let emaR=0,ultRender=0,pedido=0;
+function quadro(t,agora){
  // rebobinar: 39,2–40,4 s mostra 39→33 s de trás pra frente
  let tt=t,rw=false;if(t>=39.2&&t<40.4){rw=true;tt=39-(t-39.2)/1.2*6;}
- const i=tt<12?0:tt<52?1:tt<109?2:tt<199.1?3:tt<318.55?4:5,f=$(CEN[i][0]);
- CEN.forEach(([id],k)=>{$(id).style.visibility=k===i?"visible":"hidden";});
- $("rew").style.display=rw?"block":"none";f.style.filter=rw?"saturate(.6) contrast(1.3) hue-rotate(-10deg)":"";
- if(pronto[i])try{f.contentWindow.renderAt(tt-CEN[i][1]);}catch(e){}
-}
-function mostra(){const p=T/DUR*100;$("feito").style.width=p+"%";$("cab").style.left=p+"%";$("tempo").textContent=(T<52?pronto[0]&&pronto[1]:T<109?pronto[2]:T<199.1?pronto[3]:T<318.55?pronto[4]:pronto[5])?fmt(T):"carregando a cena 3D…";quadro(T);}
-function paraSom(){[...FALAS,...AMB,...TRILHAS].forEach(f=>{if(f.src){try{f.src.stop();}catch(e){}f.src=null;}});}
-function sincSom(){if(!ac||!tocando||vel!==1){paraSom();return;}TRILHAS.forEach(tr=>{if(!tr.buf)return;const d=T-tr.ini;if(d>=0&&d<tr.buf.duration){if(!tr.src){const x=ac.createBufferSource();x.buffer=tr.buf;x.connect(ganho);x.start(0,d);tr.src=x;}}else if(tr.src){try{tr.src.stop();}catch(e){}tr.src=null;}});
- AMB.forEach(m=>{if(!m.buf)return;const f=!TRILHAS[0].buf&&m.faixas.find(([i,e])=>T>=i&&T<e);if(f){if(!m.src){const x=ac.createBufferSource(),g=ac.createGain();g.gain.value=m.vol;x.buffer=m.buf;x.loop=true;x.connect(g);g.connect(ganho);x.start(0,(T-f[0])%m.buf.duration);m.src=x;}}else if(m.src){try{m.src.stop();}catch(e){}m.src=null;}});
- FALAS.forEach(f=>{const d=T-f.t;if(f.buf&&d>=0&&d<f.buf.duration){if(!f.src){const x=ac.createBufferSource();x.buffer=f.buf;x.connect(ganho);x.start(0,d);x.onended=()=>{if(f.src===x)f.src=null;};f.src=x;}}else if(f.src){try{f.src.stop();}catch(e){}f.src=null;}});}
-let t0a=null;function loop(now){if(!tocando)return;if(ac&&ac.state==="running"&&vel===1){if(t0a===null)t0a=ac.currentTime-T;T=ac.currentTime-t0a;ult=now;}else{t0a=null;const dt=Math.min(.25,(now-ult)/1000);ult=now;T+=dt*vel;}if(T>=DUR){T=DUR;tocando=false;$("play").textContent="▶ Tocar";paraSom();}mostra();sincSom();if(tocando)requestAnimationFrame(loop);}
-const vai=t=>{t0a=null;tocando=false;$("play").textContent="▶ Tocar";paraSom();T=Math.max(0,Math.min(DUR,Math.round(t*FPS)/FPS));mostra();};
-$("play").onclick=()=>{ligaAudio();if(tocando){vai(T);return;}if(T>=DUR)T=0;tocando=true;$("play").textContent="❚❚ Pausar";ult=performance.now();requestAnimationFrame(loop);};
-$("q-").onclick=()=>vai(T-1/FPS);$("q+").onclick=()=>vai(T+1/FPS);
+ const i=parteDe(tt),f=FR[i];
+ if(i!==visivel){FR.forEach((x,k)=>x.classList.toggle("vis",k===i));visivel=i;}
+ if(rw!==rwAtivo){rwAtivo=rw;$("rew").style.display=rw?"block":"none";FR.forEach(x=>x.style.filter="");}
+ if(rw&&!f.style.filter)f.style.filter="saturate(.6) contrast(1.3) hue-rotate(-10deg)";
+ if(!pronto[i]){gerencia();return;}
+ const lt=tt-CEN[i][1];if(ultT[i]===lt)return;
+ // limite de quadros: se a cena demora para desenhar, desenha no máximo 30 por segundo tocando
+ if(tocando&&!arr&&emaR>12&&agora-ultRender<1000/30-4)return;
+ const a=performance.now();try{f.contentWindow.renderAt(lt);ultT[i]=lt;}catch(e){}
+ const d=performance.now()-a;emaR=emaR*.9+d*.1;ultRender=agora;}
+// ---------- barra ----------
+const L=$("linha");let larg=L.clientWidth,txtTempo="",arr=false,tArr=0;
+new ResizeObserver(()=>{larg=L.clientWidth;barra();}).observe(L);
+function barra(){const v=arr?tArr:T,p=DUR?Math.min(1,v/DUR):0;
+ $("feito").style.transform="scaleX("+p+")";$("cab").style.transform="translateX("+(p*larg)+"px)";
+ const s=pronto[parteDe(v)]?fmt(v)+" · "+NOME[parteDe(v)]:"carregando a cena 3D…";if(s!==txtTempo){$("tempo").textContent=s;txtTempo=s;}}
+function pede(){if(!pedido)pedido=requestAnimationFrame(tick);}
+// ---------- relógio mestre ----------
+// Tocando a 1× com som ligado, o relógio é o do áudio (ac.currentTime): voz e imagem não escorregam.
+let base=0,ac0=0,p0=0,modo="";
+const modoAt=()=>ac&&ac.state==="running"&&vel===1?"ac":"pf";
+function ancora(){base=T;modo=modoAt();ac0=ac?ac.currentTime:0;p0=performance.now();}
+function agoraT(){if(modoAt()!==modo){T=modo==="ac"?base+(ac.currentTime-ac0):base+(performance.now()-p0)/1000*vel;ancora();}
+ return modo==="ac"?base+(ac.currentTime-ac0):base+(performance.now()-p0)/1000*vel;}
+function tick(agora){pedido=0;
+ if(tocando&&!arr){T=agoraT();if(T>=DUR){T=DUR;para();}}
+ if(tocando&&!arr)sincSom();
+ barra();quadro(arr?tArr:T,agora);
+ if(tocando)pede();}
+function toca(){ligaAudio();if(T>=DUR-.01)T=0;tocando=true;$("play").textContent="❚❚ Pausar";ancora();paraSom();pede();}
+function para(){tocando=false;$("play").textContent="▶ Tocar";paraSom();pede();}
+// pula para t; mantém tocando se já estava
+function vai(t,pausa){if(pausa&&tocando)para();T=Math.max(0,Math.min(DUR,t));ancora();paraSom();gerencia();pede();}
+const passo=k=>vai((Math.round(T*FPS)+k)/FPS,true);
+$("play").onclick=()=>tocando?para():toca();
+$("q-").onclick=()=>passo(-1);$("q+").onclick=()=>passo(1);
 $("s-").onclick=()=>vai(T-1);$("s+").onclick=()=>vai(T+1);
-let mudo=false;const aplicaVol=()=>{if(ganho)ganho.gain.value=mudo?0:+$("volume").value;$("mudo").textContent=mudo||+$("volume").value===0?"🔇":"🔊";};
+// ---------- áudio ----------
+const AMB=[{url:"sfx/amb-chuva-antiga.mp3",faixas:[[0,20.9],[28.9,52]],vol:.5,ini:0,amb:true}];
+const TRILHAS=[0,52,109,199.1,318.55].map((ini,k)=>({url:"animacoes/telecinese/audio/AUDIO_sfx_parte"+(k+1)+".mp3",ini,fim:FIM[k+1]+1}));
+FALAS.forEach(f=>{f.ini=f.t;f.fim=f.t+45;});
+const CLIPS=[...FALAS,...AMB,...TRILHAS];CLIPS.forEach(c=>{c.buf=null;c.src=null;c.est="";});
+let ac=null,ganho=null,baixando=0;
+function ligaAudio(){if(ac){if(ac.state!=="running")ac.resume();return;}
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=new AC();ganho=ac.createGain();ganho.connect(ac.destination);aplicaVol();
+ const b=ac.createBuffer(1,1,22050),x=ac.createBufferSource();x.buffer=b;x.connect(ganho);x.start(0);
+ ac.onstatechange=()=>pede();precarrega();}
+const perto=c=>c.amb?T<60:T>=c.ini-25&&T<(c.fim||c.ini+45);
+// Baixa só os sons perto do ponto atual, até 3 de cada vez; solta as trilhas longas que ficaram longe.
+function precarrega(){if(!ac)return;
+ CLIPS.filter(c=>!c.est&&perto(c)).sort((a,b)=>Math.abs(a.ini-T)-Math.abs(b.ini-T)).forEach(c=>{if(baixando>=3)return;baixando++;c.est="baixando";
+  fetch(c.url).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(a=>new Promise((ok,no)=>ac.decodeAudioData(a,ok,no))).then(d=>{c.buf=d;c.est="ok";if(!c.amb)c.fim=c.ini+d.duration;},()=>{c.est="erro";}).finally(()=>{baixando--;precarrega();});});
+ TRILHAS.forEach(c=>{if(c.est==="ok"&&!c.src&&!perto(c)){c.buf=null;c.est="";}});}
+setInterval(precarrega,1000);
+function paraClip(c){if(c.src){try{c.src.stop();}catch(e){}c.src=null;}}
+function paraSom(){CLIPS.forEach(paraClip);}
+function sincSom(){if(!ac||ac.state!=="running"||vel!==1){paraSom();return;}T=Math.min(DUR,agoraT());
+ const now=ac.currentTime;
+ CLIPS.forEach(c=>{if(!c.buf){return;}
+  let d,ativo;
+  if(c.amb){const f=!TRILHAS[0].buf&&c.faixas.find(([i,e])=>T>=i&&T<e);ativo=!!f;d=f?(T-f[0])%c.buf.duration:0;}
+  else{d=T-c.ini;ativo=d>=0&&d<c.buf.duration-.02;}
+  if(!ativo){paraClip(c);return;}
+  if(c.src&&!c.amb){const esp=c.o0+(now-c.a0);if(Math.abs(esp-d)>.15)paraClip(c);}// corrige escorregão
+  if(!c.src){const x=ac.createBufferSource();x.buffer=c.buf;let alvo=ganho;
+   if(c.amb){x.loop=true;const g=ac.createGain();g.gain.value=c.vol;g.connect(ganho);alvo=g;}
+   x.connect(alvo);x.start(now,d);c.o0=d;c.a0=now;x.onended=()=>{if(c.src===x)c.src=null;};c.src=x;}});}
+const aplicaVol=()=>{if(ganho)ganho.gain.value=mudo?0:+$("volume").value;$("mudo").textContent=mudo||+$("volume").value===0?"🔇":"🔊";};
 $("volume").oninput=()=>{ligaAudio();mudo=false;aplicaVol();};
 $("mudo").onclick=e=>{e.preventDefault();ligaAudio();mudo=!mudo;aplicaVol();};
+// ---------- tela cheia ----------
 const P=$("palco");
-function ajusta(){const w=$("tela").clientWidth,k=w/1280;[$("c1"),$("c2"),$("c3"),$("c4"),$("c5"),$("c6")].forEach(f=>f.style.transform="scale("+k+")");}
+function ajusta(){const k=$("tela").clientWidth/1280;FR.forEach(f=>f.style.transform="scale("+k+")");}
 new ResizeObserver(ajusta).observe($("tela"));addEventListener("resize",()=>{gira();ajusta();});
 function gira(){P.classList.toggle("girado",P.classList.contains("cheio")&&!document.fullscreenElement&&innerHeight>innerWidth);}
 async function entra(){P.classList.add("cheio");$("cheia").textContent="✕ Sair";
@@ -143,14 +216,33 @@ function sai(){P.classList.remove("cheio","girado");$("cheia").textContent="⛶ 
  try{screen.orientation.unlock();}catch(e){}
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});setTimeout(ajusta,300);}
 $("cheia").onclick=()=>P.classList.contains("cheio")?sai():entra();
-document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&P.classList.contains("cheio")&&!P.classList.contains("girado")&&innerWidth>innerHeight){}gira();ajusta();});
-document.querySelectorAll("[data-vel]").forEach(b=>b.onclick=()=>{ligaAudio();vel=+b.dataset.vel;paraSom();document.querySelectorAll("[data-vel]").forEach(c=>c.classList.toggle("on",c===b));});
-const L=$("linha");let arr=false;
-const pos=e=>{const r=L.getBoundingClientRect();vai((e.clientX-r.left)/r.width*DUR);};
-L.addEventListener("pointerdown",e=>{arr=true;L.setPointerCapture(e.pointerId);pos(e);});
-L.addEventListener("pointermove",e=>arr&&pos(e));L.addEventListener("pointerup",()=>arr=false);
-addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA")return;if(e.key==="ArrowLeft")$("q-").click();if(e.key==="ArrowRight")$("q+").click();if(e.key===" "){e.preventDefault();$("play").click();}});
-$("anotar").onclick=()=>{vai(T);tNota=T;$("emT").textContent=fmt(tNota);$("caixa").hidden=false;$("texto").focus();};
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&P.classList.contains("cheio"))sai();gira();ajusta();});
+document.querySelectorAll("[data-vel]").forEach(b=>b.onclick=()=>{ligaAudio();T=tocando?agoraT():T;vel=+b.dataset.vel;ancora();paraSom();document.querySelectorAll("[data-vel]").forEach(c=>c.classList.toggle("on",c===b));});
+// ---------- arrastar na barra (mouse, toque, caneta) ----------
+const dica=$("dica");
+const tDe=e=>{const r=L.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*DUR;};
+function mostraDica(t){dica.textContent=mmss(t);dica.style.transform="translateX("+(t/DUR*larg)+"px) translateX(-50%)";dica.hidden=false;}
+L.addEventListener("pointerdown",e=>{if(e.button>0)return;e.preventDefault();ligaAudio();arr=true;L.classList.add("arr");try{L.setPointerCapture(e.pointerId);}catch(_){}paraSom();tArr=tDe(e);mostraDica(tArr);gerencia();pede();});
+L.addEventListener("pointermove",e=>{const t=tDe(e);if(arr){tArr=t;T=t;gerencia();pede();}if(arr||e.pointerType==="mouse")mostraDica(t);});
+function solta(e){if(!arr)return;if(e&&e.type==="pointerup")tArr=tDe(e);arr=false;L.classList.remove("arr");dica.hidden=true;vai(tArr);}
+L.addEventListener("pointerup",solta);L.addEventListener("pointercancel",solta);L.addEventListener("lostpointercapture",solta);
+L.addEventListener("pointerleave",()=>{if(!arr)dica.hidden=true;});
+// ---------- botões das partes ----------
+function desenhaPartes(){$("partes").innerHTML=CEN.map(([,t],i)=>`<button data-parte="${i}"${existe[i]?"":" disabled"}>${NOME[i]} <span>${mmss(t).replace(/,0$/,"")}</span></button>`).join("");}
+$("partes").onclick=e=>{const b=e.target.closest("[data-parte]");if(b)vai(CEN[+b.dataset.parte][1]);};
+desenhaPartes();
+// ---------- teclado ----------
+addEventListener("keydown",e=>{const g=e.target,tag=g.tagName;if(tag==="TEXTAREA"||tag==="INPUT"||tag==="SELECT"||g.isContentEditable||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==="ArrowLeft"){e.preventDefault();e.shiftKey?passo(-1):vai(T-5);}
+ else if(e.key==="ArrowRight"){e.preventDefault();e.shiftKey?passo(1):vai(T+5);}
+ else if(e.key===","){passo(-1);}else if(e.key==="."){passo(1);}
+ else if(e.key===" "||e.key==="k"){e.preventDefault();if(!e.repeat)$("play").click();}});
+addEventListener("keyup",e=>{if(e.key===" "&&e.target.tagName==="BUTTON")e.preventDefault();});
+// gancho para testes automáticos
+window.__player={get T(){return tocando&&!arr?agoraT():T;},get tocando(){return tocando;},parte:()=>parteDe(T),ultT,pronto,carregada,
+ audio:()=>CLIPS.filter(c=>c.src).map(c=>({url:c.url,pos:c.o0+(ac.currentTime-c.a0),esperado:c.amb?null:agoraT()-c.ini}))};
+barra();pede();
+$("anotar").onclick=()=>{vai(T,true);tNota=T;$("emT").textContent=fmt(tNota);$("caixa").hidden=false;$("texto").focus();};
 $("cancelar").onclick=()=>{$("caixa").hidden=true;$("texto").value="";};
 $("salvar").onclick=async()=>{const txt=$("texto").value.trim();if(!txt)return;
  if(!db){$("estado").textContent="Não deu para salvar: abra a página logado no Claude.";return;}
@@ -182,7 +274,7 @@ $("sons").onclick=async e=>{const t=e.target.closest("[data-t]"),o=e.target.clos
  if(t)vai(+t.dataset.t);
  if(o){if(tocaSom)tocaSom.pause();const f=o.dataset.ouve;if(/^sfx\/[\w.-]+$/.test(f)){tocaSom=new Audio(f);tocaSom.volume=mudo?0:+$("volume").value;tocaSom.play().catch(()=>{});}}
  if(c&&db){try{await db.doc("sons/"+c.dataset.esc).update({escolha:+c.dataset.n});}catch(_){}}};
-claude.use("db").then(d=>{if(!d){clearTimeout(timer);$("estado").textContent="Anotações indisponíveis aqui: abra a página no Claude, logado.";return;}
+(self.claude?claude.use("db"):Promise.resolve(null)).then(d=>{if(!d){clearTimeout(timer);$("estado").textContent="Anotações indisponíveis aqui: abra a página no Claude, logado.";return;}
  db=d;db.collection("diario").onSnapshot(s=>desenhaDiario(s.docs.map(x=>x.data())),()=>{});
  db.collection("sons").onSnapshot(s=>{sons=s.docs.map(x=>({id:x.id,...x.data()}));desenhaSons();},()=>{});
  db.collection("notas").onSnapshot(s=>{clearTimeout(timer);notas=s.docs.map(x=>({id:x.id,...x.data()}));desenha();},()=>{clearTimeout(timer);$("estado").textContent="Não deu para carregar as anotações.";});});
