@@ -18,3 +18,14 @@ Tempos: t da página (G = 739,97 + t). Quadros próprios: 1 fps na parte toda + 
 - Vargas tira os óculos antes da fala e não entra no quarto.
 - Aperto de mão depois do g53: mão abre, Caio olha, segura e levanta com peso, mãos juntas sem folga nem atravessamento; tapinha no ombro.
 - Gancho: celular na mesinha ao lado do copo, tela "Dra. Helena enviou um vídeo" > 1,2 s, play, termina no preto (G 826,31). Helena não aparece (3a).
+
+---
+# Rodada 2 (commit 98bbad6)
+
+**Veredito: REPROVADO** — 1 bloqueia, 1 médio, 1 leve. Os 7 itens da rodada 1 estão resolvidos; o que reprova é novo (não conferido na rodada 1 — falha minha: olhei os closes do Téo a 320 px e li o anel como estilo do olho).
+
+Rodada 1, conferida em quadros próprios: 1 insert do copo (t 25–30) lê bem · 2 Caio com jaqueta vermelho-escura igual à parte 7 · 3 aperto em 3/4, os dois sorrisos legíveis (t 74–76) · 4 contraplano da Lara (t 79,5) · 5 close do g53 muda de expressão · 6 insert da mão do Vargas batendo (t 39–41) · 7 mão com dedo de verdade no play. Tudo ok.
+
+8. **Todos os closes frontais do Téo: t 16–18, 26–29, 33–37, 63–72 (G 756–758, 766–769, 773–777, 803–812) · bloqueia** — Tem um anel/disco claro em volta do olho direito dele (o curativo?). Em t ≈ 26–28 ele vira um disco branco grande em cima do olho. Parece bug (monóculo) e fica justamente nos closes de emoção. Correção: o curativo vira um retângulo pequeno cor de pele/branco sobre a ponte do nariz (≈ 1/5 da largura do olho), sem cobrir o olho; tirar o anel. Conferir em todo close.
+9. **t 79,5 (G 819,5) · médio** — No contraplano novo da Lara o cabelo cobre metade do rosto e ela está cortada pela borda; o sorriso não aparece. Correção: câmera mais aberta e mais para a frente dela, rosto 3/4 com boca visível, ≥ 1 s.
+10. **t 52–80 (G 792–820) · leve** — Corredor sem continuidade com o da parte 6 (b8): lá paredes cinza, rodapé escuro, porta de madeira com vidro fosco e o bebedouro; aqui é todo branco, sem bebedouro. O plano pedia "o corredor da parte 6, agora de dia". Correção: reaproveitar rodapé, porta de madeira e o bebedouro, só clareando a luz. O copo de plástico bate com o da parte 6 (ok).
