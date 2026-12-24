@@ -316,7 +316,10 @@ tito.grupo.traverse(o => { if (!o.isMesh || !o.material || !o.material.color || 
   if (h === cordH) o.visible = false; // sem cordões
   if (m.isMeshToonMaterial && (h === tenH || h === solaH)) { o.visible = false; if (!pesT.includes(o.parent)) pesT.push(o.parent); }
   if (m.isMeshToonMaterial && (h === peleH || (cabH.includes(h) && gt !== 'CapsuleGeometry'))) transl.push(o); });
-for (const o of transl) ghost(o, o.material.color.getHex() === peleH ? peleT : cabT);
+const cabFundoT = fantasma('#080503', .55, .3), maoT = fantasma('#a8724e', .42, .9);
+for (const o of transl) ghost(o, o.material.color.getHex() === peleH ? peleT : o.material.color.getHex() === cabH[1] ? cabFundoT : cabT);
+// rosto (olhos, boca, sobrancelhas) desenhado DEPOIS da máscara de profundidade da cabeça: de costas, a nuca esconde o rosto
+tCab.traverse(o => { if (o.isMesh && !o.userData.depth && o.renderOrder === 0 && !(o.material && o.material.transparent)) o.renderOrder = 2; });
 const olMao = new THREE.MeshBasicMaterial({ color: '#2a1a12', side: THREE.BackSide, transparent: true, opacity: .3, depthWrite: false });
 const suaviza = g => g.traverse(o => { if (o.isMesh && o.material && o.material.side === THREE.BackSide && o.material.isMeshBasicMaterial) { o.material = olMao; o.renderOrder = 4; } });
 // gola de pijama (lapelas), vista com botões, debrum; pés translúcidos com chinelo
@@ -327,7 +330,8 @@ const suaviza = g => g.traverse(o => { if (o.isMesh && o.material && o.material.
   const vista = obj(new THREE.BoxGeometry(.03, .38, .006), escuroM, tTronco, .002); vista.position.set(0, .19, .112); vista.userData.roupa = true;
   for (let i = 0; i < 4; i++) { const b = obj(new THREE.SphereGeometry(.012, 10, 8), '#f6f4ee', tTronco, .003); b.scale.z = .5; b.position.set(0, .34 - i * .09, .117); b.userData.roupa = true; }
   const bolsinho = obj(new THREE.BoxGeometry(.07, .065, .006), new THREE.MeshToonMaterial({ gradientMap: gm, map: listraP }), tTronco, .003); bolsinho.position.set(-.075, .33, .104); bolsinho.rotation.y = -.35; bolsinho.userData.roupa = true; }
-suaviza(tito.maos.dir); suaviza(tito.maos.esq); suaviza(maoB);
+for (const mg of [tito.maos.dir, tito.maos.esq, maoB]) mg.traverse(o => { if (o.isMesh && o.material === peleT) o.material = maoT; });
+suaviza(tito.maos.dir); suaviza(tito.maos.esq); suaviza(maoB); olMao.opacity = .75;
 const chinPe = pesT.map(pe => { const c = chinelo(); pe.add(c); c.position.set(0, 0, .03); const f = fmesh(new THREE.SphereGeometry(.07, 20, 12), pe); f.scale.set(.72, .42, 1.3); f.position.set(0, .045, .045); suaviza(pe); return c; });
 // espuma da pasta (na boca)
 const espuma = [...Array(5)].map((_, i) => { const m = obj(new THREE.SphereGeometry(.011 + (i % 2) * .004, 8, 6), '#ffffff', tCab, .002); m.position.set((i - 2) * .016, -.1 - (i % 2) * .008, .185 - Math.abs(i - 2) * .012); return m; });
@@ -348,7 +352,9 @@ const OC0 = { p: oculos.position.clone(), q: oculos.quaternion.clone() };
 const NC = neide.grupo.userData; const nCores = ['#f6c6b4', '#b9b9c2', '#9d9da6', '#dedad0', '#1c1414', '#5a1e24', '#ff8f9a', '#c23a5a', '#d8d8d8', '#6c6a74'].map(hex);
 const nSome = [];
 neide.grupo.traverse(o => { if (!o.isMesh || !o.material || !o.material.color) return; if (o.material.side === THREE.BackSide) return;
-  if (nCores.includes(o.material.color.getHex())) { o.material = o.material.clone(); o.material.transparent = true; nSome.push(o);
+  let noCab = false, noOc = false; for (let p = o; p; p = p.parent) { if (p === nCab) noCab = true; if (p === oculos) noOc = true; }
+  const rosto = noCab && !noOc && ['#ffffff', '#3a3a40', '#e0779f', '#0d0d10'].map(hex).includes(o.material.color.getHex());
+  if (nCores.includes(o.material.color.getHex()) || rosto) { o.material = o.material.clone(); o.material.transparent = true; nSome.push(o);
     for (const c of o.children) if (c.isMesh && c.material.side === THREE.BackSide) { c.material = new THREE.MeshBasicMaterial({ color: '#0d0d10', side: THREE.BackSide, transparent: true }); nSome.push(c); } } });
 function neideSome(k) { const ko = Math.max(0, 1 - (1 - k) * 4); for (const o of nSome) { const ol = o.material.side === THREE.BackSide; o.material.opacity = k; o.material.depthWrite = k > .98; o.visible = ol ? k > .999 : k > .02; } }
 
@@ -359,7 +365,7 @@ const neideOlhos = () => nCab.localToWorld(V(0, .01, .2));
 const mPos = () => (tito.maos.dir.getWorldPosition(new THREE.Vector3()).add(tito.maos.esq.getWorldPosition(new THREE.Vector3())).multiplyScalar(.5));
 const camAlvo = () => cam.position.clone();
 const fala = (t, a, b, k = 1) => t > a && t < b ? (.12 + .3 * Math.abs(Math.sin((t - a) * 13)) * (.6 + .4 * Math.sin((t - a) * 5.3))) * k : 0;
-const olharT = trilhaOlhar([[0, V(-.6, .65, -.9)], [2.5, camAlvo], [3.95, V(-.3, 0, -.15)], [4.45, V(PX, 1.0, -1.5)],
+const olharT = trilhaOlhar([[0, V(-.6, .65, -.9)], [2.3, camAlvo], [3.95, V(-.3, 0, -.15)], [4.45, V(PX, 1.0, -1.5)],
   [5.0, V(BX - .1, 1.25, -1.0)], [8.5, V(BX - .12, 1.33, -1.6)], [9.0, mPos], [9.55, camAlvo], [12.0, mPos], [12.8, camAlvo],
   [14.5, () => neideOlhos()], [16.0, () => xic.position.clone()], [17.1, () => neideOlhos()], [23.3, camAlvo], [24.1, () => jornal.position.clone()], [25.0, () => neideOlhos()],
   [31.2, camAlvo], [32.5, mPos], [33.1, camAlvo], [34.0, V(CX, 1.0, -4.4)], [34.9, V(.6, .6, -.9)], [35.9, V(-.6, .7, -.9)]]);
@@ -392,7 +398,7 @@ function poeJornal(t) { let a = 'le', b = 'le', u = 0;
     jornal.quaternion.setFromEuler(JOR.tito[1]).slerp(new THREE.Quaternion().setFromEuler(new THREE.Euler(-1.55, .3, 0)), v); return; }
   const e = sm(u); jornal.position.copy(JOR[a][0]).lerp(JOR[b][0], e); if (a !== b) jornal.position.y += Math.sin(e * Math.PI) * .05;
   jornal.quaternion.setFromEuler(JOR[a][1]).slerp(new THREE.Quaternion().setFromEuler(JOR[b][1]), e); }
-const bordaJ = s => jornal.localToWorld(V(s * (JW / 2 - .02), -.02, -.03));
+const bordaJ = s => jornal.localToWorld(V(s * (JW / 2 - .03), -.03, -.012));
 
 // cache da escova na hora que cai
 let escQueda = null;
@@ -415,7 +421,7 @@ function estadoTito(t) {
     chinPe.forEach(c => c.visible = u > 1.86); chinChao.forEach(c => c.visible = u <= 1.86);
   }
   else if (t < 14.5) { // banheiro B3–B6
-    pos = V(BX - .15, 0, -.4); quat = quatY(Math.PI); P.faceY = .12; P.eyeOpen = .55; P.browSad = .25; chinPe.forEach(c => c.visible = true);
+    pos = V(BX - .15, 0, -.4); quat = quatY(t < 8.4 ? Math.PI - .85 : Math.PI); P.faceY = .12; P.eyeOpen = .55; P.browSad = .25; chinPe.forEach(c => c.visible = true);
     const esc = t < 8.1 || (t > 7.5 && t < 8.1), escovando = t < 7.95;
     // olhos/rosto
     if (t >= 7.95) { P.eyeOpen = tk(t, [[8.0, .55], [8.6, .8], [9.4, .85], [9.65, 1.28], [10.5, 1.25], [10.7, 1.3], [12.0, 1.1], [12.8, 1.0], [13.6, 1.0], [13.9, .8]]); P.browUp = tk(t, [[8.4, 0], [8.7, .4], [9.5, .5], [9.7, 1], [12.0, .8], [12.8, .2], [13.6, .1], [13.9, .3]]); P.browSad = tk(t, [[8.5, .25], [8.8, 0]]); }
@@ -444,9 +450,9 @@ function estadoTito(t) {
   }
   else if (t < 34.0) { // cozinha B7–B12
     chinPe.forEach(c => c.visible = true);
-    if (t < 16.15) { const u = sm((t - 14.5) / 1.55); pos = V(KX + 1.3, 0, -1.75).lerp(TITO_K, (t - 14.5) / 1.55); quat = quatY(Math.atan2(-.46, 1.25)).slerp(quatY(-1.1), sm((t - 15.75) / .4));
-      P.passo = (t - 14.5) * 7.5; P.passoAmp = .55 * (1 - sm((t - 15.85) / .25)); pos.y = Math.max(0, Math.sin(P.passo)) * .02; P.slouch = .3; P.agacha = 0; }
-    else { pos = TITO_K.clone(); quat = quatY(-1.1); P.slouch = tk(t, [[16.0, .3], [16.6, .1]]); }
+    if (t < 16.15) { const u = sm((t - 14.5) / 1.55); pos = V(KX + 1.3, 0, -1.75).lerp(TITO_K, (t - 14.5) / 1.55); quat = quatY(Math.atan2(-.46, 1.25)).slerp(quatY(-.85), sm((t - 15.75) / .4));
+      P.passo = (t - 14.5) * 5.2; P.passoAmp = .7 * (1 - sm((t - 15.85) / .25)); pos.y = .035 + Math.max(0, Math.sin(P.passo)) * .035; P.slouch = .35; P.agacha = 0; P.ponta = 1 - sm((t - 15.85) / .25); P.faceY = .1; P.mCurve = .4; }
+    else { pos = TITO_K.clone(); quat = quatY(-.85); P.slouch = tk(t, [[16.0, .3], [16.6, .1]]); }
     g.position.copy(pos); g.quaternion.copy(quat); g.updateMatrixWorld(true);
     P.mCurve = .55; P.browDet = .3; P.eyeOpen = .95; P.browArco = .4;
     if (t < 16.1) { P.armR = [[0, LT(.15, .78, .22)]]; P.armL = [[0, LT(-.15, .8, .2)]]; P.modeR = P.modeL = 'palma'; }
@@ -473,7 +479,7 @@ function estadoTito(t) {
       const fr = s => LT(s * .13, 1.0, .3); P.armR = [[32.5, 'rest'], [32.85, fr(1)]]; P.armL = [[32.5, 'rest'], [32.85, fr(-1)]]; P.modeR = P.modeL = 'palma'; }
   }
   else if (t < 34.9) { // corredor: corre apavorado
-    const u = (t - 34.0) / .9; pos = V(CX + .08, 0, -.1).lerp(V(CX, 0, -3.4), u); pos.y = Math.abs(Math.sin(t * 15)) * .04; quat = quatY(Math.PI);
+    const u = (t - 34.0) / .9; pos = V(CX + .06, 0, -1.1).lerp(V(CX, 0, -3.6), u); pos.y = Math.abs(Math.sin(t * 15)) * .04; quat = quatY(Math.PI);
     P.passo = t * 15; P.passoAmp = .95; P.slouch = .25; P.semPiscar = true; P.eyeOpen = 1.3; P.browUp = 1; P.browSad = .6; P.mOpen = .5; P.mCurve = -.6;
     P.armR = [[0, 'agita']]; P.armL = [[0, 'agita']]; chinPe.forEach(c => c.visible = true);
   }
@@ -502,7 +508,7 @@ function posTito(segs) { for (const s of segs) { const mao = tito.maos.dir; cons
     if (w > .97) { s.obj.position.copy(s.C); s.obj.quaternion.copy(s.Qo); s.obj.updateMatrixWorld(true); fechaDedos(mao, s.caixa, s.h); } } }
 
 function estadoNeide(t) {
-  const g = neide.grupo, P = { ...BASE, olhar: olharN(t), senta: .7, slouch: .1 };
+  const g = neide.grupo, P = { ...BASE, olhar: olharN(t), senta: .7, slouch: .1 }; const LT_N = (x, y, z) => NEIDE_POS.clone().add(V(x, y, z));
   g.visible = t >= 14.5 && t < 34.0; g.position.copy(NEIDE_POS); g.quaternion.copy(quatY(0));
   P.browArco = .3; P.mCurve = .25; P.eyeOpen = .85; P.faceY = .12;
   const jAtivo = t < 18.0 || (t > 23.25 && t < 24.6);
@@ -511,12 +517,12 @@ function estadoNeide(t) {
   else if (t < 18.5) segura();
   // olha a xícara (desconfia), olha em volta, põe os óculos, olha de novo
   if (t >= 18.4 && t < 22.5) { P.eyeOpen = tk(t, [[18.4, .85], [18.6, 1.1], [20.1, 1.05], [20.75, .8]]); P.browDet = tk(t, [[18.5, 0], [18.8, .6]]); P.mCurve = tk(t, [[18.5, .25], [18.8, -.3]]);
-    P.faceX = tk(t, [[19.25, 0], [19.45, -.45], [19.7, -.45], [19.9, .45], [20.05, .45], [20.25, .1]]); P.faceY = tk(t, [[18.5, .12], [18.8, -.05]]); }
-  if (t >= 20.05 && t < 20.8) { P.armR = [[20.05, 'rest'], [20.35, 'tempora'], [20.8, 'rest']]; P.armL = [[20.05, 'rest'], [20.35, 'tempora'], [20.8, 'rest']]; P.modeR = P.modeL = 'grip'; }
+    P.faceX = tk(t, [[18.45, 0], [18.75, .35], [19.25, .35], [19.45, -.45], [19.7, -.45], [19.9, .45], [20.05, .45], [20.25, .3]]); P.faceY = tk(t, [[18.5, .12], [18.8, -.05]]); }
+  if (t >= 20.05 && t < 20.8) { P.armR = [[20.05, 'rest'], [20.2, LT_N(.06, .9, .2)], [20.4, 'tempora'], [20.8, 'rest']]; P.modeR = 'grip'; P.roll = tk(t, [[20.1, 0], [20.4, -.06], [20.8, 0]]); }
   if (t >= 22.5 && t < 23.3) { P.shrug = tk(t, [[22.5, 0], [22.75, 1], [23.1, 1], [23.3, 0]]); P.mCurve = -.2; P.browSad = .4; P.faceX = 0; P.armR = [[0, V(KX + .3, .82, -1.0)]]; P.armL = [[0, V(KX - .3, .82, -1.0)]]; P.modeR = P.modeL = 'palma'; }
   if (t >= 23.2 && t < 25.6) { segura(); if (t > 24.6) { P.armR = [[0, JOR.le[0].clone().add(V(.21, -.02, -.03))]]; P.armL = [[0, JOR.le[0].clone().add(V(-.21, -.02, -.03))]]; } if (t > 24.8) { P.browUp = .3; P.mCurve = .4; P.browArco = .6; } }
   if (t >= 25.5 && t < 29.0) { P.faceX = .35; P.faceY = 0; P.eyeOpen = 1;
-    P.armR = [[25.6, JOR.le[0].clone().add(V(.21, -.02, -.03))], [25.95, 'tempora'], [26.55, 'rest']]; P.armL = [[25.6, JOR.le[0].clone().add(V(-.21, -.02, -.03))], [25.95, 'tempora'], [26.55, 'rest']]; P.modeR = P.modeL = t < 26.5 ? 'grip' : undefined;
+    P.armR = [[25.6, JOR.le[0].clone().add(V(.21, -.02, -.03))], [25.95, 'tempora'], [26.55, 'rest']]; P.armL = [[25.6, JOR.le[0].clone().add(V(-.21, -.02, -.03))], [25.95, 'rest']]; P.modeR = P.modeL = t < 26.5 ? 'grip' : undefined;
     P.mCurve = tk(t, [[26.4, .3], [26.8, 1]]); P.browArco = tk(t, [[26.4, .3], [26.8, .9]]); P.mOpen = fala(t, 27.0, 28.2, .8); }
   if (t >= 29.0) { P.faceX = .35; P.mCurve = 1; P.browArco = .9; P.eyeOpen = 1; P.eyeOpenL = 1 - tk(t, [[29.15, 0], [29.3, 1], [29.5, 1], [29.65, 0]]); P.semPiscar = t < 30; P.mOpen = fala(t, 29.75, 31.1, .8); P.roll = -.08; }
   G.neide = P;
@@ -527,7 +533,7 @@ function posNeide(t) { // óculos: no peito (corrente) / no rosto 20,35–26,0
   const pr = nTronco.worldToLocal(nCab.localToWorld(V(0, .01, .225))), qr = nTronco.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(nCab.getWorldQuaternion(new THREE.Quaternion()));
   oculos.position.copy(OC0.p).lerp(pr, no); if (no > 0 && no < 1) oculos.position.y += Math.sin(no * Math.PI) * .04; oculos.quaternion.copy(OC0.q).slerp(qr, no);
   corrente.forEach(c => c.visible = no < .05);
-  neideSome(1 - sm((t - 29.8) / 1.4)); }
+  neideSome(1 - sm((t - 29.8) / 1.5)); }
 
 // ======================================================================= CÂMERA (planos)
 const FECHADO = { p: V(-.92, 1.6, 2.0), a: V(-1.0, .66, -.95), f: 40 };
@@ -536,16 +542,17 @@ const mix = (A, B, e) => ({ p: A.p.clone().lerp(B.p, e), a: A.a.clone().lerp(B.a
 const PLANOS = [
   [0, 'Q', t => FECHADO],
   [2.5, 'Q', t => mix({ p: V(.15, 1.45, 3.4), a: V(.1, .82, -.6), f: 46 }, { p: V(.4, 1.45, 3.3), a: V(.35, .85, -.7), f: 46 }, sm((t - 4.3) / .7))],
-  [5.0, 'B', t => mix({ p: V(BX + .8, 1.45, .95), a: V(BX - .02, 1.3, -1.0), f: 40 }, { p: V(BX + .7, 1.45, .75), a: V(BX - .04, 1.3, -1.0), f: 40 }, sm((t - 5) / 3.4))],
+  [5.0, 'B', t => mix({ p: V(BX + .88, 1.42, -.2), a: V(BX - .25, 1.3, -.85), f: 62 }, { p: V(BX + .86, 1.42, -.28), a: V(BX - .25, 1.3, -.85), f: 58 }, sm((t - 5) / 3.4))],
   [8.4, 'B', t => mix({ p: V(BX - .12, 1.3, -2.15), a: V(BX - .15, 1.12, -.4), f: 34 }, { p: V(BX - .13, 1.3, -1.95), a: V(BX - .15, 1.14, -.4), f: 32 }, sm((t - 11.8) / 2.7))],
   [14.5, 'K', t => ({ p: V(KX + .4, 1.55, 3.3), a: V(KX + .35, .95, -.8), f: 46 })],
   [18.0, 'K', t => ({ p: V(KX + .08, 1.3, 2.1), a: V(KX + .44, 1.0, -.8), f: 45 })],
   [25.5, 'K', t => ({ p: V(KX - .3, 1.22, .55), a: V(KX + .08, 1.1, -1.25), f: 36 })],
   [27.8, 'K', t => ({ p: V(KX - .15, 1.32, .35), a: V(KX + .8, 1.18, -.5), f: 34 })],
-  [29.0, 'K', t => ({ p: V(KX + .08, 1.3, 2.1), a: V(KX + .44, 1.0, -.8), f: 45 })],
+  [29.0, 'K', t => ({ p: V(KX + .05, 1.2, .3), a: V(KX - .02, 1.08, -1.3), f: 30 })],
+  [29.8, 'K', t => ({ p: V(KX + .08, 1.3, 2.1), a: V(KX + .44, 1.0, -.8), f: 45 })],
   [32.5, 'K', t => mix({ p: V(KX - .45, 1.3, -.3), a: V(KX + .84, 1.12, -.5), f: 34 }, { p: V(KX - .3, 1.3, -.32), a: V(KX + .84, 1.15, -.5), f: 34 }, sm((t - 32.5) / 1.5))],
   [34.0, 'C', t => ({ p: V(CX, 1.45, 1.4), a: V(CX, 1.0, -3), f: 46 })],
-  [34.9, 'Q', t => { const u = t - 34.9, e = sm((u - 1.2) / 1.1); const segue = V(tito.grupo.position.x * .3, 0, 0).multiplyScalar(1 - e);
+  [34.9, 'Q', t => { const u = t - 34.9, e = sm((u - 1.2) / 1.1); const xT = u < T_CHEGA ? P0.x + (P1.x - P0.x) * u / T_CHEGA : u < T_POUSO ? P1.x + (DEIT.x - P1.x) * sm(Math.max(0, u - T_PULO) / (T_POUSO - T_PULO)) : DEIT.x; const segue = V(xT * .3, 0, 0).multiplyScalar(1 - e);
     return { p: ABERTO.p.clone().add(segue).lerp(FECHADO.p, e), a: ABERTO.a.clone().add(segue).lerp(FECHADO.a, e), f: 40 }; }]];
 const tit = document.getElementById('tit');
 
@@ -584,7 +591,7 @@ window.renderAt = t => {
   if (t < 16.6 || t >= 22.4) { xic.position.copy(XIC0); xic.quaternion.identity(); }
   // ---- personagens ----
   const sg = estadoTito(t);
-  if (tito.grupo.visible) { tito.anima(t); posTito(sg.segR); }
+  if (tito.grupo.visible) { tito.anima(t); pesT.forEach(pe => pe.rotation.x = .45 * (G.tito.ponta || 0)); posTito(sg.segR); }
   if (t >= 10.6 && t < 14.5) { if (!escQueda) { estadoTito(10.58); tito.anima(10.58); const s2 = estadoTito(10.58); tito.anima(10.58); posTito(s2.segR); escQueda = { p: escova.position.clone(), q: escova.quaternion.clone() }; estadoTito(t); tito.anima(t); }
     const u = t - 10.6, T1 = Math.sqrt(2 * Math.max(.02, escQueda.p.y - CUBA.y - .008) / 9.8), fim = CUBA.clone().add(V(.04, .008, .03));
     if (u < T1) { escova.position.copy(escQueda.p).lerp(fim, u / T1); escova.position.y = escQueda.p.y - 4.9 * u * u; escova.quaternion.copy(escQueda.q).slerp(qBase(V(1, 0, .3), V(0, 1, 0)), u / T1); }

@@ -14,3 +14,15 @@ Página de escolha de sons: https://claude.ai/artifact/RcQWExZYQ6bwAANA5GhLTb (s
 - Banheiro: espelho (Reflector) reflete só pijama/escova/chinelos; contraplano "de dentro do espelho" (parede some) para as reações. Cozinha: Neide, mesa xadrez, xícara com vapor, jornal "GENTE SUMINDO!", relógio, geladeira com ímãs, janela com planta. Portas iguais em todos os cômodos.
 - Rascunho: rascunho/rascunho-completo.mp4 (540x960, 15 fps) + folhas (quarto, banheiro, cozinha, geral).
 - Pontos fracos ainda: Neide tira/põe óculos com mão na têmpora (pose meio dura); mãos do Tito quase somem (só punho escuro); olhos aparecem através da nuca quando ele está de costas (efeito da transparência); jornal na mão do Tito não encosta 100% nos dedos.
+
+## Correções da REVISAO_RASCUNHO (subagente de animação) — duração 37,5 s e loop mantidos
+- 34,9 creme: câmera do plano do quarto seguia a posição do Tito do quadro anterior (corredor); agora usa a posição calculada (xT).
+- Olhos pela nuca: rosto (tCab, malhas opacas) com renderOrder 2, depois da máscara de profundidade da cabeça.
+- Banheiro 5,0–8,4: Tito girado 3/4 (PI-.85) e câmera ao lado da pia (f 62→58): rosto real visível; espelho segue só com pijama.
+- Corredor 34,0: começa mais longe (z -1,1 → -3,6).
+- Neide some de fato: olhos, pupilas, boca e cílios do rosto também entram no sumiço (29,8–31,3); fica roupão + bobs.
+- Piscadela: novo plano fechado na Neide 29,0–29,8; aberto a partir de 29,8.
+- Mãos: material próprio mais opaco (maoT) + contorno .75. Ponta dos pés na entrada da cozinha (passo lento, calcanhar alto).
+- Tito na cozinha virado mais para a câmera (-.85). Neide: uma mão só pega os óculos (20,05–20,8 e 25,6–26,55); vira o rosto para a xícara em 18,45.
+- Olhar recentrado em 2,5; jornal encostado nos dedos; cabeloFundo com fantasma mais escuro.
+- Pendente: som; plano do corredor ainda de costas (fuga), conferir na revisão.
