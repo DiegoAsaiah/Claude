@@ -18,7 +18,7 @@ function cena(fundo,chao){const c=new THREE.Scene();c.background=new THREE.Color
   const s=new THREE.DirectionalLight('#fff2e0',2.3);s.position.set(2,4,3);s.castShadow=true;s.shadow.mapSize.set(2048,2048);Object.assign(s.shadow.camera,{left:-3,right:3,top:3,bottom:-3});s.shadow.bias=-.0004;s.shadow.normalBias=.02;c.add(s);
   const m=new THREE.Mesh(new THREE.CircleGeometry(4,48),toon(chao));m.rotation.x=-Math.PI/2;m.receiveShadow=true;c.add(m);return c;}
 const rot=(t,x)=>{const d=document.createElement('div');d.className='r';d.textContent=t;d.style.left=x+'px';document.body.appendChild(d);};
-const NOME={vargas:'Coronel Vargas · opção 1',vargas2:'Coronel Vargas · opção 2',vargas3:'Coronel Vargas · opção 3'};
+const NOME={vargas:'Coronel Vargas · opção 1',vargas2:'Coronel Vargas · opção 2',vargas3:'Coronel Vargas · opção 3',soldado:'Soldado (figurante, parte 6)'};
 let render;
 if(!TRIO&&q.get('cabecas')!=='1'){
   const c1=cena('#2f3a36','#3b4640'),c2=cena('#394566','#46557a');
@@ -27,8 +27,8 @@ if(!TRIO&&q.get('cabecas')!=='1'){
   let st1=base(),st2=base();st2.eyeOpen=.6;
   const P1=criaPersonagem3D(()=>st1,{estilo:VAR,camPos:()=>cam1.position});c1.add(P1.grupo);P1.grupo.rotation.y=.12;
   const P2=criaPersonagem3D(()=>st2,{estilo:VAR,camPos:()=>cam2.position});c2.add(P2.grupo);P2.grupo.rotation.y=.35;
-  rot(NOME[VAR]+' · sem óculos e sem quepe',24);rot('corpo inteiro · óculos e quepe',W*.64+24);
-  render=t=>{st1=base();st1.oculosEsc=0;st1.quepe=0;st1.eyeOpen=.6;st1.olhar=cam1.position.clone();st1.faceX=.08;
+  rot(NOME[VAR]+(VAR==='soldado'?' · de frente':' · sem óculos e sem quepe'),24);rot(VAR==='soldado'?'corpo inteiro':'corpo inteiro · óculos e quepe',W*.64+24);
+  render=t=>{st1=base();st1.oculosEsc=0;st1.quepe=VAR==='soldado'?1:0;st1.eyeOpen=.6;st1.olhar=cam1.position.clone();st1.faceX=.08;
     st2=base();st2.eyeOpen=.6;st2.olhar=cam2.position.clone();st2.armR=[[0,"rest"]];st2.olhar=V(0,1.3,3);
     P1.anima(t);P2.anima(t);
     r.setScissorTest(true);const w1=Math.round(W*.64);

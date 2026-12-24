@@ -91,7 +91,14 @@ const CORES = {
     tenis: '#2a2018', sola: '#120e0a', contorno: '#0d0d10', pupila: '#2a2420', boca: '#3a1a14', bochecha: '#d98a70', toon: true, cabeloTipo: 'militar',
     vargas: { perfil: [[0, -.08], [.168, -.08], [.182, -.04], [.2, .08], [.19, .24], [.17, .38], [.14, .47], [.07, .5], [0, .505]],
       cab: [1.12, .97, 1.02], rosto: 'largo', cabelo: 'calvo', bigode: 'grosso', corBigode: '#d2d3d5', sob: '#c9cacc', farda: 'campanha', regata: '#3d4229',
-      cinto: '#3a2a1c', botao: '#5a5e40', oculos: 'aviador', armacao: '#3a3c40', lente: '#1a1d21', fita: false, quepe: '#646d40', faixa: '#3a3f28', rest: .235 } }
+      cinto: '#3a2a1c', botao: '#5a5e40', oculos: 'aviador', armacao: '#3a3c40', lente: '#1a1d21', fita: false, quepe: '#646d40', faixa: '#3a3f28', rest: .235 } },
+  // soldado (figurante da parte 6, sem fala): ~25 anos, farda de campanha verde-oliva (base do vargas3), boina, cabelo raspado escuro,
+  // sem óculos e sem bigode, rosto liso e neutro. Mais jovem e mais magro que o Coronel, sem gravata nem quepe.
+  soldado: { pele: '#d6a07c', cabelo: '#2a2622', cabeloFundo: '#2a2622', moletom: '#5f6a3c', moletomEsc: '#4a5430', calca: '#56603a',
+    tenis: '#1a1612', sola: '#0c0a08', contorno: '#0d0d10', pupila: '#1e1a16', boca: '#3a1a14', bochecha: '#d08a6c', toon: true, cabeloTipo: 'militar',
+    vargas: { perfil: [[0, -.08], [.15, -.08], [.158, -.05], [.152, .1], [.158, .28], [.166, .4], [.138, .475], [.07, .5], [0, .505]],
+      cab: [1.0, 1.0, 1.0], rosto: 'jovem', cabelo: 'raspado', bigode: null, sob: '#2a2622', farda: 'campanha', regata: '#3a3f28',
+      cinto: '#2a2a22', botao: '#4a5034', oculos: null, armacao: '#222', lente: '#111', fita: false, quepe: '#3a4a2a', faixa: '#3a4a2a', boina: '#2f3a22', rest: .21 } }
 };
 
 export function criaPersonagem3D(atuacao, opts = {}) {
@@ -465,6 +472,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
         for (let i = 0; i < P.count; i++) { let x = P.getX(i), y = P.getY(i), z = P.getZ(i); if (y < 0) { const r = Math.sqrt(Math.max(1e-6, HR * HR - y * y)), k = Math.min(1, W(y) / r); x *= k; z *= Math.min(1, .55 + .45 * k + .2); }
           if (y < -.17) y = -.17 - (y + .17) * .15; P.setXYZ(i, x, y, z); }
         g.computeVertexNormals(); crânio.geometry = g; crânio.userData.ol.geometry = g; crânio.material = toon(C.pele, { flatShading: true }); M.bochecha.visible = false; } }
+    else if (VA.rosto === 'jovem') { pedaco(.06, [0, -.15, .06], [1.4, .55, .9], .004); }
     else { for (const s of [-1, 1]) pedaco(.08, [s * .105, -.105, .045], [.95, 1, .9]); pedaco(.078, [0, -.152, .055], [1.65, .62, .98]); }
     // cabelo: repartido (um pouco de volume no alto, risca do lado) ou calvo (só laterais e nuca; a pele do alto fica à mostra)
     if (VA.cabelo === 'repartido') { const c = malha(new THREE.SphereGeometry(HR * 1.03, 40, 20, 0, Math.PI * 2, 0, Math.PI * .36), cabeloTeo, cabeca, { ol: .006 }); c.rotation.x = -.2; }
@@ -513,6 +521,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     }
     // óculos escuros (no rosto); P.oculosEsc = 0 tira
     vaOc = new THREE.Group(); cabeca.add(vaOc);
+    if (VA.oculos) {
     const arm = tn(VA.armacao), lenteM = tn(VA.lente), brilhoM = new THREE.MeshBasicMaterial({ color: '#8a96a6', transparent: true, opacity: .55 });
     const sh = new THREE.Shape();
     if (VA.oculos === 'aviador') { sh.moveTo(-.036, .02); sh.bezierCurveTo(-.01, .028, .02, .028, .038, .02); sh.bezierCurveTo(.042, -.005, .03, -.03, .008, -.032); sh.bezierCurveTo(-.02, -.032, -.04, -.01, -.036, .02); }
@@ -523,14 +532,22 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       const b = new THREE.Mesh(new THREE.PlaneGeometry(.022, .006), brilhoM); b.position.set(-s * .01, .01, .0045); b.rotation.z = .5 * s; g.add(b); }
     malha(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(-.03, .03, .207), V3(0, .034, .214), V3(.03, .03, .207)]), 10, .0026, 6), arm, vaOc, { ol: .0012 });
     for (const s of [-1, 1]) malha(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(s * .118, .03, .19), V3(s * .175, .028, .12), V3(s * .196, .022, .03), V3(s * .19, .0, -.02)]), 16, .003, 6), arm, vaOc, { ol: .0012 });
+    }
     // quepe; P.quepe = 0 tira
     vaQp = new THREE.Group(); vaQp.position.set(0, .118, -.012); vaQp.rotation.x = .1; cabeca.add(vaQp);
     const qM = tn(VA.quepe), fM = tn(VA.faixa), pala = tn('#121214');
+    if (VA.boina) { // boina caída para o lado direito, com debrum de couro e distintivo do lado esquerdo
+      vaQp.position.set(0, .112, -.018); vaQp.rotation.set(.16, 0, -.2);
+      const deb = malha(new THREE.TorusGeometry(.165, .012, 8, 40), tn('#1a1a14'), vaQp, { ol: .002 }); deb.rotation.x = Math.PI / 2; deb.scale.set(1, 1.12, 1);
+      const cp = malha(esf(.2, 32, 16), tn(VA.boina), vaQp, { ol: .005 }); cp.scale.set(1.0, .32, 1.05); cp.position.set(.045, .035, -.005);
+      const ds = malha(new THREE.CylinderGeometry(.022, .022, .006, 16), metal, vaQp, { ol: .0015 }); ds.rotation.set(Math.PI / 2 - .3, 0, .5); ds.position.set(-.1, .04, .14);
+    } else {
     const faixa = malha(new THREE.CylinderGeometry(.17, .164, .05, 40), fM, vaQp, { ol: .004 }); faixa.position.y = .03; faixa.scale.z = 1.1;
     const copa = malha(new THREE.CylinderGeometry(.212, .174, .07, 40), qM, vaQp, { ol: .005 }); copa.position.set(0, .088, .012); copa.rotation.x = -.14; copa.scale.z = 1.13;
     const vis = malha(new THREE.CylinderGeometry(.17, .17, .01, 32, 1, false, -Math.PI / 2, Math.PI), pala, vaQp, { ol: .003 }); vis.position.set(0, .008, .05); vis.scale.z = .78; vis.rotation.x = .3;
     const cord = malha(new THREE.TorusGeometry(.168, .0045, 6, 40, Math.PI * .9), pala, vaQp, { ol: 0 }); cord.rotation.set(Math.PI / 2, 0, Math.PI * .05); cord.position.y = .012; cord.scale.y = 1.1;
     const emb = malha(new THREE.CylinderGeometry(.018, .018, .006, 16), metal, vaQp, { ol: .0015 }); emb.rotation.x = Math.PI / 2 - .05; emb.position.set(0, .07, .19);
+    }
   }
 
   // olhos
