@@ -60,3 +60,14 @@
 - Falas Gemini: todas num pedido só (multi-speaker, uma parte por fala com speechMetadata.speaker). Vozes boas: Tito=Achird, Neide=Sulafat. Não usar rubberband nas falas (soa robô).
 - Loop com frase: fim "E se você…" + começo falado "…acordasse invisível?" (o dono quer a frase falada, não só legenda).
 - Personagem que some: não reativar peças que começam escondidas (linha de olho fechado aparecia no meio do olho).
+- Formato "E SE VOCÊ…": título no começo ("E SE VOCÊ" pequeno + pergunta grande amarela com contorno preto). Duração pelo roteiro: nem corrido nem arrastado (~37 s, 13 batidas).
+- Loop B+C escolhido: último quadro = mesmo enquadramento do quadro 0 (cama/despertador), corte seco.
+- Tito (op2) invisível: corpo ~25% translúcido com brilho azul na borda, pijama listrado azul opaco. Cuidar: olhos não aparecem pela nuca; rosto visível no espelho; sem manchas na mão; translucidez igual em todas as cenas.
+- Dona Neide (op1): óculos flutuam na altura dos olhos quando ela some, bobs centrados, sumir 100% (sem resto). Sombreado toon divide o rosto: ok.
+- Boca precisa mexer em toda fala, inclusive as curtas ("Peraí").
+- Sons: 3 opções com player para ele escolher (despertador, música, brilho). Ele escolheu desp.1, música 3, brilho 3.
+- Mix: compensar atraso do limitador (144 amostras) senão estala na emenda do loop. Voz -17 LUFS, mix final ~-16 LUFS, pico -2 dB.
+- Transcrição erra falas curtas ("Peraí"→"Espera aí"): ele confere de ouvido.
+- Publicação: título com emoji + pergunta, descrição curta com pergunta para comentar e hashtags #shorts #animação #humor #recorteemcena. Miniatura = quadro expressivo + texto grande; Taisly só aceita quadro do vídeo (previewTime), a miniatura com texto se troca no YouTube.
+- Taisly não cancela nem reagenda: ele cancela no app.
+- Pedidos fora do projeto (ex.: anúncios da Zagh) precisam de plugin/conector; não há acesso sem ele.
