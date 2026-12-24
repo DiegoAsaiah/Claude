@@ -8,7 +8,10 @@ import * as THREE from 'three';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { criaPersonagem3D, trilhaOlhar } from '../../base/personagem-3d.js';
 const W=innerWidth||1920,H=innerHeight||1080,PX=W/1920;
-const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+const PREVIA=/[?&]previa=1/.test(location.search); // prévia na página de revisão: sem MSAA, resolução interna menor (render final igual)
+const r=new THREE.WebGLRenderer(PREVIA?{antialias:false,powerPreference:"high-performance"}:{antialias:true,preserveDrawingBuffer:true});if(PREVIA)r.setPixelRatio(Math.min(1,+(new URLSearchParams(location.search).get("px"))||1));r.setSize(W,H);r.shadowMap.enabled=true;
+if(PREVIA){r.shadowMap.autoUpdate=false;let nS=0,uS=0;const R0=r.render.bind(r);r.render=(s,c)=>{const a=performance.now();if(a-uS>300||++nS%3===0){r.shadowMap.needsUpdate=true;nS=0;}uS=a;R0(s,c);};} // prévia tocando: sombras a cada 3 quadros (metade das chamadas de desenho)
+r.shadowMap.type=THREE.PCFSoftShadowMap;
 r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.15;document.body.appendChild(r.domElement);
 const cena=new THREE.Scene();cena.background=new THREE.Color('#141a2a');cena.fog=new THREE.Fog('#151b2b',24,150);
 const cam=new THREE.PerspectiveCamera(35,W/H,.1,420);cena.add(cam);

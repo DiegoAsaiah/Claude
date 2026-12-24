@@ -118,13 +118,15 @@ let DUR=52,visivel=-1,rwAtivo=false;
 const parteDe=t=>{let i=0;while(i<6&&t>=CEN[i+1][1])i++;return i;};
 function calcDur(){let k=0;while(k<7&&existe[k])k++;DUR=FIM[k-1];desenhaPartes();barra();desenha();pede();}
 Promise.all([2,3,4,5,6].map(i=>fetch("animacoes/telecinese/"+ARQ[i]+".html",{method:"HEAD"}).then(r=>{existe[i]=r.ok;}).catch(()=>{}))).then(calcDur);
-function carrega(i){if(i<0||i>6||!existe[i]||carregada[i])return;carregada[i]=true;pronto[i]=false;ultT[i]=null;FR[i].src="animacoes/telecinese/"+ARQ[i]+".html";}
+function carrega(i){if(i<0||i>6||!existe[i]||carregada[i])return;carregada[i]=true;pronto[i]=false;ultT[i]=null;FR[i].src="animacoes/telecinese/"+ARQ[i]+".html?previa=1&px="+pxPrevia();}
+// prévia: resolução interna = tamanho mostrado na tela (no máximo 1280×720)
+const pxPrevia=()=>Math.max(.5,Math.min(1,Math.ceil($("tela").clientWidth*Math.min(devicePixelRatio||1,1.25)/1280*4)/4));
 function descarrega(i){if(!carregada[i])return;carregada[i]=false;pronto[i]=false;ultT[i]=null;FR[i].src="about:blank";}
 // Só mantém a parte atual e as vizinhas carregadas (cada cena tem seu próprio WebGL, pesado).
 function gerencia(){const c=parteDe(T);carrega(c);
  for(let i=0;i<7;i++){if(carregada[i]&&!pronto[i])try{const w=FR[i].contentWindow;if(w&&w.pronto&&w.renderAt&&w.location.href.indexOf(ARQ[i])>=0){pronto[i]=true;if(i!==c){try{w.renderAt(0);}catch(e){}ultT[i]=0;}pede();}}catch(e){}}
- // pré-carrega a próxima assim que a atual está pronta (ou 0 = gancho, que usa 1 logo em seguida)
- if(pronto[c]||c===0)carrega(c+1);
+  // Montar a cena seguinte trava a atual (mesma thread): só nos últimos 12 s da parte, ou parado.
+ if(pronto[c]&&(!tocando||FIM[c]-T<12||c===0&&T>2))carrega(c+1);
  // a anterior só fica se já estava (para voltar rápido); o resto sai
  for(let i=0;i<7;i++)if(i<c-1||i>c+1)descarrega(i);}
 setInterval(gerencia,150);gerencia();
