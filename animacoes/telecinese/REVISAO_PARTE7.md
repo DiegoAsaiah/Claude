@@ -1,0 +1,18 @@
+# Revisão da parte 7 (cena08-parte7.html) — rodada 1
+
+Quadros próprios 640x360 (~1/s + 0,05/0,5/1,2 s depois de cada corte + b13–b19 extra). Gancho comparado (cena01-gancho t=2–8).
+Veredito: **reprovado nesta rodada** (2 bloqueia, resto médio/leve). Tempos = página (G = 624.19 + t).
+
+1. **t 62.0–64.6 (b13→b14 início) · bloqueia** — o quadro do Téo de braço esticado não bate com o gancho: no gancho o carro preto está logo atrás dele (faróis acesos, porta +x aberta); aqui atrás dele só há pista e um poste/cabo passa na frente do corpo/rosto. Correção: no b14 inicial usar a mesma câmera do gancho (cp/ca/fov de cena01 nesse plano) e garantir o carro preto parado logo atrás do TEO_STOP com a porta aberta; tirar o poste da frente (mover câmera ~0,5 m para +x).
+2. **t 44.3–46.5 (b10) · bloqueia** — a perna direita do Téo sai esticada para a frente por entre os bancos dianteiros (lê como atravessando o console); Vargas é só uma nuca escura à esquerda, o grito/apontar não se lê sem som; pupilas do Téo divergem levemente (44.3). Correção: perna sentada (joelho dobrado, pé no assoalho); câmera mais para a direita/para trás para ver o perfil do Vargas virando e a mão apontando (resolve o problema conhecido da cabeça tampando); mirar os dois olhos no rosto do Vargas.
+3. **t 19.5–22.0 (b5) · médio** — o "plano duplo pelos vidros" mostra o Téo de costas/por cima, cabeça cortada pela moldura, cabelo da Lara tampando 1/4 da esquerda; não se vê olhos nos olhos nem a mão no vidro. Correção: contra-plano com o rosto do Téo de frente atrás do vidro (mão espalmada visível) e Lara em primeiro plano de 3/4 só na borda.
+4. **t 37.7–43.0 (b9) · médio** — a mão da Lara está de palma para cima perto do ombro, não espalmada no vidro; câmera muito inclinada deixa a mão flutuando e o rosto colado na borda direita. Correção: mão com a palma no plano do vidro (encostando, sem atravessar), câmera com menos roll, rosto mais ao centro.
+5. **t 50.5–58.5 (b12) · médio** — cabelo continua praticamente preto na corrida toda (poder .35 lê como preto no escuro). Regra: azulando na corrida. Correção: poderTeo em b12 chegar a ~.55 no fim, começando logo após sair do carro.
+6. **t 70–79 (b15) · leve** — "mais azul com esforço": cabelo fica em .9 fixo do b13 ao b19, igual no 39° e no 41°. Correção: subir para 1,0 no b15 (com o termômetro) e manter.
+7. **t 22.0–28.0 (b6) · médio** — rachadura no asfalto é uma linha escura fina, quase invisível em 640x360; os 2 estalos de cabo não aparecem em quadro. Correção: rachadura mais larga com borda clara/lascas e andando ≥ 1 s em quadro; um plano curto (≥ 0,6 s) de cabo estalando.
+8. **t 56–59.9 (b12 fim) · leve** — "10 m" cai em cima de um poste e o ônibus fica pequeno atrás da estrutura. Correção: deslocar a etiqueta para cima da linha, longe do poste.
+9. **t 70–79 (b15) · leve** — close muito justo (topo da cabeça cortado, termômetro colado no rosto). Correção: fov +15% ou câmera 0,3 m para trás.
+10. **t 88.5–96.5 (b18) · leve** (conhecido) — o campo de força ocupa ~1/3 esquerdo em 89–94; contador 7/38→38/38 e termômetro 41° legíveis (ok). Correção: abrir o plano/girar para o campo ficar só na borda.
+11. **t 0.0–0.5 · leve** — cartão "DIA 3" ausente nos primeiros 0,5 s (entra em fade). OK se intencional.
+
+Conferido sem problema: Téo não pisca de b13 a b19 (semPiscar cobre tCai−0,2 → tSolta) e volta a piscar em b20; termômetro 39/40/41 legível e com 42 em vermelho; marcas 30/20/10 m legíveis; Caio/moto lidos em b16–b17; campo azul (nunca verde) e reflexo; o ônibus preso no campo (t 67–69) casa com o enquadramento final do gancho; a história lê sem som exceto b10 e b5.
