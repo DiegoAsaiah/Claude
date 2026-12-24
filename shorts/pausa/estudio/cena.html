@@ -119,14 +119,34 @@ const cob = new THREE.Mesh(cobGeo, new THREE.MeshToonMaterial({ gradientMap: gm,
 // volume do Tito deitado (cabeça à esquerda): x, z, rx, rz, altura acima do colchão (cobre o corpo inteiro, nada atravessa)
 const VOL = [[-.82, -.92, .3, .3, .34], [-.32, -.92, .46, .3, .26], [.2, -.92, .44, .24, .18], [.44, -.92, .14, .22, .24]];
 const ergue = { v: 0 };
-function altura(x, z, cheio) { let h = 0; for (const [cx, cz, rx, rz, a] of VOL) { const d = ((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2; if (d < 1) h = Math.max(h, a * Math.sqrt(1 - d)); }
+// mapa de altura do corpo REAL do Tito (vértices em mundo, sem cabeça nem braço esquerdo, que fica por cima): a coberta passa sempre por cima
+const HG = { nx: 64, nz: 40, x0: BX0, x1: BX1 + .05, z0: BZ0, z1: BZ1 + .1, h: null, on: false, ex: null };
+function mapaCorpo() { const { nx, nz, x0, x1, z0, z1 } = HG, h = new Float32Array(nx * nz), v = new THREE.Vector3();
+  if (!HG.ex) { HG.ex = new Set(); tCab.traverse(o => HG.ex.add(o)); const bE = tito.bracos.find(b => b.s < 0); for (const k of ['sup', 'ant', 'cot', 'punho', 'mao', 'dedos', 'pol']) [].concat(bE[k] || []).forEach(x => x && x.traverse && x.traverse(o => HG.ex.add(o))); ctrl.traverse(o => HG.ex.add(o)); }
+  tito.grupo.updateMatrixWorld(true);
+  const visto = o => { for (let q = o; q; q = q.parent) { if (!q.visible) return false; if (q === tito.grupo) return true; } return true; };
+  tito.grupo.traverse(o => { if (!o.isMesh || HG.ex.has(o) || !visto(o) || !o.geometry.attributes.position) return; const pa = o.geometry.attributes.position, m = o.matrixWorld;
+    for (let i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i).applyMatrix4(m); const y = v.y - TOP - .015; if (y <= 0 || y > .7) continue;
+      const ix = Math.round((v.x - x0) / (x1 - x0) * (nx - 1)), iz = Math.round((v.z - z0) / (z1 - z0) * (nz - 1)); if (ix < 0 || iz < 0 || ix >= nx || iz >= nz) continue;
+      const k = iz * nx + ix; if (y > h[k]) h[k] = y; } });
+  // dilata (folga em volta do corpo) e suaviza (tecido caindo sem degrau)
+  const R = 2, d = new Float32Array(nx * nz);
+  for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { let mx = 0; for (let b = -R; b <= R; b++) for (let a = -R; a <= R; a++) { const ii = i + a, jj = j + b; if (ii < 0 || jj < 0 || ii >= nx || jj >= nz) continue; const w = 1 - Math.hypot(a, b) / (R + 1.5); if (w > 0) mx = Math.max(mx, h[jj * nx + ii] * (.55 + .45 * w)); } d[j * nx + i] = mx; }
+  for (let it = 0; it < 2; it++) { const s = d.slice(); for (let j = 1; j < nz - 1; j++) for (let i = 1; i < nx - 1; i++) { const k = j * nx + i; d[k] = Math.max(h[k], (s[k] * 4 + s[k - 1] + s[k + 1] + s[k - nx] + s[k + nx]) / 8); } }
+  for (let k = 0; k < d.length; k++) if (d[k] > 0) d[k] += .035;
+  HG.h = d; HG.on = true; }
+function alturaCorpo(x, z) { const { nx, nz, x0, x1, z0, z1, h } = HG; const fx = (x - x0) / (x1 - x0) * (nx - 1), fz = (z - z0) / (z1 - z0) * (nz - 1);
+  const i = Math.max(0, Math.min(nx - 2, Math.floor(fx))), j = Math.max(0, Math.min(nz - 2, Math.floor(fz))), a = Math.min(1, Math.max(0, fx - i)), b = Math.min(1, Math.max(0, fz - j));
+  return (h[j * nx + i] * (1 - a) + h[j * nx + i + 1] * a) * (1 - b) + (h[(j + 1) * nx + i] * (1 - a) + h[(j + 1) * nx + i + 1] * a) * b; }
+function altura(x, z, cheio) { if (HG.on) return Math.max(alturaCorpo(x, z), alturaV(x, z, cheio)); return alturaV(x, z, cheio); }
+function alturaV(x, z, cheio) { let h = 0; for (const [cx, cz, rx, rz, a] of VOL) { const d = ((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2; if (d < 1) h = Math.max(h, a * Math.sqrt(1 - d)); }
   const e = ergue.v; if (e > 0) { const d = ((x + .85) / .3) ** 2 + ((z + .72) / .3) ** 2; if (d < 1) h = Math.max(h, (h + .1) * (1 - d) ** .7 * e + h * (1 - e)); }
   return h * cheio; }
 function coberta(c, cheio) { const pos = cobGeo.attributes.position, xe = BX1 - .02 - c * (BX1 - BX0 - .1), WTOP = 1.02, R = .07, ARC = Math.PI / 2 * R, DROP = .3;
   for (let j = 0; j <= CM; j++) for (let i = 0; i <= CN; i++) { const k = j * (CN + 1) + i, a = i / CN, b = j / CM;
     const x = BX1 - .02 - a * (BX1 - .02 - xe), s = b * (WTOP + ARC + DROP); let z, y;
     const rug = .009 * Math.sin(x * 13 + Math.sin(x * 3) * 2) * Math.sin(s * 9 + 1) * cheio + .006 * Math.sin(x * 7 + s * 4);
-    if (s < WTOP) { z = BZ0 + .02 + s; y = TOP + .015 + altura(x, z, cheio) * Math.min(1, (x - xe) / .12 + .15) + rug * (s / WTOP); }
+    if (s < WTOP) { z = BZ0 + .02 + s; y = TOP + .015 + (HG.on ? alturaCorpo(x, z) : alturaV(x, z, cheio) * Math.min(1, (x - xe) / .12 + .15)) + rug * (s / WTOP); }
     else if (s < WTOP + ARC) { const th = (s - WTOP) / R; z = BZ0 + .02 + WTOP + R * Math.sin(th); y = TOP + .015 - R * (1 - Math.cos(th)) + rug; }
     else { const d = s - WTOP - ARC; z = BZ0 + .02 + WTOP + R + .012 * Math.sin(x * 17) * (d / DROP); y = TOP + .015 - R - d + .018 * Math.sin(x * 11 + 1) * (d / DROP) ** 2; }
     if (c < .98 && a > .9) y += .03 * (1 - c);
@@ -393,6 +413,7 @@ function polegar(mao, alvoMao) { const pol = mao.children.find(c => c.userData &
 const dirBR = V(CTRL_MESA.p.x - BASE_M.x, 0, CTRL_MESA.p.z - BASE_M.z).normalize();
 const TOCA = CTRL_MESA.p.clone().add(V(0, .045, 0)).addScaledVector(dirBR, -.05);
 const ROSTO = V(-.5, .86, -.42);
+const BRACO_FORA = V(-.56, .66, -.42); // braço esquerdo descansando POR CIMA da borda da coberta (não entra no tecido)
 const NAO = 0;
 const TOQ_FIX = V(.0334, -.038, .0313); // ajuste para a ponta do indicador encostar na gota
 // deitado (mão esquerda fechada perto do rosto): punho fechado em volta do controle, PONTA saindo por cima do indicador, botões/⏸ virados para o rosto
@@ -415,7 +436,7 @@ function estadoTito(t) {
     const TOCA_E = CTRL_MESA.p.clone().add(V(.02, .06, -.02));
     if (!fim) { P.armL = [[.9, TOCA_E], [1.8, ROSTO]]; P.modeL = 'grip'; ctrlModo = t < .9 ? 'mesa' : 'maoE'; }
     else if (t >= 60.0) { ctrlModo = t < 60.9 ? 'maoE' : 'mesa'; P.modeL = 'grip';
-      P.armL = [[60.0, ROSTO], [60.9, TOCA_E], [61.0, TOCA_E], [61.7, 'rest'], [62.5, 'rest'], [63.05, TOCA_E]]; if (t > 61.5 && t < 62.6) P.modeL = undefined; }
+      P.armL = [[60.0, ROSTO], [60.9, TOCA_E], [61.0, TOCA_E], [61.7, BRACO_FORA], [62.5, BRACO_FORA], [63.05, TOCA_E]]; if (t > 61.5 && t < 62.6) P.modeL = undefined; }
     else ctrlModo = 'bolso';
     if (t >= 59.1 && t < 60.0) ctrlModo = 'bolso';
   }
@@ -574,8 +595,8 @@ window.renderAt = t => {
   for (const o of [relogio, xic, bule, jato, passaro, gota, ...respingo, ...vapor]) o.visible = K;
   // ---- quarto: coberta, despertador ----
   let c = .3, cheio = 0;
-  if (t < 3.0 || t >= 59.1) { c = .86; cheio = 1; if (t >= 59.1 && t < 59.9) { c = tk(t, [[59.1, .3], [59.9, .86]]); cheio = tk(t, [[59.1, .5], [59.5, 1]]); } }
-  if (!K) { coberta(c, cheio); rolo.visible = c < .9; rolo.position.set(BX1 - .02 - c * (BX1 - BX0 - .17) - .02, TOP + .06, (BZ0 + BZ1) / 2 + .02); rolo.scale.setScalar(Math.max(.2, 1 - c)); rolo.scale.y = 1; }
+  if (t < 3.0 || t >= 59.1) { c = .79; cheio = 1; if (t >= 59.1 && t < 59.9) { c = tk(t, [[59.1, .3], [59.9, .79]]); cheio = tk(t, [[59.1, .5], [59.5, 1]]); } }
+  if (!K) { HG.on = false; coberta(c, cheio); rolo.visible = c < .9; rolo.position.set(BX1 - .02 - c * (BX1 - BX0 - .17) - .02, TOP + .06, (BZ0 + BZ1) / 2 + .02); rolo.scale.setScalar(Math.max(.2, 1 - c)); rolo.scale.y = 1; }
   const toca = tw < PAUSA + .001 && t < 11.5;
   despC.rotation.z = toca ? Math.sin(tw * 70) * .07 : 0; despC.position.x = toca ? Math.sin(tw * 53) * .006 : 0; martelo.rotation.z = toca ? Math.sin(tw * 90) * .5 : 0;
   ondas.forEach((o, i) => { o.visible = toca && !parado(t); o.material.opacity = .9; o.scale.setScalar(1 + .12 * Math.sin(t * 30 + i)); });
@@ -635,6 +656,8 @@ window.renderAt = t => {
   // repete o olhar com a câmera nova (evita olho branco no 1º quadro do corte)
   G.tito.olhar = olharT(t); tito.anima(t); giraMao(t, st); if (st.polAlvo) polegar(maoD, st.polAlvo); if (st.ctrlModo === 'mao') fechaDedos(maoD, ctrlCorpo, [.026, .085, .011], [], { polegar: false });
   if (st.ctrlModo === 'maoE' && (t < 30 ? t > 1.2 : t < 60.6)) { fechaDedos(tito.maos.esq, ctrlCorpo, [.026, .085, .011], [], { polegar: false }); polegar(tito.maos.esq, BTN_LOCAL.clone().applyMatrix4(M_MAOE)); }
+  // coberta por cima do corpo já posado (nada do Tito atravessa o tecido)
+  if (!K && (t < 3.0 || t >= 58.6)) { mapaCorpo(); coberta(c, cheio); const xr = rolo.position.x; let hr = 0; for (let z = BZ0 + .05; z < BZ1; z += .03) hr = Math.max(hr, alturaCorpo(xr, z)); rolo.position.y = TOP + .06 + hr; rolo.visible = false; }
   // ---- título ----
   const ti = tk(t, [[0, 1], [2.75, 1], [3.0, 0]]); tit.style.opacity = t < 3 ? ti : 0; tit.style.transform = `scale(${1 + .03 * Math.sin(Math.min(1, t / .5) * Math.PI)})`;
   // ---- chamada para comentar (57,5–62,3; some antes da mão pegar o controle → quadro final = quadro 0) ----
@@ -650,5 +673,5 @@ window.renderAt = t => {
   r.domElement.style.filter = `saturate(${(1 - .62 * fr).toFixed(3)}) brightness(${(1 - .5 * esc).toFixed(3)}) contrast(${(1 + .08 * fr).toFixed(3)})`;
   r.render(cena, cam);
 };
-window.dbg = { cam, ctrl, r, cena, tito, tCab, neide, xic2, xic, gota, GOTA_P, XIC2, bule, XIC0, nCab }; window.renderAt(0); window.pronto = true;
+window.dbg = { HG, cam, ctrl, r, cena, tito, tCab, neide, xic2, xic, gota, GOTA_P, XIC2, bule, XIC0, nCab }; window.renderAt(0); window.pronto = true;
 </script></body></html>

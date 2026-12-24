@@ -49,3 +49,8 @@
 7. 59,1–60: mão esquerda sai pela borda perto do rosto; mão direita escondida sob a coberta enquanto deitado.
 8. Chamada "VOCÊ APERTARIA O BOTÃO? / COMENTA: SIM ou NÃO ▼" (`#com`, balão vermelho), 57,5–62,3 com pulinho e fade; seta em CSS.
 - `personagem-3d.js` agora devolve `bracos` (só leitura). Quadro 64,2 = 0 conferido (diferença zero). Folha: `rascunho/fix-notas.png`. Estúdio remontado. som/ não mexido.
+
+## Rodada 4b — cobertor (fix-cobertor)
+- A coberta agora segue um mapa de altura do corpo REAL do Tito (`mapaCorpo`/`alturaCorpo`: vértices em mundo, sem cabeça, braço esquerdo e controle), calculado depois da pose final de cada quadro (57,5+ e 0–3). Nada do corpo atravessa o tecido.
+- Borda da coberta no peito (`c = .79`), braço esquerdo sempre por cima da borda; descanso 61,7–62,5 em `BRACO_FORA` (fora, não mais 'rest' sob o tecido). Rolo escondido nesses trechos.
+- Quadro 64,2 = 0 conferido (diferença zero). Folha: `rascunho/fix-cobertor.png`.
