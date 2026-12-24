@@ -52,13 +52,13 @@ function camDe(t){const [k,b]=batida(t);let cp,ca,fov=38,esc=0,filtro='none',fre
   case 'b18':cp=V(3.5,1.65,2.8);ca=V(8.6,.85,-1.3);fov=46;break;
   case 'b19':case 'b20':cp=V(8.5,1.25,.34);ca=V(5.72,.85,.34);fov=40;if(k==='b20'&&b>1.0&&b<3.3){const f=faceC();cp=f.clone().add(V(.75,.03,-.55));ca=f;fov=30;}break;
   case 'b21':{const f=faceC();const u=sm(b/3.5);cp=f.clone().add(V(L(1.05,.62,u),.03,L(-.75,-.45,u)));ca=f;fov=30;break;}
-  case 'b22':{const f=faceC();celH.updateWorldMatrix(true,false);const cw=celH.getWorldPosition(V());const m=frC(-.02,1.1,.15);cp=m.clone().add(V(.84,.06,-.6));ca=m;fov=42;esc=sm((b-(BF.b22-B.b22-.25))/.25);break;} // gancho A (Asaiah): o celular vibra, ele lê, vira a tela para baixo e sorri
+  case 'b22':{const f=faceC();celH.updateWorldMatrix(true,false);const cw=celH.getWorldPosition(V());const m=frC(-.02,1.14,.15);cp=m.clone().add(V(.84,.06,-.6));ca=m;fov=44;esc=sm((b-(BF.b22-B.b22-.25))/.25);break;} // gancho A (Asaiah): o celular vibra, ele lê, vira a tela para baixo e sorri
   default:cp=V(3.5,1.65,2.8);ca=V(8.6,.85,-1.3);esc=1;}
   if(k==='b23')esc=1;
   return {cp,ca,fov,esc,filtro,freeze,k,b};}
 // insert do caderno: por cima do ombro direito do Caio, longe da manga esquerda
 const CV=+(new URLSearchParams(location.search).get('cv')||0);
-let UPX=null;
+let UPX=null,PREV_CP=null;
 function camCad(){cad.updateMatrixWorld(true);const c=cad.position.clone();const n=cad.localToWorld(V(0,1,0)).sub(cad.position).normalize();return [c.clone().addScaledVector(n,.62).add(V(0,.03,0)),c,40];}
 // ---------- rótulos de giz do replay (batida 17) ----------
 const cvG=$('EFEITO_giz');cvG.width=W;cvG.height=H;const gz=cvG.getContext('2d');
@@ -75,6 +75,8 @@ window.renderAt=t=>{
   camK.position.copy(c.cp||V(0,1.6,3));camK.lookAt(c.ca||V(0,1,0));
   prepara(tw);c=camDe(t); // de novo, com os personagens no lugar
   if(c.cp.distanceTo(camK.position)>.05){camK.position.copy(c.cp);camK.lookAt(c.ca);prepara(tw);c=camDe(t);} // corte/primeiro quadro: refaz com a câmera certa (pupilas)
+  if(!PREV_CP||c.cp.distanceTo(PREV_CP)>.3){for(let i=0;i<4;i++){prepara(tw);}c=camDe(t);} // corte: assenta o rig (sem herdar a pose suavizada do plano anterior)
+  PREV_CP=c.cp.clone();
   if(CAM_DBG.length){c.cp=V(CAM_DBG[0],CAM_DBG[1],CAM_DBG[2]);c.ca=V(CAM_DBG[3],CAM_DBG[4],CAM_DBG[5]);c.fov=CAM_DBG[6]||38;}
   c.cp.add(tr(t,.004));camK.position.copy(c.cp);if(UPX)camK.up.copy(UPX);else camK.up.set(0,1,0);UPX=null;camK.lookAt(c.ca);camK.fov=c.fov;camK.updateProjectionMatrix();camK.updateMatrixWorld(true);
   const {k,b}=c;let filtro=c.filtro,esc=c.esc;
