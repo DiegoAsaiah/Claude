@@ -1,0 +1,164 @@
+[
+ {
+  "id": "rua-manha",
+  "momento": "Rua lá fora pela janela: carro e ônibus passando",
+  "t": 52.2,
+  "opcoes": [
+   {
+    "nome": "op1",
+    "arquivo": "sfx/rua-manha.mp3"
+   }
+  ]
+ },
+ {
+  "id": "whip-pan",
+  "momento": "Whip-pan da câmera (janela → mesa, mesa → ventilador)",
+  "t": 52.85,
+  "opcoes": [
+   {
+    "nome": "op1",
+    "arquivo": "sfx/whip-pan.mp3"
+   }
+  ]
+ },
+ {
+  "id": "mastigar-cereal",
+  "momento": "Téo mastigando cereal com pressa (para seco em 63.3) (loop)",
+  "t": 52.6,
+  "opcoes": [
+   {
+    "nome": "op1",
+    "arquivo": "sfx/mastigar-cereal.mp3"
+   }
+  ]
+ },
+ {
+  "id": "relogio-tictac",
+  "momento": "Relógio de parede 7:12 (loop exato de 4.00 s, 1 tique/s; acelerado na montagem)",
+  "t": 54.0,
+  "opcoes": [
+   {
+    "nome": "op1",
+    "arquivo": "sfx/relogio-tictac.mp3"
+   }
+  ]
+ },
+ {
+  "id": "tapinhas",
+  "momento": "Tapinhas na própria bochecha ('tô sonhando?')",
+  "t": 67.3,
+  "opcoes": [
+   {
+    "nome": "op1",
+    "arquivo": "sfx/tapinhas.mp3"
+   }
+  ]
+ },
+ {
+  "id": "engolir",
+  "momento": "Téo engole o cereal depois do 'desligado'",
+  "t": 74.3,
+  "opcoes": [
+   {
+    "nome": "op1",
+    "arquivo": "sfx/engolir.mp3"
+   }
+  ]
+ },
+ {
+  "id": "celular-bolso",
+  "momento": "Celular saindo do bolso do moletom até a orelha",
+  "t": 75.5,
+  "opcoes": [
+   {
+    "nome": "op1",
+    "arquivo": "sfx/celular-bolso.mp3"
+   }
+  ]
+ },
+ {
+  "id": "chamada",
+  "momento": "Tom de chamada no fone (1 toque, filtro de fone, 77.10–77.64) + clique de atender em 80.44",
+  "t": 77.05,
+  "opcoes": [
+   {
+    "nome": "op1",
+    "arquivo": "sfx/chamada.mp3"
+   }
+  ]
+ },
+ {
+  "id": "porta-abre",
+  "momento": "Caio abre a porta com tudo",
+  "t": 84.2,
+  "opcoes": [
+   {
+    "nome": "op1",
+    "arquivo": "sfx/porta-abre.mp3"
+   }
+  ]
+ },
+ {
+  "id": "passos-tenis",
+  "momento": "Tênis do Caio entrando e andando pela cozinha",
+  "t": 84.3,
+  "opcoes": [
+   {
+    "nome": "op1",
+    "arquivo": "sfx/passos-tenis.mp3"
+   }
+  ]
+ },
+ {
+  "id": "bip-rec",
+  "momento": "Bip do celular do Caio começando a gravar",
+  "t": 84.6,
+  "opcoes": [
+   {
+    "nome": "op1",
+    "arquivo": "sfx/bip-rec.mp3"
+   }
+  ]
+ },
+ {
+  "id": "caderno-lapis",
+  "momento": "Caio anotando no caderno (montagem)",
+  "t": 93.5,
+  "opcoes": [
+   {
+    "nome": "op1",
+    "arquivo": "sfx/caderno-lapis.mp3"
+   }
+  ]
+ },
+ {
+  "id": "placa-regra",
+  "momento": "Placa REGRA 1 (som-chave das placas de regra)",
+  "t": 97.3,
+  "opcoes": [
+   {
+    "nome": "op1 · whoosh + impacto com brilho",
+    "arquivo": "sfx/placa-regra_op1.mp3"
+   },
+   {
+    "nome": "op2 · sucção + baque magnético azul",
+    "arquivo": "sfx/placa-regra_op2.mp3"
+   },
+   {
+    "nome": "op3 · whoosh + carimbo seco",
+    "arquivo": "sfx/placa-regra_op3.mp3"
+   }
+  ]
+ },
+ {
+  "id": "colher-cai-tigela",
+  "momento": "Colher cai dentro da tigela quando o olho fecha (+ respingo)",
+  "t": 105.38,
+  "opcoes": [
+   {
+    "nome": "op1",
+    "arquivo": "sfx/colher-cai-tigela.mp3"
+   }
+  ]
+ }
+]

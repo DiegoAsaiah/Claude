@@ -1,0 +1,200 @@
+[
+ {
+  "id": "amb-chuva",
+  "momento": "Ambiente: chuva forte na ponte (loop)",
+  "t": 0.0,
+  "opcoes": [
+   {
+    "nome": "Chuva pesada no aço e asfalto",
+    "arquivo": "sfx/amb-chuva.mp3"
+   }
+  ]
+ },
+ {
+  "id": "amb-vento",
+  "momento": "Ambiente: vento nos cabos da ponte (loop)",
+  "t": 0.0,
+  "opcoes": [
+   {
+    "nome": "Rajadas assobiando nos cabos",
+    "arquivo": "sfx/amb-vento.mp3"
+   }
+  ]
+ },
+ {
+  "id": "amb-rio",
+  "momento": "Ambiente: rio embaixo da ponte (loop)",
+  "t": 0.0,
+  "opcoes": [
+   {
+    "nome": "Água batendo nos pilares + chuva na água",
+    "arquivo": "sfx/amb-rio.mp3"
+   }
+  ]
+ },
+ {
+  "id": "amb-cidade",
+  "momento": "Ambiente: cidade ao longe do outro lado do rio (loop)",
+  "t": 0.0,
+  "opcoes": [
+   {
+    "nome": "Zumbido urbano distante, buzinas longe",
+    "arquivo": "sfx/amb-cidade.mp3"
+   }
+  ]
+ },
+ {
+  "id": "carro-derrapagem",
+  "momento": "Carro derrapando na pista molhada",
+  "t": 1.0,
+  "opcoes": [
+   {
+    "nome": "Pneu cantando no molhado",
+    "arquivo": "sfx/carro-derrapagem.mp3"
+   }
+  ]
+ },
+ {
+  "id": "pisca-alerta",
+  "momento": "Pisca-alerta do carro preto (loop)",
+  "t": 3.9,
+  "opcoes": [
+   {
+    "nome": "Tique-taque do relé",
+    "arquivo": "sfx/pisca-alerta.mp3"
+   }
+  ]
+ },
+ {
+  "id": "onibus-interior",
+  "momento": "Dentro do ônibus pendurado: chuva abafada, rangido, choro sem palavras (loop)",
+  "t": 12.5,
+  "opcoes": [
+   {
+    "nome": "Rangido + soluços abafados",
+    "arquivo": "sfx/onibus-interior.mp3"
+   }
+  ]
+ },
+ {
+  "id": "passos-equipamento",
+  "momento": "Botas e equipamento dos soldados",
+  "t": 16.0,
+  "opcoes": [
+   {
+    "nome": "Marcha na pista molhada, fivelas e armas",
+    "arquivo": "sfx/passos-equipamento.mp3"
+   }
+  ]
+ },
+ {
+  "id": "caminhoes",
+  "momento": "Caminhões militares parados (loop)",
+  "t": 16.0,
+  "opcoes": [
+   {
+    "nome": "Diesel grave em marcha lenta",
+    "arquivo": "sfx/caminhoes.mp3"
+   }
+  ]
+ },
+ {
+  "id": "memoria-whoosh",
+  "momento": "Transição para a memória (onda azul → '3 DIAS ANTES')",
+  "t": 20.85,
+  "opcoes": [
+   {
+    "nome": "Sopro que vira um sininho",
+    "arquivo": "sfx/memoria-whoosh.mp3"
+   }
+  ]
+ },
+ {
+  "id": "amb-cozinha",
+  "momento": "Ambiente: cozinha de manhã (loop)",
+  "t": 21.5,
+  "opcoes": [
+   {
+    "nome": "Geladeira, relógio, passarinhos",
+    "arquivo": "sfx/amb-cozinha.mp3"
+   }
+  ]
+ },
+ {
+  "id": "colher-chao",
+  "momento": "Colher escorrega da mesa e cai no chão",
+  "t": 22.85,
+  "opcoes": [
+   {
+    "nome": "Metal batendo no piso + quiquinho",
+    "arquivo": "sfx/colher-chao.mp3"
+   }
+  ]
+ },
+ {
+  "id": "whoosh-reverso",
+  "momento": "Volta da memória (sopro ao contrário)",
+  "t": 28.6,
+  "opcoes": [
+   {
+    "nome": "Sopro reverso que corta seco",
+    "arquivo": "sfx/whoosh-reverso.mp3"
+   }
+  ]
+ },
+ {
+  "id": "laser-zumbido",
+  "momento": "Rifles laser carregados (zumbido)",
+  "t": 29.0,
+  "opcoes": [
+   {
+    "nome": "Zumbido elétrico sci-fi",
+    "arquivo": "sfx/laser-zumbido.mp3"
+   }
+  ]
+ },
+ {
+  "id": "sirenes-doppler",
+  "momento": "Sirenes da polícia passando (Doppler)",
+  "t": 31.5,
+  "opcoes": [
+   {
+    "nome": "Duas viaturas passando",
+    "arquivo": "sfx/sirenes-doppler.mp3"
+   }
+  ]
+ },
+ {
+  "id": "helicoptero",
+  "momento": "Helicóptero ao longe (loop)",
+  "t": 32.5,
+  "opcoes": [
+   {
+    "nome": "Hélice distante",
+    "arquivo": "sfx/helicoptero.mp3"
+   }
+  ]
+ },
+ {
+  "id": "trovao",
+  "momento": "Trovão ao longe",
+  "t": 48.5,
+  "opcoes": [
+   {
+    "nome": "Rugido grave com estalo",
+    "arquivo": "sfx/trovao.mp3"
+   }
+  ]
+ },
+ {
+  "id": "coracao",
+  "momento": "Batida de coração depois do trovão",
+  "t": 49.0,
+  "opcoes": [
+   {
+    "nome": "Batidas graves e tensas",
+    "arquivo": "sfx/coracao.mp3"
+   }
+  ]
+ }
+]

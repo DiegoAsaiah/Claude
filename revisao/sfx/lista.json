@@ -1,0 +1,116 @@
+[
+ {
+  "id": "ponte",
+  "momento": "Ponte se rompendo e caindo (cabo, concreto, gritos)",
+  "t": 0.6,
+  "opcoes": [
+   {
+    "nome": "Perto e violenta",
+    "arquivo": "sfx/ponte_op1.mp3"
+   },
+   {
+    "nome": "Distante e pesada",
+    "arquivo": "sfx/ponte_op2.mp3"
+   },
+   {
+    "nome": "Metálica (cabos e buzina)",
+    "arquivo": "sfx/ponte_op3.mp3"
+   }
+  ]
+ },
+ {
+  "id": "campo-impacto",
+  "momento": "Impacto do campo de força travando o ônibus",
+  "t": 2.0,
+  "opcoes": [
+   {
+    "nome": "Choque elétrico grave",
+    "arquivo": "sfx/campo-impacto_op1.mp3"
+   },
+   {
+    "nome": "Cósmico cristalino",
+    "arquivo": "sfx/campo-impacto_op2.mp3"
+   },
+   {
+    "nome": "Agarrão telecinético",
+    "arquivo": "sfx/campo-impacto_op3.mp3"
+   }
+  ]
+ },
+ {
+  "id": "campo-zumbido",
+  "momento": "Zumbido do campo de força (e da colher)",
+  "t": 2.6,
+  "opcoes": [
+   {
+    "nome": "Zumbido grave pulsante",
+    "arquivo": "sfx/campo-zumbido_op1.mp3"
+   },
+   {
+    "nome": "Aura cósmica brilhante",
+    "arquivo": "sfx/campo-zumbido_op2.mp3"
+   },
+   {
+    "nome": "Tom elétrico sob esforço",
+    "arquivo": "sfx/campo-zumbido_op3.mp3"
+   }
+  ]
+ },
+ {
+  "id": "exercito",
+  "momento": "Exército chegando (sirenes, caminhões, helicóptero, soldados, laser)",
+  "t": 31.5,
+  "opcoes": [
+   {
+    "nome": "Comboio de perto",
+    "arquivo": "sfx/exercito_op1.mp3"
+   },
+   {
+    "nome": "Helicóptero e sirenes ao longe",
+    "arquivo": "sfx/exercito_op2.mp3"
+   },
+   {
+    "nome": "Tropa tática e lasers",
+    "arquivo": "sfx/exercito_op3.mp3"
+   }
+  ]
+ },
+ {
+  "id": "rebobinar",
+  "momento": "Rebobinar (fita voltando)",
+  "t": 39.2,
+  "opcoes": [
+   {
+    "nome": "Fita VHS",
+    "arquivo": "sfx/rebobinar_op1.mp3"
+   },
+   {
+    "nome": "Rebobinar cinematográfico",
+    "arquivo": "sfx/rebobinar_op2.mp3"
+   },
+   {
+    "nome": "Disco arranhando",
+    "arquivo": "sfx/rebobinar_op3.mp3"
+   }
+  ]
+ },
+ {
+  "id": "dia1",
+  "momento": "Batida do título DIA 1",
+  "t": 50.3,
+  "opcoes": [
+   {
+    "nome": "Estrondo grave seco",
+    "arquivo": "sfx/dia1_op1.mp3"
+   },
+   {
+    "nome": "Pancada metálica",
+    "arquivo": "sfx/dia1_op2.mp3"
+   },
+   {
+    "nome": "Explosão de energia azul",
+    "arquivo": "sfx/dia1_op3.mp3"
+   }
+  ]
+ }
+]

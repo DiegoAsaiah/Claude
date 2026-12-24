@@ -1,0 +1,87 @@
+# Fluxo de trabalho com subagentes (pedido do Asaiah)
+
+- Cada frente de trabalho tem o seu subagente: **som**, **vídeo (edição)**, **animação** (e efeitos).
+- O mais importante é o **subagente de revisão**. Ele não espera o fim: **revisa DURANTE a construção de cada serviço**, em cada etapa, antes de a próxima começar.
+- Um agente mexe em cada arquivo por vez (uma versão só de cada arquivo).
+- Se a revisão reprovar uma etapa, corrige e volta pra revisão até aprovar. Só segue em frente com etapa aprovada.
+- Só o que a revisão aprovou no fim vai pro Asaiah.
+
+## Pontos de revisão em cada serviço
+
+**Som**
+1. Antes de gerar: revisão confere texto das falas (bate com o roteiro?), voz escolhida e nota de direção.
+2. Logo depois de gerar cada fala: confere duração, ritmo, volume, cortes e ruído.
+3. Música e efeitos: as 3 opções passam pela revisão antes de irem pro Asaiah aprovar.
+
+**Animação e efeitos**
+1. Antes de animar: revisão confere o plano de planos (o que aparece em cada fala, câmera, tempo).
+2. Durante: imagens de teste de cada plano conforme vão ficando prontos (cenário, personagem, efeito).
+3. Rascunho da animação INTEIRA em baixa resolução (640x360, 15 fps): revisão assiste ponto a ponto.
+4. Só com tudo aprovado: vídeo final em 1080p.
+
+**Vídeo (edição)**
+1. Revisão confere o plano de montagem (cortes, tempos das falas, transições).
+2. Depois de montar: confere cortes, sincronia da voz, volume final e efeitos de transição.
+
+## Revisão final (sempre)
+Quando tudo estiver junto (animação + voz + música + efeitos + edição), a revisão faz uma **última revisão completa** do vídeo montado, do começo ao fim. Só depois dela aprovar é que vai pro Asaiah.
+
+## Entender a cena, não só seguir o pedido (regra do Asaiah)
+Todo subagente (som, animação, edição, revisão) assiste e entende a cena antes de trabalhar:
+o que acontece, o que o público sente, o que falta, o que combina e o que não combina.
+- Som: não é só a voz. Listar e sincronizar efeitos que a cena pede (ex.: ponte rachando e caindo,
+  ônibus freando/buzinando, gritos, chuva, vento, campo de força, sirenes, helicópteros, ambiente).
+  Efeito sonoro e música passam pela aprovação do Asaiah (3 opções, com botão de tocar).
+- Animação: além do pedido, notar o que deixaria a cena mais clara e viva.
+- Edição: ritmo, cortes e sincronia de som com a imagem.
+- Revisão: cobra o que FALTA (som, reação, clareza), não só os erros do que foi feito.
+
+## Lógica do mundo (regra do Asaiah)
+Tudo que entra em cena precisa de lógica real, mesmo sem pedido detalhado:
+- Onde fica? O que tem em volta? Ex.: ponte → rio ou mar embaixo, cidade com luzes ao fundo,
+  margens, postes, outros carros, reflexo da chuva na água.
+- Tudo que aparece tem seu som e seu movimento: soldado → passos, equipamento, rádio;
+  laser → zumbido; viatura → sirene e motor; helicóptero → rotor; chuva → som e gotas na água.
+- Antes de animar: listar o que o mundo da cena precisa ter, sugerir e só então construir.
+- A revisão reprova cena "no meio do nada" ou objeto sem som/movimento coerente.
+
+## Estúdio ao vivo
+Página: "Estúdio ao vivo · Telecinese" (artifact a52b7502-81bc-4b9d-8919-4d58232f508a).
+- A cena 3D roda ao vivo; cada mudança é enviada para a página assim que é feita.
+- Coleção `diario`: cada passo da equipe ({quem: som|animacao|video|revisao|claude, texto, quando ISO}).
+- Coleção `sons`: efeitos para aprovar ({momento, t, opcoes:[{nome, arquivo:"sfx/x.mp3"}], escolha}).
+- Coleção `notas`: anotações do Asaiah com o segundo exato. Ler a cada passo e resolver.
+- Arquivos da página: revisao/ (rodar revisao/montar.sh antes de atualizar).
+- Atualizar SEMPRE o mesmo link do Estúdio (https://claude.ai/artifact/MPxh6F2zQMuaTZ81RxCWyX), sem pedir:
+  a cada passo da equipe (diário) e a cada mudança de cena ou som (arquivos). O Asaiah fica sempre lá dentro.
+
+## Olhos vivos (pedido do Asaiah)
+- Os olhos de todos os personagens olham sempre para o que está acontecendo (objeto, perigo, outro personagem, câmera quando fala com o público).
+- Os dois olhos olham juntos para a mesma direção: nunca vesgo nem um para cada lado.
+- Piscar natural a cada 2,5–5 s (0,12–0,15 s), às vezes piscada dupla; sem piscar em momentos de esforço/poder e no quadro da miniatura.
+- A revisão confere o olhar em todos os quadros.
+
+## Ritmo e lógica das cenas (regra do Asaiah, vale para todos e para a revisão)
+- Feito para olho humano, não para robô: cada take precisa de tempo para a pessoa entender o contexto.
+- Toda ação segue a cadeia: CAUSA → alguém PERCEBE (olha) → REAÇÃO no rosto → CONSEQUÊNCIA.
+  Ex.: caderno cai → Téo olha, Lara olha → caderno para → Lara estranha → mostra o Téo com o dedo → caderno volta → ela olha para ele, para a mão → ele esconde → "Foi você?".
+- Reação de rosto: 0,8–1,5 s visível (sério → sorriso são duas batidas, não uma).
+- Nada importante em menos de ~0,6 s. Se a dúvida for "rápido demais?", deixe mais longo.
+- A revisão reprova take apressado mesmo que esteja tecnicamente certo.
+
+## Fluxo por parte (desde a parte 4, aprovado pelo Asaiah)
+1. **Plano de cena primeiro.** O Claude principal escreve `PLANO_PARTEn.md`: cada batida com o que acontece, quem olha, quanto dura, onde entra cada fala.
+   A revisão aprova o PLANO antes de qualquer animação. Ritmo se corrige no papel, não no render.
+2. **Imagem trava os tempos, depois o som.** O som só monta a faixa depois que a revisão aprova a animação com os tempos finais. Antes disso, só planeja e gera opções.
+3. **Agentes novos a cada parte.** Ao fechar uma parte, as decisões ficam escritas (este arquivo, guia-cabelo.md, PLANO_PARTEn.md, animacoes/telecinese/PASSAGEM.md).
+   A parte seguinte começa com agentes novos lendo só isso.
+4. **Menos avisos ao Asaiah.** O Claude só avisa quando algo entrou no link ou quando precisa de decisão dele.
+
+## Ajustes do fluxo (desde a parte 5, aprovados pelo Asaiah após a parte 4)
+5. **A revisão renderiza por conta própria.** Além das folhas da animação, a revisão gera seus próprios quadros (base/captura.mjs) em todos os pontos-chave: cortes, primeiro quadro de cada take, rostos em close, objetos com texto/gráfico. Não aprova só pela palavra de outro agente.
+6. **Regras de bom senso (a revisão confere):**
+   - Nada sai do objeto onde está: gráfico/texto dentro do papel, imagem dentro da tela, nada atravessa parede, mão ou cabeça.
+   - Pálpebra nunca abaixo de ~50% fora de piscada: a pupila tem que aparecer em qualquer tamanho de quadro.
+   - Objeto pequeno importante (celular, caixa) ocupa espaço suficiente no quadro para ser lido.
+7. **Vozes cedo.** O som gera todas as vozes logo que o plano é aprovado (cota diária do Gemini é de ~10 pedidos por modelo por voz). Sem instrução de estilo no Gemini: ela faz o modelo inventar falas; a emoção vem da pontuação.
+8. **Troca de agente no meio da parte.** Se o agente de animação criou personagem novo (design), ele entrega o personagem e um agente novo anima a cena. Nenhum agente passa de ~150 mil tokens: antes disso escreve o que sabe em PASSAGEM.md e é trocado.

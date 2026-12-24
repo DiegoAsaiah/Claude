@@ -1,0 +1,494 @@
+{
+ "_nota": "Parte 4 (cap. 2, OS TESTES). dur e segs (trechos de fala relativos ao arquivo, silencedetect -35 dB, 0,1 s) já são finais. inicio/fim/fala_global ficam vazios: a animação coloca as falas nas batidas e preenche. g20 e g21 foram gerados inteiros e cortados nas pausas (g20a/b/c, g21a/b). g20c: 'nem tremeu' é o 1º trecho (close na lata), 'quase desmaiei' é o 2º (cambaleio). g21a: 'Regra três… mais fraco' são os 2 primeiros trechos (médio do Téo), 'E não é pouco…' os 2 últimos (barras). Vozes: Téo=Puck, Caio=Fenrir, Neide=Leda. Loudness como as vozes da parte 3 (loudnorm -16, pico -3).",
+ "inicio_parte": 199.1,
+ "AUDIO_g19_teo.mp3": {
+  "batida": "2a-2b",
+  "texto": "O Caio montou um teste: latinhas a cinco, dez e vinte metros.",
+  "inicio": 204.2,
+  "dur": 4.728,
+  "fim": 208.93,
+  "segs": [
+   [
+    0.1,
+    1.373
+   ],
+   [
+    1.686,
+    2.8
+   ],
+   [
+    2.995,
+    3.461
+   ],
+   [
+    3.584,
+    4.516
+   ]
+  ],
+  "fala_global": [
+   [
+    204.3,
+    205.57
+   ],
+   [
+    205.89,
+    207.0
+   ],
+   [
+    207.19,
+    207.66
+   ],
+   [
+    207.78,
+    208.72
+   ]
+  ]
+ },
+ "AUDIO_g20a_teo.mp3": {
+  "batida": "3",
+  "texto": "A de cinco voou longe.",
+  "inicio": 213.5,
+  "dur": 2.038,
+  "fim": 215.54,
+  "segs": [
+   [
+    0.174,
+    1.78
+   ]
+  ],
+  "fala_global": [
+   [
+    213.67,
+    215.28
+   ]
+  ]
+ },
+ "AUDIO_g20b_teo.mp3": {
+  "batida": "4",
+  "texto": "A de dez… mexeu.",
+  "inicio": 216.9,
+  "dur": 3.187,
+  "fim": 220.09,
+  "segs": [
+   [
+    0.638,
+    2.697
+   ]
+  ],
+  "fala_global": [
+   [
+    217.54,
+    219.6
+   ]
+  ]
+ },
+ "AUDIO_g20c_teo.mp3": {
+  "batida": "5",
+  "texto": "A de vinte nem tremeu. [pausa] E eu quase desmaiei tentando.",
+  "inicio": 221.4,
+  "dur": 4.362,
+  "fim": 225.76,
+  "segs": [
+   [
+    0.414,
+    2.008
+   ],
+   [
+    2.554,
+    4.141
+   ]
+  ],
+  "fala_global": [
+   [
+    221.81,
+    223.41
+   ],
+   [
+    223.95,
+    225.54
+   ]
+  ]
+ },
+ "AUDIO_g21a_teo.mp3": {
+  "batida": "8",
+  "texto": "Regra três: quanto mais longe, mais fraco. E não é pouco: dobrou a distância, fica quatro vezes mais difícil.",
+  "inicio": 233.2,
+  "dur": 7.367,
+  "fim": 240.57,
+  "segs": [
+   [
+    0.113,
+    0.913
+   ],
+   [
+    1.167,
+    2.244
+   ],
+   [
+    2.362,
+    2.95
+   ],
+   [
+    3.283,
+    3.883
+   ],
+   [
+    4.02,
+    4.087
+   ],
+   [
+    4.298,
+    5.566
+   ],
+   [
+    5.673,
+    6.936
+   ]
+  ],
+  "fala_global": [
+   [
+    233.31,
+    234.11
+   ],
+   [
+    234.37,
+    235.44
+   ],
+   [
+    235.56,
+    236.15
+   ],
+   [
+    236.48,
+    237.08
+   ],
+   [
+    237.22,
+    237.29
+   ],
+   [
+    237.5,
+    238.77
+   ],
+   [
+    238.87,
+    240.14
+   ]
+  ]
+ },
+ "AUDIO_g21b_teo.mp3": {
+  "batida": "9",
+  "texto": "É igual lanterna: perto ilumina forte, longe a luz se espalha.",
+  "inicio": 241.67,
+  "dur": 4.859,
+  "fim": 246.53,
+  "segs": [
+   [
+    0.329,
+    1.079
+   ],
+   [
+    1.653,
+    2.879
+   ],
+   [
+    3.291,
+    3.787
+   ],
+   [
+    3.971,
+    4.661
+   ]
+  ],
+  "fala_global": [
+   [
+    242.0,
+    242.75
+   ],
+   [
+    243.32,
+    244.55
+   ],
+   [
+    244.96,
+    245.46
+   ],
+   [
+    245.64,
+    246.33
+   ]
+  ]
+ },
+ "AUDIO_c03_caio.mp3": {
+  "batida": "10",
+  "texto": "Agora uma coisa grande. O carro da Dona Neide. Aquele que não sai do lugar desde 2015.",
+  "inicio": 247.53,
+  "dur": 6.531,
+  "fim": 254.06,
+  "segs": [
+   [
+    0.1,
+    1.586
+   ],
+   [
+    1.973,
+    2.056
+   ],
+   [
+    2.161,
+    3.155
+   ],
+   [
+    3.675,
+    6.287
+   ]
+  ],
+  "fala_global": [
+   [
+    247.63,
+    249.12
+   ],
+   [
+    249.5,
+    249.59
+   ],
+   [
+    249.69,
+    250.69
+   ],
+   [
+    251.21,
+    253.82
+   ]
+  ]
+ },
+ "AUDIO_c04_caio.mp3": {
+  "batida": "13",
+  "texto": "Mano… teu nariz!",
+  "inicio": 268.66,
+  "dur": 1.724,
+  "fim": 270.38,
+  "segs": [
+   [
+    0.1,
+    0.631
+   ],
+   [
+    0.939,
+    1.527
+   ]
+  ],
+  "fala_global": [
+   [
+    268.76,
+    269.29
+   ],
+   [
+    269.6,
+    270.19
+   ]
+  ]
+ },
+ "AUDIO_n01_neide.mp3": {
+  "batida": "16",
+  "texto": "Eu vi, hein! Eu vi tudo!",
+  "inicio": 281.38,
+  "dur": 3.056,
+  "fim": 284.44,
+  "segs": [
+   [
+    0.224,
+    1.236
+   ],
+   [
+    1.574,
+    1.995
+   ],
+   [
+    2.215,
+    2.656
+   ]
+  ],
+  "fala_global": [
+   [
+    281.6,
+    282.62
+   ],
+   [
+    282.95,
+    283.38
+   ],
+   [
+    283.59,
+    284.04
+   ]
+  ]
+ },
+ "AUDIO_g22_teo.mp3": {
+  "batida": "17",
+  "texto": "Meio metro. Um carro de uma tonelada, por três segundos. E eu passei a noite inteira com dor de cabeça.",
+  "inicio": 286.84,
+  "dur": 6.478,
+  "fim": 293.32,
+  "segs": [
+   [
+    0.1,
+    0.861
+   ],
+   [
+    1.353,
+    2.811
+   ],
+   [
+    2.952,
+    3.048
+   ],
+   [
+    3.215,
+    3.866
+   ],
+   [
+    4.407,
+    6.259
+   ]
+  ],
+  "fala_global": [
+   [
+    286.94,
+    287.7
+   ],
+   [
+    288.19,
+    289.65
+   ],
+   [
+    289.79,
+    289.89
+   ],
+   [
+    290.05,
+    290.71
+   ],
+   [
+    291.25,
+    293.1
+   ]
+  ]
+ },
+ "AUDIO_t01_teo.mp3": {
+  "batida": "19",
+  "texto": "Ninguém pode saber disso. Promete?",
+  "inicio": 299.92,
+  "dur": 2.534,
+  "fim": 302.45,
+  "segs": [
+   [
+    0.248,
+    1.527
+   ],
+   [
+    1.885,
+    2.303
+   ]
+  ],
+  "fala_global": [
+   [
+    300.17,
+    301.45
+   ],
+   [
+    301.81,
+    302.22
+   ]
+  ]
+ },
+ "AUDIO_c05_caio.mp3": {
+  "batida": "20",
+  "texto": "Mano. Sou eu. Prometo.",
+  "inicio": 303.85,
+  "dur": 2.456,
+  "fim": 306.31,
+  "segs": [
+   [
+    0.1,
+    0.385
+   ],
+   [
+    0.775,
+    1.258
+   ],
+   [
+    1.658,
+    2.139
+   ]
+  ],
+  "fala_global": [
+   [
+    303.95,
+    304.24
+   ],
+   [
+    304.62,
+    305.11
+   ],
+   [
+    305.51,
+    305.99
+   ]
+  ]
+ },
+ "AUDIO_g23_teo.mp3": {
+  "batida": "21",
+  "texto": "Ele prometeu. Olhando no meu olho.",
+  "inicio": 309.15,
+  "dur": 2.299,
+  "fim": 311.45,
+  "segs": [
+   [
+    0.128,
+    0.865
+   ],
+   [
+    1.072,
+    2.07
+   ]
+  ],
+  "fala_global": [
+   [
+    309.28,
+    310.01
+   ],
+   [
+    310.22,
+    311.22
+   ]
+  ]
+ },
+ "AUDIO_g24_teo.mp3": {
+  "batida": "22",
+  "texto": "Guarda essa frase. Ela vai voltar.",
+  "inicio": 312.95,
+  "dur": 2.978,
+  "fim": 315.93,
+  "segs": [
+   [
+    0.119,
+    1.186
+   ],
+   [
+    1.811,
+    2.737
+   ]
+  ],
+  "fala_global": [
+   [
+    313.07,
+    314.14
+   ],
+   [
+    314.76,
+    315.69
+   ]
+  ]
+ }
+}

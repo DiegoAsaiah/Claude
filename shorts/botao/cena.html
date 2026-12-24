@@ -1,0 +1,190 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000;overflow:hidden}#fl{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}</style>
+<script type="importmap">{"imports":{"three":"/base/node_modules/three/build/three.module.js"}}</script></head><body><div id="fl"></div>
+<script type="module">
+// O Botão Proibido · cena inteira (32 s, loop). Tempos = shorts/botao/PLANO.md
+import * as THREE from 'three';
+import { criaPersonagem3D, tk } from '/base/personagem-3d.js';
+const q = new URLSearchParams(location.search), W = +q.get('w') || 540, H = +q.get('h') || 960;
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(W, H); r.shadowMap.enabled = true; document.body.appendChild(r.domElement);
+const cena = new THREE.Scene(); cena.background = new THREE.Color('#d9d6d0');
+cena.add(new THREE.HemisphereLight('#ffffff', '#8a8680', 1.3));
+const luz = new THREE.SpotLight('#fff6e8', 60, 12, .55, .5); luz.position.set(0, 5, 1.2); luz.target.position.set(0, 0, 0); luz.castShadow = true; luz.shadow.bias = -.0005; luz.shadow.normalBias = .02; luz.shadow.mapSize.set(1024, 1024); cena.add(luz, luz.target);
+const cam = new THREE.PerspectiveCamera(32, W / H, .05, 60);
+const gm = new THREE.DataTexture(new Uint8Array([125, 195, 255]), 3, 1, THREE.RedFormat); gm.needsUpdate = true;
+const toon = c => new THREE.MeshToonMaterial({ color: c, gradientMap: gm });
+const preto = new THREE.MeshBasicMaterial({ color: '#0d0d10', side: THREE.BackSide });
+function obj(geo, cor, pai = cena, ol = .012) { const m = new THREE.Mesh(geo, toon(cor)); m.castShadow = m.receiveShadow = true; pai.add(m);
+  if (ol) { const o = new THREE.Mesh(geo, preto); o.scale.setScalar(1 + ol / .1); m.add(o); } return m; }
+
+// ---- mundo: sala branca, piso cinza, lâmpada no teto ----
+const piso = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), toon('#a9a6a1')); piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; cena.add(piso);
+const parede = new THREE.Mesh(new THREE.PlaneGeometry(30, 12), toon('#ebe8e2')); parede.position.set(0, 6, -3); parede.receiveShadow = true; cena.add(parede);
+const rodape = obj(new THREE.BoxGeometry(30, .12, .05), '#c9c5be', cena, 0); rodape.position.set(0, .06, -2.97);
+const lamp = obj(new THREE.ConeGeometry(.35, .3, 24, 1, true), '#3a3a40'); lamp.position.set(0, 3.4, .6);
+const fio = obj(new THREE.CylinderGeometry(.01, .01, 2, 6), '#222', cena, 0); fio.position.set(0, 4.55, .6);
+
+// ---- pedestal + botão + placa ----
+const PX = .42, PZ = .18; // pedestal à direita do Tito
+const ped = obj(new THREE.CylinderGeometry(.16, .2, .95, 28), '#f4f2ee'); ped.position.set(PX, .475, PZ);
+const topo = obj(new THREE.CylinderGeometry(.2, .2, .04, 28), '#2b2b30'); topo.position.set(PX, .97, PZ);
+const btnBase = obj(new THREE.CylinderGeometry(.1, .11, .03, 28), '#cfcfd4', cena, .006); btnBase.position.set(PX, 1.005, PZ);
+const btnMat = new THREE.MeshToonMaterial({ color: '#e3262b', gradientMap: gm, emissive: '#ff2020', emissiveIntensity: 0 });
+const btn = new THREE.Mesh(new THREE.SphereGeometry(.08, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), btnMat); btn.scale.y = .6; btn.castShadow = true; cena.add(btn);
+{ const o = new THREE.Mesh(btn.geometry, preto); o.scale.setScalar(1.08); btn.add(o); }
+const BTN = new THREE.Vector3(PX, 1.02, PZ);
+const pc = document.createElement('canvas'); pc.width = 512; pc.height = 256; const pg = pc.getContext('2d'); const ptex = new THREE.CanvasTexture(pc); ptex.colorSpace = THREE.SRGBColorSpace;
+let placaTxt = '';
+function placa(txt) { if (txt === placaTxt) return; placaTxt = txt; pg.fillStyle = '#fff8e0'; pg.fillRect(0, 0, 512, 256); pg.strokeStyle = '#111'; pg.lineWidth = 14; pg.strokeRect(7, 7, 498, 242);
+  pg.fillStyle = '#c4161c'; pg.textAlign = 'center'; pg.textBaseline = 'middle'; const [a, b] = txt.split('|'); pg.font = '900 92px Arial Black, Arial'; pg.fillText(a, 256, 82); pg.fillText(b, 256, 182); ptex.needsUpdate = true; }
+const placaM = new THREE.Mesh(new THREE.PlaneGeometry(.3, .15), new THREE.MeshBasicMaterial({ map: ptex })); placaM.position.set(PX, .78, PZ + .2); placaM.rotation.x = -.12; cena.add(placaM);
+
+// ---- pato de borracha ----
+const pato = new THREE.Group(); cena.add(pato);
+obj(new THREE.SphereGeometry(.09, 20, 14), '#ffd21f', pato).scale.set(1.25, .85, 1);
+const cab = obj(new THREE.SphereGeometry(.06, 20, 14), '#ffd21f', pato); cab.position.set(.06, .09, 0);
+const bico = obj(new THREE.SphereGeometry(.03, 12, 8), '#ff7a1a', pato, .006); bico.scale.set(1.4, .5, 1); bico.position.set(.12, .085, 0);
+for (const z of [-.03, .03]) { const o = new THREE.Mesh(new THREE.SphereGeometry(.009, 8, 6), new THREE.MeshBasicMaterial({ color: '#111' })); o.position.set(.095, .11, z); pato.add(o); }
+
+// ---- sincronia labial: envoltória de volume de voz/*.mp3 (30 por s, 0-1), gerada por numpy; início = tempo da fala na faixa ----
+const LIP = {"mais1":[0.0,0.21,0.33,0.51,1.0,0.82,0.56,0.48,0.44,0.26,0.17,0.13,0.12,0.13,0.3,0.21,0.16,0.25,0.15,0.1,0.07,0.04,0.02,0.01,0.01],"uau":[0.0,0.2,0.55,0.61,0.71,0.82,1.0,0.7,0.42,0.25,0.15,0.09,0.05,0.04,0.03,0.02,0.01,0.01,0.0],"oi":[0.0,0.98,1.0,0.75,0.66,0.68,0.58,0.43,0.59,0.4,0.24,0.14,0.09],"aperta":[0.0,0.55,0.5,0.64,0.83,0.79,0.82,0.53,0.32,0.19,0.52,0.82,0.98,0.93,0.91,1.0,0.66,0.46,0.55,0.33,0.2,0.55,0.51,0.64,0.43,0.37,0.32,0.19,0.11,0.1,0.06,0.04],"ufa":[0.0,0.46,0.53,0.58,0.46,0.88,1.0,0.6,0.42,0.33,0.26,0.41,0.24,0.17,0.1,0.09,0.06,0.03]};
+const FALA_T = [['mais1', 7.55], ['uau', 9.75], ['oi', 17.45], ['ufa', 27.45]];
+function lip(nome, t0, t) { const v = LIP[nome], x = (t - t0 + .03) * 30, i = Math.floor(x); if (i < 0 || i >= v.length - 1) return 0; return v[i] + (v[i + 1] - v[i]) * (x - i); }
+const lipTito = t => Math.max(...FALA_T.map(([n, t0]) => lip(n, t0, t)));
+
+// ---- Tito (opção 2 escolhida) ----
+const COR = { cabeloTipo: 'cachos', cabeloFundo: '#0d0906', pele: '#8d5a3b', cabelo: '#17100b', moletom: '#ffc531', moletomEsc: '#b8860b', calca: '#3a4a72', tenis: '#ffffff', sola: '#2f7fd6', bochecha: '#c76a50', toon: true, contorno: '#0d0d10', pupila: '#120c08', boca: '#2a100a' };
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const CAMV = () => cam.position.clone();
+const BASE = { bodyX: 0, slouch: 0, shrug: 0, roll: 0, breathe: 0, faceY: 0, faceX: 0, nod: 0, eyeOpen: .95, pupX: 0, pupY: 0, mCurve: 0, mOpen: 0, browUp: 0, browArco: 0, browDet: 0, browSad: 0,
+  armL: [[0, 'rest']], armR: [[0, 'rest']], hood: 0, agacha: 0, senta: 0, passo: 0, passoAmp: 0, poder: 0, vapor: 0, gota: -1, gotaCai: -1 };
+// alvo do olhar por tempo (sacadas)
+const pato0 = V(0, 2.2, .1);
+const olharT = [[0, () => BTN], [1.6, CAMV], [2.6, () => BTN], [4.15, () => V(0, 2.4, .1)], [5.0, () => pato.position.clone()], [7.5, () => BTN],
+  [9.6, () => V(-.15, 1.2, .5)], [11.0, CAMV], [12.6, () => pato.position.clone()], [13.3, () => V(0, 0, .5)], [14.3, () => BTN], [15.1, () => V(0, 0, .7)], [16.2, () => BTN],
+  [16.9, () => CLONES[3].grupo.position.clone().add(V(0, 1.4, 0))], [18.0, () => CLONES[7].grupo.position.clone().add(V(0, 1.4, 0))], [19.0, () => CLONES[5].grupo.position.clone().add(V(0, 1.4, 0))], [20.2, CAMV],
+  [21.8, () => BTN], [25.6, () => pato.position.clone()], [27.4, CAMV], [29.2, () => placaM.position.clone()], [30.0, CAMV], [30.9, () => BTN]];
+function olhar(t) { if (t > 15.8 && t < 16.2) return V(0, 0, .7).lerp(BTN, tk(t, [[15.8, 0], [16.2, 1]])); // ida suave ao botão
+  let i = 0; while (i < olharT.length - 1 && t >= olharT[i + 1][0]) i++; return olharT[i][1](); }
+const aperto = (a, d = .5) => [[a - .5, 'rest'], [a - .15, BTN.clone().add(V(0, .1, 0))], [a, BTN.clone().add(V(-.03, .075, .07))], [a + d, BTN.clone().add(V(0, .1, 0))], [a + d + .5, 'rest']];
+const CHAO_M = t => V(-.27 + .3, .06, .08), CHAO_E = t => V(-.27 - .3, .06, .08); // mãos apoiadas no piso (ao lado do quadril do pouso) // mãos apoiadas no piso
+const YAW = t => tk(t, [[16.95, 0], [17.4, .9], [22.9, .9], [23.5, 0]]); // vira o tronco para as cópias (atrás) e volta ao botão
+const ACN = (x, y, z) => V(x, y, z).applyAxisAngle(V(0, 1, 0), .9); // aceno: mão aberta ao lado da cabeça (no giro de .9)
+const ARMR = [[0, BTN.clone().add(V(0, .16, .05))], [.9, BTN.clone().add(V(0, .12, .02))], [1.2, BTN.clone().add(V(-.02, .2, .1))], [2.4, BTN.clone().add(V(-.02, .22, .1))],
+  [2.9, BTN.clone().add(V(-.03, .15, .07))], [3.1, BTN.clone().add(V(-.03, .18, .07))], [3.3, BTN.clone().add(V(-.03, .075, .07))], [3.7, BTN.clone().add(V(-.03, .15, .07))], [4.2, 'rest'],
+  [7.9, BTN.clone().add(V(-.03, .15, .07))], [8.1, BTN.clone().add(V(-.03, .18, .07))], [8.3, BTN.clone().add(V(-.03, .075, .07))], [8.7, 'rest'],
+  [9.4, 'palma'], [11.6, 'palma'], [13.2, 'palma'], [13.42, 'abre'], [13.6, 'agita'], [13.72, 'abre'], [13.84, 'agita'], [14.0, CHAO_M()], [15.85, CHAO_M()],
+  [16.3, BTN.clone().add(V(-.03, .19, .07))], [16.6, BTN.clone().add(V(-.03, .075, .07))], [16.8, BTN.clone().add(V(-.03, .13, .07))], [17.1, 'rest'], [17.35, ACN(.3, 1.42, .12)], [17.55, ACN(.44, 1.4, .1)], [17.8, ACN(.28, 1.44, .12)], [18.05, ACN(.44, 1.4, .1)], [18.3, ACN(.28, 1.44, .12)], [18.55, ACN(.4, 1.38, .1)], [19.0, 'rest'], [23.5, 'rest'],
+  [24.0, BTN.clone().add(V(-.03, .15, .07))], [24.55, BTN.clone().add(V(-.03, .19, .07))], [24.8, BTN.clone().add(V(-.03, .075, .07))], [25.5, 'rest'],
+  [30.4, 'rest'], [31.25, BTN.clone().add(V(-.02, .2, .1))], [31.7, BTN.clone().add(V(0, .16, .05))], [32, BTN.clone().add(V(0, .16, .05))]];
+// queda (13,3–16): susto 13,3–13,6 · cai acelerando 13,6–14,0 · aterrissa sentado · levanta 15,2–15,8
+const lin = (t, K) => { if (t <= K[0][0]) return K[0][1]; for (let i = 0; i < K.length - 1; i++) if (t <= K[i + 1][0]) return K[i][1] + (K[i + 1][1] - K[i][1]) * (t - K[i][0]) / (K[i + 1][0] - K[i][0]); return K[K.length - 1][1]; };
+// flexão linear (sem travar em pé); levanta devagar até 15,95
+const SENTA = t => t < 15 ? lin(t, [[0, 0], [13.45, 0], [13.7, .5], [13.92, 1]]) : tk(t, [[15.5, 1], [15.85, .55], [16.15, 0]]);
+const T_POUSO = 14.0;
+const XT = t => tk(t, [[13.55, 0], [13.98, -.27], [16.0, -.27], [16.35, 0]]); // pousa longe do pedestal; passinho de volta
+function alturaTito(t, g) {
+  const flut = .55 + Math.sin(t * 1.4) * .04;
+  if (t < 13.3) return g * flut;
+  const chao = -.47 * SENTA(t); // desce junto com a flexão
+  if (t < 13.6) return flut + Math.sin((t - 13.3) / .3 * Math.PI) * .05 + chao; // susto: pulinho no ar
+  if (t < T_POUSO) { const u = (t - 13.6) / (T_POUSO - 13.6); return flut * (1 - u * u) + chao; } // gravidade
+  return chao + tk(t, [[T_POUSO, 0], [14.05, -.03], [14.2, .008], [14.35, 0]]); // afunda com o peso
+}
+function atuTito(t, tk) {
+  const k = keys => tk(t, keys);
+  const pertoBtn = [[-1, 4.0], [7.7, 8.8], [16.05, 17.1], [23.8, 25.6], [30.85, 33]].some(([x, y]) => t > x && t < y);
+  return { ...BASE, modeR: pertoBtn ? 'aperta' : t > 17.25 && t < 18.75 ? 'empurra' : undefined, olhar: olhar(t), breathe: Math.sin(t * 2.2) * .008, armR: ARMR, armL: [[0, 'rest'], [9.4, 'palma'], [11.6, 'palma'], [13.2, 'palma'], [13.42, 'abre'], [13.66, 'agita'], [13.78, 'abre'], [13.9, 'agita'], [14.0, CHAO_E()], [15.85, CHAO_E()], [16.25, 'rest']],
+    // boca: maroto 1.6-2.8, confuso 5-6, ri 6.3-7.4, susto 9.8, animado 11, medo 17-21, olhos fechados 24-25.5, alívio 27.4
+    mCurve: k([[0, .3], [1.6, .3], [1.9, 1.1], [2.8, 1.1], [3.2, .2], [4.3, -.6], [5.8, -.4], [6.3, 1.2], [7.4, 1.0], [8, .3], [9.8, -.8], [10.8, -.6], [11.2, 1.2], [13, 1], [13.35, -.7], [14.0, -.7], [14.3, -.3], [16.9, -.2], [17.4, -.9], [21, -.8], [24.5, -.5], [27.4, -.2], [27.8, .9], [29.2, .6], [30.1, 1.1], [32, .3]]),
+    mOpen: Math.max(lipTito(t) * .6, k([[0, 0], [4.2, 0], [4.35, .3], [5.4, .25], [5.8, 0], [10.7, 0], [10.95, .12], [11.1, 0], [13.3, 0], [13.4, .45], [13.9, .4], [14.15, 0], [17.85, 0], [18.1, .2], [21.4, .2], [21.6, 0]])),
+    browUp: k([[0, .1], [1.6, .1], [1.9, -.4], [2.8, -.4], [3.2, 0], [4.3, .9], [6, .5], [7, .2], [9.8, 1], [11, .7], [13.3, .7], [13.4, 1.1], [14.0, 1], [14.3, -.3], [16, -.2], [17.2, 1], [21, .9], [24, .2], [27.4, .2], [28, .5], [30, -.4], [32, .1]]),
+    browArco: k([[0, .3], [1.6, .3], [1.9, .8], [2.8, .8], [3.2, .3], [14.1, .3], [14.4, -.6], [15.6, -.6], [16.2, .3], [29.6, .3], [30.1, .9], [32, .3]]),
+    browSad: k([[0, 0], [16.9, 0], [17.4, .7], [21, .7], [21.4, 0]]),
+    eyeOpen: k([[0, .95], [13.3, .95], [13.38, 1.05], [13.9, 1.05], [14.0, .7], [14.2, .95], [32, .95]]),
+    // olhos fechados no aperto final; abre um olho (26.2) e depois o outro (26.6)
+    eyeOpenL: k([[0, 1], [24.1, 1], [24.3, .06], [26.2, .06], [26.45, .75], [27.1, .75], [27.4, 1]]),
+    eyeOpenR: k([[0, 1], [24.1, 1], [24.3, .06], [26.6, .06], [26.85, .75], [27.1, .75], [27.4, 1]]),
+    semPiscar: t < 1.3 || t > 30.8 || (t > 23.9 && t < 27.4) || (t > 3 && t < 4.2) || (t > 13.2 && t < 16.9) || (t > 7.8 && t < 8.8),
+    faceY: k([[0, .15], [1.3, .15], [1.6, 0], [2.6, .15], [4.1, -.5], [4.9, -.5], [5.1, .35], [7, .3], [7.5, .15], [9.6, .2], [10.8, 0], [12.6, .25], [13.3, .35], [14.0, .3], [14.05, .6], [14.25, .25], [14.4, .2], [15.1, .45], [16.2, .2], [16.9, 0], [21.8, .15], [25.6, .3], [27.4, 0], [29.2, .2], [30, 0], [30.9, .15], [32, .15]]),
+    faceX: k([[0, .25], [1.3, .25], [1.6, 0], [2.6, .25], [4.1, 0], [5.1, .2], [7.5, .25], [9.6, -.1], [10.8, 0], [13.3, 0], [14.3, .35], [15.1, .35], [16.2, .25], [16.9, -.35], [18, .4], [19, -.1], [20.2, 0], [21.8, .25], [25.6, .2], [27.4, 0], [29.2, .25], [30, 0], [30.9, .25], [32, .25]]),
+    shrug: k([[0, 0], [4.2, 0], [4.3, .8], [4.9, .2], [5.6, 0], [13.3, 0], [13.4, .9], [13.9, .7], [14.05, .2], [14.3, 0], [17, 0], [17.3, .7], [21, .6], [21.5, 0], [27.4, 0], [27.8, -.4], [28.6, 0]]),
+    roll: k([[0, 0], [1.6, 0], [1.9, .08], [2.8, .08], [3.1, 0], [6.3, 0], [6.6, .1], [7.3, 0]]),
+    senta: SENTA(t), slouch: k([[0, 0], [13.45, 0], [13.7, -.3], [14.0, -.2], [14.08, .4], [14.35, 0], [15.1, 0], [15.4, .7], [15.85, .6], [16.15, 0]]),
+    passo: tk(t, [[16.0, 0], [16.35, Math.PI * 2]]), passoAmp: tk(t, [[16.0, 0], [16.08, .7], [16.28, .7], [16.35, 0]]) };
+}
+const tito = criaPersonagem3D(atuTito, { estilo: 'stick', cabelo: 'fios', cores: COR, semente: 5, camPos: CAMV }); cena.add(tito.grupo);
+
+// ---- 10 cópias, em arco atrás ----
+const CLONES = [];
+for (let i = 0; i < 10; i++) {
+  const a = -1.25 + i / 9 * 2.5, R = 1.9 + (i % 2) * .5, p = V(Math.sin(a) * R * 1.1, 0, -Math.cos(a) * R * .75 - .25);
+  const ti = 16.75; // surgem juntas
+  const atu = (t, tk) => ({ ...BASE, olhar: t < 21.4 ? tito.grupo.position.clone().add(V(0, 1.35, 0)) : BTN, breathe: Math.sin(t * 2 + i) * .008,
+    faceY: (t < 21.4 ? .05 : .2) + Math.sin(t * .9 + i * 2.3) * .04, faceX: Math.sin(t * .7 + i * 1.7) * .08, roll: Math.sin(t * 1.1 + i) * .03, mCurve: tk(t, [[0, .9], [21.3, .9], [21.6, .4]]), mOpen: lip('aperta', 22.7 + (i % 4) * .015, t) * .6,
+    browUp: tk(t, [[0, .3], [21.4, .3], [21.6, -.5]]), browArco: .3, semPiscar: t > 21.4 && t < 24, modeR: t > 21.5 && t < 24.6 ? 'aponta' : undefined,
+    armR: [[0, 'rest'], [21.5, 'rest'], [21.95, BTN.clone().lerp(p.clone().add(V(0, 1.25, 0)), .2)], [24.4, BTN.clone().lerp(p.clone().add(V(0, 1.25, 0)), .2)], [24.9, 'rest']] });
+  const c = criaPersonagem3D(atu, { estilo: 'stick', cabelo: 'fios', cores: COR, semente: 20 + i, camPos: CAMV });
+  c.grupo.position.copy(p); c.grupo.rotation.y = Math.atan2(-p.x, -p.z); c.ti = ti; cena.add(c.grupo); CLONES.push(c);
+}
+
+// ---- câmeras por batida ----
+// close do botão (gancho e fim: mesmo enquadramento para o loop)
+const CLOSE = { p: V(PX + .03, 1.02, PZ + 1.05), a: V(PX, .97, PZ + .1) };
+const MEDIO = { p: V(.15, 1.15, 3.1), a: V(.15, .95, 0) };
+const ROSTO = { p: V(0, 1.42, 1.35), a: V(.05, 1.3, 0) };
+const ALTO = { p: V(.1, 1.6, 3.6), a: V(.1, 1.2, 0) };
+const ABERTO = { p: V(0, 1.9, 5.6), a: V(0, .8, -.6) };
+const VOLTA = { p: V(2.3, 1.75, 1.05), a: V(-.1, 1.15, -.2) }; // contraplano: rosto dele virado para as cópias
+const PLACA = { p: V(PX - .05, 1.0, PZ + .95), a: V(PX, .82, PZ + .15) };
+const PLANOS = [[0, CLOSE], [1.2, MEDIO], [5.8, ROSTO], [7.5, MEDIO], [9.0, ALTO], [16.6, ABERTO], [17.3, VOLTA], [21.5, ABERTO], [24.0, MEDIO], [25.5, ABERTO], [27.2, ROSTO], [29.0, PLACA], [30.0, ROSTO], [30.9, CLOSE]];
+function plano(t) { let i = 0; while (i < PLANOS.length - 1 && t >= PLANOS[i + 1][0]) i++; const P = PLANOS[i][1];
+  if (P === ALTO) { const u = tk(t, [[13.75, 0], [14.3, 1], [15.6, 1], [16.25, 0]]), e = u * u * (3 - 2 * u), y = -.47 * .9 * e, x = XT(t - .1) * .75; /* desce suave, com atraso; acompanha o pouso à esquerda */ return { p: P.p.clone().add(V(x, y, -y * .6)), a: P.a.clone().add(V(x, y, 0)) }; } // segue ele até o chão
+  if (P === ROSTO) { const y = tito.grupo.position.y; return { p: P.p.clone().add(V(0, y, 0)), a: P.a.clone().add(V(0, y, 0)) }; } return P; }
+
+const poeira = Array.from({ length: 8 }, () => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshBasicMaterial({ color: '#f4f1ea', transparent: true, depthWrite: false })); cena.add(m); return m; });
+const fl = document.getElementById('fl');
+window.renderAt = t => {
+  t = ((t % 32) + 32) % 32;
+  // botão: afunda e brilha no aperto
+  const ap = [3.3, 8.3, 16.6, 24.8].reduce((m, a) => Math.max(m, 1 - Math.min(1, Math.abs(t - a) / .18)), 0);
+  btn.position.copy(BTN).add(V(0, -.012 * ap - .015, 0)); btnMat.emissiveIntensity = .15 + .6 * ap + (t > 29 ? .25 + .25 * Math.sin(t * 9) : 0);
+  placa(t >= 29.4 && t < 30.5 ? 'APERTE|DE NOVO' : 'NÃO|APERTE'); // volta fora de quadro (plano ROSTO) para o loop casar
+  // pato: cai 4.0 → cabeça 4.3 → quica → chão 4.9; flutua 9–13.5; cai 13.6; some no flash e volta sozinho
+  let pp, pr = 0;
+  if (t < 4.0) pp = V(0, 4.5, .05);
+  else if (t < 4.3) { const u = (t - 4) / .3; pp = V(0, 4.5 - u * u * 2.9, .05); }
+  else if (t < 4.9) { const u = (t - 4.3) / .6; pp = V(.3 * u, 1.6 + Math.sin(u * Math.PI) * .35 - u * 1.6, .05 + .55 * u); pr = (u * u * (3 - 2 * u)) * Math.PI * 2; }
+  else pp = V(.3, 0, .6);
+  const g = tk(t, [[0, 0], [9.0, 0], [9.9, 1]]);
+  const afasta = .32 * tk(t, [[12.4, 0], [13.0, 1], [25.6, 1], [25.62, 0]]); // longe do pedestal; volta no flash
+  if (t > 9 && t < 13.5) pp = pp.clone().add(V(Math.sin(t * 1.3) * .08 + afasta, g * (1.1 + Math.sin(t * 1.7) * .1), 0)), pr = (t - 9) * .8;
+  else if (t >= 13.5 && t < 14.4) { // pato cai com gravidade e quica
+    const h0 = 1.1 + Math.sin(13.5 * 1.7) * .1, x0 = Math.sin(13.5 * 1.3) * .08, pr0 = 4.5 * .8;
+    if (t < 13.95) { const u = (t - 13.5) / .45; pp = pp.clone().add(V(x0 * (1 - u) + afasta, h0 * (1 - u * u), 0)); pr = pr0 + u * 1.2; }
+    else { const u = (t - 13.95) / .45; pp = pp.clone().add(V(afasta, Math.sin(u * Math.PI) * .1, 0)); pr = pr0 + 1.2 + (u * u * (3 - 2 * u)) * (Math.PI * 2 - pr0 - 1.2); }
+  }
+  if (t >= 14.4) pp.x += afasta;
+  pp.y = Math.max(pp.y, .077); // nunca atravessa o piso
+  pato.position.copy(pp); pato.rotation.set(0, -.6, pr);
+  // Tito flutua (gravidade invertida) e cai de bunda
+  const gr = t < 13.6 ? g : tk(t, [[13.6, 1], [13.95, 0]]);
+  tito.grupo.position.set(XT(t), alturaTito(t, g), 0);
+  const imp = t > T_POUSO && t < T_POUSO + .45 ? Math.sin((t - T_POUSO) / .45 * Math.PI) * Math.exp(-(t - T_POUSO) * 4) : 0;
+  tito.grupo.rotation.set(gr * Math.sin(t * .9) * .12 - imp * .18, YAW(t), gr * Math.sin(t * 1.2) * .1);
+  const sq = t > T_POUSO && t < T_POUSO + .35 ? Math.sin((t - T_POUSO) / .35 * Math.PI * 1.5) * Math.exp(-(t - T_POUSO) * 7) : 0;
+  tito.grupo.scale.set(1 + sq * .08, 1 - sq * .12, 1 + sq * .08);
+  // poeira do pouso
+  poeira.forEach((d, i) => { const u = (t - T_POUSO) / .7; d.visible = u > 0 && u < 1; if (!d.visible) return;
+    const a = i / poeira.length * Math.PI * 2; d.position.set(XT(t) + Math.cos(a) * (.18 + .3 * u), .03 + .06 * u * (1 + i % 2), .1 + Math.sin(a) * (.12 + .2 * u));
+    d.scale.setScalar(.06 + .1 * u); d.material.opacity = .85 * (1 - u); });
+  // cópias: pop 16.6+, somem no flash 25.5
+  CLONES.forEach(c => { const u = Math.min(1, (t - c.ti) / .15); const s = t > 25.5 || u < 0 ? 0 : u < 1 ? .6 + .4 * Math.sin(u * Math.PI * .5) + .12 * Math.sin(u * Math.PI) : 1; /* pop juntas, já grandes */ c.grupo.visible = s > .01; c.grupo.scale.setScalar(Math.max(.01, s)); });
+  // flash 25.5–26.2
+  fl.style.opacity = t > 25.5 && t < 26.4 ? Math.max(0, 1 - (t - 25.5) / .9) : 0;
+  const P = plano(t); cam.position.copy(P.p); cam.lookAt(P.a); // câmera antes do olhar (sem olho branco no corte)
+  CLONES.forEach(c => { if (c.grupo.visible && c.grupo.position.distanceTo(cam.position) < 2.2) c.grupo.visible = false; });
+  tito.anima(t); CLONES.forEach(c => c.grupo.visible && c.anima(t));
+  r.render(cena, cam);
+};
+window.renderAt(0); window.pronto = true;
+</script></body></html>

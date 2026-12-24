@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estúdio de gravação · O Botão Proibido</title>
+<meta name="claude:search" content="Estúdio de gravação de voz no navegador para as falas de um short animado. Grava pelo microfone, muda tom, ritmo e timbre para disfarçar a voz, mistura com a voz sintética já existente e envia o take escolhido.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170c0c);--ink:light-dark(#1a1111,#f6eeee);--red:#e3262b;--card:light-dark(#fbeeee,#2a1515);--mut:light-dark(#6b5a5a,#c9b3b3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif}
+header{background:var(--red);color:#fff;padding:22px 16px}header div,main{max-width:900px;margin:auto}
+h1{font:800 38px/1.05 Rubik,sans-serif;margin:0}h2{font-size:22px;margin:26px 0 8px}main{padding:0 16px 48px}
+.row{display:flex;flex-wrap:wrap;gap:8px}button{font:500 17px Rubik,sans-serif;min-height:48px;border:0;border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;padding:8px 14px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red)}button.on{background:var(--red);color:#fff}button:disabled{opacity:.45;cursor:default}
+#rec{font-size:20px;min-width:200px}#rec.vivo{background:var(--red);color:#fff;animation:p 1s infinite}@media(prefers-reduced-motion:reduce){#rec.vivo{animation:none}}@keyframes p{50%{opacity:.6}}
+.ctl{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:8px 0}input[type=range]{width:100%;accent-color:var(--red);height:32px}
+canvas{width:100%;height:90px;background:var(--card);border-radius:12px;display:block}.mut{color:var(--mut);font-size:14px}#msg{min-height:1.5em;font-weight:500}
+</style></head><body>
+<header><div><h1>Estúdio de gravação</h1><p>Grave a fala, disfarce a voz e envie para o Claude.</p></div></header>
+<main>
+<h2>Seus takes com disfarce novo (sem robô)</h2>
+<p>Fiz com uma ferramenta melhor, aqui do meu lado. Ouça e me diga a letra: <b>A</b> = um pouco mais agudo, <b>B</b> = bem mais agudo (desenho), <b>C</b> = mais agudo mantendo o timbre. </p>
+<div style="overflow-x:auto"><table style="border-collapse:collapse"><tr><th></th><th>Cru</th><th>A</th><th>B</th><th>C</th></tr><tr><th>Mais um.</th><td><audio controls preload="none" src="opcoes/mais1_cru.mp3"></audio></td><td><audio controls preload="none" src="opcoes/mais1_A.mp3"></audio></td><td><audio controls preload="none" src="opcoes/mais1_B.mp3"></audio></td><td><audio controls preload="none" src="opcoes/mais1_C.mp3"></audio></td></tr><tr><th>Uau!</th><td><audio controls preload="none" src="opcoes/uau_cru.mp3"></audio></td><td><audio controls preload="none" src="opcoes/uau_A.mp3"></audio></td><td><audio controls preload="none" src="opcoes/uau_B.mp3"></audio></td><td><audio controls preload="none" src="opcoes/uau_C.mp3"></audio></td></tr><tr><th>...Oi?</th><td><audio controls preload="none" src="opcoes/oi_cru.mp3"></audio></td><td><audio controls preload="none" src="opcoes/oi_A.mp3"></audio></td><td><audio controls preload="none" src="opcoes/oi_B.mp3"></audio></td><td><audio controls preload="none" src="opcoes/oi_C.mp3"></audio></td></tr><tr><th>Aperta!</th><td><audio controls preload="none" src="opcoes/aperta_cru.mp3"></audio></td><td><audio controls preload="none" src="opcoes/aperta_A.mp3"></audio></td><td><audio controls preload="none" src="opcoes/aperta_B.mp3"></audio></td><td><audio controls preload="none" src="opcoes/aperta_C.mp3"></audio></td></tr><tr><th>Ufa.</th><td><audio controls preload="none" src="opcoes/ufa_cru.mp3"></audio></td><td><audio controls preload="none" src="opcoes/ufa_A.mp3"></audio></td><td><audio controls preload="none" src="opcoes/ufa_B.mp3"></audio></td><td><audio controls preload="none" src="opcoes/ufa_C.mp3"></audio></td></tr></table></div>
+<style>td,th{padding:6px;text-align:left}audio{width:180px}</style>
+<h2>1. Escolha a fala</h2>
+<div class="row" id="falas"></div>
+<p class="mut" id="dica"></p>
+<h2>2. Grave</h2>
+<div class="row"><button id="rec">● Gravar</button><button id="ouvirCru" disabled>▶ Ouvir cru</button></div>
+<p id="msg"></p>
+<canvas id="onda"></canvas>
+<div class="row"><button id="ouvirOrig">▶ Voz atual do Tito</button></div><div hidden><div id="presets"></div><div id="ctls"></div><button id="ouvir"></button></div>
+<h2>3. Envie</h2>
+<div class="row"><button id="enviar" disabled>Enviar este take para o Claude</button></div>
+<p class="mut">Mande sua voz normal: o disfarce eu faço aqui, sem robô. Pode gravar e enviar quantas vezes quiser; eu uso o último de cada fala. Fale em português do Brasil, natural, do seu jeito.</p>
+<div id="enviados"></div>
+</main>
+<script>{
+const FALAS=[['mais1','"Mais um."','Curioso, achando graça, tom de quem não resiste.'],['uau','"Uau!"','Flutuando, animado.'],['oi','"...Oi?"','Com medo, baixinho.'],['aperta','"Aperta!"','Grave uma vez só, forte e empolgado. Eu multiplico para virar o coro das cópias.'],['ufa','"Ufa."','Alívio, soltando o ar.']];
+const C=[['tom','Tom',-8,10,1,4,' st'],['ritmo','Ritmo',.7,1.4,.05,1.05,'×'],['timbre','Timbre',-10,10,1,3,' dB'],['robo','Robô',0,100,5,0,'%'],['eco','Eco',0,100,5,0,'%'],['mix','Voz atual',0,100,5,0,'%']];
+const PRE={Tito:{tom:4,ritmo:1.05,timbre:3,robo:0,eco:0,mix:0},Desenho:{tom:7,ritmo:1.12,timbre:5,robo:0,eco:0,mix:0},Grave:{tom:-4,ritmo:.95,timbre:-3,robo:0,eco:0,mix:0},'Robô':{tom:2,ritmo:1,timbre:2,robo:60,eco:10,mix:0},'Misturada':{tom:4,ritmo:1.05,timbre:3,robo:0,eco:0,mix:45}};
+const $=i=>document.getElementById(i),A={};let fala='mais1',cru=null,ac=null,tocando=null;
+const v={};C.forEach(c=>v[c[0]]=c[5]);
+$('falas').innerHTML=FALAS.map(f=>`<button data-f="${f[0]}">${f[1]}</button>`).join('');
+$('presets').innerHTML=Object.keys(PRE).map(p=>`<button data-p="${p}">${p}</button>`).join('');
+$('ctls').innerHTML=C.map(c=>`<label class="ctl" for="c_${c[0]}"><span>${c[1]}</span><input type="range" id="c_${c[0]}" min="${c[2]}" max="${c[3]}" step="${c[4]}" value="${c[5]}"><output id="o_${c[0]}"></output></label>`).join('');
+function marca(){document.querySelectorAll('#falas button').forEach(b=>b.classList.toggle('on',b.dataset.f===fala));const f=FALAS.find(x=>x[0]===fala);$('dica').textContent=f[2];}
+function mostra(){C.forEach(c=>{$('c_'+c[0]).value=v[c[0]];$('o_'+c[0]).textContent=(c[0]==='ritmo'?(+v[c[0]]).toFixed(2):v[c[0]])+c[6];});}
+marca();mostra();
+$('falas').onclick=e=>{const b=e.target.closest('button');if(b){fala=b.dataset.f;marca();}};
+$('presets').onclick=e=>{const b=e.target.closest('button');if(!b)return;Object.assign(v,PRE[b.dataset.p]);mostra();document.querySelectorAll('#presets button').forEach(x=>x.classList.toggle('on',x===b));};
+$('ctls').oninput=e=>{const id=e.target.id.slice(2);v[id]=+e.target.value;mostra();document.querySelectorAll('#presets button').forEach(x=>x.classList.remove('on'));};
+const ctx=()=>ac||(ac=new AudioContext());
+async function orig(id){if(A[id])return A[id];const r=await fetch(id+'.mp3');A[id]=await ctx().decodeAudioData(await r.arrayBuffer());return A[id];}
+function para(){if(tocando){try{tocando.stop()}catch(e){}tocando=null;}}
+function toca(buf){para();const s=ctx().createBufferSource();s.buffer=buf;s.connect(ctx().destination);s.start();tocando=s;}
+function desenha(buf){const c=$('onda'),w=c.width=c.clientWidth*2,h=c.height=180,g=c.getContext('2d'),d=buf.getChannelData(0),st=Math.ceil(d.length/w);g.fillStyle='#e3262b';
+  for(let x=0;x<w;x++){let m=0;for(let i=x*st;i<(x+1)*st&&i<d.length;i++)m=Math.max(m,Math.abs(d[i]));g.fillRect(x,h/2-m*h/2,1,Math.max(1,m*h));}}
+// gravar
+let mr=null,stream=null,pedacos=[];
+$('rec').onclick=async()=>{
+  if(mr){mr.stop();return;}
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}});}
+  catch(e){$('msg').textContent=e.name==='NotFoundError'?'Nenhum microfone encontrado.':'O microfone não está disponível aqui. Abra a página no navegador do computador e permita o microfone.';return;}
+  pedacos=[];mr=new MediaRecorder(stream);mr.ondataavailable=e=>pedacos.push(e.data);
+  mr.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());mr=null;$('rec').classList.remove('vivo');$('rec').textContent='● Gravar de novo';
+    try{const b=await ctx().decodeAudioData(await new Blob(pedacos).arrayBuffer());cru=apara(b);desenha(cru);$('msg').textContent=`Gravado: ${cru.duration.toFixed(2)} s.`;['ouvirCru','ouvir','enviar'].forEach(i=>$(i).disabled=false);}
+    catch(e){$('msg').textContent='Não consegui ler a gravação. Tente de novo.';}};
+  mr.start();$('rec').classList.add('vivo');$('rec').textContent='■ Parar';$('msg').textContent='Gravando… fale a fala e clique em Parar.';
+};
+// corta silêncio no começo e no fim
+function apara(b){const d=b.getChannelData(0),lim=.02;let i=0,j=d.length-1;while(i<j&&Math.abs(d[i])<lim)i++;while(j>i&&Math.abs(d[j])<lim)j--;
+  i=Math.max(0,i-Math.round(b.sampleRate*.05));j=Math.min(d.length,j+Math.round(b.sampleRate*.12));const o=ctx().createBuffer(1,j-i,b.sampleRate);o.getChannelData(0).set(d.subarray(i,j));return o;}
+// estica/encolhe o tempo sem mudar o tom (sobreposição de grãos)
+function estica(d,fator,sr){const N=Math.round(sr*.04),H=N/4,out=new Float32Array(Math.ceil(d.length*fator)+N),w=new Float32Array(N),norm=new Float32Array(out.length);
+  for(let i=0;i<N;i++)w[i]=.5-.5*Math.cos(2*Math.PI*i/N);
+  for(let o=0;o<out.length-N;o+=H){const s=Math.floor(o/fator);if(s+N>d.length)break;for(let i=0;i<N;i++){out[o+i]+=d[s+i]*w[i];norm[o+i]+=w[i];}}
+  for(let i=0;i<out.length;i++)if(norm[i]>.1)out[i]/=norm[i];return out;}
+async function processa(){
+  const sr=cru.sampleRate,p=Math.pow(2,v.tom/12),d=cru.getChannelData(0);
+  // tom: estica por p e toca p vezes mais rápido → mesmo tempo, tom novo; depois o ritmo
+  const esticado=estica(d,p/v.ritmo,sr);const dur=esticado.length/p/sr+.6;
+  const oc=new OfflineAudioContext(1,Math.ceil(dur*sr),sr);const b=oc.createBuffer(1,esticado.length,sr);b.getChannelData(0).set(esticado);
+  const s=oc.createBufferSource();s.buffer=b;s.playbackRate.value=p;
+  const hi=oc.createBiquadFilter();hi.type='highshelf';hi.frequency.value=2500;hi.gain.value=v.timbre;
+  const lo=oc.createBiquadFilter();lo.type='lowshelf';lo.frequency.value=250;lo.gain.value=-v.timbre*.6;
+  const hp=oc.createBiquadFilter();hp.type='highpass';hp.frequency.value=90;
+  s.connect(hp);hp.connect(lo);lo.connect(hi);
+  const sai=oc.createGain();sai.gain.value=1;
+  // robô: modulação em anel
+  const seco=oc.createGain();seco.gain.value=1-v.robo/100*.8;hi.connect(seco);seco.connect(sai);
+  if(v.robo>0){const rm=oc.createGain();rm.gain.value=0;const os=oc.createOscillator();os.frequency.value=55;os.connect(rm.gain);os.start();hi.connect(rm);const rg=oc.createGain();rg.gain.value=v.robo/100;rm.connect(rg);rg.connect(sai);}
+  if(v.eco>0){const dl=oc.createDelay(1);dl.delayTime.value=.14;const fb=oc.createGain();fb.gain.value=.35;const eg=oc.createGain();eg.gain.value=v.eco/100*.6;sai.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(eg);eg.connect(oc.destination);}
+  const comp=oc.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=4;sai.connect(comp);
+  const vg=oc.createGain();vg.gain.value=v.mix>0?1-v.mix/100*.5:1;comp.connect(vg);vg.connect(oc.destination);
+  if(v.mix>0){const o=await orig(fala);const os=oc.createBufferSource();os.buffer=o;const og=oc.createGain();og.gain.value=v.mix/100;os.connect(og);og.connect(oc.destination);os.start();}
+  s.start();const r=await oc.startRendering();
+  // normaliza o pico em -1 dB
+  const x=r.getChannelData(0);let m=0;for(const y of x)m=Math.max(m,Math.abs(y));if(m>0){const k=.89/m;for(let i=0;i<x.length;i++)x[i]*=k;}
+  return apara(r);}
+$('ouvirCru').onclick=()=>cru&&toca(cru);
+$('ouvir').onclick=async()=>{if(!cru)return;$('msg').textContent='Aplicando efeitos…';const r=await processa();desenha(r);toca(r);$('msg').textContent=`Com efeitos: ${r.duration.toFixed(2)} s.`;};
+$('ouvirOrig').onclick=async()=>{try{toca(await orig(fala));}catch(e){$('msg').textContent='Não consegui tocar a voz atual.';}};
+function wav(b){const d=b.getChannelData(0),sr=b.sampleRate,n=d.length,buf=new ArrayBuffer(44+n*2),w=new DataView(buf);const s=(o,t)=>{for(let i=0;i<t.length;i++)w.setUint8(o+i,t.charCodeAt(i));};
+  s(0,'RIFF');w.setUint32(4,36+n*2,true);s(8,'WAVE');s(12,'fmt ');w.setUint32(16,16,true);w.setUint16(20,1,true);w.setUint16(22,1,true);w.setUint32(24,sr,true);w.setUint32(28,sr*2,true);w.setUint16(32,2,true);w.setUint16(34,16,true);s(36,'data');w.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++)w.setInt16(44+i*2,Math.max(-1,Math.min(1,d[i]))*32767,true);return new Uint8Array(buf);}
+function b64(u){let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s);}
+let db=null,assets=null;
+(async()=>{assets=await claude.use('assets');db=await claude.use('db');if(!assets||!db){$('enviar').title='Envio indisponível nesta visualização';}lista();})();
+async function lista(){if(!db)return;try{const q=await db.collection('takes').orderBy('quando','desc').limit(10).get();
+  $('enviados').innerHTML='';q.docs.forEach(d=>{const x=d.data(),p=document.createElement('p');p.className='mut';const f=FALAS.find(f=>f[0]===x.fala);p.textContent=`Enviado: ${f?f[1]:x.fala} · tom ${x.ajustes.tom} · ritmo ${x.ajustes.ritmo} · ${new Date(x.quando).toLocaleTimeString('pt-BR')}`;$('enviados').appendChild(p);});}catch(e){}}
+$('enviar').onclick=async()=>{
+  if(!cru)return;if(!assets||!db){$('msg').textContent='O envio não funciona nesta visualização. Abra a página no claude.ai.';return;}
+  $('enviar').disabled=true;$('msg').textContent='Enviando…';
+  try{const r=cru;const txt=new Blob([b64(wav(r))],{type:'text/plain'});const a=await assets.upload(txt);
+    const a2=a;
+    const id='t'+Date.now();await db.doc('takes/'+id).set({fala,asset:a.id,assetCru:a2.id,ajustes:{...v},dur:+r.duration.toFixed(2),quando:new Date().toISOString()});
+    $('msg').textContent='Enviado! Pode me avisar no chat.';lista();}
+  catch(e){$('msg').textContent='Não consegui enviar: '+(e.message||e.name);}
+  $('enviar').disabled=false;};
+}</script>
+</body></html>

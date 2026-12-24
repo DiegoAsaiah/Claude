@@ -7,7 +7,8 @@ import numpy as np
 txt=open(sys.argv[1]).read().strip();out=sys.argv[2]
 voz=sys.argv[3] if len(sys.argv)>3 else "Puck"
 nota=sys.argv[4] if len(sys.argv)>4 else ""
-MODELO="gemini-3.8-flash-tts"
+import os
+MODELO=os.environ.get("MODELO","gemini-3.8-flash-tts")   # a cota grátis é por modelo: se um acabar, use outro
 # a nota de direção vai em seções separadas para o modelo tratar como tom, não como fala
 prompt=(f"### NOTAS DE DIREÇÃO\n{nota}\nSotaque: português do Brasil.\n\n#### TRANSCRIÇÃO\n{txt}") if nota else txt
 body={"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":voz}}}}}
