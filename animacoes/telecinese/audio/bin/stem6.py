@@ -2,7 +2,7 @@ import subprocess,numpy as np,json,sys,os
 # PARTE 6 (cena07): faixa de efeitos global 477.52 -> fim_parte do JSON. Batidas de tempos-parte6.json; eventos de fonte-cena07 (c07_e_anim.js, c07_f_cam.js).
 R=48000; T0=477.52; T=json.load(open("/home/user/claude/animacoes/telecinese/audio/tempos-parte6.json"))["fim_parte"]-T0; N=int(R*T)
 S='/home/user/claude/revisao/sfx/'; A='/home/user/claude/animacoes/telecinese/audio/'
-ESC={'porta-sozinha':'op1','vidro-racha':'op1','porta-trancada':'op1'}   # ESCOLHAS DO ASAIAH (op1 = provisório até ele escolher). Rodar: python3 stem6.py vidro-racha=op2
+ESC={'porta-sozinha':'op1','vidro-racha':'op3','porta-trancada':'op2'}   # ESCOLHAS DO ASAIAH
 for a in sys.argv[1:]:
   k,v=a.split('='); ESC[k]=v
 def F(k): return S+k+'_'+ESC[k]+'.mp3'
