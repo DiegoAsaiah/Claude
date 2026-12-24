@@ -774,9 +774,10 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       const modo = s > 0 ? P.modeR : P.modeL;
       b.mao.visible = modo !== 'hidden';
       b.mao.position.copy(Wr);
-      const EMP = modo === 'empurra'; // palma para a frente, dedos para cima, gancho leve (agarrar com o poder)
-      const Y = EMP ? new THREE.Vector3(0, -1, -.15).normalize() : dir.clone().negate();
-      let Z = EMP ? new THREE.Vector3(0, 0, 1) : modo === 'palma' ? new THREE.Vector3(0, 1, 0) : modo === 'grip' ? Hc.clone().sub(Wr).normalize() : new THREE.Vector3(-s, 0, .25);
+      const PD = s > 0 ? P.palmaR : P.palmaL; // opcional: direção da palma (espaço do tronco), dedos para cima — ex. mão espalmada num vidro
+      const EMP = modo === 'empurra' || !!PD; // palma para a frente, dedos para cima, gancho leve (agarrar com o poder)
+      const Y = EMP ? new THREE.Vector3(0, -1, PD ? 0 : -.15).normalize() : dir.clone().negate();
+      let Z = PD ? PD.clone().normalize() : EMP ? new THREE.Vector3(0, 0, 1) : modo === 'palma' ? new THREE.Vector3(0, 1, 0) : modo === 'grip' ? Hc.clone().sub(Wr).normalize() : new THREE.Vector3(-s, 0, .25);
       Z.addScaledVector(Y, -Z.dot(Y)).normalize(); const X = new THREE.Vector3().crossVectors(Y, Z);
       m4.makeBasis(X, Y, Z); b.mao.quaternion.setFromRotationMatrix(m4);
       const curl = EMP ? .2 : modo === 'grip' ? 1.25 : modo === 'palma' ? -.1 : .45;
@@ -794,6 +795,9 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       // sentado no chão (opcional): P.senta = 0..1. Quem chama baixa o grupo ~.47 (em escala 1); os pés vão para a frente com os joelhos para cima
       const se = P.senta || 0;
       if (se) A.lerp(new THREE.Vector3(s * .13, .56, .4), se);
+      // sentado em banco/cadeira (opcional): P.cadeira = 0..1 junto com P.senta: o pé desce até o assoalho na frente do banco, joelho dobrado
+      const cd = P.cadeira || 0;
+      if (se && cd) A.lerp(new THREE.Vector3(s * .12, .24, .3), cd);
       // agachar (opcional): P.agacha = 0..1. Quem chama baixa o grupo .22×agacha (em escala 1); o pé fica no chão e o joelho dobra para a frente
       const ag = P.agacha || 0;
       if (ag) { A.y += .22 * ag; A.z += .02 * ag; }

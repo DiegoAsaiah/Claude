@@ -28,18 +28,21 @@ deck(-1,Z1,trecho,Z1);
 const ponta=new THREE.Group();trecho.add(ponta);deck(Z0,-1,ponta,Z1);
 // rachadura (b6): desenhada aos poucos no asfalto, atravessando a pista na dobradiça
 const rachaC=document.createElement('canvas');rachaC.width=1024;rachaC.height=128;const rachaG=rachaC.getContext('2d');const rachaT=new THREE.CanvasTexture(rachaC);
-const rachaPts=(()=>{const rr=rndS(7);const p=[[0,64]];for(let i=1;i<=40;i++)p.push([i*1024/40,64+(rr()-.5)*70]);return p;})();
+const rachaPts=(()=>{const rr=rndS(7);const p=[[0,64]];for(let i=1;i<=40;i++)p.push([i*1024/40,64+(rr()-.5)*34]);return p;})();
 function desenhaRacha(u){rachaG.clearRect(0,0,1024,128);if(u<=0){rachaT.needsUpdate=true;return;}rachaG.strokeStyle='#05060a';rachaG.lineCap='round';
-  const n=Math.max(1,Math.floor(u*rachaPts.length));rachaG.lineWidth=9;rachaG.beginPath();rachaPts.slice(0,n).forEach(([x,y],i)=>i?rachaG.lineTo(x,y):rachaG.moveTo(x,y));rachaG.stroke();
-  rachaG.lineWidth=4;for(let i=3;i<n;i+=5){const [x,y]=rachaPts[i];rachaG.beginPath();rachaG.moveTo(x,y);rachaG.lineTo(x+18,y+(i%2?30:-30));rachaG.stroke();}rachaT.needsUpdate=true;}
-const racha=new THREE.Mesh(new THREE.PlaneGeometry(LARG-.2,.8),new THREE.MeshBasicMaterial({map:rachaT,transparent:true,depthWrite:false}));racha.rotation.x=-Math.PI/2;racha.position.set(0,.012,Z1+.05);cena.add(racha);
+  const n=Math.max(1,Math.floor(u*rachaPts.length));const linha=()=>{rachaG.beginPath();rachaPts.slice(0,n).forEach(([x,y],i)=>i?rachaG.lineTo(x,y):rachaG.moveTo(x,y));rachaG.stroke();};
+  // borda clara (concreto lascado) + fenda escura larga + lascas soltas: lê em 640x360
+  rachaG.strokeStyle='#8a93a8';rachaG.lineWidth=30;linha();rachaG.strokeStyle='#05060a';rachaG.lineWidth=18;linha();
+  rachaG.fillStyle='#9aa3b6';for(let i=1;i<n;i++){const [x,y]=rachaPts[i];for(let j=0;j<3;j++){const a=(i*7+j*13)%10/10,dx=(a-.5)*30,dy=((i+j)%2?1:-1)*(24+a*20);rachaG.fillRect(x+dx,y+dy,5+a*7,4+a*5);}}
+  rachaG.strokeStyle='#05060a';rachaG.lineWidth=7;for(let i=3;i<n;i+=5){const [x,y]=rachaPts[i];rachaG.beginPath();rachaG.moveTo(x,y);rachaG.lineTo(x+18,y+(i%2?30:-30));rachaG.stroke();}rachaT.needsUpdate=true;}
+const racha=new THREE.Mesh(new THREE.PlaneGeometry(LARG-.2,1.0),new THREE.MeshBasicMaterial({map:rachaT,transparent:true,depthWrite:false}));racha.rotation.x=-Math.PI/2;racha.position.set(0,.012,Z1+.05);cena.add(racha);
 // torres em "A" com cabos em leque (as do gancho + mais três para o lado de onde o comboio vem)
-const torres=[Z1+16,Z0-16,Z1+52,Z0-52,Z1+88,Z1+124,Z1+160];const cabosTrecho=[];
+const torres=[Z1+16,Z0-16,Z1+52,Z0-52,Z1+88,Z1+124,Z1+160];const cabosTrecho=[],cabosPerto=[]; // cabosPerto: leque da direita perto do Téo (somem se passam na frente dele, como no gancho)
 for(const zt of torres){const topo=V(0,17,zt);
   for(const s of[-1,1]){const p=caixa(.7,18.5,.9,'#d7dbe4',[s*(LARG/2+1.6),-.5,zt],cena,.04);p.rotation.z=s*.11;}
   caixa(1.4,2.4,1.1,'#d7dbe4',[0,16.6,zt],cena,.04);caixa(LARG+3.6,.6,1,'#d7dbe4',[0,-1.4,zt],cena,.04);caixa(2.4,16,2.6,'#3e4660',[0,-9,zt]);
   for(let i=1;i<=9;i++)for(const dir of[-1,1])for(const s of[-1,1]){const z=zt+dir*i*1.7;const a=V(s*.5,16.5-i*.45,zt),b=V(s*(LARG/2-.05),.6,z);
-    if(z>Z0&&z<Z1){const m=new THREE.Mesh(geoCabo(V(0,0,0),V(0,1,0)),caboM);cena.add(m);cabosTrecho.push([m,a,b,s,z]);}else cabosFixos.push(geoCabo(a,b));}}
+    if((z>Z0&&z<Z1)||(zt===Z1+16&&dir<0&&s<0&&i>=8)){const m=new THREE.Mesh(geoCabo(V(0,0,0),V(0,1,0)),caboM);cena.add(m);cabosTrecho.push([m,a,b,s,z]);/* os 2 últimos do leque da esquerda (presos na dobradiça) estalam no b6 */}else if(zt===Z1+16&&s>0&&dir<0){const m=new THREE.Mesh(geoCabo(a,b),caboM);cena.add(m);cabosPerto.push([m,a,b]);}else cabosFixos.push(geoCabo(a,b));}}
 cena.add(new THREE.Mesh(mergeGeometries(cabosFixos),caboM));
 function poeCabo(m,a,b){const d=b.clone().sub(a);m.position.copy(a).addScaledVector(d,.5);m.scale.set(1,d.length(),1);m.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());}
 // postes de luz (com luz só os perto da ação)

@@ -16,3 +16,18 @@ Veredito: **reprovado nesta rodada** (2 bloqueia, resto médio/leve). Tempos = p
 11. **t 0.0–0.5 · leve** — cartão "DIA 3" ausente nos primeiros 0,5 s (entra em fade). OK se intencional.
 
 Conferido sem problema: Téo não pisca de b13 a b19 (semPiscar cobre tCai−0,2 → tSolta) e volta a piscar em b20; termômetro 39/40/41 legível e com 42 em vermelho; marcas 30/20/10 m legíveis; Caio/moto lidos em b16–b17; campo azul (nunca verde) e reflexo; o ônibus preso no campo (t 67–69) casa com o enquadramento final do gancho; a história lê sem som exceto b10 e b5.
+
+## Correções da animação (rodada 2) — todas feitas, quadros próprios 640x360 refeitos em cada ponto + 1º quadro depois de cada corte
+1. **feito** — b12→b14: o carro preto segue o Téo na corrida (sai de z 28 em b12+1,4 s) e para logo atrás dele (z 11,35) com a porta +x aberta e faróis acesos; b13 (depois da pega) e b14 com a câmera do gancho; o leque de cabos da direita perto do Téo virou malhas soltas que somem quando passam na frente do corpo ou colam na câmera (regra do gancho). O poste fica à esquerda do Téo, igual ao gancho.
+2. **feito** — b10: Téo sentado de verdade (P.cadeira: pés no assoalho, joelho dobrado); 2 planos: 0–2,1 s do banco de trás, Vargas vira por cima do ombro, rosto 3/4 gritando e mão apontando para o Téo; 2,1–3,5 s Téo encarando o Vargas (olhos juntos no rosto dele) com o farol da moto do Caio no vidro de trás.
+3. **feito** — b4 (fim) e b5: contra-plano pelos dois vidros com Lara só na borda esquerda (3/4 de costas) e o rosto do Téo de frente no meio; ele vira o tronco para a janela e ergue a mão espalmada para ela.
+4. **feito** — b9: mão esquerda da Lara com a palma no plano do vidro (P.palmaL), ônibus com metade da inclinação nos planos de dentro, rosto mais ao centro.
+5. **feito** — cabelo azulando desde a saída do carro até .55 no fim da corrida (curva do azul começa em .4).
+6. **feito** — b15: cabelo sobe de .9 para 1,0 junto com o termômetro (pontas mais brilhantes) e fica até soltar.
+7. **feito** — b6: rachadura larga com borda clara e lascas, anda 1,45 s em quadro (b6 0,15–1,6); plano novo de 0,9 s (b6 1,7–2,6) com os 2 cabos da dobradiça estalando (b6+1,85 e +2,3).
+8. **feito** — b12/b13: etiqueta "10 m" acima da linha, perto do ônibus; b13 abre de um ângulo novo (ônibus grande, sem poste na frente).
+9. **feito** — b15: câmera 0,3 m mais para trás e fov 38→33 (era 34→28).
+10. **feito** — b18: 1º plano da porta de trás visto de cima, da ponte: o campo fica só na borda.
+11. **intencional** — "DIA 3" entra em fade do preto (0,2–0,5 s), como os cartões das partes anteriores.
+Extra (decisão 2c): o Caio não aparecia na moto antes do b13 (só a moto); agora está nela desde o b2 (capacete vermelho, lido no aéreo do b2) e o farol no vidro de trás do b10 foi aumentado.
+Tempos das batidas e das falas não mudaram (tempos-parte7.json igual).
