@@ -2,10 +2,10 @@
 // =====================================================================================
 // TEMPOS. Para ajustar: mude MIN (duração mínima da batida), FO (onde a fala começa dentro da batida) ou D (duração da voz).
 // Cada batida cresce para caber a fala + POS (reação depois da fala). t = tempo da página (t=0 → global 477.52).
-// D: c06 e g34 são reais; as outras são ESTIMATIVAS (~2,3 palavras/s + folga) até a cota do Gemini voltar (EST).
+// D: todas reais (24/12). c06 e g34 do Gemini TTS; as outras do Google AI Studio (audio/vozes-ai-studio.json), cortadas por pausas, sem transcrição.
 // =====================================================================================
-const D={h03:12.3,g34:4.91,h04:6.1,g35:4.7,v02:8.3,t02:1.6,v03:9.2,g36:3.9,c06:7.92,t03:3.0,g37:12.8,g38:4.3,g39:2.5};
-const EST=['h03','h04','g35','v02','t02','v03','g36','t03','g37','g38','g39'];
+const D={h03:10.19,g34:4.91,h04:4.57,g35:3.53,v02:5.43,t02:1.25,v03:8.31,g36:3.81,c06:7.92,t03:2.61,g37:10.81,g38:2.98,g39:1.75};
+const EST=[];
 const FO={h03:['b3',.5],g34:['b4',.8],h04:['b6',.6],g35:['b7',.4],v02:['b9',.4],t02:['b10',1.3],v03:['b13',.4],g36:['b16',1.3],c06:['b18',.5],t03:['b19',.4],g37:['b22',.6],g38:['b23',.8],g39:['b24',1.0]};
 const MIN={b1:2.5,b2:3.5,b3:13,b4:7.5,b5:2.5,b6:6.5,b7:5.5,b8:4.5,b9:7.5,b10:3,b11:4.5,b12:5.5,b13:9.5,b14:3.5,b15:5.5,b16:5.5,b17:5,b18:10.5,b19:4,b20:3.5,b21:5.5,b22:12.5,b23:5.5,b24:4.5,b25:4.6};
 const POS={b3:1.0,b4:1.0,b6:1.0,b7:1.2,b9:.8,b10:.9,b13:.9,b16:.9,b18:1.4,b19:.9,b22:1.0,b23:.9,b24:1.0};

@@ -1,0 +1,421 @@
+{
+ "_nota": "Vozes do Google AI Studio (Téo=Puck, Vargas=Algenib, Helena=Sulafat), cortadas de gravações longas. Loudness alvo -17.4 LUFS (medido em AUDIO_g34_teo.mp3).",
+ "vozes": [
+  {
+   "id": "g35_teo",
+   "arquivo": "AUDIO_g35_teo.mp3",
+   "texto": "Um superpoder com bateria. E a bateria era eu.",
+   "dur": 3.53,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    0.0,
+    3.45
+   ],
+   "ganho_db": 2.8,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "t02_teo",
+   "arquivo": "AUDIO_t02_teo.mp3",
+   "texto": "O amigo dele.",
+   "dur": 1.25,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    4.25,
+    5.38
+   ],
+   "ganho_db": 3.3,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "g36_teo",
+   "arquivo": "AUDIO_g36_teo.mp3",
+   "texto": "Meu melhor amigo desde os seis anos. Duzentos mil.",
+   "dur": 3.81,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    6.36,
+    10.05
+   ],
+   "ganho_db": 0.8,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "t03_teo",
+   "arquivo": "AUDIO_t03_teo.mp3",
+   "texto": "Tu prometeu. Olhando no meu olho.",
+   "dur": 2.61,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    10.65,
+    13.14
+   ],
+   "ganho_db": 0.2,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "g37_teo",
+   "arquivo": "AUDIO_g37_teo.mp3",
+   "texto": "Eu podia arrancar aquela porta. Ia sangrar, ia ter febre, mas eu podia. Só que aí eu provava exatamente o que o Coronel queria: que eu era perigoso.",
+   "dur": 10.81,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    13.81,
+    24.51
+   ],
+   "ganho_db": 0.9,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "g38_teo",
+   "arquivo": "AUDIO_g38_teo.mp3",
+   "texto": "Então eu esperei. Achei que tinha tempo pra pensar.",
+   "dur": 2.98,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    25.02,
+    27.87
+   ],
+   "ganho_db": 1.0,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "g39_teo",
+   "arquivo": "AUDIO_g39_teo.mp3",
+   "texto": "Eu tinha menos de 24 horas.",
+   "dur": 1.75,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    28.45,
+    30.08
+   ],
+   "ganho_db": 1.2,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "g40_teo",
+   "arquivo": "AUDIO_g40_teo.mp3",
+   "texto": "DIA 3. Eles iam me levar pra uma base militar. A gente tava atravessando a ponte quando eu olhei pro lado.",
+   "dur": 6.87,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    30.59,
+    37.34
+   ],
+   "ganho_db": 1.3,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "g41_teo",
+   "arquivo": "AUDIO_g41_teo.mp3",
+   "texto": "A Lara. Indo visitar a avó, como toda quinta. No ônibus do lado do meu carro.",
+   "dur": 5.69,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    37.96,
+    43.54
+   ],
+   "ganho_db": 1.4,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "g42_teo",
+   "arquivo": "AUDIO_g42_teo.mp3",
+   "texto": "E aí a ponte quebrou.",
+   "dur": 1.02,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    44.09,
+    45.0
+   ],
+   "ganho_db": 1.4,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "g43_teo",
+   "arquivo": "AUDIO_g43_teo.mp3",
+   "texto": "Trinta metros entre mim e o ônibus. Lembra da regra três? Trinta metros é longe demais.",
+   "dur": 5.72,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    45.4,
+    51.0
+   ],
+   "ganho_db": 1.4,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "g44_teo",
+   "arquivo": "AUDIO_g44_teo.mp3",
+   "texto": "Pela primeira vez, ninguém ia decidir pra que servia o meu poder.",
+   "dur": 3.37,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    51.46,
+    54.71
+   ],
+   "ganho_db": 1.4,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "g45_teo",
+   "arquivo": "AUDIO_g45_teo.mp3",
+   "texto": "Cada passo mais perto deixava mais fácil. Dez metros. Esse era o máximo que dava pra arriscar.",
+   "dur": 5.93,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    55.24,
+    61.06
+   ],
+   "ganho_db": 1.2,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "g46_teo",
+   "arquivo": "AUDIO_g46_teo.mp3",
+   "texto": "É essa a imagem do começo do vídeo. Doze toneladas. Trinta e oito pessoas. E a Lara.",
+   "dur": 7.05,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    61.58,
+    68.52
+   ],
+   "ganho_db": 1.2,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "g47_teo",
+   "arquivo": "AUDIO_g47_teo.mp3",
+   "texto": "Minha cabeça fervia. O sangue escorria do nariz. E eu não podia piscar. Regra um: se eu fechar o olho, acabou.",
+   "dur": 7.81,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    69.18,
+    76.86
+   ],
+   "ganho_db": 1.0,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "g48_teo",
+   "arquivo": "AUDIO_g48_teo.mp3",
+   "texto": "O Caio. Que tinha me vendido. Agora puxando um por um, na chuva.",
+   "dur": 5.93,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    77.74,
+    83.55
+   ],
+   "ganho_db": 1.2,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "g49_teo",
+   "arquivo": "AUDIO_g49_teo.mp3",
+   "texto": "Quando ela saiu, eu soltei.",
+   "dur": 2.12,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    84.16,
+    86.15
+   ],
+   "ganho_db": 1.1,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "g50_teo",
+   "arquivo": "AUDIO_g50_teo.mp3",
+   "texto": "E aí tudo ficou preto.",
+   "dur": 1.33,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    86.84,
+    88.05
+   ],
+   "ganho_db": 1.1,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "g51_teo",
+   "arquivo": "AUDIO_g51_teo.mp3",
+   "texto": "Eu fiquei dois dias apagado. Quando acordei, a primeira coisa que eu vi foi ela.",
+   "dur": 5.64,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    88.69,
+    94.21
+   ],
+   "ganho_db": 1.3,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "t04_teo",
+   "arquivo": "AUDIO_t04_teo.mp3",
+   "texto": "Foi o vento.",
+   "dur": 0.73,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    94.93,
+    95.55
+   ],
+   "ganho_db": 1.3,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "g52_teo",
+   "arquivo": "AUDIO_g52_teo.mp3",
+   "texto": "E o poder? Voltou. Fraco, mas voltou. A Dra. Helena disse que é igual músculo machucado.",
+   "dur": 6.82,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    96.14,
+    102.82
+   ],
+   "ganho_db": 1.2,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "g53_teo",
+   "arquivo": "AUDIO_g53_teo.mp3",
+   "texto": "Eu não perdoei. Não naquele dia. Mas eu lembro quem voltou pra ponte.",
+   "dur": 4.96,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    103.57,
+    108.41
+   ],
+   "ganho_db": 1.1,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "g54_teo",
+   "arquivo": "AUDIO_g54_teo.mp3",
+   "texto": "Eu aprendi que o problema nunca foi ter força. Foi saber em quem confiar… e pra que usar.",
+   "dur": 5.56,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    108.99,
+    114.44
+   ],
+   "ganho_db": 0.9,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "g55_teo",
+   "arquivo": "AUDIO_g55_teo.mp3",
+   "texto": "Uma semana depois, a Dra. Helena me mandou um vídeo. Uma menina de 9 anos, em Osaka, no Japão, girando um lápis sem tocar.",
+   "dur": 8.62,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    115.2,
+    123.7
+   ],
+   "ganho_db": 0.8,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "g56_teo",
+   "arquivo": "AUDIO_g56_teo.mp3",
+   "texto": "Eu fui o primeiro. Mas não ia ser o único.",
+   "dur": 2.85,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    124.34,
+    127.07
+   ],
+   "ganho_db": 0.8,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "g57_teo",
+   "arquivo": "AUDIO_g57_teo.mp3",
+   "texto": "E se você acordasse amanhã com esse poder… contaria pro seu melhor amigo? Me fala aqui nos comentários. E o Caio merece perdão?",
+   "dur": 7.99,
+   "origem": "bruto-ai-studio/teo.wav",
+   "trecho": [
+    127.7,
+    135.6
+   ],
+   "ganho_db": 0.6,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "v02_vargas",
+   "arquivo": "AUDIO_v02_vargas.mp3",
+   "texto": "…se ele aguenta um carro, com treino aguenta um tanque. E o amigo dele? Já recebeu?",
+   "dur": 5.43,
+   "origem": "bruto-ai-studio/vargas.wav",
+   "trecho": [
+    0.0,
+    5.36
+   ],
+   "ganho_db": 1.6,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "v03_vargas",
+   "arquivo": "AUDIO_v03_vargas.mp3",
+   "texto": "Ele vendeu o vídeo pra um canal grande. Depois vendeu pra gente o seu endereço. Duzentos mil. Não foi difícil.",
+   "dur": 8.31,
+   "origem": "bruto-ai-studio/vargas.wav",
+   "trecho": [
+    6.26,
+    14.46
+   ],
+   "ganho_db": 0.6,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "v04_vargas",
+   "arquivo": "AUDIO_v04_vargas.mp3",
+   "texto": "Fica no carro! É uma ordem!",
+   "dur": 2.09,
+   "origem": "bruto-ai-studio/vargas.wav",
+   "trecho": [
+    15.44,
+    17.41
+   ],
+   "ganho_db": -0.8,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "v05_vargas",
+   "arquivo": "AUDIO_v05_vargas.mp3",
+   "texto": "Trinta e oito famílias lá fora querendo te agradecer. Ninguém mais vai te trancar em lugar nenhum.",
+   "dur": 6.19,
+   "origem": "bruto-ai-studio/vargas.wav",
+   "trecho": [
+    18.27,
+    24.38
+   ],
+   "ganho_db": 0.2,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "h03_helena",
+   "arquivo": "AUDIO_h03_helena.mp3",
+   "texto": "Seu cérebro normalmente gasta uns 20% da energia do corpo. Quando você levanta o carro, ele pede quase o triplo. Sua temperatura chegou a 39 e meio.",
+   "dur": 10.19,
+   "origem": "bruto-ai-studio/helena.wav",
+   "trecho": [
+    0.0,
+    10.11
+   ],
+   "ganho_db": -0.6,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "h04_helena",
+   "arquivo": "AUDIO_h04_helena.mp3",
+   "texto": "Você tem um limite, Téo. E ele é bem mais perto do que parece.",
+   "dur": 4.57,
+   "origem": "bruto-ai-studio/helena.wav",
+   "trecho": [
+    10.75,
+    15.23
+   ],
+   "ganho_db": -0.2,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  }
+ ]
+}
