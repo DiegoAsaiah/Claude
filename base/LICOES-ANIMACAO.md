@@ -169,3 +169,11 @@ Tudo que já deu errado neste projeto e como evitar. Uma linha por item. Ao corr
 - Cenário que volta: copiar o bloco do mundo da parte original (cores, rodapé, porta, objetos) e mudar só a luz.
 - Contraplano: câmera na direção para onde o personagem olha (vetor de frente pelo `ry`), um pouco de lado, fov ~40.
 - Em `sed`, `&` na substituição vira o texto achado: use python para inserir código com `&&`.
+
+## Parte 8 — notas do Asaiah (811,86 e 817,57)
+- Contato entre personagens: o IK estica o braço até o limite e PARA, sem avisar. Sempre medir a distância real das mãos (expor `window.__mao()` com getWorldPosition das mãos) em vários quadros; aperto bom = distância ≈ 2 × meia mão (0,04–0,05). Se não alcança: aproximar o corpo (passo), dobrar (`agacha`+`slouch`) ou mudar o ponto, nunca aceitar o vão.
+- Aperto de mão: modo de mão novo `'aperto'` em base/personagem-3d.js (palma para a esquerda do dono, polegar por cima, `P.apertoCurl` 0..1+ fecha os dedos). Cada mão fica meia mão para a DIREITA do dono a partir do ponto comum (`maoAperto` na cena 09) → palmas encostadas sem atravessar.
+- Ordem de ação a dois numa tabela de tempos (`AP={ofer,olha,vai,toca,puxa,sobe}`): um evento só começa depois do anterior terminar; a subida usa `sobe > puxa > toca`.
+- Personagem que entra: começar visível ANTES (andando, saindo da porta), câmera do lado que deixa a porta livre da silhueta, e o olhar de alguém do quadro levando até ela.
+- Comentário `//` numa linha de `case` com várias instruções engole o resto da linha (página não carrega). Em linha única de câmera use `/* */`.
+- `agacha` para quem está de pé (Téo) também: quem chama baixa o grupo `.22*ESC*agacha` e chama `anima` de novo (ver prepara da cena 09).

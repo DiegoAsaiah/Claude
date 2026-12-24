@@ -15,6 +15,8 @@ Tempo global = tempo da página revisao/. Inícios: Gancho 0 · P1 12 · P2 52 �
 - Player leve: travar/engasgar na revisão é inaceitável.
 
 ## Ele sempre pega (padrão · exemplo real · correção)
+- Ação de duas pessoas fora de ordem / sem contato · 811,86 "as mãos têm que se tocar antes de ele se levantar" (P8) · oferece → olha ~1 s → mão chega → CONTATO (palma com palma, polegares por cima) → segura 0,3–0,5 s → só então puxa e sobe; medir a distância entre as mãos por quadro (`window.__mao()`), não no olho. Revisão não viu: conferiu o aperto só no quadro final (mãos juntas de pé); o braço do Téo não alcançava o ponto (IK estica até o limite e para) e o vão só aparece nos quadros do meio, em miniatura.
+- Personagem que surge do nada · 817,57 "a Lara apareceu do nada" (P8) · mostrar a entrada (sai do quarto pela porta, andando) e alguém notar primeiro (Caio olha → Téo segue o olhar); causa → olhar → reação. Revisão não viu: a nota anterior era "Lara escondida atrás do Téo" e foi checado só se ela aparecia, não de onde ela vinha.
 - Disco/anel claro em volta de um olho (monóculo) · closes do Téo na P8 (revisor, rodada 2) · rosto sem sombra própria (receiveShadow/castShadow=false na cabeça) e acessório do rosto pequeno longe do olho; conferir closes a 1280 px.
 - Contraplano com rosto coberto · Lara com o cabelo na cara e cortada pela borda (P8) · câmera na frente dela, 3/4, boca visível ≥ 1 s.
 - Cenário repetido sem continuidade · corredor da P8 todo branco, sem bebedouro (P8) · reaproveitar cores, rodapé, porta e objetos do cenário original; mudar só a luz.

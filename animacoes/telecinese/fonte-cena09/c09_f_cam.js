@@ -46,8 +46,8 @@ function desenhaUI(k,b,t){ui.clearRect(0,0,W,H);if(k==='b1'){palpebras(aberturaP
 const CAM_DBG=(new URLSearchParams(location.search).get('cam')||'').split(',').filter(x=>x!=='').map(Number);
 function prepara(tw){const [k,b]=batida(tw);const lg=lugar(tw);
   const pt=posTeo(tw);teo.position.copy(pt.p);teo.rotation.set(0,pt.ry,0);teo.visible=true;
-  lara.visible=lg==='qua'||(k==='b14'&&b>2.6);
-  if(lg==='qua'){lara.position.copy(LARA_P);lara.rotation.set(0,-Math.PI/2,0);}else{lara.position.copy(PL(cor,.85,0,-1.55));lara.rotation.set(0,-Math.PI/2-.75,0);}
+  lara.visible=lg==='qua'||(k==='b14'&&b>LA.sai);
+  if(lg==='qua'){lara.position.copy(LARA_P);lara.rotation.set(0,-Math.PI/2,0);}else{const pl=posLaraCor(tw);lara.position.copy(PL(cor,pl.x,0,pl.z));lara.rotation.set(0,pl.ry,0);}
   jaqueta.visible=lg==='qua';
   vargas.visible=lg==='qua'&&tw>=B.b8&&tw<B.b10+2.0;vargas.position.copy(VAR_P);vargas.rotation.set(0,Math.PI,0);
   if(k==='b10'&&b>1.2){const u=sm((b-1.2)/.8);vargas.position.add(V(0,0,.9*u));vargas.rotation.y=Math.PI+u*Math.PI*.9;}
@@ -62,6 +62,7 @@ function prepara(tw){const [k,b]=batida(tw);const lg=lugar(tw);
     PK.anima(tw);if(lara.visible)PLa.anima(tw);if(vargas.visible)PV.anima(tw);if(caio.visible)PC.anima(tw);}
   // Caio levantando: o agachamento baixa o grupo (.22×agacha em escala 1)
   if(caio.visible){caio.position.y-=.22*ESC_C*(EC.agacha||0);PC.anima(tw);}
+  if(ET.agacha){teo.position.y-=.22*ESC*ET.agacha;PK.anima(tw);}
   // óculos do Vargas na mão (do rosto até o bolso)
   const om=vargas.visible&&k==='b9'&&b>=.45&&tw<F.v05+5.9;oculosMao.visible=om;if(om){if(oculosMao.parent!==PV.maos.dir)PV.maos.dir.add(oculosMao);oculosMao.position.set(0,-.07,.04);oculosMao.rotation.set(.2,0,0);}
   poderCabelo(ET.poder||0);}
@@ -87,9 +88,9 @@ function camDe(t){const [k,b]=batida(t);let cp,ca,fov=38,esc=0,blur=0;const fT=f
   case 'b11':cp=PL(cor,-.6,.5,3.4);ca=add(teo.position,V(0,1.0,0));fov=48;if(b>3.0){cp=PL(cor,.9,1.5,-1.6);ca=PL(cor,-.8,.6,-.05);fov=44;}break;
   case 'b12':{const x=t-F.c08;if(b<.6||x<2.6){const c=fC();cp=add(c,V(.9,.45,.35));ca=add(c,V(0,-.1,0));fov=36;}else{const f=fT();cp=add(f,V(-.7,-.25,.75));ca=add(f,V(0,-.06,0));fov=36;}break;}
   case 'b13':{const f=fT();if(b<5.6){cp=add(f,V(-.95,.02,.55));ca=add(f,V(0,-.04,0));fov=32;}
-    else if(b<9.9){cp=PL(cor,-.1,1.25,1.65);ca=PL(cor,-.2,.95,-.1);fov=48;}
+    else if(b<9.9){const u=sm((b-AP.puxa)/1.4);cp=PL(cor,L(.9,.8,u),L(1.8,1.75,u),L(1.8,2.0,u));ca=PL(cor,L(-.4,-.3,u),L(.78,1.0,u),-.1);fov=44;} // de cima-lado: a mão oferecida e o contato leem contra o chão; sobe junto quando o Caio levanta
     else{const c=faceC(),m=f.clone().lerp(c,.5);cp=add(m,V(0,-.05,1.25));ca=add(m,V(0,-.05,0));fov=40;}break;}
-  case 'b14':{if(b>4.0&&b<5.4){const l=faceL();cp=add(l,V(-1.25,.02,-.45));ca=add(l,V(0,-.18,0));fov=40;break;}const u=sm(b/DB('b14'));cp=PL(cor,L(-.7,-.8,u),L(1.4,1.6,u),L(2.2,4.6,u));ca=PL(cor,.2,1.05,-1.0);fov=46;break;}
+  case 'b14':{if(b>4.0&&b<5.4){const l=faceL(),a=lara.rotation.y-.35;cp=add(l,V(Math.sin(a)*1.3,.02,Math.cos(a)*1.3));ca=add(l,V(0,-.18,0));fov=40;break;}const u=sm(b/DB('b14'));cp=PL(cor,L(.75,.4,u),L(1.4,1.65,u),L(2.2,4.3,u));ca=PL(cor,L(.05,.15,u),1.05,-1.0);fov=46;break;} /* câmera à direita do eixo: a porta do quarto fica livre ao lado do Téo (a Lara entra por ela) */
   case 'b15':{const c=celT.getWorldPosition(V());cp=add(c,V(.25,.55,.45));ca=c;fov=42;esc=sm((b-3.9)/.25);break;}
   }
   if(t>=FIM)esc=1;
@@ -108,6 +109,7 @@ window.renderAt=t=>{
   r.render(cena,camK);
   $('EFEITO_escuro').style.opacity=c.esc;
 };
+window.__mao=()=>{const a=PK.maos.dir.getWorldPosition(V()),c=PC.maos.dir.getWorldPosition(V());const f=v=>cor.worldToLocal(v.clone()).toArray().map(x=>+x.toFixed(3));return {t:f(a),c:f(c),d:+a.distanceTo(c).toFixed(3)};};
 window.DUR=FIM;
 window.pronto=true;window.chamadas=()=>r.info.render.calls;
 </script></body></html>

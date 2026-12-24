@@ -65,3 +65,6 @@ Insert do copo (t 24,6–28,4), Caio com a roupa da P7, aperto 3/4 + close dos s
 
 ### Parte 8 — revisão 2 (aplicada)
 Sem anel no olho (cabeças sem sombra), curativo pequeno na ponte do nariz, contraplano da Lara de frente 3/4 (t 78,6–80), corredor com as cores, o rodapé, a porta de madeira com vidro fosco e o bebedouro da parte 6, só com mais luz. Tempos iguais.
+
+### Parte 8 — notas do Asaiah 811,86 e 817,57 (aplicadas)
+Aperto em ordem com contato real (Téo dá um passo e se abaixa; contato em t 71,44, segura até 71,89, Caio sobe 71,99–73,24), plano de cima-lado. Lara sai do quarto pela porta a partir de t 75,0 (câmera do b14 à direita, porta livre), Caio a vê em 76,1, Téo segue o olhar em 76,8; contraplano dela de frente. Tempos iguais (tempos-parte8.json sem mudança).

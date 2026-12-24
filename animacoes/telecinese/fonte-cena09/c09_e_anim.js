@@ -14,13 +14,21 @@ function posTeo(t){const [k,b]=batida(t);
   if(lugar(t)==='qua')return {p:TEO_Q.clone(),ry:0,se:1,pa:0,ph:0};
   if(k==='b11'){const u=cl(b/3.2);return {p:PL(cor,L(.15,.3,u),0,L(-4.6,-.1,u)),ry:0,se:0,pa:1-sm((b-2.9)/.3),ph:b*8.2};}
   if(k==='b12'){return {p:PL(cor,.3,0,-.1),ry:angL(0,-Math.PI/2+.45,sm((b-1.0)/1.0)),se:0,pa:pulso(b,1.0,1.0)*.25,ph:b*6};}
-  if(k==='b13'){const u=sm((b-8.5)/1.2);return {p:PL(cor,L(.3,.42,u),0,-.1),ry:-Math.PI/2+.45,se:0,pa:pulso(b,8.5,1.2)*.3,ph:b*6};}
-  return {p:PL(cor,.42,0,-.1),ry:-Math.PI/2+.45,se:0,pa:0,ph:0};}
+  if(k==='b13'){const ent=sm((b-4.9)/.8),u=sm((b-AP.puxa)/1.3);return {p:PL(cor,L(L(.3,TEO_X_AP,ent),TEO_X_FIM,u),0,-.1),ry:-Math.PI/2+.45,se:0,pa:pulso(b,4.9,.8)*.35+pulso(b,AP.puxa,1.3)*.3,ph:b*6};}
+  return {p:PL(cor,TEO_X_FIM,0,-.1),ry:-Math.PI/2+.45,se:0,pa:0,ph:0};}
 // Caio: sentado no chão encostado na parede (olha +x); no b13 o Téo puxa e ele levanta
-const levanta=t=>{const [k,b]=batida(t);if(k==='b13')return sm((b-8.5)/1.3);return t>=B.b14?1:0;};
+// aperto de mão, na ordem (nota 811,86): oferece 5.6 → Caio olha 6.4–7.4 → mão dele chega 7.4–8.0 → CONTATO 8.0, segura 8.0–8.45 → Téo puxa 8.45 → Caio sobe 8.55–9.8
+const AP={ofer:5.6,olha:6.4,vai:7.4,toca:8.0,puxa:8.45,sobe:8.55,dur:1.25};
+const levanta=t=>{const [k,b]=batida(t);if(k==='b13')return sm((b-AP.sobe)/AP.dur);return t>=B.b14?1:0;};
 function posCaio(t){const u=levanta(t);return {p:PL(cor,L(-.9,-.62,u),L(-.6,0,u),-.1),ry:Math.PI/2-.45*u,se:1-u,ag:Math.sin(u*Math.PI)*.6};}
 // ponto do aperto de mão (as duas mãos saem daqui): sobe junto com o Caio
-const APERTO=t=>{const u=levanta(t);return PL(cor,L(-.12,-.1,u),L(.78,1.02,u),-.1);};
+const TEO_X_AP=.0,TEO_X_FIM=.26; // Téo dá um passo para perto do Caio antes de oferecer a mão (sentado, o braço do Caio não alcança longe)
+const APERTO=t=>{const u=levanta(t);return PL(cor,L(AP_X,-.1,u),L(AP_Y,1.02,u),L(AP_Z,-.1,u));};
+let AP_X=-.36,AP_Y=.9,AP_Z=-.04;
+// alvo de cada mão no aperto: palmas uma contra a outra. A palma da mão direita olha para a esquerda do dono,
+// então cada mão fica meio palmo para a DIREITA do seu dono a partir do ponto do aperto.
+const MEIA_MAO=.022;
+function maoAperto(g,t){const A=APERTO(t);const ry=g.rotation.y;return A.add(V(Math.cos(ry),0,-Math.sin(ry)).multiplyScalar(MEIA_MAO));}
 const VAR_P=PL(qua,-1.6,0,3.25);
 // ---------- poder (cabelo) ----------
 function poderTeo(t){const [k,b]=batida(t);
@@ -48,8 +56,8 @@ function olharTeo(t){const [k,b]=batida(t);
   case 'b10':return b<1.6?faceV():PL(qua,-1.6,1.5,3.1);
   case 'b11':return b<3.0?teo.localToWorld(V(0,1.2,3)):faceC();
   case 'b12':return faceC();
-  case 'b13':return (b>6.4&&b<7.4)?APERTO(t):((b>2.0&&b<3.6)?add_(faceC(),V(.25,-1.1,.2)):((b>3.6&&b<4.4)?add_(teo.position,V(-.5,1.9,.8)):faceC()));
-  case 'b14':return b<3.0?faceC():PL(cor,1.2,1.5,-2.0);
+  case 'b13':return (b>AP.ofer+.2&&b<AP.vai+.2)?add_(faceC(),V(0,-.05,0)):(b>AP.vai+.2&&b<AP.toca+.1)?APERTO(t):((b>2.0&&b<3.6)?add_(faceC(),V(.25,-1.1,.2)):((b>3.6&&b<4.4)?add_(teo.position,V(-.5,1.9,.8)):faceC()));
+  case 'b14':return b<LA.teoVe?faceC():(b<5.4?faceL():faceC());
   case 'b15':return celT.getWorldPosition(V());
   }return faceL();}
 // ---------- Téo ----------
@@ -80,14 +88,31 @@ function estadoTeo(t){const [k,b]=batida(t);const P=POSE0();P.olhar=olharTeo(t);
   if(k==='b13'){const raiva=1-sm((b-2.0)/.6),cans=sm((b-2.0)/.6)*(1-sm((b-4.3)/.6)),lemb=sm((b-4.3)/.6);
     P.browDet=.6*raiva;P.nod=-.12*cans+.05*lemb;P.eyeOpen=.95*raiva+.75*cans+.9*lemb;P.roll=.06*cans;P.browSad=.4*cans+.15*lemb;P.browUp=.2+.3*lemb;P.mCurve=-.35*raiva-.2*cans+.3*lemb;P.browDet=.8*raiva;
     // estende a mão aberta (5.8) → segura (8.0) → puxa (8.5–9.8) → mãos juntas, sorriso pequeno
-    const A=APERTO(t);if(b>5.6){P.armR=b<8.0?[[bt('b13',5.6),'rest'],[bt('b13',6.3),A.clone().add(V(.06,.06,0))]]:[[0,A.clone().add(V(.03,0,0))]];P.modeR=b<8.0?'relax':'grip';
-      if(b>8.5&&b<9.8){P.slouch=.15*pulso(b,8.5,1.3);P.armL=[[0,fr(-.25,.6,-.1)]];}}
+    const A=maoAperto(teo,t);if(b>AP.ofer){
+      // mão oferecida: um pouco acima/à frente do ponto do aperto, parada esperando; o Caio é quem fecha a distância
+      const dob=sm((b-AP.ofer)/.6)*(1-sm((b-AP.puxa-.1)/.6));P.slouch=.3*dob;P.agacha=.4*dob; // dobra os joelhos e o tronco para chegar na altura do Caio sentado
+      const ofer=A.clone().add(V(.04,.03,0));
+      P.armR=b<AP.toca-.15?[[bt('b13',AP.ofer),'rest'],[bt('b13',AP.ofer+.7),ofer]]:[[bt('b13',AP.toca-.15),ofer],[bt('b13',AP.toca),A]];
+      if(b>=AP.toca)P.armR=[[0,A]];
+      P.modeR=b<AP.toca-.05?'relax':'aperto';P.apertoCurl=L(.45,1.0,sm((b-AP.toca+.05)/.15))+.12*pulso(b,AP.toca+.15,.25);
+      // puxão: antecipa (o tronco vai para a frente) e depois joga o peso para trás
+      if(b>AP.puxa-.25&&b<AP.puxa+1.4){P.slouch+=.08*pulso(b,AP.puxa-.25,.3)-.14*pulso(b,AP.puxa+.1,1.2);P.armL=[[0,fr(-.25,.6,-.1)]];}}
     if(b>9.6){const s=sm((b-9.6)/.6);P.mCurve=L(.15,.45,s);P.eyeOpen=L(.9,.8,s);P.browUp=.35;P.browSad=.1;}}
-  if(k==='b14'){P.mCurve=.4;P.eyeOpen=.85;const A=APERTO(t);if(b<1.2){P.armR=[[bt('b14',0),A.clone().add(V(.03,0,0))],[bt('b14',1.2),'rest']];P.modeR='grip';}
+  if(k==='b14'){P.mCurve=.4;P.eyeOpen=.85;const A=maoAperto(teo,t);if(b<1.2){P.armR=[[bt('b14',0),A],[bt('b14',1.2),'rest']];P.modeR=b<.5?'aperto':'relax';P.apertoCurl=1;}
     if(b>3.0){P.mCurve=.5;}}
   if(k==='b15'){P.mCurve=.15;P.browUp=.4;const C=celT.getWorldPosition(V());P.armL=[[bt('b15',.6),fr(-.17,.78,.2)],[bt('b15',1.6),C.clone().add(V(0,.06,0))],[bt('b15',2.3),C.clone().add(V(0,.035,0))]];P.modeL='aponta';P.faceX-=.05;}
   return P;}
 // ---------- Lara ----------
+// nota 817,57 ("apareceu do nada"): no b14 ela VEM do quarto (vista pelo vão da porta no plano aberto), Caio a vê primeiro, o Téo segue o olhar dele.
+const LA={sai:.4,porta:1.6,para:2.6,caioVe:1.5,teoVe:2.2};
+const LARA_CAM=[[1.95,-2.45],[1.3,-2.0],[.85,-1.55]];
+function posLaraCor(t){const [k,b]=batida(t);const ryF=-.35; // de frente 3/4 para a câmera do plano aberto, virada para os doisif(k!=='b14')return {x:.85,z:-1.55,ry:ryF,pa:0,ph:0};
+  const [A,Bp,C]=LARA_CAM;let x,z,u;
+  if(b<LA.porta){u=cl((b-LA.sai)/(LA.porta-LA.sai));x=L(A[0],Bp[0],u);z=L(A[1],Bp[1],u);}
+  else{u=sm((b-LA.porta)/(LA.para-LA.porta));x=L(Bp[0],C[0],u);z=L(Bp[1],C[1],u);}
+  const dx=b<LA.porta?Bp[0]-A[0]:C[0]-Bp[0],dz=b<LA.porta?Bp[1]-A[1]:C[1]-Bp[1];const ryW=Math.atan2(dx,dz);
+  const pa=(b>LA.sai&&b<LA.para)?(1-sm((b-LA.para+.35)/.35)):0;
+  return {x,z,ry:angL(ryW,ryF,sm((b-LA.para+.5)/.6)),pa,ph:b*7.5};}
 function estadoLara(t){const [k,b]=batida(t);const P=POSE0();P.senta=1;P.cadeira=1;P.olhar=faceT();P.mCurve=.15;P.browUp=.2;P.eyeOpen=.9;P.breathe=.012*Math.sin(t*1.9);
   lara.updateMatrixWorld(true);const fr=(x,y,z)=>lara.localToWorld(V(x,y,z));
   P.armR=[[0,fr(.12,.66,.3)]];P.armL=[[0,fr(-.12,.66,.3)]];
@@ -103,7 +128,11 @@ function estadoLara(t){const [k,b]=batida(t);const P=POSE0();P.senta=1;P.cadeira
   if(k==='b7'){P.olhar=b<2.2?COPO_W():faceT();P.mCurve=.4;}
   if(k==='b8'||k==='b9'||(k==='b10'&&b<1.6)){P.olhar=faceV();P.mCurve=.05;P.browUp=.35;}
   if(k==='b10'&&b>1.6){P.mCurve=.45;}
-  if(lugar(t)==='cor'){P.senta=0;P.cadeira=0;P.olhar=faceT();P.armR=[[0,fr(.1,.5,.38)]];P.armL=[[0,fr(-.05,.95,.2)]];P.mCurve=.5;}
+  if(lugar(t)==='cor'){const pl=posLaraCor(t);P.senta=0;P.cadeira=0;P.passoAmp=pl.pa;P.passo=pl.ph;
+    // andando: olha à frente; da porta em diante vê os dois de pé e o sorriso cresce
+    const ve=k==='b14'&&b>LA.porta+.2;P.olhar=ve?faceT():lara.localToWorld(V(0,1.3,2));
+    P.armR=[[0,'rest']];P.armL=[[0,'rest']];P.mCurve=ve?L(.15,.5,sm((b-LA.porta-.3)/.8)):.1;P.browUp=ve?L(.2,.45,sm((b-LA.porta-.2)/.5)):.2;
+    if(k==='b14'&&b>LA.para){const u=sm((b-LA.para)/.6);P.armR=[[0,fr(.1,.5,.38)]];P.armL=[[0,fr(-.05,.95,.2)]];}}
   return P;}
 // ---------- Vargas ----------
 function estadoVargas(t){const [k,b]=batida(t);const P=POSE0();P.quepe=0;P.mCurve=-.05;P.browDet=.25;P.eyeOpen=.8;P.browUp=.05;P.breathe=.008*Math.sin(t*1.8);P.olhar=faceT();
@@ -122,13 +151,19 @@ function estadoCaio(t){const [k,b]=batida(t);const P=POSE0();const ps=posCaio(t)
   if(k==='b11'&&b>3.4||k==='b12'||k==='b13'||k==='b14'){const s=k==='b11'?sm((b-3.4)/.8):1;P.nod=L(-.3,0,s);P.olhar=s>.5?faceT():P.olhar;}
   if(k==='b12'){P.mOpen=fala(t,'c08',.24);const x=t-F.c08;if(x>2.6&&x<4.6){P.olhar=fr(0,.3,.9);P.nod=-.15;}}
   if(k==='b13'){P.browSad=.7;const A=APERTO(t);
-    if(b>6.4&&b<7.4){P.olhar=A;P.browUp=.7;}
-    if(b>=7.4){P.olhar=faceT();}
-    if(b>7.6){P.armR=b<8.0?[[bt('b13',7.6),fr(.13,.62,.42)],[bt('b13',8.0),A.clone().add(V(-.03,0,0))]]:[[0,A.clone().add(V(-.03,0,0))]];P.modeR='grip';}
-    if(b>8.5&&b<9.8)P.armL=[[0,fr(-.25,.2,.2)]];
+    const M=maoAperto(caio,t),MT=PK.maos.dir.getWorldPosition(V());
+    if(b>AP.olha&&b<AP.vai+.3){P.olhar=MT;P.browUp=.7;P.nod=-.08;}   // olha a mão oferecida ~1 s
+    if(b>=AP.vai+.3){P.olhar=faceT();}
+    // a mão dele vai até a do Téo (inclina o tronco para alcançar) e fecha; só depois sobe
+    if(b>AP.vai){const ch=sm((b-AP.vai)/(AP.toca-AP.vai));P.slouch=L(P.slouch,.5,ch);
+      P.armR=b<AP.toca?[[bt('b13',AP.vai),fr(.13,.62,.42)],[bt('b13',AP.toca),M]]:[[0,M]];
+      P.modeR=b<AP.toca-.05?'relax':'aperto';P.apertoCurl=L(.45,1.0,sm((b-AP.toca+.05)/.15))+.12*pulso(b,AP.toca+.15,.25);}
+    if(b>AP.puxa&&b<AP.sobe+AP.dur)P.armL=[[0,fr(-.25,.2,.2)]];
     if(b>9.6){const s=sm((b-9.6)/.6);P.mCurve=L(-.2,.3,s);P.browSad=L(.7,.4,s);}}
   if(k==='b14'){P.mCurve=.35;P.browSad=.35;const A=APERTO(t);P.armL=[[0,'rest']];
-    if(b<1.2){P.armR=[[bt('b14',0),A.clone().add(V(-.03,0,0))],[bt('b14',1.2),'rest']];P.modeR='grip';}
+    if(b>LA.caioVe&&b<LA.teoVe+.6){P.olhar=faceL();P.browUp=L(.5,.8,sm((b-LA.caioVe)/.3));P.mCurve=.45;} // vê a Lara por cima do ombro do Téo
+    else if(b>=LA.teoVe+.6&&b<5.4){P.olhar=faceT();}
+    if(b<1.2){P.armR=[[bt('b14',0),maoAperto(caio,t)],[bt('b14',1.2),'rest']];P.modeR=b<.5?'aperto':'relax';P.apertoCurl=1;}
     else if(b<3.0){const om=teo.localToWorld(V(-.2,1.15,0));P.armR=[[bt('b14',1.5),'rest'],[bt('b14',2.0),om],[bt('b14',2.6),om],[bt('b14',3.0),'rest']];P.modeR='relax';}
     else P.armR=[[0,'rest']];}
   return P;}
