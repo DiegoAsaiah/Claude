@@ -354,9 +354,9 @@ const nSome = [];
 neide.grupo.traverse(o => { if (!o.isMesh || !o.material || !o.material.color) return; if (o.material.side === THREE.BackSide) return;
   let noCab = false, noOc = false; for (let p = o; p; p = p.parent) { if (p === nCab) noCab = true; if (p === oculos) noOc = true; }
   const rosto = noCab && !noOc && ['#ffffff', '#3a3a40', '#e0779f', '#0d0d10'].map(hex).includes(o.material.color.getHex());
-  if (nCores.includes(o.material.color.getHex()) || rosto) { o.material = o.material.clone(); o.material.transparent = true; nSome.push(o);
+  if (nCores.includes(o.material.color.getHex()) || rosto) { o.userData.visPropria = !o.visible; o.material = o.material.clone(); o.material.transparent = true; nSome.push(o);
     for (const c of o.children) if (c.isMesh && c.material.side === THREE.BackSide) { c.material = new THREE.MeshBasicMaterial({ color: '#0d0d10', side: THREE.BackSide, transparent: true }); nSome.push(c); } } });
-function neideSome(k) { const ko = Math.max(0, 1 - (1 - k) * 4); for (const o of nSome) { const ol = o.material.side === THREE.BackSide; o.material.opacity = k; o.material.depthWrite = k > .98; o.visible = ol ? k > .999 : k > .02; } }
+function neideSome(k) { const ko = Math.max(0, 1 - (1 - k) * 4); for (const o of nSome) { const ol = o.material.side === THREE.BackSide; o.material.opacity = k; o.material.depthWrite = k > .98; if (o.userData.visPropria) { if (k < .02) o.visible = false; continue; } o.visible = ol ? k > .999 : k > .02; } }
 
 // ======================================================================= ATUAÇÃO
 const NEIDE_POS = V(KX, -.12, -1.32), TITO_K = V(KX + .84, 0, -.5);
