@@ -1,0 +1,74 @@
+[
+ {
+  "id": "t00",
+  "texto": "…virasse um caçador de tesouros?!",
+  "arquivo": "shorts/tesouro/voz/t00.wav",
+  "duracao": 1.91
+ },
+ {
+  "id": "t01",
+  "texto": "Que roupa é essa?!",
+  "arquivo": "shorts/tesouro/voz/t01.wav",
+  "duracao": 0.77
+ },
+ {
+  "id": "t02",
+  "texto": "Eu não sei escalar!",
+  "arquivo": "shorts/tesouro/voz/t02.wav",
+  "duracao": 1.21
+ },
+ {
+  "id": "t03",
+  "texto": "…ah não.",
+  "arquivo": "shorts/tesouro/voz/t03.wav",
+  "duracao": 0.58
+ },
+ {
+  "id": "t04",
+  "texto": "AAAH!",
+  "arquivo": "shorts/tesouro/voz/t04.wav",
+  "duracao": 1.46
+ },
+ {
+  "id": "t05",
+  "texto": "Tô vivo…",
+  "arquivo": "shorts/tesouro/voz/t05.wav",
+  "duracao": 0.49
+ },
+ {
+  "id": "t06",
+  "texto": "Peraí… o peixe embaixo!",
+  "arquivo": "shorts/tesouro/voz/t06.wav",
+  "duracao": 2.04
+ },
+ {
+  "id": "t07",
+  "texto": "Rachada é segura… eu acho.",
+  "arquivo": "shorts/tesouro/voz/t07.wav",
+  "duracao": 2.07
+ },
+ {
+  "id": "t08",
+  "texto": "Ahá!",
+  "arquivo": "shorts/tesouro/voz/t08.wav",
+  "duracao": 0.63
+ },
+ {
+  "id": "t09",
+  "texto": "TESOURO!",
+  "arquivo": "shorts/tesouro/voz/t09.wav",
+  "duracao": 1.07
+ },
+ {
+  "id": "t10",
+  "texto": "…claro.",
+  "arquivo": "shorts/tesouro/voz/t10.wav",
+  "duracao": 0.4
+ },
+ {
+  "id": "t11",
+  "texto": "E se você…",
+  "arquivo": "shorts/tesouro/voz/t11.wav",
+  "duracao": 0.61
+ }
+]
