@@ -353,9 +353,9 @@ const tCab = cabDe(tito); limpaMoletom(tito);
   for (let i = 0; i < 4; i++) { const b = obj(new THREE.SphereGeometry(.012, 10, 8), '#f6f4ee', tito.tronco, .003); b.scale.z = .5; b.position.set(0, .34 - i * .09, .125); } }
 
 // ======================================================================= FALAS (início no plano; duração medida em voz/todas.pcm) — ajuste aqui
-// offset no todas.pcm (s) para o som: t00 0,00 · t01 2,65 · t02 4,06 · t03 6,16 · t04 7,30 · t05 9,48 · t06 12,27 · t07 14,97 · t08 17,71 · t09 19,05 · t10 20,79 · t11 22,15
-const FALAS = [[0.25, 1.83, '…virasse um caçador de tesouros?!'], [4.3, .69, 'Que roupa é essa?!'], [10.6, 1.07, 'Eu não sei escalar!'], [13.15, .46, '…ah não.'], [14.55, 1.33, 'AAAH!'],
-  [22.9, 1.6, 'Tô vivo…'], [30.0, 1.93, 'Peraí… o peixe embaixo!'], [38.9, 1.94, 'Rachada é segura… eu acho.'], [52.0, .55, 'Ahá!'], [56.5, .95, 'TESOURO!'], [62.3, .5, '…claro.'], [72.7, .73, 'E se você…']];
+// durações = voz/falas.json (refeitas). offset antigo no todas.pcm (s) para o som: t00 0,00 · t01 2,65 · t02 4,06 · t03 6,16 · t04 7,30 · t05 9,48 · t06 12,27 · t07 14,97 · t08 17,71 · t09 19,05 · t10 20,79 · t11 22,15
+const FALAS = [[0.25, 2.6, '…virasse um caçador de tesouros?!'], [4.3, 1.0, 'Que roupa é essa?!'], [10.6, 1.23, 'Eu não sei escalar!'], [13.15, .93, '…ah não.'], [14.55, 1.29, 'AAAH!'],
+  [22.9, .85, 'Tô vivo…'], [29.95, 2.23, 'Peraí… o peixe embaixo!'], [38.9, 1.95, 'Rachada é segura… eu acho.'], [52.0, .88, 'Ahá!'], [56.5, 1.43, 'TESOURO!'], [62.3, .53, '…claro.'], [72.45, 1.4, 'E se você…']];
 const fala = (t, k = 1) => { for (const [a, d] of FALAS) if (t > a && t < a + d) return (.14 + .32 * Math.abs(Math.sin((t - a) * 13)) * (.6 + .4 * Math.sin((t - a) * 5.3))) * k; return 0; };
 
 // ======================================================================= ATUAÇÃO
@@ -382,7 +382,7 @@ function atuaRasgo(t) {
     P.eyeOpen = tk(t, [[3.2, 1.3], [3.9, 1.0], [4.2, 1.35]]); P.browUp = tk(t, [[3.2, 1], [3.9, .5], [4.2, 1]]); P.mCurve = -.3; P.faceY = t < 3.9 ? .35 : t < 5.3 ? .25 : -.05; P.semPiscar = true;
     if (t > 6.6) { P.mCurve = -.1; P.browSad = .3; P.semPiscar = false; } }
   // ---------------- A2 · escalada (7–12)
-  else if (t < 12) { const u = t - 7; const sub = cl(u / 4.6); const baseY = .1 + 1.35 * sub; rot.y = Math.PI; pos.set(CLX, baseY, PZ + .3);
+  else if (t < 12) { const u = t - 7; const sub = cl(u / 4.6); const baseY = .1 + 1.35 * sub; rot.y = Math.PI + .5; pos.set(CLX, baseY, PZ + .24);
     const pega = i => agarras[Math.min(11, i)].position.clone().add(V(0, .02, .04));
     const ciclo = u * 1.1, k = Math.floor(ciclo), fr = ciclo - k; const iL = 3 + 2 * Math.floor((k + 1) / 2), iR = 4 + 2 * Math.floor(k / 2);
     const subindo = u < 4.6 && !(t > 9.2 && t < 10.5);
@@ -430,7 +430,7 @@ function atuaRasgo(t) {
     P.eyeOpen = t < 22.25 ? (t > 18.3 ? 1.3 : 1.1) : P.eyeOpen; P.browUp = t < 22.25 ? (t > 18.3 ? .9 : .4) : P.browUp; if (t < 22.25) P.mCurve = t > 18.3 ? -.4 : -.1; P.semPiscar = t > 18.3 && t < 22.6;
     P.faceX = t < 22.25 ? -.25 : 0; }
   // ---------------- C · porta dos discos (24–36)
-  else if (t < 36) { const ang = .45; pos.set(tk(t, [[24, -.6], [25.0, -.05]]), 0, -.62); rot.y = Math.PI + ang * 0; rot.y = Math.PI;
+  else if (t < 36) { const ang = .45; pos.set(tk(t, [[24, -.6], [25.0, -.05]]), 0, -.62); rot.y = Math.PI - .6 * tk(t, [[24.6, 0], [25.0, 1], [27.6, 1], [27.75, 1]]) * (t < 27.75 ? 1 : 0) + (t >= 31.75 ? -.4 : 0);
     if (t < 25) { P.passo = t * 7; P.passoAmp = .7; }
     const disco = i => porta.localToWorld(V(DR * .7 * (i === 1 ? 1 : 1), DY[i], .1));
     const mao = (i, a) => { const c = porta.localToWorld(V(0, DY[i], .11)); return c.add(V(Math.cos(a) * DR * .82, Math.sin(a) * DR * .82, 0)); };
@@ -467,7 +467,7 @@ function atuaRasgo(t) {
     P.faceY = t > 37 && t < 37.4 ? .45 : (t > 39.6 && t < 42.1) ? .35 : 0; P.eyeOpen = t > 37.1 && t < 38.6 ? 1.4 : t > 42.1 && t < 43.2 ? 1.3 : 1.05; P.browUp = t > 37.1 ? .7 : .2; P.mCurve = t > 37.1 && t < 38.6 ? -.5 : t > 38.9 && t < 40.9 ? .25 : -.1;
     if (t > 39.9 && t < 40.9) { P.browDet = .4; P.faceX = .15; } P.semPiscar = t > 37 && t < 38.6 || t > 40.7; }
   // ---------------- E · espelhos (44–55)
-  else if (t < 55) { rot.y = Math.PI;
+  else if (t < 55) { rot.y = t < 50.4 ? Math.PI - .75 : Math.PI + .6;
     const p1 = V(M1.x + .05, 0, M1.z + .42), p2 = V(M2.x - .05, 0, M2.z + .42);
     pos.copy(tk(t, [[44, 0], [44.9, 1]]) < 1 ? V(-.2, 0, .5).lerp(p1, sm((t - 44) / .9)) : p1);
     if (t > 50.0) pos.copy(p1.clone().lerp(p2, sm((t - 50.0) / .75)));
@@ -520,7 +520,7 @@ function atuaTito(t) { const P = { ...BASE, breathe: .01 * Math.sin(t * 1.6) }; 
     P.eyeOpen = tk(t, [[.0, 0], [.35, 0], [.55, 1.3]]); P.browUp = tk(t, [[.35, 0], [.55, 1]]); P.mCurve = .4; P.faceY = 0; P.semPiscar = true;
     P.olhar = olharDe([[0, () => V(0, 2.5, -1.2)], [.6, CAM]], t); P.faceX = tk(t, [[.4, 0], [.8, .35]]); }
   else { // 74–80: acorda assustado, vê a moeda, sorri, volta a dormir (fecha olhos ~79,3 → quadro 0)
-    P.eyeOpen = tk(u, [[0, 1.4], [1.2, 1.3], [1.6, 1.0], [4.6, 1.0], [5.3, 0]]); P.browUp = tk(u, [[0, 1], [1.4, .3]]); P.mCurve = tk(u, [[0, -.4], [1.6, -.2], [2.3, .7], [4.6, .6], [5.4, .4]]);
+    P.armL = [[0, 'abre'], [1.2, 'abre'], [1.7, 'rest']]; P.armR = P.armL; P.mOpen = Math.max(P.mOpen, u < .9 ? .45 * sm(u / .15) : 0); P.eyeOpen = tk(u, [[0, 1.55], [1.2, 1.4], [1.6, 1.0], [4.6, 1.0], [5.2, 0]]); P.browUp = tk(u, [[0, 1], [1.4, .3]]); P.mCurve = tk(u, [[0, -.4], [1.6, -.2], [2.3, .7], [4.6, .6], [5.4, .4]]);
     P.olhar = olharDe([[0, () => V(0, 2.5, -1)], [1.1, () => moedaQ.position.clone()], [3.2, CAM], [4.3, () => V(0, 2.5, -1.2)]], u); P.faceX = tk(u, [[1.0, 0], [1.4, .6], [3.0, .6], [3.4, .35], [4.5, .2], [5.6, 0]]);
     P.semPiscar = u < 1.4 || u > 4.3; }
   G.t = P; return P; }
@@ -532,9 +532,9 @@ const PLANOS = [ // [t0, set, função câmera (t, k = t - t0)]
   [0, 'Q', (t, k) => F0()],
   [2.9, 'A', (t, k) => ({ p: V(.4, 3.2 - .1 * k, 3.2 - .3 * k), a: rH().add(V(0, -1.2, 0)), f: 46 })],
   [3.9, 'A', (t, k) => ({ p: rH().add(V(-.3, .0, 1.05 - .05 * k)), a: rH().add(V(0, -.12, 0)), f: 36 })],
-  [7.0, 'A', (t, k) => ({ p: V(CLX + 1.5, 1.4 + .25 * k, .9), a: rH().add(V(0, -.2, 0)), f: 40 })],
-  [9.0, 'A', (t, k) => ({ p: V(CLX + .7, 1.9 + .1 * k, .45), a: V(CLX + .1, 2.3 + .15 * k, PZ), f: 44 })],
-  [10.35, 'A', (t, k) => ({ p: rH().add(V(1.3, -.35, 1.5)), a: rH().add(V(0, -.2, 0)), f: 44 })],
+  [7.0, 'A', (t, k) => ({ p: V(CLX - 1.5, rH().y - .35, PZ + 1.5), a: rH().add(V(0, -.25, 0)), f: 44 })],
+  [9.0, 'A', (t, k) => ({ p: V(CLX - 1.5, rH().y - .5, PZ + 1.4), a: V(CLX - .2, rH().y + .25, PZ + .2), f: 50 })],
+  [10.35, 'A', (t, k) => ({ p: rH().add(V(-1.3, -.45, 1.3)), a: rH().add(V(0, -.1, 0)), f: 40 })],
   [12.0, 'A', (t, k) => ({ p: V(CLX + .2, PLY + 1.0, 2.3 - .1 * k), a: V(CLX, PLY + .6, PZ + .3), f: 42 })],
   [12.45, 'A', (t, k) => ({ p: V(CLX + .35, PLY + 1.5, PZ + 1.2), a: V(CLX, PLY, PZ + .35), f: 42 })],
   [13.0, 'A', (t, k) => ({ p: rH().add(V(.1, -.02, .85)), a: rH().add(V(0, -.1, 0)), f: 36 })],
@@ -547,8 +547,8 @@ const PLANOS = [ // [t0, set, função câmera (t, k = t - t0)]
   [21.4, 'B', (t, k) => ({ p: V(1.2, 2.2, 3.4), a: V(2.4, .3, 0), f: 46 })],
   [22.6, 'B', (t, k) => ({ p: rH().add(V(.15, .05, .9 - .05 * k)), a: rH().add(V(0, -.1, 0)), f: 36 })],
   [24.0, 'C', (t, k) => ({ p: V(.25, 1.3, 2.0 - .1 * k), a: V(0, 1.1, -1.1), f: 46 })],
-  [25.15, 'C', (t, k) => ({ p: V(.75, 1.35, .3), a: V(-.05, 1.25, -1.15), f: 38 })],
-  [26.7, 'C', (t, k) => ({ p: V(.1, 1.15, 1.25), a: V(0, 1.0, -.6), f: 44 })],
+  [25.15, 'C', (t, k) => ({ p: V(.7, 1.45, -.5), a: V(-.1, 1.2, -.85), f: 50 })],
+  [26.7, 'C', (t, k) => ({ p: V(.75, 1.15, .55), a: V(-.15, 1.05, -.8), f: 46 })],
   [27.9, 'C', (t, k) => fc(-.35, 1.05)],
   [29.0, 'C', (t, k) => ({ p: V(1.55, 1.25, -.25 + .04 * k), a: V(1.55, 1.25, -1.19), f: 44 })],
   [30.6, 'C', (t, k) => fc(-.35, 1.05)],
@@ -561,11 +561,12 @@ const PLANOS = [ // [t0, set, função câmera (t, k = t - t0)]
   [39.6, 'D', (t, k) => ({ p: V(.2, 2.3, st.pos.z + 1.3), a: V(0, 0, st.pos.z - 1.0), f: 50 })],
   [40.6, 'D', (t, k) => ({ p: V(.4, 1.6, st.pos.z + 2.0), a: V(0, .7, st.pos.z - .5), f: 48 })],
   [44.0, 'E', (t, k) => ({ p: V(.3, 1.9, 2.4 - .1 * k), a: V(.2, 1.2, -1.2), f: 50 })],
-  [45.1, 'E', (t, k) => ({ p: V(.2, 1.3, .65), a: V(-.5, 1.1, -.8), f: 44 })],
-  [46.4, 'E', (t, k) => ({ p: V(.8, 1.6, 1.8), a: V(-.6, 1.0, -1.2), f: 52 })],
-  [47.1, 'E', (t, k) => fc(-.5, 1.0)],
+  [45.1, 'E', (t, k) => ({ p: V(.75, 1.3, .35), a: V(-.45, 1.1, -.45), f: 46 })],
+  [46.4, 'E', (t, k) => ({ p: V(.9, 1.6, 1.6), a: V(-.6, 1.0, -1.2), f: 52 })],
+  [47.1, 'E', (t, k) => fc(.15, 1.0)],
   [49.0, 'E', (t, k) => ({ p: V(.35, 1.9, 2.0), a: V(.35, .9, -.8), f: 50 })],
-  [51.55, 'E', (t, k) => ({ p: V(.9, 1.2, -.3), a: V(1.2, 1.0, RZB), f: 46 })],
+  [50.55, 'E', (t, k) => ({ p: V(.1, 1.35, .35), a: V(1.15, 1.05, -.45), f: 46 })],
+  [51.6, 'E', (t, k) => ({ p: V(.9, 1.2, -.3), a: V(1.2, 1.0, RZB), f: 46 })],
   [52.0, 'E', (t, k) => fc(-.3, 1.05)],
   [52.7, 'E', (t, k) => ({ p: V(.6, 1.4, 1.7), a: V(1.1, 1.0, -1.6), f: 48 })],
   [55.0, 'F', (t, k) => ({ p: V(.2, 1.5, 2.0 - .15 * k), a: V(0, .8, -.3), f: 44 })],
@@ -585,7 +586,7 @@ const PLANOS = [ // [t0, set, função câmera (t, k = t - t0)]
   [71.4, 'G', (t, k) => ({ p: V(1.2, 1.1, 6.8), a: V(0, -2.2, 4.4), f: 52 })],
   [74.0, 'Q', (t, k) => { const A = F1(), B = F0(), e = sm((t - 77.6) / 2.2); return { p: A.p.lerp(B.p, e), a: A.a.lerp(B.a, e), f: A.f + (B.f - A.f) * e }; }]];
 function F0() { return { p: V(.55, 1.35, BZ0 + 1.55), a: V(-.1, .62, BZ0 + .3), f: 42 }; }
-function F1() { return { p: V(.2, 1.15, BZ0 + 1.25), a: V(-.35, .62, BZ0 + .2), f: 40 }; }
+function F1() { const h = tCab.getWorldPosition(V(0, 0, 0)); return { p: V(.3, h.y + .55, h.z + 1.5), a: h.clone().add(V(-.1, -.1, 0)), f: 42 }; }
 
 // ======================================================================= LEGENDAS
 const LEG = []; for (const [a, d, txt] of FALAS) { const ws = txt.split(' '), n = ws.map(w => w.replace(/[^\p{L}]/gu, '').length + 1), tot = n.reduce((x, y) => x + y, 0);
@@ -637,7 +638,7 @@ function mundo(t, set) {
     if (acerta2) { const f2 = raioParede(M2, d2); poeFeixe(feixe[2], M2, f2); mancha.position.copy(f2); } else { feixe[2].visible = false; mancha.position.copy(fim1); }
     const aceso = acerta2 && Math.abs(th2 + Math.PI / 2) < .02; simbLuz.material.opacity = aceso ? .9 + .1 * Math.sin(t * 9) : 0;
     const desce = sm((t - 52.8) / 1.6); laje.position.y = .95 - 1.95 * desce; vaoLuz.scale.setScalar(1.4 * desce); }
-  if (set === 'F') { const lux = cl((t - 56.0) / .3); ouroL.intensity = 1.1 * lux * (t < 63.5 ? 1 : 0); ouroL.position.copy(bau.localToWorld(V(0, .5, 0))); pilha.visible = true;
+  if (set === 'F') { const lux = cl((t - 56.0) / .3); ouroL.intensity = .35 * lux * (t < 63.5 ? 1 : 0); ouroL.position.copy(bau.localToWorld(V(0, .5, 0))); pilha.visible = true;
     brilhoBau.forEach((b, i) => { b.position.set(-.18 + (i % 3) * .18, .38 + .05 * Math.sin(t * 3 + i), (i < 3 ? -.06 : .06)); const k = lux * (.5 + .5 * Math.sin(t * 7 + i * 1.7)); b.scale.setScalar(.12 + .12 * k); b.material.opacity = k; });
     const afunda = sm((t - 60.8) / .4); pedestal.position.y = .225 - .06 * afunda; bau.position.y = .45 - .06 * afunda;
     poeira.forEach((n, i) => { const u = ((t - 61.0) * .7 + i * .13) % 1; n.visible = t > 61.0 && t < 64; n.position.set(-1 + (i * .37) % 2, 3.1 - u * 3, -.9 + (i % 4) * .3); n.scale.setScalar(.15 + .1 * (i % 3)); n.material.opacity = .7 * (1 - u); });
@@ -661,7 +662,7 @@ window.renderAt = t => {
   mundo(t, set);
   for (let it = 0; it < 2; it++) {
     const c = pl[2](t, t - pl[0]); const sh = tremor(t); cam.position.copy(c.p).add(V(Math.sin(t * 61) * sh, Math.sin(t * 47) * sh, 0)); cam.fov = c.f; cam.updateProjectionMatrix(); cam.lookAt(c.a); cam.updateMatrixWorld(true);
-    if (set === 'Q') { atuaTito(t); tito.grupo.position.set(0, TOP + .1, BZ0 + .3 + 1.32); tito.grupo.rotation.set(-Math.PI / 2, 0, 0); tito.anima(t); }
+    if (set === 'Q') { atuaTito(t); tito.grupo.position.set(0, TOP + .1, BZ0 + .3 + 1.32); tito.grupo.rotation.set(-Math.PI / 2 + (t >= 74 ? 1.05 * tk(t, [[74, 0], [74.25, 1], [78.4, 1], [79.2, 0]]) : 0), 0, 0); tito.anima(t); }
     else { atuaRasgo(t); rasgo.grupo.position.copy(st.pos); rasgo.grupo.rotation.copy(st.rot); rasgo.grupo.updateMatrixWorld(true); rasgo.anima(t); }
   }
   // moeda na mão (60,1–63,6)
