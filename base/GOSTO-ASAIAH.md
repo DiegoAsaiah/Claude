@@ -94,3 +94,14 @@ Tempo global = tempo da página revisao/. Inícios: Gancho 0 · P1 12 · P2 52 �
 10. O público entende por que isso acontece (memória, porta, motivo)?
 11. O efeito parece real (sangue, vidro, fumaça)?
 12. O player roda liso?
+
+## Vindo da sessão de Shorts (24/12)
+Fonte completa: branch claude/ecstatic-albattani-iyohiv, base/APRENDIZADOS.md.
+- Ele também pega nos shorts: mão segurando errado (palma no objeto, polegar para dentro, objeto do lado certo).
+- Braço ou cotovelo atravessando o corpo ou objetos; tecido ou cobertor atravessando o corpo.
+- Personagem "congelado": quem está parado ainda respira e mexe os olhos.
+- Toque precisa de contato real.
+- Shorts: legenda sempre nas falas (palavra falada em amarelo) e chamada para comentar com escolha simples ("COMENTA SIM ou NÃO").
+- Retenção do canal: gancho nos primeiros 2–3 s, sem introdução; uma pequena revelação a cada poucos segundos.
+- Retenção do canal: não repetir tema parecido em sequência.
+- Revisão só no Estúdio ao vivo; nada de vídeo exportado antes de "pode exportar".
