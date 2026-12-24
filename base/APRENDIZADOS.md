@@ -77,3 +77,13 @@
 - Melhor: "E se desse pra ver a BATERIA das pessoas?" 2.912 views, 70,55% continuaram, 70,51% visualizado médio, +8 inscritos.
 - "Voz do futuro: NÃO OLHA PRA TRÁS" 61,6% / 1.268 views. Pior: "SUPERVELOCIDADE" 43,35% visualizado médio.
 - Regras daí: 1) primeiros 2–3 s já na pergunta ou na cena mais curiosa, com movimento, sem introdução; 2) sem pausas longas, pequenas revelações a cada poucos segundos até o fim; 3) série fixa "E se..." reconhecível (mesma abertura, mesmo Tito) para virar recorrente; 4) não repetir tema parecido em sequência (ex.: tempo parado duas vezes em poucos dias).
+
+## Lições do short Pausa (24/12)
+- Estúdio ao vivo (artifact + db "notas") funciona: ele anota no segundo exato, eu leio com db_list, mando ao agente, rodo montar.sh, atualizo o artifact e marco feito=true. Evita exportar a cada ajuste.
+- Estúdio: iframe fixo 540x960 escalado com transform (senão corta/fica grande); relógio próprio (performance.now) e áudio via blob — o currentTime do <audio> não aceitava seek no artifact.
+- Correções que ele sempre vê: dedos/mão no controle (mão virada, dedos na lateral), braço/cotovelo atravessando corpo ou objetos, personagem congelado não pode mexer nem olho, contato real ao tocar em algo, cobertor atravessando (cobertor tem que seguir o corpo).
+- Chamada para comentar: escolha simples induz mais ("VOCÊ APERTARIA O BOTÃO? COMENTA: SIM ou NÃO"), no fim, sumindo antes do quadro do loop. Repetir na descrição.
+- Gemini API: modelos de imagem bloqueados no plano gratuito (limite 0). Ele gera imagem grátis pela barra do Google/app Gemini: eu mando prompt + quadro de referência e depois ponho o texto por cima.
+- Miniatura do YouTube (Shorts inclusive) no Studio é 16:9: fazer sempre as duas (9:16 e 16:9 1280x720). Ele troca pelo app YouTube Studio > vídeo > lápis > Miniatura.
+- Repo mudou para DiegoAsaiah/Claude-Animation: link do Taisly = raw.githubusercontent.com/DiegoAsaiah/Claude-Animation/<hash>/...
+- "Publique o vídeo da última atualização" = exportar de novo antes de publicar se o arquivo final estiver velho.
