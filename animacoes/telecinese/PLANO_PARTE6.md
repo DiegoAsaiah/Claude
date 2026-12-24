@@ -1,6 +1,6 @@
 # Plano da parte 6 · Capítulo 4 "O PREÇO"
 
-**AGUARDANDO REVISÃO DO PLANO** — nada animado ainda. Decisões do Asaiah no fim.
+**PLANO APROVADO PELA REVISÃO** (ver fim). Decisões do Asaiah: 1a, 2c, 3a, 4A.
 
 Começa no global **477.52** (fim da parte 5). Duração alvo **~145 s**, termina perto do global **622.5** (10:22).
 Página: `cena07-parte6.html` (t=0 da página = global 477.52), fonte em `fonte-cena07/`.
@@ -17,12 +17,12 @@ Regras: base/FLUXO-EQUIPE.md (ritmo, olhos, lógica do mundo, ajustes 5–8), gu
 - **E · Laboratório à noite:** mesmo laboratório branco da parte 5, luzes do teto em 50%, luz azulada dos monitores. Maca, eletrodos na testa do Téo com cabos até o monitor. Monitores: batimento (linha verde andando), temperatura, um desenho do cérebro com barra de energia. Vidro escuro onde o Vargas ficou (agora vazio). Zumbido de ar-condicionado.
 - **F · Corredor da base:** corredor comprido, chão encerado com reflexo, luz fria a cada 3 m, um bebedouro no meio (é para onde o Téo vai: motivo de ele estar ali). Porta da sala do Vargas com vidro fosco e linha de luz por baixo. Janela da sala do Vargas dá para o pátio escuro com os carros pretos.
 - **G · Alojamento do Téo:** quarto pequeno, cama de ferro, mesinha, janela alta com grade, relógio de parede, porta de metal com visor. Por baixo da porta, luz do corredor.
-- **H · Quarto do Caio (só na ligação):** quarto apertado, luz só do celular e de um abajur, papéis na mesa com "ALUGUEL ATRASADO" legível, mochila no chão. (Decisão do Asaiah: mostrar o Caio ou só a voz.)
+- **H · Quarto do Caio (só na ligação):** quarto apertado, luz só do celular e de um abajur, papéis na mesa com "ALUGUEL ATRASADO" legível, mochila no chão. (Decisão 3a: mostrar o Caio.) Papéis: 2–3 folhas brancas com carimbo/título vermelho "ALUGUEL ATRASADO" em letra grossa, uma presa na parede atrás dele (sempre visível no plano) e outras na mesa.
 
 ## Personagens e vozes
 - Téo (Puck), Helena (Sulafat, estilo 'helena'), Vargas (Algenib, estilo 'vargas2'), Caio (Fenrir, estilo 'caio'). Todos já existem.
-- **Personagem novo possível:** com quem o Vargas fala atrás da porta (fala v02 "E o amigo dele? Já recebeu?"). Ver decisão 1: recomendado ele falar no celular/rádio (sem personagem novo). Se o Asaiah quiser alguém na sala, um ajudante: 3 opções de design (ex.: sargento jovem de farda, tenente mulher de coque e prancheta, homem de terno civil "do governo"), render de frente + corpo inteiro, sem fala.
-- Quem tranca a porta (b21): recomendado só som + sombra dos pés sob a porta (sem personagem novo).
+- Vargas fala v02 no celular (decisão 1a): sem personagem novo na sala; ele desliga no b11.
+- **Soldado (decisão 2c, figurante sem fala):** tranca a porta no b21. Variante simples do estilo do Vargas em base/personagem-3d.js (via opts.cores / estilo próprio 'soldado'): ~25 anos, farda de campanha verde-oliva (base 'campanha' de uma opção de Vargas não escolhida), boina ou quepe, cabelo raspado escuro, SEM óculos, sem bigode, rosto neutro. Diferente o bastante do Vargas para não confundir (mais jovem, sem gravata/óculos). Olhos e piscadas como todos. Render de frente + corpo inteiro para a revisão antes de entrar na cena (não precisa de 3 opções: decisão já tomada).
 
 ## Falas (o som gera logo após o plano aprovado; SEM instrução de estilo no Gemini; NÃO gerar ainda)
 | id | quem | texto |
@@ -53,23 +53,23 @@ Tempos estimados com Puck ~2,3 palavras/s; quem anima ajusta pela duração real
 | 6 | 29.0–35.5 (506.5–513.0) | Contra-plano sobre o ombro do Téo | Helena tira os óculos, puxa uma cadeira e senta na frente dele, na altura dos olhos. | Helena olha nos olhos do Téo, séria e gentil. Téo sustenta o olhar. | Peso do aviso. | h04 |
 | 7 | 35.5–41.0 (513.0–518.5) | Close Téo, luz do monitor | Téo olha as próprias mãos no colo. Cabelo PRETO (poder desligado). | Meio sorriso amargo (1,2 s), depois some. | Fecha o bloco "preço do corpo". | g35 |
 | 8 | 41.0–45.5 (518.5–523.0) | Corredor, plano aberto, câmera baixa | Téo, de meia e moletom, anda até o bebedouro com um copo de plástico. Passa pela porta do Vargas (luz por baixo). Ouve a voz e para. | Téo vira a cabeça para a porta (olhos juntos na porta). | Motivo de ele estar ali + curiosidade. | — |
-| 9 | 45.5–53.0 (523.0–530.5) | Plano médio lateral; vidro fosco com silhueta do Vargas | Téo encosta o ouvido perto da porta (sem tocar o vidro). Silhueta do Vargas andando com celular/rádio no ouvido (decisão 1). | Téo escuta, olhos parados na porta; no "tanque" arregala um pouco. | Revela o plano militar. | v02 |
+| 9 | 45.5–53.0 (523.0–530.5) | Plano médio lateral; vidro fosco com silhueta do Vargas | Téo encosta o ouvido perto da porta (sem tocar o vidro). Silhueta do Vargas andando com o celular no ouvido (decisão 1a); a silhueta fica dentro do vidro fosco. | Téo escuta, olhos parados na porta; no "tanque" arregala um pouco. | Revela o plano militar. | v02 |
 | 10 | 53.0–56.0 (530.5–533.5) | Close Téo | Téo afasta o rosto da porta. | Confusão → suspeita (1,5 s, duas batidas). | Ele precisa saber. | t02 |
 | 11 | 56.0–60.5 (533.5–538.0) | Plano por trás do Téo, porta à frente | Téo olha a maçaneta; cabelo azul-médio. A porta abre sozinha devagar (ele não toca: mãos ao lado do corpo, dedos tensos). O copo continua na mão, sem atravessar. | Téo olha a porta abrindo; Vargas vira (desliga a ligação), NÃO se assusta. | Confronto. | — |
 | 12 | 60.5–66.0 (538.0–543.5) | Plano médio Vargas → insert do tablet (grande no quadro) | Vargas segura o tablet virado para o Téo, de propósito. Tela: contrato + "TRANSFERÊNCIA · Nome: CAIO · R$ 200.000,00". Texto dentro da tela, grande. | Téo olha o tablet (olhos descem); cabelo volta a preto (desconcentrou). Vargas olha o Téo, calmo. | Revelação visual antes da fala. | — |
 | 13 | 66.0–75.5 (543.5–553.0) | Plano/contra-plano, Vargas sem óculos | Vargas fala devagar, sem emoção. No "Duzentos mil" coloca o tablet na mesa. | Vargas olha nos olhos do Téo. Téo olha o tablet, depois o Vargas. | A traição é confirmada. | v03 |
 | 14 | 75.5–79.0 (553.0–556.5) | Close lento no Téo, silêncio (só zumbido) | Nada se mexe. O copo amassa um pouco na mão dele. | Choque → dor (1,5 s); queixo treme. Sem piscar. | Prepara a explosão. | — |
-| 15 | 79.0–84.5 (556.5–562.0) | Plano por trás do Vargas, janela ao fundo; volta no Téo | O vidro da janela atrás do Vargas começa a rachar sozinho, uma linha de cada vez. Cabelo do Téo vai a azul forte (sem querer). | Vargas olha a rachadura, depois o Téo; canto da boca sobe de leve (ele gostou: "perigoso"). Téo nem olha o vidro, olha o Vargas. | O poder escapa da raiva. | — |
-| 16 | 84.5–90.0 (562.0–567.5) | Close Téo; rachadura para | Téo fecha a mão, respira; a rachadura para; cabelo volta a escurecer. Olhos molhados (sem lágrima caindo). | Dor contida (1,2 s). | Ele se controla. | g36 |
+| 15 | 79.0–84.5 (556.5–562.0) | Plano por trás do Vargas, janela ao fundo; volta no Téo | O vidro da janela atrás do Vargas começa a rachar sozinho, uma linha de cada vez (cada estalo ≥ 0,6 s). Cabelo do Téo vai a azul forte (sem querer). | Vargas ouve o estalo, olha a rachadura (1 s), depois o Téo; canto da boca sobe de leve (ele gostou: "perigoso"). Téo olha o Vargas; no fim do b15 os olhos dele vão para o vidro (percebe o que está fazendo, 0,8 s). | O poder escapa da raiva. | — |
+| 16 | 84.5–90.0 (562.0–567.5) | Close Téo; rachadura para | Por ter visto o vidro, Téo fecha a mão, respira; a rachadura para; cabelo volta a escurecer. Olhos molhados (sem lágrima caindo). | Dor contida (1,2 s). | Ele se controla. | g36 |
 | 17 | 90.0–95.0 (567.5–572.5) | Alojamento, plano médio; insert do celular grande | Téo sentado na cama liga pro Caio. Tela: "Chamando… Caio". Toca 2 vezes. | Téo olha a tela, maxilar tenso. | — | — |
-| 18 | 95.0–105.5 (572.5–583.0) | Corte para o quarto do Caio (decisão 3) ou fica no Téo com a voz | Caio atende sentado no chão, celular na orelha, papéis "ALUGUEL ATRASADO" na mesa atrás. | Caio olha para o chão, nunca para frente; vergonha. Corte curto (≥ 1 s) no Téo: olha para a parede, pálpebras ≥ 50%. | Motivo do Caio. | c06 |
+| 18 | 95.0–105.5 (572.5–583.0) | Quarto do Caio (decisão 3a), plano médio; insert dos papéis | Caio atende sentado no chão, celular na orelha, papel "ALUGUEL ATRASADO" na parede atrás. No "devendo o aluguel": insert de 1,5 s na mesa, papéis "ALUGUEL ATRASADO" grandes (letras ≥ 8% da altura do quadro). | Caio olha para o chão, nunca para frente; vergonha. Corte curto (≥ 1 s) no Téo: olha para a parede, pálpebras ≥ 50%. | Motivo do Caio. | c06 |
 | 19 | 105.5–109.5 (583.0–587.0) | Close Téo | Téo fala baixo e firme. | Olhos molhados, sem raiva gritada. | Callback da promessa. | t03 |
 | 20 | 109.5–113.0 (587.0–590.5) | Close Caio → insert celular do Téo | Caio abre a boca, não sai nada, abaixa a cabeça (1,2 s). Téo desliga: tela "Chamada encerrada". | Caio reage; Téo olha a tela apagar. | Fim da amizade (por ora). | — |
-| 21 | 113.0–117.5 (590.5–595.0) | Plano da porta do alojamento | Clique metálico: a porta é trancada por fora. A sombra de dois pés sob a porta some (decisão 2). | Téo vira para a porta (0,8 s), levanta, olha a maçaneta. | Ele está preso. | — |
-| 22 | 117.5–131.0 (595.0–608.5) | Plano médio Téo + porta; close na maçaneta | Téo ergue a mão para a porta; cabelo vai azulando; a maçaneta treme, a moldura estala; um fio fino de sangue começa no nariz. No "perigoso", ele abaixa a mão; maçaneta para; cabelo volta a preto. Limpa o nariz com o punho do moletom. | Raiva → dúvida → decisão (cada uma ≥ 1 s). Olha a porta, depois a própria mão. | Ele escolhe não provar o Vargas certo. | g37 |
-| 23 | 131.0–136.5 (608.5–614.0) | Plano aberto, câmera alta | Téo senta no chão, costas na cama. Olha a janela alta com grade, depois o relógio de parede (22h47). | Cansado, pensativo; pisca devagar. | Falsa calma. | g38 |
+| 21 | 113.0–118.5 (590.5–596.0) | Plano da porta do alojamento; close no visor | Sombra de pés sob a porta. Pelo visor aparece o rosto do SOLDADO (decisão 2c), ombros e boina dentro da moldura do visor. Clique metálico: ele tranca por fora (mão na chave fica do lado de fora, fora de quadro), olha o Téo 1 s sem expressão e sai; o visor fica vazio e a sombra dos pés some. | Téo ouve o clique, vira para a porta (0,8 s), vê o soldado no visor; reação: incredulidade (1 s). Levanta e olha a maçaneta. | Ele está preso. | — |
+| 22 | 118.5–131.0 (596.0–608.5) | Plano médio Téo + porta; close na maçaneta | Téo ergue a mão para a porta; cabelo vai azulando; a maçaneta treme, a moldura estala; um fio fino de sangue começa no nariz. No "perigoso", ele abaixa a mão; maçaneta para; cabelo volta a preto. Limpa o nariz com o punho do moletom. | Raiva → dúvida → decisão (cada uma ≥ 1 s). Olha a porta, depois a própria mão. | Ele escolhe não provar o Vargas certo. | g37 |
+| 23 | 131.0–136.5 (608.5–614.0) | Plano aberto, câmera alta | Téo senta no chão, costas na cama. Olha a janela alta com grade, depois o relógio de parede (ponteiros em 22h47, sem números digitais para não brigar com o contador do gancho). | Cansado, pensativo; pisca devagar. | Falsa calma. | g38 |
 | 24 | 136.5–141.0 (614.0–618.5) | Empurra devagar até o rosto | Silêncio quase total; só o tique do relógio. | Téo olhando o nada, pálpebras ~55%. | Prepara o gancho. | g39 |
-| 25 | 141.0–145.0 (618.5–622.5) | Gancho (decisão 4) | Ver opções A/B/C abaixo. Corta para preto. | — | Puxa o Capítulo 5 (a ponte). | — |
+| 25 | 141.0–145.0 (618.5–622.5) | Close no relógio de parede (decisão 4A) | O ponteiro dos segundos anda. Em 141.6 entra sobre o mostrador um contador branco grande "23:59:59" (dígitos ≥ 15% da altura do quadro, contorno escuro, centrado, dentro do mostrador) e cai a cada tique: 23:59:58, :57, :56. Corta para preto no tique de 145.0. | — | Puxa o Capítulo 5 (a ponte). | — |
 
 Total: **~145 s**, 25 batidas, global 477.52 → ~622.5 (7:57.5 → 10:22.5).
 
@@ -85,7 +85,9 @@ Total: **~145 s**, 25 batidas, global 477.52 → ~622.5 (7:57.5 → 10:22.5).
 - Tablet e celular grandes o bastante para ler (insert ≥ 40% da altura do quadro); "R$ 200.000,00" e "CAIO" legíveis em 640x360.
 - Eletrodos presos na testa, cabos não atravessam corpo nem maca. Copo na mão (base/pegada.js), não atravessa os dedos; amassa sem sumir.
 - Porta abre pela dobradiça, não atravessa o Téo. Rachadura fica dentro do vidro da janela, não passa para a parede.
-- Papéis "ALUGUEL ATRASADO" na mesa do Caio, legíveis.
+- Papéis "ALUGUEL ATRASADO" legíveis em 640x360 (parede no plano médio + insert de 1,5 s).
+- Contador "23:59:59" legível em 640x360, cada número ≥ 0,9 s na tela, dentro do mostrador do relógio.
+- Soldado: rosto inteiro dentro do visor, não atravessa a porta; a porta continua fechada.
 - Ninguém atravessa parede, porta, mão ou cabeça.
 
 ## Sons (o Asaiah escolhe os principais entre 3 opções; os outros com 1 opção)
@@ -101,16 +103,14 @@ Total: **~145 s**, 25 batidas, global 477.52 → ~622.5 (7:57.5 → 10:22.5).
 | 79.0 (556.5) | zumbido do poder | reaproveitar campo-zumbido op1 |
 | 90.0 (567.5) | toque de chamada | reaproveitar da parte 5 |
 | 109.5 (587.0) | bip de chamada encerrada | 1 |
-| 113.0 (590.5) | porta trancada por fora (trinco metálico) | **3** |
+| 113.5 (591.0) | porta trancada por fora (trinco metálico) | **3** |
 | 117.5 (595.0) | maçaneta tremendo + moldura estalando | 1 |
 | 131.0 (608.5) | tique do relógio de parede | 1 |
-| 141.0 (618.5) | som do gancho (depende da opção escolhida) | 1 |
+| 141.6 (619.1) | gancho: tique alto do relógio + pulso grave a cada número do contador | 1 |
 - Engolir seco (b5): reaproveitar. Música: cai no b14 (silêncio) e não volta até o gancho.
 
-## Gancho do fim (decisão do Asaiah)
-- **A · Relógio (recomendado):** close no relógio de parede; o ponteiro dos segundos anda; sobre ele, um contador branco aparece e começa a cair "23:59:59 → 23:59:58…". Corta para preto no tique.
-- **B · Pátio:** pela janela com grade, lá embaixo no pátio, os carros pretos acendem os faróis e começa a chover no vidro. Téo se levanta e olha. Preto.
-- **C · Vargas no corredor:** do outro lado da porta, Vargas fala no rádio só uma palavra: "Amanhã." (fala nova fora do roteiro; precisa do ok). Preto.
+## Gancho do fim (decisão 4A)
+- Close no relógio de parede; ponteiro dos segundos anda; contador branco "23:59:59 → 23:59:58…" sobre o mostrador. Corta para preto no tique. Puxa o Capítulo 5 (DIA 3).
 
 ## Pontos para a revisão conferir com quadros próprios
 - Todos os textos de tela (b3, b4, b12, b17, b20) e a mesa do Caio (b18) legíveis e dentro dos objetos.
@@ -118,10 +118,22 @@ Total: **~145 s**, 25 batidas, global 477.52 → ~622.5 (7:57.5 → 10:22.5).
 - Cabelo seguindo a tabela acima (preto → azul → preto) em b11, b15, b22.
 - Primeiro quadro de cada corte (~20 cortes): olhar já na direção certa.
 - Vargas olhando o Téo de verdade em b13 e b15.
+- Soldado no visor (b21): legível, olhar no Téo. Contador do b25 legível.
 
-## Decisões para o Asaiah
-1. Com quem o Vargas fala atrás da porta: no celular/rádio (recomendado, sem personagem novo) ou com um ajudante na sala (personagem novo, 3 opções de design).
-2. Quem tranca a porta do alojamento: só o clique e a sombra dos pés (recomendado), o próprio Vargas aparecendo no visor, ou um soldado.
-3. Na ligação: mostrar o Caio no quarto dele (recomendado) ou ficar só no Téo ouvindo a voz.
-4. Gancho final: A relógio com contagem 23:59:59 (recomendado), B carros acendendo faróis e chuva, C Vargas dizendo "Amanhã." no rádio.
-5. Sons com 3 opções: porta abrindo sozinha, vidro rachando, porta trancada por fora.
+## Decisões do Asaiah (tomadas)
+1. (a) Vargas no celular atrás da porta, sem personagem novo.
+2. (c) Um soldado tranca a porta (figurante simples, sem fala).
+3. (a) Caio aparece no quarto, papéis "ALUGUEL ATRASADO".
+4. (A) Relógio com contagem a partir de 23:59:59.
+5. Pendente para depois da imagem: sons com 3 opções (porta abrindo sozinha, vidro rachando, porta trancada por fora).
+
+## Aprovado pela revisão
+Plano fiel ao capítulo 4 do roteiro (todas as falas, na ordem). Ritmo, olhos, pálpebras, cabelo e bom senso conferidos. Mudanças da revisão:
+- Aplicadas as decisões 1a/2c/3a/4A; opções não escolhidas removidas (ajudante, sombra só, opções B/C do gancho).
+- b15–16: Téo agora OLHA o vidro rachando no fim do b15 (cadeia causa → olha → reação → consequência); antes ele parava a rachadura sem ter percebido.
+- b15: Vargas ouve e olha a rachadura por 1 s antes de olhar o Téo; cada estalo ≥ 0,6 s.
+- b18: insert de 1,5 s nos papéis "ALUGUEL ATRASADO" + papel na parede sempre visível (legibilidade).
+- b21: soldado no visor, com reação do Téo (1 s); batida +1 s (b22 começa em 118.5, termina igual).
+- b23: relógio de ponteiro sem dígitos, para o 22h47 não confundir com o contador.
+- b25: contador grande (≥ 15% da altura), dentro do mostrador, cada número ≥ 0,9 s.
+- Soldado: variante do estilo do Vargas, com render de frente + corpo inteiro para a revisão antes de animar.
