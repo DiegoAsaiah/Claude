@@ -3,7 +3,7 @@
 | | Parte 3 (fluxo antigo) | Parte 4 (fluxo novo) | Parte 5 (+ ajustes 5–8) | Parte 7 |
 |---|---|---|---|---|
 | Pedidos de ajuste do Asaiah depois de entregue | 3 rodadas (tapa + caderno; olhar da Lara; voz da Lara) | 1 rodada (gráfico saindo do papel) | 1 rodada no link (bola vermelha no nariz, relógio piscando; mais 3 bugs da parte 4) | (a preencher) |
-| Reprovações da revisão na animação | ~8 | 3 rodadas (9 ajustes, depois 2, depois 1 detalhe) | 2 rodadas (rótulos, enquadramento, sobrancelhas, porta) | rodada 1: 2 bloqueia + 9 médio/leve (encaixe com o gancho, perna/Vargas no b10, b5, mão da Lara, cabelo na corrida, rachadura) |
+| Reprovações da revisão na animação | ~8 | 3 rodadas (9 ajustes, depois 2, depois 1 detalhe) | 2 rodadas (rótulos, enquadramento, sobrancelhas, porta) | 2 rodadas (rodada 1: 2 bloqueia + 9 médio/leve; rodada 2: aprovado, 2 leves) |
 | Vezes que a faixa de efeitos foi refeita | ~6 | 1 (montada uma vez, só depois da imagem aprovada) | 1 | (a preencher) |
 | Tamanho da conversa dos agentes no fim (tokens) | animação ~200 mil, som ~250 mil, revisão ~185 mil | animação ~208 mil, som ~243 mil, revisão ~159 mil | animação ~163 mil, som ~135 mil, revisão ~168 mil | revisão ~60 mil |
 | Problemas de ritmo achados só depois de animado | caderno, tapa, olhar da Lara | nenhum (pegos no plano) | nenhum | b6 rachadura/cabos pouco visíveis; b5 olhar cruzado não lê |

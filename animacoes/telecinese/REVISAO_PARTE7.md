@@ -31,3 +31,13 @@ Conferido sem problema: Téo não pisca de b13 a b19 (semPiscar cobre tCai−0,2
 11. **intencional** — "DIA 3" entra em fade do preto (0,2–0,5 s), como os cartões das partes anteriores.
 Extra (decisão 2c): o Caio não aparecia na moto antes do b13 (só a moto); agora está nela desde o b2 (capacete vermelho, lido no aéreo do b2) e o farol no vidro de trás do b10 foi aumentado.
 Tempos das batidas e das falas não mudaram (tempos-parte7.json igual).
+
+## Rodada 2 (commit e011a2f) — **aprovado com 2 leves**
+Quadros novos em todos os pontos corrigidos e no 1º quadro depois de cada corte.
+- 1 OK: b13/b14 (62.0–64.5) com carro preto de faróis acesos atrás do Téo, sem poste na frente; bate com o gancho.
+- 2 OK: b10 perna sentada; Vargas de frente virando e apontando (45.0).
+- 3 OK: b5 Téo de frente atrás do vidro com a mão espalmada. 4 OK: b9 palma da Lara no vidro, sem atravessar.
+- 6 OK: rachadura clara com lascas (24) + plano do cabo (25). 8/9/10/11 OK. b18 terceiro plano (95.7–98.4): ok, contador 34→38/38 e 41° legíveis, campo só no canto.
+- R2.1 **leve** · t 54–58 (b12): cabelo ainda quase preto no plano aberto da corrida (Téo pequeno); só fica azul claro no b13. Sugestão: poder ~.6 no fim do b12 ou plano mais perto.
+- R2.2 **leve** · t 45.6 (b10): pupilas do Vargas levemente convergentes. Sugestão: mirar os dois olhos no rosto do Téo.
+- Regressão base/personagem-3d.js (P.cadeira, P.palma): partes 4 (t 20, 50), 5 (15, 40), 6 (20, 60) renderizadas antes/depois de e011a2f: 0 pixels diferentes.
