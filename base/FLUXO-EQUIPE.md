@@ -99,3 +99,8 @@ Página: "Estúdio ao vivo · Telecinese" (artifact a52b7502-81bc-4b9d-8919-4d58
    - Objeto pequeno importante (celular, caixa) ocupa espaço suficiente no quadro para ser lido.
 7. **Vozes cedo.** O som gera todas as vozes logo que o plano é aprovado (cota diária do Gemini é de ~10 pedidos por modelo por voz). Sem instrução de estilo no Gemini: ela faz o modelo inventar falas; a emoção vem da pontuação.
 8. **Troca de agente no meio da parte.** Se o agente de animação criou personagem novo (design), ele entrega o personagem e um agente novo anima a cena. Nenhum agente passa de ~150 mil tokens: antes disso escreve o que sabe em PASSAGEM.md e é trocado.
+
+## Revisor "terceiro olho" (pedido do Asaiah)
+- Toda revisão usa o subagente revisor-asaiah (.claude/agents/revisor-asaiah.md), que pensa como o Asaiah a partir de base/GOSTO-ASAIAH.md.
+- Toda nota do Asaiah corrigida entra em "Ele sempre pega" de base/GOSTO-ASAIAH.md no mesmo commit da correção.
+- Se a revisão tinha deixado passar, adicionar uma linha dizendo por quê.

@@ -1,0 +1,85 @@
+# Gosto do Asaiah (perfil do diretor) — o "terceiro olho" da revisão
+
+Quem revisa trata estas preferências e decisões como **suas**. Se o Asaiah pegaria, a revisão pega antes.
+Tempo global = tempo da página revisao/. Inícios: Gancho 0 · P1 12 · P2 52 · P3 109 · P4 199,1 · P5 318,55 · P6 477,52 · P7 624,19 (fim 739,97).
+
+## Princípios (o que ele valoriza)
+- Física crível: nada atravessa nada (mão, braço, perna, porta, banco, grade, armário).
+- Anatomia certa: mão do lado certo, cotovelo para fora, piloto de frente para o guidão.
+- Ação com peso: antecipação → contato → força → reação; nada duro ou "flutuando".
+- Cada plano conta a história: se só mostra cenário ("aqui só tem busão"), falta o personagem/ação.
+- Rosto legível: de frente ou 3/4 nos momentos de emoção; nunca de lado na fala importante.
+- Clareza narrativa: lembrança/flashback precisa ser explicada, não solta.
+- Escala e lugar plausíveis: carro na pista, não na calçada; ponte larga o bastante.
+- Variedade: figurantes diferentes entre si, nada de bonecos genéricos clonados.
+- Player leve: travar/engasgar na revisão é inaceitável.
+
+## Ele sempre pega (padrão · exemplo real · correção)
+- Mão/braço atravessando objeto · 670,2 "mão atravessada", 670,4 braço no banco (P7) · checar contato quadro a quadro, encosto/banco entre o braço e o corpo.
+- Mão atravessando o próprio corpo · 484,6 Téo com a mão na perna (P6) · mãos com folga do corpo, colisão simples.
+- Braço "se ultrapassando" · 432,2 braço do coronel (P5) · limitar rotação do ombro/cotovelo; braço por cima do encosto.
+- Personagem atravessando porta · 676,8 "atravessou a porta" (P7) · porta abre toda antes de alguém passar.
+- Andando em cima da grade · 678,2 caminhando na cerca da ponte (P7) · caminho pela calçada, pés no chão.
+- Tudo voando/bugado · 676,0 porta e personagem voando (P7) · revisar posições após cada corte, nada sem apoio.
+- Prop piscando/bugado · 55,0 e 334,1 relógio flicando (P2/P5) · um só objeto, sem trocar de camada, z-order fixo.
+- Prop atravessando móvel · 55,1 relógio no armário (P2) · prop na frente ou apoiado na superfície.
+- Prop saindo do quadro · 26,7 colher indo para fora em vez de ficar na frente do rosto (P1) · objeto foco fica no terço do rosto.
+- Mão invertida · 521,9 (P6) · polegar do lado certo; conferir espelhamento ao virar.
+- Piloto invertido · 629,4 motoqueiro invertido (P7) · piloto de frente, mãos no guidão.
+- Cotovelos para dentro · 702,4 (P7) · cotovelos para fora, ombros soltos.
+- Virar o corpo todo · 641,9 (P7) · virar só cabeça/tronco; pés ficam.
+- Ação fraca/dura · 508,4 pegar a cadeira, 668,0 e 721,2 resgate do Caio (P6/P7) · antecipação, mão fecha no objeto, peso, mão a mão.
+- Plano sem história · 654,7 "aqui só tem busão" (P7) · incluir comboio/personagem no mesmo plano.
+- Figurantes genéricos e saída sem lógica · 716,8 saindo por trás do busão (P7) · porta traseira real que o Caio força; figurantes variados.
+- Rosto de lado · 733,5 (P7) · Lara/personagem de frente, POV recuado.
+- Escala/lugar · 682,8 carro na calçada → aumentar a ponte (P7).
+- Memória desconexa · 23,6 (P1) · explicar a lembrança (legenda, transição, fala).
+- Efeito falso · sangue do nariz como bola vermelha · escorrer fino, real, com brilho.
+
+## Estilo visual
+- Movimento vivo, tremor e zoom moderados; olhos vivos (piscar, olhar).
+- Cabelo do Téo: preto desligado, azul ligado, mais azul quanto maior o esforço.
+- Personagens com design escolhido por ele ("gostei do 2"); Vargas com cabeça de triângulo invertido; Dona Neide estilo neide.
+- Rosto bem iluminado mesmo em cena escura (soldado no visor).
+
+## Ritmo e narrativa
+- Causa → olha → reage (0,8–1,5 s) → consequência; legível para olho humano.
+- Pode passar de 12 min (14–15 ok); ritmo legível vale mais que duração.
+- Ganchos fortes e simples no fim de cada parte (celular vibrando, tablet bloqueado, relógio 23:59:59, preto + voz).
+- Lógica do mundo: quem abre, quem tranca, por onde sai — tudo com motivo visível.
+
+## Som (inferido das escolhas)
+- Prefere som real/de biblioteca a sintético: porta de madeira real com rangido longo, ferrolho batendo.
+- Gosta de peso e metal: estrutura metálica rangendo, ponte metálica (cabos e buzina), lataria rangendo + tranco, estrondo grave seco.
+- Tensão grave: zumbido grave pulsante, agarrão telecinético, derrapagem longa + motor.
+- Proximidade: comboio de perto, multidão op1; escolhe o que soa presente, não distante.
+- Às vezes discorda da recomendação (REGRA: sugerida op3, ele escolheu op2) — sempre dar 3 opções reais.
+- Detalhe de escolhas: ver PASSAGEM.md e revisao/ (sons.jsonl).
+
+## Decisões já tomadas (índice)
+- Gancho P4 A; cartão "MESMO DIA · 17h40"; gancho P5 A (tablet "PROJETO ...").
+- P6: 1a celular/rádio, 2c soldado tranca, 3a Caio no quarto "ALUGUEL ATRASADO", 4a relógio 23:59:59.
+- P7: 1a ônibus pendurado, 2c Caio de moto seguindo, 3a contador 1/38…38/38, 4b preto + voz da Lara + bip.
+- Na P7 aceitou a opção recomendada — recomendar com critério, ele confia quando bem justificado.
+- Fonte completa: animacoes/telecinese/PASSAGEM.md.
+
+## Comunicação e aprovação
+- PT-BR simples e curto; sem jargão.
+- Aprovação só com palavra explícita: "pode publicar", "pode exportar". "Perfeito/anotei" não é exportar.
+- Música e SFX: sempre 3 opções, ele escolhe.
+- Nunca clonar vozes.
+- Dados pessoais dele nunca em arquivos nem serviços externos.
+
+## Como pensar como o Asaiah (perguntar em todo plano)
+1. Alguma coisa atravessa outra (mão, braço, perna, porta, banco, grade)?
+2. Mãos, cotovelos e pilotos estão do lado certo?
+3. Quem vira, vira só o que deveria (cabeça/tronco)?
+4. A ação tem antecipação, contato e peso?
+5. Esse plano conta a história ou só mostra cenário?
+6. O rosto é legível na emoção/fala?
+7. Algum objeto pisca, flutua, some ou sai do quadro?
+8. Escala e lugar fazem sentido no mundo real?
+9. Os figurantes são variados e agem com lógica?
+10. O público entende por que isso acontece (memória, porta, motivo)?
+11. O efeito parece real (sangue, vidro, fumaça)?
+12. O player roda liso?
