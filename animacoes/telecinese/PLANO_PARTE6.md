@@ -140,3 +140,5 @@ Plano fiel ao capítulo 4 do roteiro (todas as falas, na ordem). Ritmo, olhos, p
 
 ## Inícios das batidas (animação aprovada; t da página → global = 477,52 + t)
 b1 0 · b2 2,5 · b3 6 · b4 19,8 · b5 27,3 · b6 29,8 · b7 37,5 · b8 43,8 · b9 48,3 · b10 57,8 · b11 61,6 · b12 66,1 · b13 71,6 · b14 82,1 · b15 85,6 · b16 91,1 · b17 97,2 · b18 102,2 · b19 112,7 · b20 117 · b21 120,5 · b22 126 · b23 140,4 · b24 146,4 · b25 150,9 · fim 155,5 (global 633,02). Vozes: audio/tempos-parte6.json (só c06 e g34 reais; demais estimadas).
+
+**Nota:** com as vozes reais a parte 6 ficou com 146,67 s; o fim real é o global **624.19** (é onde a parte 7 começa).
