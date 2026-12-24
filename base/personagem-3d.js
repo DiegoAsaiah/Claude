@@ -248,6 +248,34 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     for (const sd of [-1, 1]) { const ar = malha(new THREE.TorusGeometry(.042, .005, 8, 28), om, cabeca, { ol: .002 }); ar.position.set(sd * .058, .012, HR * .97); ar.rotation.y = sd * .32; }
     const ponte = malha(new THREE.CylinderGeometry(.004, .004, .03, 6), om, cabeca, { ol: 0 }); ponte.rotation.z = Math.PI / 2; ponte.position.set(0, .02, HR * 1.01); }
   const cabeloTeo = toon(C.cabelo); let cabFundo = null; const fiosMov = [];
+  // fios de cabelo: centenas de tubos viram 1 malha (+1 contorno) por personagem; o balanço de cada fio
+  // (rotação em x em volta da origem de cab, igual a m.rotation.set(a,0,0)) é feito no vertex shader.
+  const fiosJ = []; const fiosU = { value: 0 };
+  const fioGeo = (g, fs, k, ol) => { fiosJ.push([g, fs, k, ol]); };
+  const balançoGLSL = 'float fa = (sin(uFT * 1.3 + fio.x * .15) * .01 + sin(uFT * 2.9 + fio.x) * .003) * fio.y; float fc = cos(fa), fsn = sin(fa);';
+  const rotX = v => `${v} = vec3(${v}.x, ${v}.y * fc - ${v}.z * fsn, ${v}.y * fsn + ${v}.z * fc);`;
+  const injeta = (sh, contorno) => { sh.uniforms.uFT = fiosU;
+    let v = 'attribute vec2 fio;\nuniform float uFT;\n' + sh.vertexShader.replace('void main() {', 'void main() {\n' + balançoGLSL);
+    v = v.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n' + rotX('objectNormal'));
+    sh.vertexShader = contorno ? v.replace('vec3 transformed = position + normal * ow;', 'vec3 transformed = position + normal * ow;' + rotX('transformed'))
+      : v.replace('#include <begin_vertex>', '#include <begin_vertex>\n' + rotX('transformed')); };
+  const comBalanço = (m, chave, base) => { m.onBeforeCompile = (sh, r) => { if (base) base(sh, r); injeta(sh, !!base); }; m.customProgramCacheKey = () => chave; return m; };
+  function juntaFios(pai) {
+    const porOl = {}; for (const f of fiosJ) (porOl[f[3]] = porOl[f[3]] || []).push(f);
+    for (const ol in porOl) { const fs = porOl[ol]; let n = 0, ni = 0; for (const [g] of fs) { n += g.attributes.position.count; ni += g.index.count; }
+      const out = new THREE.BufferGeometry(), idx = new Uint32Array(ni), fio = new Float32Array(n * 2);
+      for (const nome of ['position', 'normal', 'uv']) { const it = fs[0][0].attributes[nome].itemSize, arr = new Float32Array(n * it); let o = 0;
+        for (const [g] of fs) { arr.set(g.attributes[nome].array, o); o += g.attributes[nome].array.length; } out.setAttribute(nome, new THREE.BufferAttribute(arr, it)); }
+      let base = 0, oi = 0; for (const [g, f, k] of fs) { const ix = g.index.array; for (let i = 0; i < ix.length; i++) idx[oi++] = ix[i] + base;
+        for (let i = 0; i < g.attributes.position.count; i++) { fio[(base + i) * 2] = f; fio[(base + i) * 2 + 1] = k; } base += g.attributes.position.count; g.dispose(); }
+      out.setIndex(new THREE.BufferAttribute(idx, 1)); out.setAttribute('fio', new THREE.BufferAttribute(fio, 2)); out.computeBoundingSphere(); out.boundingSphere.radius += .02;
+      const mat = comBalanço(cabeloTeo.clone(), 'fio'); mat.color = cabeloTeo.color;
+      const m = new THREE.Mesh(out, mat); m.castShadow = true; m.receiveShadow = true; pai.add(m);
+      m.customDepthMaterial = comBalanço(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }), 'fioD');
+      m.customDistanceMaterial = comBalanço(new THREE.MeshDistanceMaterial(), 'fioP');
+      if (+ol) { const c = matContorno(+ol), cm = comBalanço(c.clone(), 'fioOl' + ol, c.onBeforeCompile);
+        const o = new THREE.Mesh(out, cm); o.castShadow = false; m.add(o); m.userData.ol = o; } }
+    fiosJ.length = 0; }
   if (TEO) {
     const cab = new THREE.Group(); cabeca.add(cab);
     const tipo = opts.cabelo || (C.cabeloTipo ? 'fios' : 'fios'); const estiloFio = C.cabeloTipo || 'liso';
@@ -274,7 +302,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
         const pos = g.attributes.position, c = new THREE.Vector3();
         for (let i = 0; i < pos.count; i++) { const seg = Math.floor(i / 7) / 24; cur.getPoint(seg, c); const k = 1 - seg * .85;
           pos.setXYZ(i, c.x + (pos.getX(i) - c.x) * k, c.y + (pos.getY(i) - c.y) * k, c.z + (pos.getZ(i) - c.z) * k); }
-        const m = malha(g, cabeloTeo, cab, { ol: .0015 }); fiosMov.push([m, th, rnd() * 6.28, el1 < .3 ? 1 : .4]); return m;
+        fioGeo(g, rnd() * 6.28, el1 < .3 ? 1 : .4, .0015);
       };
       // fundo escuro raspado (degradê) por baixo dos fios: topo inteiro + laterais e nuca, rosto livre
       const fundoM = toon(corFundo); cabFundo = fundoM;
@@ -317,12 +345,13 @@ export function criaPersonagem3D(atuacao, opts = {}) {
         const e0 = limite(c) + .01; const p0 = pt(th, e0, HR * 1.0);
         const meio = pt(th * .5 + (th > Math.PI ? Math.PI * .5 : Math.PI * .5) * 0 + (th < Math.PI ? th : th), 1.2, HR * 1.04);
         const cur = new THREE.CatmullRomCurve3([p0, p0.clone().lerp(nó, .35).setLength(HR * 1.04), p0.clone().lerp(nó, .7).setLength(HR * 1.07), nó]); // puxado em diagonal até o rabo
-        const g = new THREE.TubeGeometry(cur, 16, .009, 5, false); const m = malha(g, cabeloTeo, cab, { ol: .0012 }); }
+        const g = new THREE.TubeGeometry(cur, 16, .009, 5, false); fioGeo(g, 0, 0, .0012); }
       const elastico = malha(new THREE.TorusGeometry(.022, .008, 8, 16), toon('#7a3b8f'), cab, { ol: .003 }); elastico.position.copy(nó); elastico.rotation.x = .9;
       for (let i = 0; i < 110; i++) { const a2 = rnd() * Math.PI * 2, rr = rnd() * .018; const o = new THREE.Vector3(Math.cos(a2) * rr, 0, Math.sin(a2) * rr);
         const L = .3 + rnd() * .08; const q = [nó.clone().add(o), nó.clone().add(o).add(new THREE.Vector3(o.x * 2, .01, -.07)), nó.clone().add(o).add(new THREE.Vector3(o.x * 1.6, -L * .55, -.1)), nó.clone().add(o).add(new THREE.Vector3(o.x * 1.5 + (rnd() - .5) * .03, -L, -.08))];
-        const m = malha(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q), 16, .008, 5, false), cabeloTeo, cab, { ol: .0012 }); fiosMov.push([m, Math.PI, rnd() * 6.28, .8]); }
+        fioGeo(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q), 16, .008, 5, false), rnd() * 6.28, .8, .0012); }
       }
+      juntaFios(cab);
     } else if (tipo === 'espetado') {
       // espetado para cima e para trás, estilo herói de anime
       calota(1.035);
@@ -654,6 +683,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
 
   const m4 = new THREE.Matrix4();
   function anima(t) {
+    fiosU.value = t;
     // balanço bem leve dos fios (mais nos longos), quase imperceptível
     for (const [m, th, fs, k] of fiosMov) { const a = (Math.sin(t * 1.3 + fs * .15) * .01 + Math.sin(t * 2.9 + fs) * .003) * k;
       m.rotation.set(a, 0, 0); }
