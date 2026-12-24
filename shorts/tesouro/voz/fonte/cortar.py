@@ -4,8 +4,8 @@ x=np.fromfile(f"{aqui}/../todas.pcm",'<i2').astype(float)/32767
 x=x[int(.012*24000):]                       # clique inicial
 x=x[:len(x)-int(.17*24000)]                 # ruído final
 h=240
-# limites (s) conferidos por RMS + transcrição; 9,47–9,74 é um resto ("né") descartado
-LIM=[(0,1.81),(2.69,3.31),(4.05,5.11),(6.15,6.58),(7.3,8.62),(10.68,11.02),(12.27,14.16),(14.96,16.88),(17.77,18.25),(19.05,19.97),(20.78,21.03),(22.15,22.68)]
+# limites (s) do take gemini-2.5-flash-preview-tts, conferidos por RMS + transcrição
+LIM=[(0.12,2.62),(2.99,3.84),(4.21,5.29),(5.77,6.55),(7.34,8.48),(9.29,9.98),(10.82,12.9),(13.35,15.15),(15.62,16.35),(16.86,18.14),(18.64,19.02),(19.52,20.8)]
 seg=[(int(a*100),int(b*100)) for a,b in LIM]
 out=[]
 for (id,t),(a,b) in zip(FALAS,seg):
@@ -14,4 +14,3 @@ for (id,t),(a,b) in zip(FALAS,seg):
     subprocess.run(["ffmpeg","-y","-loglevel","error","-f","s16le","-ar","24000","-ac","1","-i","-","-af","loudnorm=I=-17:TP=-2,aresample=48000",arq],input=(y*32767).astype('<i2').tobytes(),check=True)
     out.append({"id":id,"texto":t,"arquivo":f"shorts/tesouro/voz/{id}.wav","duracao":round(len(y)/24000,2)})
 json.dump(out,open(f"{aqui}/../falas.json","w"),ensure_ascii=False,indent=1);print(out)
-# depois: t06 +1.8 dB e t07 +2.6 dB (loudnorm em clipe curto ficou abaixo), com alimiter 0.89
