@@ -1,5 +1,5 @@
 {
- "_nota": "Vozes do Google AI Studio (Téo=Puck, Vargas=Algenib, Helena=Sulafat), cortadas de gravações longas. Loudness alvo -17.4 LUFS (medido em AUDIO_g34_teo.mp3).",
+ "_nota": "Vozes do Google AI Studio (Téo=Puck, Vargas=Algenib, Helena=Sulafat, Caio=Fenrir, Lara=Aoede), cortadas de gravações longas. Loudness alvo -17.4 LUFS (medido em AUDIO_g34_teo.mp3).",
  "vozes": [
   {
    "id": "g35_teo",
@@ -415,6 +415,71 @@
     15.23
    ],
    "ganho_db": -0.2,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "c07_caio",
+   "arquivo": "AUDIO_c07_caio.mp3",
+   "texto": "Segura, mano! Só segura! Eu tiro eles!",
+   "dur": 4.44,
+   "origem": "bruto-ai-studio/caio.wav",
+   "trecho": [
+    0.0,
+    4.36
+   ],
+   "ganho_db": -3.9,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "c08_caio",
+   "arquivo": "AUDIO_c08_caio.mp3",
+   "texto": "Eu devolvi o dinheiro. Todo. Não tô pedindo pra tu me perdoar.",
+   "dur": 4.41,
+   "origem": "bruto-ai-studio/caio.wav",
+   "trecho": [
+    5.2,
+    9.49
+   ],
+   "ganho_db": -1.8,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "l03_lara",
+   "arquivo": "AUDIO_l03_lara.mp3",
+   "texto": "Téo! Pode soltar! Saiu todo mundo!",
+   "dur": 2.43,
+   "origem": "bruto-ai-studio/lara.wav",
+   "trecho": [
+    0.0,
+    2.34
+   ],
+   "ganho_db": -0.1,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "l04_lara",
+   "arquivo": "AUDIO_l04_lara.mp3",
+   "texto": "Foi o vento, né?",
+   "dur": 1.28,
+   "origem": "bruto-ai-studio/lara.wav",
+   "trecho": [
+    2.97,
+    4.12
+   ],
+   "ganho_db": 1.0,
+   "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
+  },
+  {
+   "id": "l05_lara",
+   "arquivo": "AUDIO_l05_lara.mp3",
+   "texto": "Da próxima vez que quiser falar comigo, só fala. Não precisa segurar um ônibus.",
+   "dur": 4.57,
+   "origem": "bruto-ai-studio/lara.wav",
+   "trecho": [
+    4.72,
+    9.21
+   ],
+   "ganho_db": 1.3,
    "verificacao": "alinhamento por pausas (silencedetect -35 dB) + contagem de sílabas por frase; sem transcrição (HF bloqueado, Gemini 429)"
   }
  ]
