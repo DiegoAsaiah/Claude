@@ -21,7 +21,7 @@ Sons do mundo: passarinhos lá fora, despertador, chinelo no piso, água da torn
 ## Batidas
 | # | Tempo | O que acontece | Quem olha | Fala / som |
 |---|---|---|---|---|
-| 1 | 0,0–2,5 | GANCHO: close na cama. Despertador toca. A coberta se levanta sozinha e um braço de pijama sem mão desliga o despertador. Título na tela: "E SE VOCÊ ACORDASSE INVISÍVEL?" (grande, dentro da área segura). | — | despertador · plim · whoosh do título |
+| 1 | 0,0–2,5 | GANCHO: close na cama. Despertador toca. A coberta se levanta sozinha e um braço de pijama sem mão desliga o despertador. Título na tela: "…ACORDASSE INVISÍVEL?" entra junto com o despertador (completa a frase "E se você…" do fim = loop); "E SE VOCÊ" pequeno em cima, "ACORDASSE INVISÍVEL?" grande (grande, dentro da área segura). | — | despertador · plim · whoosh do título |
 | 2 | 2,5–5,0 | Plano aberto do quarto: Tito (translúcido) senta, espreguiça, boceja de olhos fechados, calça os chinelos (os chinelos "andam"). | — → chinelos | bocejo · passos de chinelo |
 | 3 | 5,0–7,5 | Banheiro. Ele escova os dentes de olhos meio abertos. A escova flutua no espelho. | escova | torneira · escovando |
 | 4 | 7,5–10,5 | Ele olha o espelho: no reflexo só o pijama e a escova. Para de escovar (0,6 s). Olha o espelho → olha as mãos (translúcidas) → olha o espelho de novo. Reação: olhos arregalados (1 s). | espelho → mãos → espelho | silêncio (torneira continua) |
@@ -32,10 +32,11 @@ Sons do mundo: passarinhos lá fora, despertador, chinelo no piso, água da torn
 | 9 | 22,5–25,5 | Neide dá de ombros e volta ao jornal. Tito olha a câmera, ri sem som, e puxa o jornal da mão dela. O jornal flutua. | Tito → câmera → jornal | farfalhar |
 | 10 | 25,5–29,0 | VIRADA: Neide não se assusta. Tira os óculos, olha direto nos olhos dele, sorri. Tito congela (reação 1 s). | Neide → Tito (olhos dele) | "Bom dia, Tito." |
 | 11 | 29,0–32,5 | Neide pisca para ele e fica translúcida também, até sumir: só o roupão, os bobs e os óculos flutuando. Tito boquiaberto, olha dela para a câmera. | Tito → Neide → câmera | "Achou que era só você?" · brilho/sumir |
-| 12 | 32,5–34,5 | Close no Tito apontando para a câmera (para o público). Corta seco. | câmera | "…E se VOCÊ também for?" |
+| 12 | 32,5–34,0 | Close no Tito: ele entende. Olha as próprias mãos, depois a câmera, apavorado (reação 1 s). | mãos → câmera | silêncio · tique-taque |
+| 13 | 34,0–36,5 | LOOP: corre pelo corredor (pijama e chinelos), pula na cama e puxa a coberta até a cabeça. A câmera fecha no MESMO enquadramento do quadro 1 (cama, coberta com o volume dele, despertador no criado-mudo). Fala abafada debaixo da coberta, cortada seco no meio. | — | passos correndo · plof da cama · "E se você…" (corte seco) |
 
 ## Falas
-- Tito: "Cadê eu?!" · "Peraí…" · "…E se VOCÊ também for?"
+- Tito: "Cadê eu?!" · "Peraí…" · "E se você…" (abafado, cortado)
 - Dona Neide: "Bom dia, Tito." · "Achou que era só você?"
 Vozes: o dono grava no Estúdio de gravação (disfarce C no Tito; para a Neide, disfarce de voz de senhora a definir, com 3 opções para ele ouvir).
 
@@ -48,3 +49,8 @@ despertador · música de fundo (comédia leve, manhã) · brilho/sumir (virada 
 - Translucidez: rosto e pupilas do Tito sempre legíveis; nada do pijama atravessando o corpo.
 - O reflexo no espelho bate com a pose real (só o pijama e a escova aparecem).
 - Depois de cada corte, olhar reposicionado no primeiro quadro.
+
+## Loop (escolhido pelo dono: B + C)
+- O último quadro (batida 13) e o primeiro (batida 1) têm o mesmo enquadramento, luz e posição da coberta e do despertador.
+- A fala "E se você…" corta seco e o despertador e o título "…ACORDASSE INVISÍVEL?" entram no quadro 0: na repetição, a frase se completa.
+- Teste antes da animação inteira: rascunho só de 34,0–36,5 + 0,0–2,5 emendados, tocando em loop.
