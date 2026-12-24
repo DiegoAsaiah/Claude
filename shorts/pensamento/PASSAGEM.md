@@ -18,3 +18,10 @@
 - 35,8–38,2: Tito "olha devagar p/ Neide" — ainda meio virado p/ câmera.
 - Pés da Neide (chinelos rosa) ficam no chão à frente do sofá, canelas escondidas no sofá.
 - Não renderizado em resolução cheia, sem áudio. som/ não mexido.
+
+## Rodada 2 (revisão + correção)
+- Ver REVISAO.md (12 itens; 10 corrigidos, 2 de atenção). Folha antes/depois: rascunho/revisao.png.
+- base/personagem-3d.js: novo `P.cadeira = { y, z, k }` (sentado em sofá, pé no chão). Não muda nada para quem não usa.
+- Sofá mais baixo (ST .34), Neide em NZ -.98 / NSY -.15. FONE_BASE fixo em y .62.
+- Balões evitam rostos (testa posições) e aparecem mesmo com a cabeça fora do quadro.
+- Tempos não mudaram. montar.sh não rodado.

@@ -639,12 +639,15 @@ export function criaPersonagem3D(atuacao, opts = {}) {
       // sentado no chão (opcional): P.senta = 0..1. Quem chama baixa o grupo ~.47 (em escala 1); os pés vão para a frente com os joelhos para cima
       const se = P.senta || 0;
       if (se) A.lerp(new THREE.Vector3(s * .13, .56, .4), se);
+      // sentado em cadeira/sofá (opcional): P.cadeira = { y, z, k } → tornozelo em (s*.1, y, z) local, k = 0..1
+      const cd = P.cadeira && P.cadeira.k ? P.cadeira : null;
+      if (cd) A.lerp(new THREE.Vector3(s * .1, cd.y, cd.z), cd.k);
       // agachar (opcional): P.agacha = 0..1. Quem chama baixa o grupo .22×agacha (em escala 1); o pé fica no chão e o joelho dobra para a frente
       const ag = P.agacha || 0;
       if (ag) { A.y += .22 * ag; A.z += .02 * ag; }
-      const [K] = ik(H, A, .26, .26, new THREE.Vector3(s * .1, se * 1.2, 1).normalize());
+      const [K] = ik(H, A, .26, .26, new THREE.Vector3(s * .1, se * 1.2 + (cd ? cd.k * 1.2 : 0), 1).normalize());
       osso(L.coxa, H, K); osso(L.canela, K, A); L.joelho.position.copy(K);
-      L.pe.position.set(s * .085 + (se ? (A.x - s * .085) : 0), (pa || se || ag) ? A.y - .09 : 0, (pa || se || ag) ? A.z - .005 : 0); L.pe.rotation.y = s * .12;
+      L.pe.position.set(s * .085 + (se ? (A.x - s * .085) : 0), (pa || se || ag || cd) ? A.y - .09 : 0, (pa || se || ag || cd) ? A.z - .005 : 0); L.pe.rotation.y = s * .12;
     }
 
     // vapor (sai da boca)

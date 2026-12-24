@@ -63,8 +63,8 @@ const quatY = a => new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), a);
   for (let i = 0; i < 18; i++) { const x = -1.9 + i * .22; obj(new THREE.SphereGeometry(.022, 8, 6), ['#ff4a4a', '#ffd84a', '#4ad86a', '#4aa8ff'][i % 4], cena, .003).position.set(x, 2.2 - .07 * Math.sin(i * .9) ** 2, -1.7); }
 }
 // sofá (assento .42) — Neide senta em x = NX
-const SX0 = -1.15, SX1 = 1.15, SZ0 = -1.55, SZ1 = -.75, ST = .42;
-caixa(SX1 - SX0, .3, SZ1 - SZ0, '#3f7f6e', 0, .2, (SZ0 + SZ1) / 2, .012);
+const SX0 = -1.15, SX1 = 1.15, SZ0 = -1.55, SZ1 = -.75, ST = .34;
+caixa(SX1 - SX0, .22, SZ1 - SZ0, '#3f7f6e', 0, .16, (SZ0 + SZ1) / 2, .012);
 for (const x of [-.575, .575]) { const a = caixa(1.12, .1, .66, '#4f9a86', x, ST - .04, -1.1, .01); a.scale.y = 1; }
 caixa(SX1 - SX0, .55, .2, '#3f7f6e', 0, .6, SZ0 + .1, .012);
 for (const x of [-.575, .575]) caixa(1.08, .4, .12, '#4f9a86', x, .7, SZ0 + .24, .01);
@@ -78,7 +78,7 @@ for (const s of [-1, 1]) caixa(.16, .62, SZ1 - SZ0, '#3f7f6e', s * (SX1 + .02), 
   for (let i = 0; i < 12; i++) { const a = i * 2.1, y = .4 + (i % 4) * .24, rr = .36 - (i % 4) * .085; obj(new THREE.SphereGeometry(.03, 8, 6), ['#ff4a4a', '#4aa8ff', '#ffd84a'][i % 3], T, .003).position.set(Math.sin(a) * rr, y, Math.cos(a) * rr); }
   for (const [x, z, c] of [[-.3, .3, '#4aa8ff'], [.3, .25, '#ffd84a']]) caixa(.18, .14, .18, c, x, .07, z, .006, T); }
 // telefone de fio (no braço do sofá, perto da Neide)
-const FONE_BASE = V(-1.17, ST + .2, -1.0);
+const FONE_BASE = V(-1.17, .62, -1.0);
 const base = caixa(.16, .07, .2, '#e8574f', FONE_BASE.x, FONE_BASE.y + .035, FONE_BASE.z, .006); base.rotation.y = .2;
 const fone = new THREE.Group(); cena.add(fone);
 { const m = obj(new THREE.BoxGeometry(.035, .17, .04), '#e8574f', fone, .005); for (const s of [-1, 1]) { const c = obj(new THREE.BoxGeometry(.055, .045, .055), '#e8574f', fone, .005); c.position.set(.012, s * .085, 0); } }
@@ -172,7 +172,7 @@ function poeGato(p, yaw, { lid = .3, olharX = 0, chacoalha = 0, t = 0, cabRx = 0
   rabo.forEach((m, i) => { const u = i / 6; m.position.set(Math.sin(t * 2.2 + u * 2) * .05 * u, .12 + u * .22 + Math.sin(u * 2.5) * .04, -.17 - u * .06); }); }
 
 // ======================================================================= POSIÇÕES
-const NX = -.62, NZ = -1.08, NSY = -.07; // Neide sentada
+const NX = -.62, NZ = -.98, NSY = -.15; // Neide sentada
 const NEIDE_P = V(NX, NSY, NZ);
 const TITO_P = V(.12, 0, -.28), TITO_YAW = -.55;
 const TITO_CHAO = V(-.55, -.47 * 1, -.5);
@@ -208,22 +208,23 @@ function abrePresente(P, pr, u, t) {
   P.mOpen = fala(u, 0, 2.35) * 1.1; P.olhar = u < .5 ? pr.g.position.clone().add(V(0, .1, 0)) : sueter.localToWorld(V(0, -.15, 0));
 }
 
+const tuboU = t => t < 53.8 ? 0 : t < 54.5 ? sm((t - 53.8) / .7) * .55 : t < 55.8 ? .55 + .05 * Math.sin(t * 14) : .55 + .45 * sm((t - 55.8) / .9);
 // ======================================================================= ATUAÇÃO NEIDE
 function estadoNeide(t) {
   const g = neide.grupo, P = { ...BASE }; let pos = NEIDE_P.clone(), yaw = 0;
   const fim = t >= 59.6, tl = t > 58 ? t - DUR : t;
-  P.senta = .62; P.slouch = .05; P.breathe = .01 * Math.sin(tl * 2);
+  P.senta = 0; P.slouch = .05; P.breathe = .01 * Math.sin(tl * 2);
   pres2.g.visible = t >= 58.0; pres1.g.visible = t < 58.0;
   // ficar de pé para vestir o Tito (53,2–58,0)
   const pe = tk(t, [[53.15, 0], [53.6, 1], [57.6, 1], [58.1, 0]]);
-  pos.lerp(V(NX + .12, 0, NZ + .38), pe); P.senta = .62 * (1 - pe); yaw = tk(t, [[53.15, 0], [53.6, .6], [57.6, .6], [58.1, 0]]);
+  pos.lerp(V(NX + .12, 0, -.7), pe); P.cadeira = { y: .09 - NSY * (1 - pe), z: .3 * (1 - pe), k: 1 - pe }; yaw = tk(t, [[53.15, 0], [53.6, .6], [57.6, .6], [58.1, 0]]);
   g.position.copy(pos); g.quaternion.copy(quatY(yaw)); g.updateMatrixWorld(true);
   sueter.visible = false; let foneMao = false;
   const segura = (fr = .0) => { P.armL = [[0, sueter.localToWorld(SU_OMBRO(-1))]]; P.armR = [[0, sueter.localToWorld(SU_OMBRO(1))]]; P.modeL = P.modeR = 'grip'; };
   const lap = LAP(), fr = g.quaternion, L = (x, y, z) => lap.clone().add(V(x, y, z).applyQuaternion(fr));
   if (t < 2.45 || fim) abrePresente(P, t < 2.45 ? pres1 : pres2, tl, t);
   else {
-    pres1.g.position.copy(V(NX + .05, 0, -.62)); pres1.g.quaternion.copy(quatY(.3)); pres1.papel.forEach(p => p.visible = false); pres1.tampa.visible = false;
+    pres1.g.position.copy(V(NX - .42, 0, -.5)); pres1.g.quaternion.copy(quatY(.5)); pres1.papel.forEach(p => p.visible = false); pres1.tampa.visible = false;
     if (t < 58.0) { pres2.g.visible = false; }
     // suéter: mostrando (2,45–11,6) → contra o corpo (11,6–27,3) → colo (27,3–51,6) → levanta (51,6–53,6) → tubo no Tito
     sueter.visible = true; sueter.quaternion.copy(fr);
@@ -267,8 +268,8 @@ function estadoNeide(t) {
     if (t >= 50.0 && t < 53.5) { P.faceX = .3; P.mCurve = .55; P.browArco = .6; P.eyeOpen = .8; P.mOpen = fala(t, 51.8, 52.75); }
     // vestir: as duas mãos puxam o tubo
     if (t >= 53.5 && t < 57.0) { P.faceX = .1; P.mCurve = .7; P.browDet = .5; P.eyeOpen = .9; const tc = tubo.position;
-      P.armL = [[0, tc.clone().add(V(-.12, .05, .14))]]; P.armR = [[0, tc.clone().add(V(-.12, .05, -.14))]]; P.modeL = P.modeR = 'grip'; }
-    if (t >= 57.0 && t < 58.0) { P.armL = [[57.0, tubo.position.clone().add(V(-.12, .05, .14))], [57.6, 'rest']]; P.armR = [[57.0, tubo.position.clone().add(V(-.12, .05, -.14))], [57.6, 'rest']]; P.mCurve = .8; }
+      const u = tuboU(t), lg = 1.35 + .25 * sm((u - .6) / .3), bor = s => tCab.getWorldPosition(V(0, 0, 0)).add(V(0, .55 - .7 * u + .19, 0)).add(V(s * .19 * lg, 0, 0).applyQuaternion(tito.grupo.quaternion)); P.armL = [[0, bor(-1)]]; P.armR = [[0, bor(1)]]; P.modeL = P.modeR = 'grip'; }
+    if (t >= 57.0 && t < 58.0) { P.armL = [[57.0, TL(-.25, .75, .05)], [57.6, 'rest']]; P.armR = [[57.0, TL(.25, .75, .05)], [57.6, 'rest']]; P.mCurve = .8; }
     // recebe o novo presente (58,3–59,6)
     if (t >= 58.0) { abrePresente({ ...BASE }, pres2, -2.2, t); sueter.visible = false; const u = sm((t - 58.5) / 1.0);
       const ini = tito.grupo.localToWorld(V(0, .66, .3)); pres2.g.position.copy(ini.lerp(LAP(), u)); pres2.g.quaternion.copy(quatY(TITO_YAW).slerp(g.quaternion, u)); pres2.g.updateMatrixWorld(true); }
@@ -283,10 +284,10 @@ function estadoNeide(t) {
 function estadoTito(t) {
   const g = tito.grupo, P = { ...BASE, breathe: .012 * Math.sin(t * 2.2) }; let pos = TITO_P.clone(), yaw = TITO_YAW;
   P.olhar = olharDe([[0, () => neideOlhos()], [3.7, () => neideOlhos()], [4.3, camAlvo], [11.4, () => neideOlhos()], [15.9, () => neideOlhos()], [19.1, () => neideOlhos()], [21.4, () => gatoOlhos()],
-    [25.1, camAlvo], [25.6, () => gatoOlhos()], [27.3, () => FONE_BASE.clone()], [28.2, () => neideOlhos()], [32.9, camAlvo], [36.3, () => neideOlhos()], [43.2, () => neideOlhos()], [45.0, () => gatoOlhos()],
+    [25.1, camAlvo], [25.6, () => gatoOlhos()], [27.3, () => FONE_BASE.clone()], [28.2, () => neideOlhos()], [32.9, camAlvo], [35.9, () => neideOlhos()], [43.2, () => neideOlhos()], [45.0, () => gatoOlhos()],
     [46.6, () => neideOlhos()], [50.2, camAlvo], [50.9, () => neideOlhos()], [53.6, () => neideOlhos()], [57.8, camAlvo], [58.6, () => neideOlhos()], [60.5, camAlvo]], t);
   // vira o corpo: p/ câmera (4,3–11,1) e (33–35,6)
-  const pCam = tk(t, [[4.1, 0], [4.5, 1], [11.0, 1], [11.5, 0], [24.9, 0], [25.15, 1], [26.8, 1], [27.1, 0], [32.7, 0], [33.1, 1], [35.6, 1], [36.2, 0]]);
+  const pCam = tk(t, [[4.1, 0], [4.5, 1], [11.0, 1], [11.5, 0], [24.9, 0], [25.15, 1], [26.8, 1], [27.1, 0], [32.7, 0], [33.1, 1], [35.8, 1], [38.2, 0]]);
   yaw = TITO_YAW + .5 * pCam;
   if (t >= 15.8 && t < 16.1) yaw = TITO_YAW + .5 * (1 - sm((t - 15.8) / .2)) * 0 - .15 * Math.sin((t - 15.8) / .3 * Math.PI);
   // 3,7–4,3: arregala o olho
@@ -305,9 +306,9 @@ function estadoTito(t) {
   if (t >= 32.9 && t < 36.0) { P.armL = [[32.9, 'rest'], [33.25, 'topo'], [35.6, 'topo'], [36.0, 'rest']]; P.armR = [[32.9, 'rest'], [33.25, 'topo'], [35.6, 'topo'], [36.0, 'rest']]; P.browUp = 1; P.eyeOpen = 1.3; P.mCurve = -.2; P.roll = .1 * Math.sin(t * 3); }
   if (t >= 36.0 && t < 38.4) { P.mCurve = .4; P.browUp = .7; P.browSad = .2; P.faceY = .05; }
   if (t >= 38.4 && t < 43.1) { const d = sm((t - 38.7) / 1.0); P.mCurve = .4 + .5 * d; P.eyeOpen = 1 - .35 * d; P.browSad = .5 * d; P.browUp = .4; P.slouch = -.1 * d; P.roll = -.1 * d; P.semPiscar = true;
-    if (t > 41.3) { P.armR = [[41.3, 'rest'], [41.65, TL(.03, .95, .2)]]; P.armL = [[41.3, 'rest'], [41.7, TL(-.06, .9, .2)]]; P.modeR = P.modeL = 'palma'; } }
+    if (t > 41.3) { P.armR = [[41.3, 'rest'], [41.7, TL(.05, 1.0, .21)]]; P.modeR = 'palma'; } }
   if (t >= 43.1 && t < 46.8) { const m = sm((t - 43.4) / .8); P.mCurve = .9 - 1.3 * m; P.eyeOpen = .65 + .25 * m; P.browSad = .5 + .4 * m; P.slouch = .4 * m; P.shrug = -.3 * m; P.faceY = .2 * m;
-    if (t < 43.8) { P.armR = [[43.1, TL(.03, .95, .2)], [43.8, 'rest']]; P.armL = [[43.1, TL(-.06, .9, .2)], [43.8, 'rest']]; P.modeR = P.modeL = 'palma'; } }
+    if (t < 43.8) { P.armR = [[43.1, TL(.05, 1.0, .21)], [43.8, 'rest']]; P.modeR = 'palma'; } }
   if (t >= 46.8 && t < 50.2) { P.slouch = .2; P.eyeOpen = tk(t, [[48.6, .95], [49.0, 1.3]]); P.browUp = tk(t, [[48.6, .2], [49.0, 1]]); P.mCurve = tk(t, [[48.6, 0], [49.0, -.4]]); }
   if (t >= 50.2 && t < 53.5) { P.eyeOpen = 1.4; P.browUp = 1; P.mCurve = -.5; P.armL = [[50.2, 'rest'], [50.4, 'boch']]; P.armR = [[50.2, 'rest'], [50.4, 'boch']]; P.modeL = P.modeR = 'palma'; P.semPiscar = true;
     if (t > 51.8) { P.armL = [[51.8, 'boch'], [52.2, 'rest']]; P.armR = [[51.8, 'boch'], [52.2, 'rest']]; P.modeL = P.modeR = undefined; P.slouch = -.1; } }
@@ -322,7 +323,7 @@ function estadoTito(t) {
   if (t >= 57.4) { P.mCurve = -.25; P.browSad = .6; P.browUp = .3; P.eyeOpen = .8; P.slouch = .15; }
   // entrega outro presente (58,0–59,1) e sai do quadro
   if (t >= 58.0) { const sai = sm((t - 59.2) / 1.2); pos = TITO_P.clone().lerp(V(.55, 0, -.25), sai); P.passo = (t - 59.2) * 9; P.passoAmp = t > 59.2 && t < 60.4 ? .6 : 0; yaw = TITO_YAW;
-    const b = pres2.g.position; if (t < 59.1) { P.armL = [[0, pres2.g.localToWorld(V(-.12, .01, .17))]]; P.armR = [[0, pres2.g.localToWorld(V(.12, .01, .17))]]; P.modeL = P.modeR = 'palma'; } }
+    const b = pres2.g.position; if (t < 59.1) { P.armL = [[0, pres2.g.localToWorld(V(-.23, .08, .02))]]; P.armR = [[0, pres2.g.localToWorld(V(.23, .08, .02))]]; P.modeL = P.modeR = 'palma'; } }
   g.position.copy(pos); g.quaternion.copy(quatY(yaw)); g.updateMatrixWorld(true);
   G.tito = P;
 }
@@ -366,13 +367,20 @@ function desenho(tipo, x, y, s, t) { cx.save(); cx.translate(x, y); cx.scale(s, 
   cx.restore(); }
 function balao(b, t) { const [a, f, quem, txt, des, op = {}] = b; const u = t - a; if (t < a || t > f) return;
   const cab = quem === 'n' ? nCab.localToWorld(V(0, .2, 0)) : quem === 't' ? tCab.localToWorld(V(0, .2, 0)) : gCab.localToWorld(V(0, .08, 0));
-  const h = proj(cab); if (h.z > 1) return; if (quem !== 't' && (h.x < 0 || h.x > W || h.y < 0 || h.y > H)) return;
+  const h = proj(cab); if (h.z > 1) return; h.x = Math.min(W * .97, Math.max(W * .03, h.x)); h.y = Math.min(H * .9, Math.max(H * .02, h.y));
   const pop = u < .14 ? 1.12 * sm(u / .14) : u < .3 ? 1.12 - .12 * sm((u - .14) / .16) : 1; const al = Math.min(1, (f - t) / .18);
-  const fs = W * .056; cx.font = `900 ${fs}px "Arial Black", Arial, sans-serif`; const linhas = quebra(txt, W * .54);
+  const fs = W * .06; cx.font = `900 ${fs}px "Arial Black", Arial, sans-serif`; const linhas = quebra(txt, W * .54);
   const lw = Math.max(...linhas.map(l => cx.measureText(l).width)), dh = des ? fs * 2.4 : 0;
   const bw = Math.max(lw, des ? W * .3 : 0) + W * .12, bh = linhas.length * fs * 1.15 + dh + W * .1;
   let bx = h.x + (h.x < W * .5 ? W * .16 : -W * .16), by = h.y - H * .1 - bh / 2;
   bx = Math.min(W - bw / 2 - W * .03, Math.max(bw / 2 + W * .03, bx)); by = Math.min(H * .62, Math.max(bh / 2 + H * .05, by));
+  // não cobrir rostos: testa posições (acima, lados, baixo) e fica com a que menos cobre algum rosto
+  if (quem !== 't') { const rostos = [[nCab, .2], [tCab, .22], [gCab, .1]].map(([c, r]) => { const cc = c.getWorldPosition(V(0, 0, 0)), p = proj(cc), q = proj(cc.clone().add(V(r, 0, 0).applyQuaternion(cam.quaternion))); return { x: p.x, y: p.y, r: Math.hypot(q.x - p.x, q.y - p.y), z: p.z }; }).filter(f => f.z < 1);
+    const cobre = (x, y) => { let a = 0; for (const f of rostos) { const ox = Math.max(0, Math.min(x + bw / 2, f.x + f.r) - Math.max(x - bw / 2, f.x - f.r)), oy = Math.max(0, Math.min(y + bh / 2, f.y + f.r * .9) - Math.max(y - bh / 2, f.y - f.r * .75)); a += ox * oy; } return a; };
+    const cl = (x, y) => [Math.min(W - bw / 2 - W * .03, Math.max(bw / 2 + W * .03, x)), Math.min(H * .8 - bh / 2, Math.max(bh / 2 + H * .03, y))];
+    const me = rostos[quem === 'n' ? 0 : 2] || { x: h.x, y: h.y, r: 0 };
+    const cand = [[bx, by], [me.x, me.y - me.r * .8 - bh / 2 - W * .04], [W - bw / 2, by], [bw / 2, by], [W - bw / 2, H * .03 + bh / 2], [bw / 2, H * .03 + bh / 2], [me.x, me.y + me.r * .95 + bh / 2]].map(([x, y]) => cl(x, y));
+    const lim = Math.max(...rostos.map(f => f.r * f.r)) * .25; let mel = null, sc = 1e18; if (cobre(...cand[0]) <= lim) cand.length = 1; cand.forEach(([x, y], i) => { const v = cobre(x, y) + i * 50 + Math.hypot(x - h.x, y - h.y) * .5; if (v < sc) { sc = v; mel = [x, y]; } }); [bx, by] = mel; }
   if (quem === 't') { bx = W - bw / 2 - W * .03; by = Math.max(bh / 2 + H * .05, Math.min(by, H * .2)); }
   const tr = op.treme ? W * .006 : 0; bx += Math.sin(t * 61) * tr; by += Math.cos(t * 53) * tr;
   cx.save(); cx.globalAlpha = al;
@@ -459,8 +467,8 @@ window.renderAt = t => {
     // suéter nas mãos da Neide: dedos fecham no tecido
     if (sueter.visible) { for (const m of [neide.maos.esq, neide.maos.dir]) fechaDedos(m, sueter.children[0], [.18, .19, .0175]); }
     // tubo do suéter descendo pela cabeça do Tito
-    if (t >= 53.8 && t < 57.0) { const hc = tCab.getWorldPosition(new THREE.Vector3()); const u = t < 54.5 ? sm((t - 53.8) / .7) * .55 : t < 55.8 ? .55 + .05 * Math.sin(t * 14) : .55 + .45 * sm((t - 55.8) / .9);
-      tubo.visible = true; tubo.position.copy(hc).add(V(0, .55 - .7 * u, 0)); tubo.quaternion.copy(tito.grupo.quaternion); tubo.rotation.z += Math.sin(t * 17) * .05 * (t < 55.8 ? 1 : 0); }
+    if (t >= 53.8 && t < 57.0) { const hc = tCab.getWorldPosition(new THREE.Vector3()); const u = tuboU(t);
+      tubo.visible = true; tubo.position.copy(hc).add(V(0, .55 - .7 * u, 0)); const lg = 1.35 + .25 * sm((u - .6) / .3); tubo.scale.set(lg, 1, lg); tubo.quaternion.copy(tito.grupo.quaternion); tubo.rotation.z += Math.sin(t * 17) * .05 * (t < 55.8 ? 1 : 0); tubo.updateMatrixWorld(true); }
     const vest = t >= 56.75 && t < 61.8 && !(t < 2); if (vest !== vestEstado) { vestido(vest); vestEstado = vest; }
   }
   // ---- 2D por cima ----
@@ -474,5 +482,5 @@ window.renderAt = t => {
     com.style.opacity = on ? Math.min(1, (59.3 - t) / .3).toFixed(3) : 0; com.style.transform = `scale(${sc.toFixed(3)})`; }
   r.render(cena, cam);
 };
-window.dbg = { cam, tito, neide, gato, sueter, tubo, tCab, nCab }; window.renderAt(0); window.pronto = true;
+window.dbg = { r, cena, cam, tito, neide, gato, sueter, tubo, tCab, nCab }; window.renderAt(0); window.pronto = true;
 </script></body></html>
