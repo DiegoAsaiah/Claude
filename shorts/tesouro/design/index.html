@@ -1,0 +1,49 @@
+<!DOCTYPE html><html><head><style>body{margin:0;background:#eae6df}</style>
+<script type="importmap">{"imports":{"three":"/base/node_modules/three/build/three.module.js"}}</script></head><body>
+<script type="module">
+// 3 aventureiros ORIGINAIS (não copiam nenhum personagem existente).
+import * as THREE from 'three';
+import { criaPersonagem3D } from '/base/personagem-3d.js';
+const q=new URLSearchParams(location.search),W=+q.get('w')||1080,H=+q.get('h')||1920;
+const r=new THREE.WebGLRenderer({antialias:true});r.setSize(W,H);r.setClearColor('#eae6df');document.body.appendChild(r.domElement);
+const cena=new THREE.Scene();cena.add(new THREE.HemisphereLight('#fff','#888',1.4));const sol=new THREE.DirectionalLight('#fff',2.2);sol.position.set(2,4,3);cena.add(sol);
+const cam=new THREE.PerspectiveCamera(30,W/H,.1,50);
+const gm=new THREE.DataTexture(new Uint8Array([125,195,255]),3,1,THREE.RedFormat);gm.minFilter=gm.magFilter=THREE.NearestFilter;gm.needsUpdate=true;
+const toon=c=>new THREE.MeshToonMaterial({color:c,gradientMap:gm});
+const olM=new THREE.MeshBasicMaterial({color:'#0d0d10',side:THREE.BackSide});
+function m(geo,cor,pai,ol=.006){const g=new THREE.Group();const a=new THREE.Mesh(geo,toon(cor));g.add(a);if(ol){const o=new THREE.Mesh(geo,olM);o.scale.setScalar(1);o.onBeforeRender=()=>{};const s=geo.clone();s.computeVertexNormals();const p=s.attributes.position,n=s.attributes.normal;for(let i=0;i<p.count;i++)p.setXYZ(i,p.getX(i)+n.getX(i)*ol,p.getY(i)+n.getY(i)*ol,p.getZ(i)+n.getZ(i)*ol);o.geometry=s;g.add(o);}pai.add(g);return g;}
+const HR=.19;
+const OPCOES={
+ 1:{nome:'Tito Aventureiro',cabelo:'fios',cores:{cabeloTipo:'liso',cabeloFundo:'#a8401a',pele:'#f2c9a8',cabelo:'#e2602a',moletom:'#6b7a3a',moletomEsc:'#434d22',calca:'#8a6a44',tenis:'#5a3a22',sola:'#2a1a10',bochecha:'#ff8a70',toon:true,contorno:'#0d0d10',pupila:'#121214',boca:'#2a1010'},
+  extra(P){// bandana vermelha + bússola + rolo de corda no ombro + mochila
+   const b=m(new THREE.TorusGeometry(HR*.98,.022,10,40),'#d9312b',P.cabeca);b.rotation.x=Math.PI/2-.25;b.position.y=.06;
+   const n=m(new THREE.SphereGeometry(.03,12,10),'#d9312b',P.cabeca);n.position.set(-.05,.08,-HR*.95);
+   const bu=m(new THREE.CylinderGeometry(.04,.04,.015,24),'#d6a531',P.tronco);bu.rotation.x=Math.PI/2;bu.position.set(0,.33,.15);
+   const co=m(new THREE.TorusGeometry(.13,.025,8,30),'#c9b27a',P.tronco);co.rotation.set(.2,0,.8);co.position.set(-.02,.36,0);
+   const mo=m(new THREE.BoxGeometry(.24,.28,.1),'#7a5a32',P.tronco);mo.position.set(0,.28,-.17);}},
+ 2:{nome:'Capitão Rasgo',cabelo:'fios',cores:{cabeloTipo:'cachos',cabeloFundo:'#0d0906',pele:'#8d5a3b',cabelo:'#17100b',moletom:'#f2b632',moletomEsc:'#a8780e',calca:'#3a4a72',tenis:'#3b2a1c',sola:'#1a120c',bochecha:'#c76a50',toon:true,contorno:'#0d0d10',pupila:'#120c08',boca:'#2a100a'},
+  extra(P){// chapéu de aba curta cor de areia + cinto de bolsinhas + remendos + cicatriz no queixo
+   const ab=m(new THREE.CylinderGeometry(HR*1.35,HR*1.35,.02,32),'#d8c08a',P.cabeca);ab.position.y=HR*.55;ab.rotation.x=-.12;
+   const co=m(new THREE.CylinderGeometry(HR*.8,HR*.95,.14,32),'#d8c08a',P.cabeca);co.position.y=HR*.85;co.rotation.x=-.12;
+   const fx=m(new THREE.CylinderGeometry(HR*.96,HR*.96,.03,32),'#5a3a22',P.cabeca,.003);fx.position.y=HR*.66;fx.rotation.x=-.12;
+   const ci=m(new THREE.TorusGeometry(.17,.022,8,40),'#5a3a22',P.tronco);ci.rotation.x=Math.PI/2;ci.position.y=.04;
+   for(const a of [-.9,0,.9]){const bo=m(new THREE.BoxGeometry(.06,.07,.04),'#7a5a32',P.tronco);bo.position.set(Math.sin(a)*.17,.0,Math.cos(a)*.17);bo.rotation.y=a;}
+   for(const [x,y] of [[.08,.25],[-.07,.15]]){const re=m(new THREE.BoxGeometry(.05,.05,.01),'#8a5a2a',P.tronco,.002);re.position.set(x,y,.15);}
+   const ca=new THREE.Mesh(new THREE.BoxGeometry(.005,.035,.003),new THREE.MeshBasicMaterial({color:'#5a2a1a'}));ca.position.set(.04,-.16,HR*.6);ca.rotation.z=.4;P.cabeca.add(ca);}},
+ 3:{nome:'Zeca Penhasco',cabelo:'fios',cores:{cabeloTipo:'cachos',cabeloFundo:'#2e1a10',pele:'#f6dcc4',cabelo:'#6a3e22',moletom:'#f07a22',moletomEsc:'#a84a0e',calca:'#2f5a5a',tenis:'#2b2b30',sola:'#ffd23a',bochecha:'#f29a9a',toon:true,contorno:'#0d0d10',pupila:'#1c120c',boca:'#3a1414'},
+  extra(P){// óculos de aviador na testa + mapa enrolado nas costas
+   for(const s of [-1,1]){const l=m(new THREE.CylinderGeometry(.045,.045,.03,24),'#8a5a2a',P.cabeca,.004);l.rotation.x=Math.PI/2-.6;l.position.set(s*.06,.13,HR*.78);
+    const v=new THREE.Mesh(new THREE.CircleGeometry(.036,24),new THREE.MeshBasicMaterial({color:'#7fd3e8'}));v.position.set(s*.06,.138,HR*.78+.018);v.rotation.x=-.6;P.cabeca.add(v);}
+   const ti=m(new THREE.TorusGeometry(HR*1.0,.01,8,40),'#3a2a1a',P.cabeca,.002);ti.rotation.x=Math.PI/2-.6;ti.position.y=.1;
+   const ma=m(new THREE.CylinderGeometry(.04,.04,.42,20),'#efe2bf',P.tronco);ma.rotation.z=.7;ma.position.set(0,.3,-.16);}}};
+const ops=(q.get('op')||'1,2,3').split(',');const close=q.get('close')==='1';const Ps=[];
+ops.forEach((o,i)=>{const alvo=new THREE.Vector3(0,1.3,6);
+ const atu=(t)=>({bodyX:0,slouch:0,shrug:0,roll:.05,breathe:0,faceY:0,faceX:0,nod:0,eyeOpen:.95,pupX:0,pupY:0,olhar:alvo,semPiscar:true,mCurve:1,mOpen:.04,browUp:.4,browArco:.3,browDet:0,browSad:0,armL:[[0,"rest"]],armR:[[0,"rest"]],hood:0,agacha:0,senta:0,passo:0,passoAmp:0,poder:0,vapor:0,gota:-1,gotaCai:-1});
+ const P=criaPersonagem3D(atu,{estilo:'stick',cabelo:OPCOES[o].cabelo,cores:OPCOES[o].cores,semente:i+3,camPos:()=>cam.position});
+ OPCOES[o].extra(P);P.grupo.position.x=(i-(ops.length-1)/2)*.8;cena.add(P.grupo);Ps.push(P);});
+const box=new THREE.Box3();
+window.renderAt=t=>{Ps.forEach(P=>P.anima(t));box.setFromObject(cena);
+ if(close){const y=box.max.y-.3;cam.position.set(0,y,1.6);cam.lookAt(0,y,0);}else{const c=box.getCenter(new THREE.Vector3());const h=Math.max(box.max.y-box.min.y,(box.max.x-box.min.x)*H/W);cam.position.set(0,c.y,h*2.1);cam.lookAt(c);}
+ r.render(cena,cam);};
+window.renderAt(0);window.pronto=true;
+</script></body></html>
