@@ -160,5 +160,81 @@
     "arquivo": "sfx/colher-cai-tigela.mp3"
    }
   ]
+ },
+ {
+  "id": "ponte-racha",
+  "momento": "b6: estalo grave + rachadura andando no asfalto",
+  "t": 647.05,
+  "opcoes": [
+   {
+    "nome": "op1 · estalo grave e pesado",
+    "arquivo": "sfx/ponte-racha_op1.mp3"
+   },
+   {
+    "nome": "op2 · concreto rachando",
+    "arquivo": "sfx/ponte-racha_op2.mp3"
+   },
+   {
+    "nome": "op3 · estrutura metálica rangendo",
+    "arquivo": "sfx/ponte-racha_op3.mp3"
+   }
+  ]
+ },
+ {
+  "id": "onibus-escorrega",
+  "momento": "b7→b8: ônibus escorrega na inclinação; tranco quando a ponta quebra",
+  "t": 653.15,
+  "opcoes": [
+   {
+    "nome": "op1 · lataria rangendo + tranco",
+    "arquivo": "sfx/onibus-escorrega_op1.mp3"
+   },
+   {
+    "nome": "op2 · ferro raspando no asfalto",
+    "arquivo": "sfx/onibus-escorrega_op2.mp3"
+   },
+   {
+    "nome": "op3 · pneus arrastando + estrutura",
+    "arquivo": "sfx/onibus-escorrega_op3.mp3"
+   }
+  ]
+ },
+ {
+  "id": "moto-derrapa",
+  "momento": "b16: Caio derrapa na chuva e para",
+  "t": 706.3,
+  "opcoes": [
+   {
+    "nome": "op1 · derrapagem no molhado",
+    "arquivo": "sfx/moto-derrapa_op1.mp3"
+   },
+   {
+    "nome": "op2 · moto freando + spray",
+    "arquivo": "sfx/moto-derrapa_op2.mp3"
+   },
+   {
+    "nome": "op3 · derrapagem longa + motor",
+    "arquivo": "sfx/moto-derrapa_op3.mp3"
+   }
+  ]
+ },
+ {
+  "id": "bip-hospital",
+  "momento": "b23: tela preta, sob o eco da Lara \"Téo… Téo…\"",
+  "t": 736.47,
+  "opcoes": [
+   {
+    "nome": "op1 · monitor da parte 6, longe",
+    "arquivo": "sfx/bip-hospital_op1.mp3"
+   },
+   {
+    "nome": "op2 · bipe clássico de UTI",
+    "arquivo": "sfx/bip-hospital_op2.mp3"
+   },
+   {
+    "nome": "op3 · bipe acelerando, abafado",
+    "arquivo": "sfx/bip-hospital_op3.mp3"
+   }
+  ]
  }
 ]

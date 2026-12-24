@@ -67,7 +67,7 @@ li .x{overflow-wrap:anywhere;white-space:pre-line;padding-top:10px}
 <h1>Revisão ao vivo</h1>
 <p class="sub">A animação 3D roda aqui no navegador, sem gerar vídeo. Pause onde quiser, toque em <b>Anotar aqui</b> e escreva o que mudar. A anotação fica presa ao segundo exato.</p>
 <select id="qual" aria-label="Qual vídeo"></select>
-<div id="palco"><div class="tela" id="tela"><iframe id="c1" title="Gancho"></iframe><iframe id="c2" title="Parte 1"></iframe><iframe id="c3" title="Parte 2"></iframe><iframe id="c4" title="Parte 3"></iframe><iframe id="c5" title="Parte 4"></iframe><iframe id="c6" title="Parte 5"></iframe><iframe id="c7" title="Parte 6"></iframe><div class="rew" id="rew">◀◀ REW</div><div class="tempo" id="tempo">carregando a cena 3D…</div></div>
+<div id="palco"><div class="tela" id="tela"><iframe id="c1" title="Gancho"></iframe><iframe id="c2" title="Parte 1"></iframe><iframe id="c3" title="Parte 2"></iframe><iframe id="c4" title="Parte 3"></iframe><iframe id="c5" title="Parte 4"></iframe><iframe id="c6" title="Parte 5"></iframe><iframe id="c7" title="Parte 6"></iframe><iframe id="c8" title="Parte 7"></iframe><div class="rew" id="rew">◀◀ REW</div><div class="tempo" id="tempo">carregando a cena 3D…</div></div>
 <div class="linha" id="linha" aria-label="Linha do tempo"><div class="trilho"></div><div class="feito" id="feito"></div><div id="marcas"></div><div class="cab" id="cab"></div><div class="dica" id="dica" hidden></div></div>
 <div class="partes" id="partes" aria-label="Ir para a parte"></div>
 <div class="ctl">
@@ -100,35 +100,35 @@ li .x{overflow-wrap:anywhere;white-space:pre-line;padding-top:10px}
 </main>
 <script>
 {
-const VIDEOS=[{id:"parte1",nome:"Partes 1 a 6 · 0:00–10:24 (gancho e capítulos 1 a 4)",dur:624.19}];
-const FALAS=[["g01_teo",3.6],["g02_teo",21.2],["g03_teo",28.9],["g04_teo",40.5],["g05_teo",52.4],["g06_teo",61.0],["g07_teo",66.6],["g08_teo",75.0],["c01_caio",85.0],["g09_teo",91.8],["g10_teo",99.2],["g11_teo",107.25],["g12_teo",109.4],["g13_teo",118.8],["c02_caio",125.6],["g14_teo",134.0],["g15_teo",148.4],["g16_teo",160.2],["l01_lara_aoede",175.24],["g17_teo",177.4],["l02_lara_aoede",179.7],["g18_teo",184.91],["g19_teo",204.20],["g20a_teo",213.50],["g20b_teo",216.90],["g20c_teo",221.40],["g21a_teo",233.20],["g21b_teo",241.67],["c03_caio",247.53],["c04_caio",268.66],["n01_neide",281.38],["g22_teo",286.84],["t01_teo",299.92],["c05_caio",303.85],["g23_teo",309.15],["g24_teo",312.95],["g25_teo",325.35],["g26_teo",333.65],["g27_teo",342.85],["g28_teo",351.35],["g29_teo",356.85],["g30a_teo",363.45],["g30b_teo",371.55],["g30c_teo",381.35],["v01_vargas",405.16],["h01_helena",416.10],["g31_teo",427.49],["h02_helena",449.60],["g32_teo",458.78],["g33_teo",468.52],["h03_helena",484.02],["g34_teo",497.32],["h04_helena",507.12],["g35_teo",513.42],["v02_vargas",523.42],["t02_teo",531.82],["v03_vargas",544.37],["g36_teo",563.88],["c06_caio",574.09],["t03_teo",584.49],["g37_teo",597.69],["g38_teo",610.39],["g39_teo",616.09]].map(([n,t])=>({t,url:"animacoes/telecinese/audio/AUDIO_"+n+".mp3",buf:null,src:null}));
+const VIDEOS=[{id:"parte1",nome:"Partes 1 a 7 · 0:00–12:20 (gancho e capítulos 1 a 5)",dur:739.97}];
+const FALAS=[["g01_teo",3.6],["g02_teo",21.2],["g03_teo",28.9],["g04_teo",40.5],["g05_teo",52.4],["g06_teo",61.0],["g07_teo",66.6],["g08_teo",75.0],["c01_caio",85.0],["g09_teo",91.8],["g10_teo",99.2],["g11_teo",107.25],["g12_teo",109.4],["g13_teo",118.8],["c02_caio",125.6],["g14_teo",134.0],["g15_teo",148.4],["g16_teo",160.2],["l01_lara_aoede",175.24],["g17_teo",177.4],["l02_lara_aoede",179.7],["g18_teo",184.91],["g19_teo",204.20],["g20a_teo",213.50],["g20b_teo",216.90],["g20c_teo",221.40],["g21a_teo",233.20],["g21b_teo",241.67],["c03_caio",247.53],["c04_caio",268.66],["n01_neide",281.38],["g22_teo",286.84],["t01_teo",299.92],["c05_caio",303.85],["g23_teo",309.15],["g24_teo",312.95],["g25_teo",325.35],["g26_teo",333.65],["g27_teo",342.85],["g28_teo",351.35],["g29_teo",356.85],["g30a_teo",363.45],["g30b_teo",371.55],["g30c_teo",381.35],["v01_vargas",405.16],["h01_helena",416.10],["g31_teo",427.49],["h02_helena",449.60],["g32_teo",458.78],["g33_teo",468.52],["h03_helena",484.02],["g34_teo",497.32],["h04_helena",507.12],["g35_teo",513.42],["v02_vargas",523.42],["t02_teo",531.82],["v03_vargas",544.37],["g36_teo",563.88],["c06_caio",574.09],["t03_teo",584.49],["g37_teo",597.69],["g38_teo",610.39],["g39_teo",616.09],["g40_teo",627.19],["g41_teo",637.86],["g42_teo",653.35],["g43_teo",662.15],["v04_vargas",668.97],["g44_teo",672.57],["g45_teo",677.04],["g46_teo",688.04],["g47_teo",696.19],["c07_caio",709.3],["g48_teo",715.04],["l03_lara",723.14],["g49_teo",727.04],["g50_teo",734.04],["l03b_lara_eco",736.47]].map(([n,t])=>({t,url:"animacoes/telecinese/audio/AUDIO_"+n+".mp3",buf:null,src:null}));
 const FPS=30,$=i=>document.getElementById(i);
 const fmt=t=>t.toFixed(2).replace(".",",")+" s";
 const mmss=t=>{t=Math.max(0,t);const m=Math.floor(t/60),s=t-m*60;return m+":"+(s<10?"0":"")+s.toFixed(1).replace(".",",");};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let notas=[],db=null,atual="parte1",tNota=0,T=0,tocando=false,vel=1,mudo=false;
 // ---------- partes (iframes) ----------
-const CEN=[["c1",0],["c2",12],["c3",52],["c4",109],["c5",199.1],["c6",318.55],["c7",477.52]];
-const ARQ=["cena01-gancho","cena02-parte1","cena03-parte2","cena04-parte3","cena05-parte4","cena06-parte5","cena07-parte6"];
-const NOME=["Gancho","Parte 1","Parte 2","Parte 3","Parte 4","Parte 5","Parte 6"];
-const FIM=[12,52,109,199.1,318.55,477.52,624.19];
+const CEN=[["c1",0],["c2",12],["c3",52],["c4",109],["c5",199.1],["c6",318.55],["c7",477.52],["c8",624.19]];
+const ARQ=["cena01-gancho","cena02-parte1","cena03-parte2","cena04-parte3","cena05-parte4","cena06-parte5","cena07-parte6","cena08-parte7"];
+const NOME=["Gancho","Parte 1","Parte 2","Parte 3","Parte 4","Parte 5","Parte 6","Parte 7"];
+const FIM=[12,52,109,199.1,318.55,477.52,624.19,739.97];
 const FR=CEN.map(([id])=>$(id));
-const existe=[true,true,false,false,false,false,false],carregada=FR.map(()=>false),pronto=FR.map(()=>false),ultT=FR.map(()=>null);
+const existe=[true,true,false,false,false,false,false,false],carregada=FR.map(()=>false),pronto=FR.map(()=>false),ultT=FR.map(()=>null);
 let DUR=52,visivel=-1,rwAtivo=false;
-const parteDe=t=>{let i=0;while(i<6&&t>=CEN[i+1][1])i++;return i;};
-function calcDur(){let k=0;while(k<7&&existe[k])k++;DUR=FIM[k-1];desenhaPartes();barra();desenha();pede();}
-Promise.all([2,3,4,5,6].map(i=>fetch("animacoes/telecinese/"+ARQ[i]+".html",{method:"HEAD"}).then(r=>{existe[i]=r.ok;}).catch(()=>{}))).then(calcDur);
-function carrega(i){if(i<0||i>6||!existe[i]||carregada[i])return;carregada[i]=true;pronto[i]=false;ultT[i]=null;FR[i].src="animacoes/telecinese/"+ARQ[i]+".html?previa=1&px="+pxPrevia();}
+const parteDe=t=>{let i=0;while(i<7&&t>=CEN[i+1][1])i++;return i;};
+function calcDur(){let k=0;while(k<8&&existe[k])k++;DUR=FIM[k-1];desenhaPartes();barra();desenha();pede();}
+Promise.all([2,3,4,5,6,7].map(i=>fetch("animacoes/telecinese/"+ARQ[i]+".html",{method:"HEAD"}).then(r=>{existe[i]=r.ok;}).catch(()=>{}))).then(calcDur);
+function carrega(i){if(i<0||i>7||!existe[i]||carregada[i])return;carregada[i]=true;pronto[i]=false;ultT[i]=null;FR[i].src="animacoes/telecinese/"+ARQ[i]+".html?previa=1&px="+pxPrevia();}
 // prévia: resolução interna = tamanho mostrado na tela (no máximo 1280×720)
 const pxPrevia=()=>Math.max(.5,Math.min(1,Math.ceil($("tela").clientWidth*Math.min(devicePixelRatio||1,1.25)/1280*4)/4));
 function descarrega(i){if(!carregada[i])return;carregada[i]=false;pronto[i]=false;ultT[i]=null;FR[i].src="about:blank";}
 // Só mantém a parte atual e as vizinhas carregadas (cada cena tem seu próprio WebGL, pesado).
 function gerencia(){const c=parteDe(T);carrega(c);
- for(let i=0;i<7;i++){if(carregada[i]&&!pronto[i])try{const w=FR[i].contentWindow;if(w&&w.pronto&&w.renderAt&&w.location.href.indexOf(ARQ[i])>=0){pronto[i]=true;if(i!==c){try{w.renderAt(0);}catch(e){}ultT[i]=0;}pede();}}catch(e){}}
+ for(let i=0;i<8;i++){if(carregada[i]&&!pronto[i])try{const w=FR[i].contentWindow;if(w&&w.pronto&&w.renderAt&&w.location.href.indexOf(ARQ[i])>=0){pronto[i]=true;if(i!==c){try{w.renderAt(0);}catch(e){}ultT[i]=0;}pede();}}catch(e){}}
   // Montar a cena seguinte trava a atual (mesma thread): só nos últimos 12 s da parte, ou parado.
  if(pronto[c]&&(!tocando||FIM[c]-T<12||c===0&&T>2))carrega(c+1);
  // a anterior só fica se já estava (para voltar rápido); o resto sai
- for(let i=0;i<7;i++)if(i<c-1||i>c+1)descarrega(i);}
+ for(let i=0;i<8;i++)if(i<c-1||i>c+1)descarrega(i);}
 setInterval(gerencia,150);gerencia();
 // ---------- quadro ----------
 let emaR=0,ultRender=0,pedido=0;
@@ -174,7 +174,7 @@ $("q-").onclick=()=>passo(-1);$("q+").onclick=()=>passo(1);
 $("s-").onclick=()=>vai(T-1);$("s+").onclick=()=>vai(T+1);
 // ---------- áudio ----------
 const AMB=[{url:"sfx/amb-chuva-antiga.mp3",faixas:[[0,20.9],[28.9,52]],vol:.5,ini:0,amb:true}];
-const TRILHAS=[0,52,109,199.1,318.55,477.52].map((ini,k)=>({url:"animacoes/telecinese/audio/AUDIO_sfx_parte"+(k+1)+".mp3",ini,fim:FIM[k+1]+1}));
+const TRILHAS=[0,52,109,199.1,318.55,477.52,624.19].map((ini,k)=>({url:"animacoes/telecinese/audio/AUDIO_sfx_parte"+(k+1)+".mp3",ini,fim:FIM[k+1]+1}));
 FALAS.forEach(f=>{f.ini=f.t;f.fim=f.t+45;});
 const CLIPS=[...FALAS,...AMB,...TRILHAS];CLIPS.forEach(c=>{c.buf=null;c.src=null;c.est="";});
 let ac=null,ganho=null,baixando=0;

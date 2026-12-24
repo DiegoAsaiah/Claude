@@ -41,3 +41,5 @@ Quadros novos em todos os pontos corrigidos e no 1º quadro depois de cada corte
 - R2.1 **leve** · t 54–58 (b12): cabelo ainda quase preto no plano aberto da corrida (Téo pequeno); só fica azul claro no b13. Sugestão: poder ~.6 no fim do b12 ou plano mais perto.
 - R2.2 **leve** · t 45.6 (b10): pupilas do Vargas levemente convergentes. Sugestão: mirar os dois olhos no rosto do Téo.
 - Regressão base/personagem-3d.js (P.cadeira, P.palma): partes 4 (t 20, 50), 5 (15, 40), 6 (20, 60) renderizadas antes/depois de e011a2f: 0 pixels diferentes.
+- R2.1 **corrigido**: poder do Téo sobe até ~.65 no fim do b12 (antes .55 só no b13); cabelo já azul no plano aberto da corrida (54.5–57.8).
+- R2.2 **corrigido**: no b10 os dois olhos do Vargas com o mesmo desvio para a esquerda da tela (onde está o Téo), sem convergir (45.6).

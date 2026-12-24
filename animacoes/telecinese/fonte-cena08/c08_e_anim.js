@@ -29,9 +29,9 @@ function posTeo(t){const [k,b]=batida(t);
   return {p:TEO_STOP.clone(),ry:angL(Math.PI+.12,ryB,sm((t-tRun1())/.6)),se:0,ag,pa:0,ph:0,onde:'ext'};}
 // cabelo: preto no carro; azulando na corrida desde que sai do carro (→ .55); forte .9 ao segurar; 1,0 no esforço do termômetro (b15) até soltar
 function poderTeo(t){if(t<tSai()+.3)return 0;
-  if(t<tCai()-.15)return .55*sm((t-tSai()-.3)/(tCai()-.15-tSai()-.3));
+  if(t<tCai()-.15)return .65*sm((t-tSai()-.3)/(BF.b12-.6-tSai()-.3)); // R2.1: chega a ~.65 no fim do b12 (cabelo já azul no plano aberto)
   const top=t<tSolta()?.9+.1*sm((t-B.b15-.2)/1.0):0;
-  if(t<tSolta())return L(.55,top,sm((t-tCai()+.15)/.3));
+  if(t<tSolta())return L(.65,top,sm((t-tCai()+.15)/.3));
   return (.9+.1*sm((tSolta()-B.b15-.2)/1.0))*(1-sm((t-tSolta())/.7));}
 // alvo do olhar (mundo)
 function olharTeo(t){const [k,b]=batida(t);const lg=posTeo(t).onde;
@@ -120,7 +120,7 @@ function estadoVargas(t){const [k,b]=batida(t);const P=POSE0();P.oculosEsc=0;P.q
   vargas.updateMatrixWorld(true);const fr=(x,y,z)=>vargas.localToWorld(V(x,y,z));P.olhar=PA(.2,1.0,-6);P.armR=[[0,fr(.15,.6,.3)]];P.armL=[[0,fr(-.15,.6,.3)]];
   if(k==='b6'||k==='b7'||k==='b8'||k==='b9'){P.eyeOpen=1.0;P.browUp=.4;P.browDet=.6;}
   if(k==='b10'||k==='b11'){const hd=mirar(vargas,faceT(),.9);P.faceX=hd.fx;P.faceY=hd.fy;}
-  if(k==='b10'){P.olhar=faceT();P.mOpen=fala(t,'v04',.38);P.browDet=.9;P.eyeOpen=.95;const ap=faceV().lerp(faceT(),.42).add(V(0,-.12,0));P.armR=[[bt('b10',.4),fr(.15,.6,.3)],[bt('b10',.9),ap]];P.modeR='aponta';}
+  if(k==='b10'){P.olhar=null;P.pupX=-.3;P.pupY=0;P.mOpen=fala(t,'v04',.38);P.browDet=.9;P.eyeOpen=.95;const ap=faceV().lerp(faceT(),.42).add(V(0,-.12,0));P.armR=[[bt('b10',.4),fr(.15,.6,.3)],[bt('b10',.9),ap]];P.modeR='aponta';} // R2.2: olhar fixo para a esquerda da tela (onde está o Téo), os dois olhos iguais
   if(k==='b11'){P.olhar=faceT();P.browDet=.9;P.mOpen=b<1.4?.1:0;P.armR=[[bt('b11',2.0),fr(.05,1.05,-.25)],[bt('b11',2.5),fr(.1,.95,-.55)]];P.modeR='palma';}
   return P;}
 function estadoSold(t){const [k,b]=batida(t);const P=POSE0();P.quepe=1;P.oculosEsc=0;P.senta=1;P.eyeOpen=.7;P.browDet=.15;P.mCurve=-.05;P.olhar=PA(-.4,1.0,-6);
