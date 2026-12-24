@@ -79,6 +79,7 @@
 - Regras daí: 1) primeiros 2–3 s já na pergunta ou na cena mais curiosa, com movimento, sem introdução; 2) sem pausas longas, pequenas revelações a cada poucos segundos até o fim; 3) série fixa "E se..." reconhecível (mesma abertura, mesmo Tito) para virar recorrente; 4) não repetir tema parecido em sequência (ex.: tempo parado duas vezes em poucos dias).
 
 ## Lições do short Pausa (24/12)
+- NÃO exportar antes da revisão: entregar no Estúdio ao vivo; exportar só depois que ele aprovar lá e disser "pode exportar". "Faça tudo do começo ao fim" = até o Estúdio, não até o export.
 - Estúdio ao vivo (artifact + db "notas") funciona: ele anota no segundo exato, eu leio com db_list, mando ao agente, rodo montar.sh, atualizo o artifact e marco feito=true. Evita exportar a cada ajuste.
 - Estúdio: iframe fixo 540x960 escalado com transform (senão corta/fica grande); relógio próprio (performance.now) e áudio via blob — o currentTime do <audio> não aceitava seek no artifact.
 - Correções que ele sempre vê: dedos/mão no controle (mão virada, dedos na lateral), braço/cotovelo atravessando corpo ou objetos, personagem congelado não pode mexer nem olho, contato real ao tocar em algo, cobertor atravessando (cobertor tem que seguir o corpo).
