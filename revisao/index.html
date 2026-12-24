@@ -100,8 +100,8 @@ li .x{overflow-wrap:anywhere;white-space:pre-line;padding-top:10px}
 </main>
 <script>
 {
-const VIDEOS=[{id:"parte1",nome:"Partes 1 a 6 · 0:00–10:33 (gancho e capítulos 1 a 4)",dur:633.02}];
-const FALAS=[["g01_teo",3.6],["g02_teo",21.2],["g03_teo",28.9],["g04_teo",40.5],["g05_teo",52.4],["g06_teo",61.0],["g07_teo",66.6],["g08_teo",75.0],["c01_caio",85.0],["g09_teo",91.8],["g10_teo",99.2],["g11_teo",107.25],["g12_teo",109.4],["g13_teo",118.8],["c02_caio",125.6],["g14_teo",134.0],["g15_teo",148.4],["g16_teo",160.2],["l01_lara_aoede",175.24],["g17_teo",177.4],["l02_lara_aoede",179.7],["g18_teo",184.91],["g19_teo",204.20],["g20a_teo",213.50],["g20b_teo",216.90],["g20c_teo",221.40],["g21a_teo",233.20],["g21b_teo",241.67],["c03_caio",247.53],["c04_caio",268.66],["n01_neide",281.38],["g22_teo",286.84],["t01_teo",299.92],["c05_caio",303.85],["g23_teo",309.15],["g24_teo",312.95],["g25_teo",325.35],["g26_teo",333.65],["g27_teo",342.85],["g28_teo",351.35],["g29_teo",356.85],["g30a_teo",363.45],["g30b_teo",371.55],["g30c_teo",381.35],["v01_vargas",405.16],["h01_helena",416.10],["g31_teo",427.49],["h02_helena",449.60],["g32_teo",458.78],["g33_teo",468.52],["g34_teo",498.12],["c06_caio",580.22]].map(([n,t])=>({t,url:"animacoes/telecinese/audio/AUDIO_"+n+".mp3",buf:null,src:null}));
+const VIDEOS=[{id:"parte1",nome:"Partes 1 a 6 · 0:00–10:24 (gancho e capítulos 1 a 4)",dur:624.19}];
+const FALAS=[["g01_teo",3.6],["g02_teo",21.2],["g03_teo",28.9],["g04_teo",40.5],["g05_teo",52.4],["g06_teo",61.0],["g07_teo",66.6],["g08_teo",75.0],["c01_caio",85.0],["g09_teo",91.8],["g10_teo",99.2],["g11_teo",107.25],["g12_teo",109.4],["g13_teo",118.8],["c02_caio",125.6],["g14_teo",134.0],["g15_teo",148.4],["g16_teo",160.2],["l01_lara_aoede",175.24],["g17_teo",177.4],["l02_lara_aoede",179.7],["g18_teo",184.91],["g19_teo",204.20],["g20a_teo",213.50],["g20b_teo",216.90],["g20c_teo",221.40],["g21a_teo",233.20],["g21b_teo",241.67],["c03_caio",247.53],["c04_caio",268.66],["n01_neide",281.38],["g22_teo",286.84],["t01_teo",299.92],["c05_caio",303.85],["g23_teo",309.15],["g24_teo",312.95],["g25_teo",325.35],["g26_teo",333.65],["g27_teo",342.85],["g28_teo",351.35],["g29_teo",356.85],["g30a_teo",363.45],["g30b_teo",371.55],["g30c_teo",381.35],["v01_vargas",405.16],["h01_helena",416.10],["g31_teo",427.49],["h02_helena",449.60],["g32_teo",458.78],["g33_teo",468.52],["h03_helena",484.02],["g34_teo",497.32],["h04_helena",507.12],["g35_teo",513.42],["v02_vargas",523.42],["t02_teo",531.82],["v03_vargas",544.37],["g36_teo",563.88],["c06_caio",574.09],["t03_teo",584.49],["g37_teo",597.69],["g38_teo",610.39],["g39_teo",616.09]].map(([n,t])=>({t,url:"animacoes/telecinese/audio/AUDIO_"+n+".mp3",buf:null,src:null}));
 const FPS=30,$=i=>document.getElementById(i);
 const fmt=t=>t.toFixed(2).replace(".",",")+" s";
 const mmss=t=>{t=Math.max(0,t);const m=Math.floor(t/60),s=t-m*60;return m+":"+(s<10?"0":"")+s.toFixed(1).replace(".",",");};
@@ -111,7 +111,7 @@ let notas=[],db=null,atual="parte1",tNota=0,T=0,tocando=false,vel=1,mudo=false;
 const CEN=[["c1",0],["c2",12],["c3",52],["c4",109],["c5",199.1],["c6",318.55],["c7",477.52]];
 const ARQ=["cena01-gancho","cena02-parte1","cena03-parte2","cena04-parte3","cena05-parte4","cena06-parte5","cena07-parte6"];
 const NOME=["Gancho","Parte 1","Parte 2","Parte 3","Parte 4","Parte 5","Parte 6"];
-const FIM=[12,52,109,199.1,318.55,477.52,633.02];
+const FIM=[12,52,109,199.1,318.55,477.52,624.19];
 const FR=CEN.map(([id])=>$(id));
 const existe=[true,true,false,false,false,false,false],carregada=FR.map(()=>false),pronto=FR.map(()=>false),ultT=FR.map(()=>null);
 let DUR=52,visivel=-1,rwAtivo=false;
