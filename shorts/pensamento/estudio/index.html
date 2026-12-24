@@ -63,14 +63,25 @@ li span{flex:1}li.ok span{text-decoration:line-through;opacity:.6}
 <audio id="som" preload="auto"></audio>
 <script>
 {
-const $=i=>document.getElementById(i),DUR=61.8,som=$("som"),fr=$("cena");
+let som=document.getElementById("som");const $=i=>document.getElementById(i),DUR=61.8,fr=$("cena");
 let pronto=false,loop=true,db=null,notas=[];
 const fmt=t=>t.toFixed(1).replace(".",",");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function desenha(t){try{if(pronto)fr.contentWindow.renderAt(Math.min(t,DUR-0.001));}catch(e){}
  $("barra").value=t;$("tempo").textContent=fmt(t)+" / "+fmt(DUR)+" s";$("marca").textContent="Nota no segundo "+fmt(t);}
 let tAt=0,tocando=false,base=0,t0=0;
-fetch("mix.mp3").then(r=>r.blob()).then(b=>{const u=URL.createObjectURL(b);som.src=u;}).catch(()=>{});
+const el=som;let AC=null,buf=null,src=null,gn=null,pos=0,st=0,on=false,mut=false,usaEl=false;
+try{AC=new (window.AudioContext||window.webkitAudioContext)();gn=AC.createGain();gn.connect(AC.destination);}catch(e){usaEl=true;}
+function liga(){if(!buf||!AC)return;src=AC.createBufferSource();src.buffer=buf;src.connect(gn);src.start(0,Math.max(0,Math.min(pos,buf.duration-0.01)));st=AC.currentTime;}
+function desl(){if(src){try{src.stop()}catch(e){}src=null;}}
+function vaiEl(){usaEl=true;el.src="mix.mp3";el.load();}
+if(!usaEl){fetch("mix.mp3").then(r=>r.arrayBuffer()).then(a=>new Promise((ok,no)=>AC.decodeAudioData(a,ok,no))).then(b=>{buf=b;if(on){liga();}}).catch(vaiEl);}else vaiEl();
+som={get paused(){return usaEl?el.paused:!on},
+get currentTime(){return usaEl?el.currentTime:(on&&src?pos+(AC.currentTime-st):pos)},
+set currentTime(v){if(usaEl){el.currentTime=v;return;}const t=on;if(t){desl();}pos=v;if(t)liga();},
+play(){if(usaEl)return el.play();try{AC.resume()}catch(e){}if(!on){on=true;liga();}return Promise.resolve();},
+pause(){if(usaEl)return el.pause();if(on){pos=this.currentTime;desl();on=false;}},
+get muted(){return usaEl?el.muted:mut},set muted(m){mut=m;if(usaEl)el.muted=m;else gn.gain.value=m?0:1;}};window.__som=som;
 function agora(){return tocando?Math.min(DUR,base+(performance.now()-t0)/1000):tAt;}
 function sinc(){try{if(Math.abs(som.currentTime-tAt)>0.08)som.currentTime=tAt;}catch(e){}}
 function vai(t){tAt=Math.max(0,Math.min(DUR,t));if(tocando){base=tAt;t0=performance.now();}sinc();desenha(tAt);}
