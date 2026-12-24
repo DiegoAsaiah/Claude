@@ -296,7 +296,7 @@ function prepara(tw){
   const [kk,bb]=[k,b];const sOn=(k==='b5'&&b>.8&&b<5)||((k==='b12'&&b>1.5)||k==='b13'||(k==='b14'&&b<1.5));
   suor.forEach((s,i)=>{s.visible=sOn;const ph=((tw*.35+i*.33)%1);s.position.copy(s.userData.p).add(V(0,-.06*ph,.0));});
   veia.visible=(k==='b12'&&b>2.5)||k==='b13'||(k==='b14'&&b<1.2);
-  const sang=(k==='b13'&&b>.4)?sm((b-.4)/1.0):(tw>=B.b14&&tw<B.b17)?1:0;risco(sang);sangueGota.visible=sang>0;if(sang>0)sangueGota.position.set(.013,L(-.05,-.086,sang),L(.183,.18,sang));
+  const sang=(k==='b13'&&b>.4)?sm((b-.4)/1.0):(tw>=B.b14&&tw<B.b17)?1:0;risco(sang);sangueGota.visible=sang>0;if(sang>0){const gy=L(-.049,-.076,sang);sangueGota.position.set(.011,gy,zPele(.011,gy));}
   dedoSangue.visible=tw>=bt('b14',3.1)&&tw<B.b17;if(dedoSangue.visible)dedoSangue.position.copy(pontaDedo(PK.maos.dir));
   gelo.visible=tw>=B.b18;if(gelo.visible){const m2=PK.maos.esq;m2.updateWorldMatrix(true,false);gelo.position.copy(m2.localToWorld(V(0,-.05,.06)));gelo.lookAt(faceT());}
   if((k==='b14'&&b>2.7&&b<4.3)||(k==='b17'&&false))maoForma(PK.maos.dir,'aponta');

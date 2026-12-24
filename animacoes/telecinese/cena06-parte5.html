@@ -249,7 +249,7 @@ const PELE_T=[...mats(PKp.grupo,'f3f1ec'),...mats(PKm.grupo,'f3f1ec')],BOCH_T=[.
 function corTeo(palido,corado){PELE_T.forEach(m=>m.color.set('#f3f1ec').lerp(new THREE.Color('#d9e2e6'),palido).lerp(new THREE.Color('#f6d6cc'),corado*.5));
   BOCH_T.forEach(m=>m.color.set('#f0a090').lerp(new THREE.Color('#d9e2e6'),palido*.7).lerp(new THREE.Color('#ff4a4a'),corado));}
 // casquinha de sangue seco no nariz (do esforço do carro), nos dois figurinos
-for(const c of [cabKp,cabKm]){const m=new THREE.Mesh(new THREE.SphereGeometry(.0075,10,8),new THREE.MeshBasicMaterial({color:'#6a1c1c'}));m.scale.set(1.3,.8,.6);m.position.set(.012,-.052,.181);c.add(m);}
+for(const c of [cabKp,cabKm]){const m=new THREE.Mesh(new THREE.SphereGeometry(.0045,10,8),new THREE.MeshBasicMaterial({color:'#4a1414'}));m.scale.set(1.2,.7,.25);m.position.set(.01,-.05,Math.sqrt(.19*.19-.01*.01-.05*.05)+.0008);c.add(m);}
 // cabelo do poder (o mesmo das partes 3 e 4): 0.35 = pontas azulando · 0.55 = médio · 0.85 = forte. Só o figurino de moletom usa (laboratório)
 const PODER_C=new THREE.Color('#47c8ff'),PODER_F=new THREE.Color('#2a8fca');
 const pontaTex=(()=>{const c=document.createElement('canvas');c.width=64;c.height=2;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,64,0);

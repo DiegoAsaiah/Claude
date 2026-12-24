@@ -34,10 +34,13 @@ const faceT=()=>{teo.updateMatrixWorld(true);return cabK.localToWorld(V(0,0,0));
 const suorM=new THREE.MeshStandardMaterial({color:'#dff2ff',roughness:.05,metalness:0,transparent:true,opacity:.85});
 const suor=[[.11,.1,.13],[-.12,.06,.13],[.06,.15,.12]].map(p=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.011,10,8),suorM);m.scale.set(1,1.4,1);m.userData.p=V(...p);m.visible=false;cabK.add(m);return m;});
 const veia=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(.165,.11,.06),V(.175,.07,.075),V(.172,.04,.07),V(.178,.01,.08)]),16,.006,6),new THREE.MeshBasicMaterial({color:'#6a7fd0'}));veia.visible=false;cabK.add(veia);
-const sangueM=new THREE.MeshBasicMaterial({color:'#b3121e'});
-const sangueGota=new THREE.Mesh(new THREE.SphereGeometry(.0085,10,8),sangueM);sangueGota.scale.set(1,1.5,.7);cabK.add(sangueGota);sangueGota.visible=false;
+// fio fino de sangue colado na pele, saindo da narina, com uma gotinha achatada na ponta (nada de bola)
+const sangueM=new THREE.MeshBasicMaterial({color:'#8c0f18'});
+const zPele=(x,y)=>Math.sqrt(.19*.19-x*x-y*y)+.0012;
+const sangueGota=new THREE.Mesh(new THREE.SphereGeometry(.0042,10,8),sangueM);sangueGota.scale.set(1,1.5,.35);cabK.add(sangueGota);sangueGota.visible=false;
 let sangueRisco=null;function risco(u){if(sangueRisco){cabK.remove(sangueRisco);sangueRisco.geometry.dispose();sangueRisco=null;}if(u<=0)return;
-  const a=V(.01,-.046,.183),b=V(.013,L(-.046,-.083,u),L(.183,.181,u));sangueRisco=new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(a,b),4,.0045,6),sangueM);cabK.add(sangueRisco);}
+  const pts=[];for(let i=0;i<=6;i++){const y=L(-.046,L(-.047,-.074,u),i/6),x=.009+.002*i/6;pts.push(V(x,y,zPele(x,y)));}
+  sangueRisco=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),10,.0026,6),sangueM);cabK.add(sangueRisco);}
 const dedoSangue=new THREE.Mesh(new THREE.SphereGeometry(.009,8,6),sangueM);dedoSangue.scale.set(1,.6,1);dedoSangue.visible=false;cena.add(dedoSangue);
 const gelo=new THREE.Group();{const sc=new THREE.Mesh(new THREE.SphereGeometry(.1,16,12),new THREE.MeshStandardMaterial({color:'#e8f4ff',transparent:true,opacity:.55,roughness:.15,metalness:0}));sc.scale.set(1,.7,.55);gelo.add(sc);
   for(let i=0;i<6;i++){const c=new THREE.Mesh(new THREE.BoxGeometry(.04,.04,.04),new THREE.MeshStandardMaterial({color:'#f6fbff',transparent:true,opacity:.8,roughness:.1}));c.position.set(Math.sin(i*2.1)*.05,Math.cos(i*1.3)*.03,Math.sin(i)*.015);c.rotation.set(i,i*2,i*.5);gelo.add(c);}
