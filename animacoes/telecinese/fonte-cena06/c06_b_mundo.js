@@ -98,7 +98,7 @@ function desenhaRelogio(h,m){const g=relT.g;g.clearRect(0,0,256,256);g.fillStyle
   const ponteiro=(a,c,w)=>{g.strokeStyle='#1a1a20';g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(128,128);g.lineTo(128+Math.sin(a)*c,128-Math.cos(a)*c);g.stroke();};
   ponteiro((h%12+m/60)/12*Math.PI*2,52,12);ponteiro(m/60*Math.PI*2,80,7);g.fillStyle='#c0201c';g.beginPath();g.arc(128,128,9,0,7);g.fill();relT.t.needsUpdate=true;}
 desenhaRelogio(6,0);
-const relogio=new THREE.Mesh(new THREE.CircleGeometry(.24,40),new THREE.MeshBasicMaterial({map:relT.t,transparent:true}));relogio.position.set(-.6,Y1+2.0,-3.56);quarto.add(relogio);
+const relogio=new THREE.Mesh(new THREE.CircleGeometry(.24,40),new THREE.MeshBasicMaterial({map:relT.t,transparent:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));relogio.position.set(-.6,Y1+2.0,-3.548);relogio.renderOrder=2;quarto.add(relogio);
 // cortina do quarto (azul, duas bandas que correm)
 const cortQ=[-1,1].map(s=>{const g=new THREE.PlaneGeometry(.7,1.35,18,1);const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getX(i)*30)*.025);g.computeVertexNormals();
   const m=new THREE.Mesh(g,toon('#2f4f86',{side:THREE.DoubleSide}));m.position.set(1.2+s*.3,Y1+1.48,-.12);m.userData.s=s;quarto.add(m);return m;});

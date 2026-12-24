@@ -141,7 +141,7 @@ function desenhaRelogio(h,m){const g=relT.g;g.clearRect(0,0,256,256);g.fillStyle
   const ponteiro=(a,c,w)=>{g.strokeStyle='#1a1a20';g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(128,128);g.lineTo(128+Math.sin(a)*c,128-Math.cos(a)*c);g.stroke();};
   ponteiro((h%12+m/60)/12*Math.PI*2,52,12);ponteiro(m/60*Math.PI*2,80,7);g.fillStyle='#c0201c';g.beginPath();g.arc(128,128,9,0,7);g.fill();relT.t.needsUpdate=true;}
 desenhaRelogio(6,0);
-const relogio=new THREE.Mesh(new THREE.CircleGeometry(.24,40),new THREE.MeshBasicMaterial({map:relT.t,transparent:true}));relogio.position.set(-.6,Y1+2.0,-3.56);quarto.add(relogio);
+const relogio=new THREE.Mesh(new THREE.CircleGeometry(.24,40),new THREE.MeshBasicMaterial({map:relT.t,transparent:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));relogio.position.set(-.6,Y1+2.0,-3.548);relogio.renderOrder=2;quarto.add(relogio);
 // cortina do quarto (azul, duas bandas que correm)
 const cortQ=[-1,1].map(s=>{const g=new THREE.PlaneGeometry(.7,1.35,18,1);const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getX(i)*30)*.025);g.computeVertexNormals();
   const m=new THREE.Mesh(g,toon('#2f4f86',{side:THREE.DoubleSide}));m.position.set(1.2+s*.3,Y1+1.48,-.12);m.userData.s=s;quarto.add(m);return m;});
@@ -589,8 +589,7 @@ function desenhaTela(g,w,h,m,t){g.save();const hora=t<B.b4?'6:00':(t<B.b17?'9:0'
       g.fillStyle='#d8322e';g.fillRect(0,vy+vh*1.9,w*.37,8);g.fillStyle='#555';g.fillRect(w*.37,vy+vh*1.9,w*.63,8);
       g.fillStyle='#fff';g.font='800 36px Inter,sans-serif';g.textAlign='left';g.fillText('0:07 / 0:19',24,vy+vh*1.9+60);
       g.font='900 40px Inter,sans-serif';g.fillText('GAROTO LEVANTA',24,vy+vh*1.9+130);g.fillText('CARRO SEM TOCAR?!',24,vy+vh*1.9+178);}
-    else if(m.tela==='mont'){const it=Math.min(3,Math.floor(m.u/1.25)),c=m.u-it*1.25,sl=it>0?(1-sm(c/.22))*h*.5:0;g.save();g.translate(0,sl);desenhaItem(g,w,h,it,m.u);g.restore();
-      if(it<3&&c>1.0){g.save();g.translate(0,-(sm((c-1.0)/.25))*h*.5);}else g.save();g.restore();}
+    else if(m.tela==='mont'){const it=Math.min(3,Math.floor(m.u/1.25)),c=m.u-it*1.25,sl=it>0?(1-sm(c/.22))*h*.5:0;if(sl>0){g.save();g.translate(0,sl-h);desenhaItem(g,w,h,it-1,(it-1)*1.25+1.2,true);g.restore();}g.save();g.translate(0,sl);desenhaItem(g,w,h,it,m.u,sl>0);g.restore();if(sl>0){g.fillStyle='#0f1116';g.fillRect(0,0,w,62);topo(g,w,'9:04',false);}}
     else{quadroCarro(g,0,vy,w,vh,t);g.fillStyle='#d8322e';g.fillRect(0,vy+vh,w*.6,8);g.fillStyle='#555';g.fillRect(w*.6,vy+vh,w*.4,8);
       g.fillStyle='#fff';g.textAlign='left';g.font='900 40px Inter,sans-serif';g.fillText('GAROTO LEVANTA',24,vy+vh+70);g.fillText('CARRO SEM TOCAR?!',24,vy+vh+118);
       const v=m.quarenta?'40 mi':(4.0+.1*sm((m.u-.4)/2.2)).toFixed(1).replace('.',',')+' mi';
@@ -610,7 +609,7 @@ function desenhaTela(g,w,h,m,t){g.save();const hora=t<B.b4?'6:00':(t<B.b17?'9:0'
     g.globalAlpha=a;g.fillStyle='#ffffff';rr(g,24,210,w-60,330,34);g.fill();g.fillStyle='#14161c';g.font='800 56px Inter,sans-serif';
     ['Era você no','vídeo. E não','foi o vento.'].forEach((s,i)=>g.fillText(s,52,300+i*72));g.fillStyle='#7a8290';g.font='500 28px Inter,sans-serif';g.fillText('10:42',w-150,520);g.globalAlpha=1;}
   g.restore();}
-function desenhaItem(g,w,h,it,u){const y0=80;g.fillStyle='#0f1116';g.fillRect(0,0,w,h);topo(g,w,'9:04',false);
+function desenhaItem(g,w,h,it,u,semTopo){const y0=80;g.fillStyle='#0f1116';g.fillRect(0,0,w,h);if(!semTopo)topo(g,w,'9:04',false);
   if(it===0){g.fillStyle='#fff';g.font='900 46px Inter,sans-serif';g.textAlign='center';g.fillText('REAÇÃO: GAROTO',w/2,y0+70);g.fillText('LEVANTA CARRO',w/2,y0+122);
     const cores=['#f2d2b0','#a8714f','#e8c4a6','#d8a880'];for(let i=0;i<4;i++){const x=w*(i%2?.73:.27),y=y0+330+Math.floor(i/2)*290;g.fillStyle='#2a2f3a';rr(g,x-w*.22,y-130,w*.44,260,20);g.fill();
       g.fillStyle=cores[i];g.beginPath();g.arc(x,y,80,0,7);g.fill();g.fillStyle='#fff';for(const s of [-1,1]){g.beginPath();g.arc(x+s*28,y-14,20,0,7);g.fill();}g.fillStyle='#111';for(const s of [-1,1]){g.beginPath();g.arc(x+s*28,y-12,9,0,7);g.fill();}

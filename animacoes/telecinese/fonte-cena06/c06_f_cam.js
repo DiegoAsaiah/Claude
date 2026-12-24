@@ -40,8 +40,7 @@ function desenhaTela(g,w,h,m,t){g.save();const hora=t<B.b4?'6:00':(t<B.b17?'9:0'
       g.fillStyle='#d8322e';g.fillRect(0,vy+vh*1.9,w*.37,8);g.fillStyle='#555';g.fillRect(w*.37,vy+vh*1.9,w*.63,8);
       g.fillStyle='#fff';g.font='800 36px Inter,sans-serif';g.textAlign='left';g.fillText('0:07 / 0:19',24,vy+vh*1.9+60);
       g.font='900 40px Inter,sans-serif';g.fillText('GAROTO LEVANTA',24,vy+vh*1.9+130);g.fillText('CARRO SEM TOCAR?!',24,vy+vh*1.9+178);}
-    else if(m.tela==='mont'){const it=Math.min(3,Math.floor(m.u/1.25)),c=m.u-it*1.25,sl=it>0?(1-sm(c/.22))*h*.5:0;g.save();g.translate(0,sl);desenhaItem(g,w,h,it,m.u);g.restore();
-      if(it<3&&c>1.0){g.save();g.translate(0,-(sm((c-1.0)/.25))*h*.5);}else g.save();g.restore();}
+    else if(m.tela==='mont'){const it=Math.min(3,Math.floor(m.u/1.25)),c=m.u-it*1.25,sl=it>0?(1-sm(c/.22))*h*.5:0;if(sl>0){g.save();g.translate(0,sl-h);desenhaItem(g,w,h,it-1,(it-1)*1.25+1.2,true);g.restore();}g.save();g.translate(0,sl);desenhaItem(g,w,h,it,m.u,sl>0);g.restore();if(sl>0){g.fillStyle='#0f1116';g.fillRect(0,0,w,62);topo(g,w,'9:04',false);}}
     else{quadroCarro(g,0,vy,w,vh,t);g.fillStyle='#d8322e';g.fillRect(0,vy+vh,w*.6,8);g.fillStyle='#555';g.fillRect(w*.6,vy+vh,w*.4,8);
       g.fillStyle='#fff';g.textAlign='left';g.font='900 40px Inter,sans-serif';g.fillText('GAROTO LEVANTA',24,vy+vh+70);g.fillText('CARRO SEM TOCAR?!',24,vy+vh+118);
       const v=m.quarenta?'40 mi':(4.0+.1*sm((m.u-.4)/2.2)).toFixed(1).replace('.',',')+' mi';
@@ -61,7 +60,7 @@ function desenhaTela(g,w,h,m,t){g.save();const hora=t<B.b4?'6:00':(t<B.b17?'9:0'
     g.globalAlpha=a;g.fillStyle='#ffffff';rr(g,24,210,w-60,330,34);g.fill();g.fillStyle='#14161c';g.font='800 56px Inter,sans-serif';
     ['Era você no','vídeo. E não','foi o vento.'].forEach((s,i)=>g.fillText(s,52,300+i*72));g.fillStyle='#7a8290';g.font='500 28px Inter,sans-serif';g.fillText('10:42',w-150,520);g.globalAlpha=1;}
   g.restore();}
-function desenhaItem(g,w,h,it,u){const y0=80;g.fillStyle='#0f1116';g.fillRect(0,0,w,h);topo(g,w,'9:04',false);
+function desenhaItem(g,w,h,it,u,semTopo){const y0=80;g.fillStyle='#0f1116';g.fillRect(0,0,w,h);if(!semTopo)topo(g,w,'9:04',false);
   if(it===0){g.fillStyle='#fff';g.font='900 46px Inter,sans-serif';g.textAlign='center';g.fillText('REAÇÃO: GAROTO',w/2,y0+70);g.fillText('LEVANTA CARRO',w/2,y0+122);
     const cores=['#f2d2b0','#a8714f','#e8c4a6','#d8a880'];for(let i=0;i<4;i++){const x=w*(i%2?.73:.27),y=y0+330+Math.floor(i/2)*290;g.fillStyle='#2a2f3a';rr(g,x-w*.22,y-130,w*.44,260,20);g.fill();
       g.fillStyle=cores[i];g.beginPath();g.arc(x,y,80,0,7);g.fill();g.fillStyle='#fff';for(const s of [-1,1]){g.beginPath();g.arc(x+s*28,y-14,20,0,7);g.fill();}g.fillStyle='#111';for(const s of [-1,1]){g.beginPath();g.arc(x+s*28,y-12,9,0,7);g.fill();}
