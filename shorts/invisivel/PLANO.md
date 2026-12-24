@@ -1,5 +1,5 @@
 # PLANO · Short "E se você acordasse invisível?"
-Vertical 1080×1920, 60 fps no final (rascunho 15 fps), duração sai do roteiro (34,5 s após revisão). Tom: comédia leve com virada no fim. Público: todos.
+Vertical 1080×1920, 60 fps no final (rascunho 15 fps), duração sai do roteiro (37,5 s após revisão). Tom: comédia leve com virada no fim. Público: todos.
 
 ## Ideia visual (como mostrar o invisível)
 - Para o PÚBLICO, o Tito aparece **translúcido** (≈25% de opacidade, contorno preto fino visível): assim os olhos e as reações do rosto continuam legíveis.
@@ -33,7 +33,7 @@ Sons do mundo: passarinhos lá fora, despertador, chinelo no piso, água da torn
 | 10 | 25,5–29,0 | VIRADA: Neide não se assusta. Tira os óculos, olha direto nos olhos dele, sorri. Tito congela (reação 1 s). | Neide → Tito (olhos dele) | "Bom dia, Tito." |
 | 11 | 29,0–32,5 | Neide pisca para ele e fica translúcida também, até sumir: só o roupão, os bobs e os óculos flutuando. Tito boquiaberto, olha dela para a câmera. | Tito → Neide → câmera | "Achou que era só você?" · brilho/sumir |
 | 12 | 32,5–34,0 | Close no Tito: ele entende. Olha as próprias mãos, depois a câmera, apavorado (reação 1 s). | mãos → câmera | silêncio · tique-taque |
-| 13 | 34,0–36,5 | LOOP: corre pelo corredor (pijama e chinelos), pula na cama e puxa a coberta até a cabeça. A câmera fecha no MESMO enquadramento do quadro 1 (cama, coberta com o volume dele, despertador no criado-mudo). Fala abafada debaixo da coberta, cortada seco no meio. | — | passos correndo · plof da cama · "E se você…" (corte seco) |
+| 13 | 34,0–37,5 | LOOP: corre pelo corredor (pijama e chinelos), pula na cama e puxa a coberta até a cabeça. A câmera fecha no MESMO enquadramento do quadro 1 (cama, coberta com o volume dele, despertador no criado-mudo). Fala abafada debaixo da coberta, cortada seco no meio. | — | passos correndo · plof da cama · "E se você…" (corte seco) |
 
 ## Falas
 - Tito: "Cadê eu?!" · "Peraí…" · "E se você…" (abafado, cortado)
@@ -53,4 +53,4 @@ despertador · música de fundo (comédia leve, manhã) · brilho/sumir (virada 
 ## Loop (escolhido pelo dono: B + C)
 - O último quadro (batida 13) e o primeiro (batida 1) têm o mesmo enquadramento, luz e posição da coberta e do despertador.
 - A fala "E se você…" corta seco e o despertador e o título "…ACORDASSE INVISÍVEL?" entram no quadro 0: na repetição, a frase se completa.
-- Teste antes da animação inteira: rascunho só de 34,0–36,5 + 0,0–2,5 emendados, tocando em loop.
+- Teste antes da animação inteira: rascunho só de 34,0–37,5 + 0,0–2,5 emendados, tocando em loop.
