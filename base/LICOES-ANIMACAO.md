@@ -153,3 +153,11 @@ Tudo que já deu errado neste projeto e como evitar. Uma linha por item. Ao corr
 - **Atravessou a porta**: a folha abre TODA (≈1,5 rad) antes de o boneco se mexer. Se a folha aberta bloqueia o caminho seguinte (correr para a frente), ele a empurra de volta antes. Verifique com uma câmera de cima (`&cam=x,y,z,alvoX,alvoY,alvoZ,fov`: posição + ponto olhado, não ângulos).
 - **Rosto de lado em POV**: um POV colado no rosto de quem olha deixa o outro rosto enorme e cortado. Recue a câmera ~1 m na linha entre os dois e faça o personagem girar o corpo para o outro (`RY(p, alvo)`) no fim do movimento.
 - Som (parte 8): bip de monitor gerado no stem a partir da MESMA função bpm da cena (c09_f_cam.js), então o bip cai no pico da linha verde e acelera junto; vibração do celular passa por um "gate" com os pulsos exatos da animação (sfx8.py).
+
+## Parte 8 — rodada 1 (revisor)
+- Regra do tamanho: objeto ou gesto que conta a história precisa de ≥ ~1/10 da altura do quadro; se não tiver, insert (copo ≥ 1,5 s, batida na porta ≥ 0,8 s). Medir no quadro 640x360 antes de entregar.
+- Antes de animar, abrir o último quadro da parte anterior e copiar roupa/cores de cada personagem (recolorir com `matsDe(grupo,'hex')` sobre as cores do estilo em personagem-3d.js; tons toon claream, escolher mais escuro que o alvo).
+- Close de fala: câmera do lado para onde o personagem olha (rosto 3/4), girar o corpo (`ry`) uns 0,45 rad para a câmera; expressão em 3 fases (`raiva→cans→lemb` com sm) mexendo mCurve, browDet, browSad, eyeOpen, nod e o olhar.
+- Dois personagens juntos: gire os dois ~0,45 rad para a câmera e posicione o terceiro fora da silhueta deles.
+- Trocar câmera de várias linhas com script: apague o resto do `case` antigo (sobrou um `else` solto e a página não carregou).
+- Mão em insert 2D (canvas): punho grande saindo da borda + indicador com unha + nós dobrados; nada de retângulo.

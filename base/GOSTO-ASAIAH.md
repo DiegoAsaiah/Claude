@@ -15,6 +15,13 @@ Tempo global = tempo da página revisao/. Inícios: Gancho 0 · P1 12 · P2 52 �
 - Player leve: travar/engasgar na revisão é inaceitável.
 
 ## Ele sempre pega (padrão · exemplo real · correção)
+- Objeto-chave pequeno no plano aberto · 763,5 copo com ~10 px (P8, revisor) · insert do objeto ≥ 1,5 s no momento-chave; nunca aumentar a escala (quebra continuidade).
+- Roupa trocada entre partes · Caio de moletom laranja na P8, jaqueta vermelho-escura na P7 · copiar cores/roupa do fim da parte anterior antes de animar.
+- Momento emocional sem rosto · aperto de mão com nuca/perfil (P8) · 3/4 com os dois rostos + close ≥ 1 s das reações.
+- Personagem escondido atrás de outro · Lara atrás do Téo na porta (P8) · tirar da silhueta ou contraplano.
+- Close longo parado · 10 s de g53 sem mudar (P8) · 3/4 para a câmera e 2–3 mudanças de expressão/olhar no ritmo da fala.
+- Ação pequena em plano aberto · batida do Vargas com ~20 px (P8) · insert da mão ≥ 0,8 s.
+- Dedo/mão de placeholder · bastão branco no play (P8) · dedo com ponta redonda, unha, nós e punho entrando pela borda.
 - Mão/braço atravessando objeto · 670,2 "mão atravessada", 670,4 braço no banco (P7) · checar contato quadro a quadro, encosto/banco entre o braço e o corpo.
 - Mão atravessando o próprio corpo · 484,6 Téo com a mão na perna (P6) · mãos com folga do corpo, colisão simples.
 - Braço "se ultrapassando" · 432,2 braço do coronel (P5) · limitar rotação do ombro/cotovelo; braço por cima do encosto.

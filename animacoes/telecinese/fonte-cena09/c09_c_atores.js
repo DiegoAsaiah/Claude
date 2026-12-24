@@ -57,6 +57,7 @@ oculosMao.scale.setScalar(1/ESC_V);oculosMao.visible=false;
 // ---------- Caio ----------
 let EC=POSE0();
 const PC=criaPersonagem3D(()=>EC,{estilo:'caio',camPos:()=>camK.position});const caio=PC.grupo;caio.scale.setScalar(ESC_C);cena.add(caio);
+matsDe(caio,'c8502e').forEach(m=>m.color.set('#5a1a14'));matsDe(caio,'7d2c17').forEach(m=>m.color.set('#3a100c'));matsDe(caio,'2f3542').forEach(m=>m.color.set('#1c1e26'));
 const cabC=acharCabeca(caio);const faceC=()=>{caio.updateMatrixWorld(true);return cabC.localToWorld(V(0,0,0));};
 // ---------- copo de plástico (o mesmo da parte 6) na mesinha ----------
 const copo=new THREE.Group();cena.add(copo);

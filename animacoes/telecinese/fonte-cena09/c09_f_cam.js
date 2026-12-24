@@ -27,8 +27,15 @@ const telaIns=document.createElement('canvas');telaIns.width=CEL_W;telaIns.heigh
 function celularInsert(t){const hh=H*.88,cx=W/2,cy=H/2,sw=hh*.462,bz=hh*.022;const gr=ui.createRadialGradient(W/2,H/2,0,W/2,H/2,W*.6);gr.addColorStop(0,'rgba(24,34,58,.92)');gr.addColorStop(1,'rgba(6,8,14,.98)');ui.fillStyle=gr;ui.fillRect(0,0,W,H);
   ui.save();ui.fillStyle='#23324f';rr(ui,cx-sw/2-bz,cy-hh/2-bz*2,sw+bz*2,hh+bz*4,bz*3);ui.fill();
   tg.clearRect(0,0,CEL_W,CEL_HH);desenhaTela(tg,CEL_W,CEL_HH,t);rr(ui,cx-sw/2,cy-hh/2,sw,hh,bz*1.6);ui.clip();ui.drawImage(telaIns,cx-sw/2,cy-hh/2,sw,hh);ui.restore();
-  // dedo do Téo (branco, contorno) vindo de baixo até o play
-  const [k,b]=batida(t);const u=sm((b-1.4)/.8),px=cx,py=L(H*1.15,cy+hh*.14+H*.06,u);ui.save();ui.fillStyle='#f3f1ec';ui.strokeStyle='#0d0d10';ui.lineWidth=4*PX;rr(ui,px-W*.025,py,W*.05,H*.5,W*.025);ui.fill();ui.stroke();ui.restore();}
+  // dedo do Téo: mão (punho fechado + indicador esticado com unha) entrando pela borda de baixo à direita até o play
+  const [k,b]=batida(t);const u=sm((b-1.4)/.8);const tx=cx,ty=cy+hh*.14;const ang=-.55;const off=L(H*.9,0,u);
+  ui.save();ui.translate(tx+Math.sin(-ang)*off*.6+W*.004,ty+off);ui.rotate(ang);ui.fillStyle='#f3f1ec';ui.strokeStyle='#0d0d10';ui.lineWidth=4*PX;const fw=W*.034;
+  rr(ui,-W*.07,H*.2,W*.15,H*.6,W*.04);ui.fill();ui.stroke(); // mão/punho (sai pela borda)
+  rr(ui,-fw/2,0,fw,H*.3,fw/2);ui.fill();ui.stroke(); // indicador
+  ui.fillStyle='#f8e8e0';rr(ui,-fw*.3,fw*.18,fw*.6,fw*.55,fw*.25);ui.fill();ui.lineWidth=2*PX;ui.stroke(); // unha
+  ui.strokeStyle='rgba(13,13,16,.5)';for(const y of [H*.1,H*.17]){ui.beginPath();ui.moveTo(-fw*.3,y);ui.lineTo(fw*.3,y);ui.stroke();}
+  ui.lineWidth=4*PX;ui.strokeStyle='#0d0d10';ui.fillStyle='#f3f1ec';for(const x of [-W*.04,-W*.0,W*.04]){rr(ui,x-W*.018,H*.22,W*.036,H*.06,W*.016);ui.fill();ui.stroke();} // dedos dobrados
+  ui.restore();}
 // pálpebras do POV (b1): duas tentativas de abrir
 function palpebras(ab){if(ab>=1)return;const hh=H*.5*(1-ab);ui.fillStyle='#000';ui.beginPath();ui.ellipse(W/2,-H*.5+hh+H*.02,W*.8,H*.5+hh*.0,0,0,7);ui.fill();ui.beginPath();ui.ellipse(W/2,H*1.5-hh-H*.02,W*.8,H*.5,0,0,7);ui.fill();}
 function aberturaPOV(b){return Math.max(0,.55*pulso(b,.3,1.2)*(b<1.5?1:0),sm((b-1.9)/1.4)*.98);}
@@ -40,7 +47,7 @@ const CAM_DBG=(new URLSearchParams(location.search).get('cam')||'').split(',').f
 function prepara(tw){const [k,b]=batida(tw);const lg=lugar(tw);
   const pt=posTeo(tw);teo.position.copy(pt.p);teo.rotation.set(0,pt.ry,0);teo.visible=true;
   lara.visible=lg==='qua'||(k==='b14'&&b>2.6);
-  if(lg==='qua'){lara.position.copy(LARA_P);lara.rotation.set(0,-Math.PI/2,0);}else{lara.position.copy(PL(cor,1.0,0,-2.0));lara.rotation.set(0,-Math.PI/2-.5,0);}
+  if(lg==='qua'){lara.position.copy(LARA_P);lara.rotation.set(0,-Math.PI/2,0);}else{lara.position.copy(PL(cor,.85,0,-1.55));lara.rotation.set(0,-Math.PI/2-.75,0);}
   jaqueta.visible=lg==='qua';
   vargas.visible=lg==='qua'&&tw>=B.b8&&tw<B.b10+2.0;vargas.position.copy(VAR_P);vargas.rotation.set(0,Math.PI,0);
   if(k==='b10'&&b>1.2){const u=sm((b-1.2)/.8);vargas.position.add(V(0,0,.9*u));vargas.rotation.y=Math.PI+u*Math.PI*.9;}
@@ -67,21 +74,22 @@ function camDe(t){const [k,b]=batida(t);let cp,ca,fov=38,esc=0,blur=0;const fT=f
   case 'b1':{const f=fT();cp=add(f,V(0,.08,.12));ca=PL(qua,L(.1,.5,sm((b-2.6)/1.4)),3,L(-.2,.6,sm((b-2.6)/1.4)));fov=60;blur=L(10,0,sm((b-1.6)/2.2));esc=b<.3?1:0;break;}
   case 'b2':{if(b<2.6){const f=fT();cp=add(f,V(0,.08,.12));ca=PL(qua,L(.5,.9,sm(b/2.6)),L(3,1.2,sm((b-.8)/1.8)),L(.6,.2,sm(b/2.6)));fov=58;blur=L(2,0,sm(b/1.2));}
     else{const u=sm((b-2.6)/(DB('b2')-2.6));const f=fT();cp=PL(qua,L(1.7,1.5,u),1.55,L(1.9,1.6,u));ca=add(f,V(.15,-.2,0));fov=40;}break;}
-  case 'b3':{const l=fL();cp=add(fT(),V(-.2,.12,.55));ca=add(l,V(0,-.12,0));fov=36;break;}
+  case 'b3':{const l=faceL();cp=add(fT(),V(-.2,.12,.55));ca=add(l,V(0,-.12,0));fov=36;break;}
   case 'b4':{const f=fT();cp=add(f,V(.75,.02,.95));ca=add(f,V(0,-.06,0));fov=34;break;}
   case 'b5':cp=PL(qua,.45,1.35,2.6);ca=PL(qua,.45,1.0,-.1);fov=42;break;
-  case 'b6':{if(b>=1.4&&b<2.4){const f=fT();cp=add(f,V(.7,.02,.9));ca=add(f,V(0,-.06,0));fov=34;}
+  case 'b6':{if(b>=2.4&&b<4.3){const c=COPO_P.clone().add(V(0,.13,0));cp=add(c,V(-.25,.12,.62));ca=c;fov=36;}else if(b>=1.4&&b<2.4){const f=fT();cp=add(f,V(.7,.02,.9));ca=add(f,V(0,-.06,0));fov=34;}
     else{cp=PL(qua,-1.35,1.55,1.75);ca=PL(qua,-.15,1.05,-.3);fov=44;}break;}
   case 'b7':{if(b<2.2){const c=COPO_W();cp=add(c,V(-.3,.22,.7));ca=add(c,V(0,.02,0));fov=34;}else{const f=fT();cp=add(f,V(.6,-.05,1.0));ca=add(f,V(.08,-.2,0));fov=40;}break;}
-  case 'b8':cp=PL(qua,1.9,1.7,-1.6);ca=PL(qua,-.9,1.2,2.2);fov=52;break;
+  case 'b8':if(b<1.3){cp=PL(qua,-1.2,1.55,2.1);ca=PL(qua,-1.9,1.45,3.0);fov=40;break;}cp=PL(qua,1.9,1.7,-1.6);ca=PL(qua,-.9,1.2,2.2);fov=52;break;
   case 'b9':{const x=t-F.v05;if(b<1.2||x>3.4&&x<4.6){const f=fT();if(b<1.2){const v=fV();cp=PL(qua,-.9,1.55,1.4);ca=add(v,V(0,-.15,0));fov=36;}else{cp=add(f,V(.55,.05,1.0));ca=add(f,V(0,-.06,0));fov=34;}}
     else{const v=fV();cp=PL(qua,-1.1,1.5,1.6);ca=add(v,V(0,-.12,0));fov=36;}break;}
   case 'b10':{if(b<1.4){const f=fT();cp=add(f,V(.55,.05,1.0));ca=add(f,V(0,-.06,0));fov=34;}else{cp=PL(qua,1.9,1.7,-1.6);ca=PL(qua,-.5,1.0,1.2);fov=52;}break;}
   case 'b11':cp=PL(cor,-.6,.5,3.4);ca=add(teo.position,V(0,1.0,0));fov=48;if(b>3.0){cp=PL(cor,.9,1.5,-1.6);ca=PL(cor,-.8,.6,-.05);fov=44;}break;
   case 'b12':{const x=t-F.c08;if(b<.6||x<2.6){const c=fC();cp=add(c,V(.9,.45,.35));ca=add(c,V(0,-.1,0));fov=36;}else{const f=fT();cp=add(f,V(-.7,-.25,.75));ca=add(f,V(0,-.06,0));fov=36;}break;}
-  case 'b13':{if(b<5.6){const f=fT();cp=add(f,V(-.75,-.2,.8));ca=add(f,V(0,-.08,0));fov=36;}
-    else{cp=PL(cor,-.05,1.35,1.75);ca=PL(cor,-.15,.95,-.1);fov=46;}break;}
-  case 'b14':{const u=sm(b/DB('b14'));cp=PL(cor,L(-.3,-.2,u),L(1.4,1.6,u),L(2.2,4.6,u));ca=PL(cor,.1,1.05,-.9);fov=46;break;}
+  case 'b13':{const f=fT();if(b<5.6){cp=add(f,V(-.95,.02,.55));ca=add(f,V(0,-.04,0));fov=32;}
+    else if(b<9.9){cp=PL(cor,-.1,1.25,1.65);ca=PL(cor,-.2,.95,-.1);fov=48;}
+    else{const c=faceC(),m=f.clone().lerp(c,.5);cp=add(m,V(0,-.05,1.25));ca=add(m,V(0,-.05,0));fov=40;}break;}
+  case 'b14':{if(b>4.0&&b<5.4){const l=faceL();cp=add(l,V(-.9,0,.55));ca=add(l,V(0,-.08,0));fov=34;break;}const u=sm(b/DB('b14'));cp=PL(cor,L(-.7,-.8,u),L(1.4,1.6,u),L(2.2,4.6,u));ca=PL(cor,.2,1.05,-1.0);fov=46;break;}
   case 'b15':{const c=celT.getWorldPosition(V());cp=add(c,V(.25,.55,.45));ca=c;fov=42;esc=sm((b-3.9)/.25);break;}
   }
   if(t>=FIM)esc=1;

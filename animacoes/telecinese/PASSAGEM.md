@@ -59,3 +59,6 @@
 - Poder: (2a) só o copo. Helena: (3a) não aparece. Gancho: (4a) celular "Dra. Helena enviou um vídeo" → play → preto.
 - Animação: cena09-parte8.html, fonte em fonte-cena09/ (monta.sh). Começa no global 739.97.
 - Parte 8 animada (rascunho, não revisada pelo revisor-asaiah ainda): 86,34 s, fim global 826,31. Tempos em audio/tempos-parte8.json. Falta: revisão, stem de SFX da parte 8, entrar no player (revisao/).
+
+### Parte 8 — correções da revisão 1 (aplicadas)
+Insert do copo (t 24,6–28,4), Caio com a roupa da P7, aperto 3/4 + close dos sorrisos (t 73,3–74,6), Lara fora da silhueta + contraplano dela (t 78,6–80), close g53 frontal-3/4 com raiva→cansaço→lembrança, insert da batida (t 39,2–40,5), dedo de verdade no play. Tempos inalterados (tempos-parte8.json igual).
