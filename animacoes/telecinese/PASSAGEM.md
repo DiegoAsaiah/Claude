@@ -37,3 +37,13 @@
 - Quem tranca a porta do Téo: (c) um soldado.
 - Ligação com o Caio: (a) mostrar o Caio no quarto, papéis "ALUGUEL ATRASADO".
 - Gancho do fim: (A) close no relógio "23:59:59" caindo.
+
+## Passagem parte 6 (agente de animação nº 1 → próximo agente)
+- Soldado PRONTO e APROVADO pela revisão: estilo 'soldado' em base/personagem-3d.js (boina, farda de campanha, sem óculos). Folha: soldado/soldado_frente_corpo.jpg (teste-vargas.html?v=soldado). cena06 confirmada igual (quadros idênticos).
+  Nota da revisão: no b21, iluminar bem o rosto dele no visor (farda e boina escuras contra o corredor escuro).
+- Regra 8: quem desenhou o personagem entrega; um agente NOVO anima a cena 07 (cena07-parte6.html, fonte-cena07/ + monta.sh, molde fonte-cena06/). Ainda não existe nenhum arquivo da cena 07.
+- Vozes: a cota do Gemini acabou (429 em todos os modelos TTS e de transcrição) em 24/12. Prontas (12 ms iniciais cortados):
+  AUDIO_c06_caio.mp3 7,92 s (modelo 2.5-flash-preview-tts) · AUDIO_g34_teo.mp3 4,91 s (3.8-flash-tts). Nenhuma transcrita ainda.
+  Faltam 11: h03, h04, g35, v02, t02, v03, g36, t03, g37, g38, g39. Textos e vozes em audio/bin/parte6/*.txt|*.voz;
+  `bash audio/bin/parte6/gera.sh` gera as que faltam (pula as prontas) em raw_*.mp3; depois cortar 12 ms e salvar como audio/AUDIO_<id>.mp3, transcrever com audio/bin/stt.py.
+- Sem a cota: animar com estimativas (Puck ~2,3 palavras/s) e trocar pelas durações reais quando a cota voltar. tempos-parte6.json ainda NÃO foi escrito (só depois da animação travar os tempos).

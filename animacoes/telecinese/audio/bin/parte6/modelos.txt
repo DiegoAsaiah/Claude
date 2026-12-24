@@ -1,0 +1,2 @@
+c06_caio gemini-2.5-flash-preview-tts
+g34_teo gemini-3.8-flash-tts
