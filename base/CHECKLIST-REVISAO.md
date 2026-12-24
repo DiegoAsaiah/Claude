@@ -16,6 +16,8 @@ Leia antes: base/LICOES-ANIMACAO.md e base/FLUXO-EQUIPE.md. Renderize você mesm
 - Sem z-fighting (piscar/atravessar em parede, pôster, relógio).
 - Casas ocas, janelas reais; interiores em escala.
 - Texto/gráfico dentro do suporte; etiquetas sem obstáculo; detalhes legíveis em 640x360.
+- Dedos encostam sem atravessar (celular, testa); colher na frente da metade de baixo do rosto, boca livre.
+- Campo/reflexos azuis, nunca verdes; relâmpago só no céu.
 - Efeitos com forma certa (sangue = filete); efeito ≤ ~1/4 do quadro.
 
 ## Por plano
@@ -24,14 +26,20 @@ Leia antes: base/LICOES-ANIMACAO.md e base/FLUXO-EQUIPE.md. Renderize você mesm
 - Contato antes de movimento; antecipação visível.
 - Cabeça com easing; piscar natural (sem piscar em esforço).
 - Cabelo com poder legível no escuro.
+- Olhar no 1º quadro do corte igual ao fim do plano anterior; nada novo entre câmera e personagem.
+- Inserts ≥ 0,8 s; itens em tela de celular ≥ 1,2 s, dentro da moldura.
 
 ## Continuidade
 - Planos repetidos (gancho) batem exatamente com a abertura.
 - Personagens, figurino, objetos, hora do dia iguais entre cortes e partes.
+- Placas recorrentes (REGRA n) com mesmo estilo, tempo e som.
 - Toda cena (memória, flashback) explicada.
 
 ## Leitura sem som
 - Assista mudo: a história se entende só pela imagem?
+
+## Som (quando houver faixa)
+- Nenhum efeito cobre fala; nada soa como chuva em cena seca; som-chave igual em todas as aparições.
 
 ## Desempenho
 - Player com `?previa=1` roda liso; `renderer.info.render.calls` razoável; parte seguinte só nos últimos 12 s.

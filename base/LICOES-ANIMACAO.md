@@ -6,6 +6,7 @@ Tudo que já deu errado neste projeto e como evitar. Uma linha por item. Ao corr
 - Cadeia de toda ação: CAUSA → alguém PERCEBE (olha) → REAÇÃO no rosto (0,8–1,5 s) → CONSEQUÊNCIA.
 - Nada importante dura menos de ~0,6 s; na dúvida, mais longo. Feito para olho humano.
 - Nada atravessa nada: mão, perna, braço, cabeça, parede, móvel, câmera.
+- Nunca exportar nem publicar sem a palavra exata do cliente.
 - Plano no papel (PLANO_PARTEn.md) aprovado antes de animar; som só depois da imagem travada.
 - Nenhuma cena (memória/flashback) sem contexto: cartão, fala ou transição que explique.
 - Confira você mesmo em quadros renderizados (base/captura.mjs); não aprove pela palavra de outro agente.
@@ -20,6 +21,9 @@ Tudo que já deu errado neste projeto e como evitar. Uma linha por item. Ao corr
 - Braços cruzados: um braço por cima do outro com folga; confira de 3 ângulos.
 - Mãos livres com casaco (Helena): pose de descanso por fora do casaco, nunca enfiada no quadril.
 - Carro/ônibus: interior em escala real (cabeça não bate no teto, perna não atravessa console).
+- Celular/objeto na mão: dedos fecham até encostar, sem atravessar (base/pegada.js). Tapa na testa idem: para na pele.
+- Mãos com dedos longos e finos, 3 falanges articuladas; respiração move cabeça e ombros.
+- Ação com regra (poder) mostra a causa uma vez com calma; montagem depois só lembra.
 
 ## 3. Olhos, piscar, cabelo
 - Os dois olhos olham o mesmo alvo, com o mesmo desvio; nunca convergentes.
@@ -28,6 +32,9 @@ Tudo que já deu errado neste projeto e como evitar. Uma linha por item. Ao corr
 - Pálpebra nunca abaixo de ~50% fora de piscada. Piscar a cada 2,5–5 s (0,12–0,15 s); sem piscar em esforço/poder.
 - Poder do cabelo: no escuro < ~.55 lê como preto; corrida ~.6–.65; esforço máximo 1,0. Teste em 640x360.
 - Fios de cabelo: uma malha só (merge) com balanço na GPU.
+- No 1º quadro de cada corte, reposicione o olhar; ele continua igual ao fim do plano anterior (sem salto).
+- Cabelo do Téo: fios curvos sem calota, fundo escuro raspado por baixo dos fios (sem buracos); siga guia-cabelo.md.
+- Cabelo azul só quando o poder age; tirar o olho do alvo desliga o poder (regra 1) e o cabelo apaga.
 
 ## 4. Ritmo e câmera
 - Close não corta o topo da cabeça: recue 0,3 m ou fov +15%.
@@ -36,6 +43,11 @@ Tudo que já deu errado neste projeto e como evitar. Uma linha por item. Ao corr
 - Objeto pequeno importante grande o bastante para ler; detalhe fino (rachadura) largo, borda clara, tempo em quadro.
 - Etiquetas/texto longe de postes e estruturas.
 - Reação em duas batidas (sério → sorriso), não uma.
+- Tempos são de batida: voz mais longa → batida cresce; nunca encolhe abaixo do mínimo.
+- Inserts (caderno, papel, tela) ≥ 0,8 s cada; montagem em tela de celular ≥ 1,2 s por item e sempre dentro da moldura.
+- Nada novo entra entre câmera e personagem num afastamento: use raycast para tirar carros/placas/cabos da frente.
+- Rig assentado no quadro do corte; folga em cima da cabeça no enquadramento.
+- Objeto de contexto (caderno etc.) precisa de tempo para ser apresentado antes de importar (+ segundos se preciso).
 
 ## 5. Objetos e cenário
 - Z-fighting (relógio piscando/atravessando armário): afaste alguns mm do plano do pôster/parede, `polygonOffset` e/ou `renderOrder`.
@@ -44,6 +56,13 @@ Tudo que já deu errado neste projeto e como evitar. Uma linha por item. Ao corr
 - Objeto não sai pela borda sem motivo (colher vai à frente do rosto, não para fora do quadro).
 - Sangue de nariz: filete fino escuro; seco = marca plana. Nunca bola vermelha.
 - Gráfico/texto fica dentro do papel/tela onde está.
+- Colher flutuando: posicionada a cada quadro pela câmera real: ponto boca–queixo → 25 cm para a câmera → 2,5 cm à direita; fica na frente da metade de baixo do rosto, boca livre; cai dentro da tigela, nunca no chão.
+- Gráfico em papel: escala que cabe (1×/4×/16×); só sai do papel se for intencional.
+- Campo de força e reflexos: azul (e amarelo), nunca verde; confira em quadro de teste.
+- Relâmpago: 2 quadros, só no céu, nunca na tela inteira nem sobre cartela.
+- Placas recorrentes (REGRA 1/2/3): mesmo estilo, escala, fonte, tempo de entrada e mesmo som; entram antes da fala.
+- Objeto que deve ficar parado (prova de regra) não se mexe nem 1 mm.
+- Celular: sem rolagem dupla; tela com conteúdo coerente com a cena.
 
 ## 6. Continuidade com cenas anteriores
 - Plano do gancho repetido depois bate exatamente com a abertura (carro, faróis, porta, posição); compare com cena01-gancho.
@@ -56,6 +75,7 @@ Tudo que já deu errado neste projeto e como evitar. Uma linha por item. Ao corr
 - Flags só de prévia `?previa=1&px=K`: limita pixel ratio, sombra a cada 3º quadro; render final (captura.mjs) não muda.
 - Mesclar geometrias estáticas com BufferGeometryUtils; cabelo numa malha só.
 - Conferir draw calls (`renderer.info.render.calls`) e reduzir.
+- Prévia sem MSAA e na resolução da tela; busca na linha do tempo com pointer events, sem pausar a reprodução.
 
 ## 8. Ver o vídeo sem renderizar (estúdio ao vivo)
 - Cada cena é uma página HTML com `window.renderAt(t)` e `window.pronto`: toca no navegador em tempo real, sem exportar vídeo.
@@ -70,11 +90,20 @@ Tudo que já deu errado neste projeto e como evitar. Uma linha por item. Ao corr
 - AI Studio: lote por personagem para poupar cota (~10 pedidos/modelo/voz/dia). Gerar cedo, logo após o plano.
 - Modelo lite tem clique nos primeiros 10–12 ms: corte o início.
 - Cortar nas pausas com DP por frase; verificar por transcrição quando possível.
+- Gerar todas as vozes logo após o plano aprovado; anotar tempo de cada frase (palavra a palavra) para encaixar batidas.
+- Agente passa de ~150 mil tokens? Escreve PASSAGEM.md e é trocado (agentes chegaram a 160–250 mil).
 
 ## 10. Sons
 - Página com 3 opções por som; cliente escolhe. Síntese provisória até a escolha.
 - Alinhar arquivos de opção pelo momento-chave (impacto), não pelo início.
 - Ducking sob a fala: pico ≈ -12,5 dB; limiter sobre toda a janela da voz, incluindo pausas internas.
+- Ducking do ambiente 4–6 dB (sob fala -5 dB), subida 150 ms, retorno 400 ms; limiter na soma L+R.
+- Opções de SFX em revisao/sfx/<id>_opN.mp3, -18 LUFS, pico -1.
+- Nada que soe como chuva em cena seca: sons repetidos (mordidas, passos) são eventos separados com picos limitados, não cama contínua.
+- Pulso grave/impacto depois do pico de outro som (trovão), embaixo da cauda, nunca junto.
+- Som-chave recorrente (placa REGRA) é o mesmo em todas as aparições; troca em todos os stems quando o cliente escolhe.
+- Vozes de fundo/multidão sem palavras.
+- Stem só é montado depois que a revisão aprova a animação com tempos finais.
 
 ## 11. Erros que o cliente pegou
 | Erro | Causa | Como evitar |
