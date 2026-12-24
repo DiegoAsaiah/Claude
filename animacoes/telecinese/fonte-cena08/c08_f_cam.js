@@ -22,14 +22,14 @@ function linhaDist(a,b,txt,al,pos=.5,alto=.04){if(al<=0)return;const [x1,y1,o1]=
   const mx=Math.min(W*.9,Math.max(W*.1,L(x1,x2,pos))),my=Math.max(H*.1,L(y1,y2,pos)-H*alto);ui.font=`900 ${H*.07}px Inter,sans-serif`;ui.textAlign='center';ui.lineWidth=8*PX;ui.strokeStyle='#05060a';ui.strokeText(txt,mx,my);ui.fillStyle='#ffffff';ui.fillText(txt,mx,my);ui.restore();}
 function contador(t,n){const a=sm((t-tR0()+.2)/.4)*(1-sm((t-B.b20-.8)/.5));if(a<=0)return;ui.save();ui.globalAlpha=a;const x=W*.06,y=H*.08,w=W*.17,h=H*.12;
   ui.fillStyle='rgba(7,19,31,.8)';rr(ui,x,y,w,h,h*.2);ui.fill();ui.strokeStyle='#cfe2ff';ui.lineWidth=3*PX;ui.stroke();
-  ui.fillStyle=n>=NPAS?'#6fff9a':'#ffffff';ui.font=`900 ${H*.075}px Inter,sans-serif`;ui.textAlign='center';ui.fillText(n+'/'+NPAS,x+w/2,y+h*.73);ui.restore();}
+  ui.fillStyle=n>=NPAS+1?'#6fff9a':'#ffffff';ui.font=`900 ${H*.075}px Inter,sans-serif`;ui.textAlign='center';ui.fillText(n+'/'+(NPAS+1),x+w/2,y+h*.73);ui.restore();}
 function palpebras(f){if(f<=0)return;const h=H*.5*f;ui.save();const g1=ui.createLinearGradient(0,0,0,h+H*.12);g1.addColorStop(0,'#000');g1.addColorStop(Math.max(.01,h/(h+H*.12)),'#000');g1.addColorStop(1,'rgba(0,0,0,0)');
   ui.fillStyle=g1;ui.fillRect(0,0,W,h+H*.12);const g2=ui.createLinearGradient(0,H,0,H-h-H*.12);g2.addColorStop(0,'#000');g2.addColorStop(Math.max(.01,h/(h+H*.12)),'#000');g2.addColorStop(1,'rgba(0,0,0,0)');ui.fillStyle=g2;ui.fillRect(0,H-h-H*.12,W,h+H*.12);ui.restore();}
 // =====================================================================================
 // PREPARA (posiciona tudo para o tempo t)
 // =====================================================================================
 const CAM_DBG=(new URLSearchParams(location.search).get('cam')||'').split(',').filter(x=>x!=='').map(Number);
-let ultCubo=-99;
+let ultCubo=-99,VGIRO=0;
 function prepara(t){const [k,b]=batida(t);const lg=lugar(t);const dentro=lg==='adj'||lg==='adjB';
   EXT.forEach(o=>o.visible=!dentro);adj.visible=dentro;adjCar.visible=lg==='adj';asf.visible=asf2.visible=passa.visible=lg==='adj';
   // comboio
@@ -44,14 +44,14 @@ function prepara(t){const [k,b]=batida(t);const lg=lugar(t);const dentro=lg==='a
   cabosTrecho.forEach(([c,a,bb,s,z],i)=>{c.visible=true;const t0=z<7?B.b6+1.85:z<9?B.b6+2.3:B.b7+.15+i*.035;const e=t-t0;if(e<0){poeCabo(c,a,bb);return;}const kk=Math.min(1,e*2.2);
     const b2=bb.clone().lerp(a,kk*.75).add(V(Math.sin(e*12+i)*.6*(1-kk),0,Math.cos(e*9+i)*.6*(1-kk)));poeCabo(c,a,b2);});
   entulho.forEach(bx=>{const u=bx.userData,t0=(u.grupo?tPonta():tCai())+u.dt,e=t-t0;if(e<0||e>4){bx.position.y=-100;return;}const zb=u.grupo?-1:Z1-.3;bx.position.set(u.x+u.vx*e,-.4+u.vy*e-4.9*e*e,zb+(u.grupo?-.5:-.4)*e);bx.rotation.set(u.rx+e*4,u.ry+e*3,0);});
-  MUNDO.respingo(0,0,-4.5,t-(tPonta()+1.9),3);MUNDO.respingo(1,BUS_HELD.x,BUS_HELD.z-2,t-(tSolta()+1.75),4.5);
+  MUNDO.respingo(0,0,-4.5,t-(tPonta()+1.9),3);MUNDO.respingo(1,BUS_RESC.x,BUS_RESC.z-2.5,t-(tSolta()+1.75),4.5);
   // ônibus + campo
-  const S=estadoBus(t);bus.position.set(S.x,S.y,S.z);bus.rotation.set(S.tx,S.yaw,S.rl);bus.visible=S.y>-40;farois.forEach(f=>f.intensity=t<tSolta()?30:0);
+  const S=estadoBus(t);bus.position.set(S.x,S.y,S.z);bus.rotation.set(S.tx,S.yaw,S.rl);portaT.rotation.y=portaAng(t);bus.visible=S.y>-40;farois.forEach(f=>f.intensity=t<tSolta()?30:0);
   const pe=t-tPega()+.25,on=t<tSolta()?Math.max(0,pe)/.2:Math.max(0,1-(t-tSolta())/.5)*(Math.max(0,pe)/.2);campoU.uT.value=t;campoU.uOn.value=on;campoU.uE.value=pe;
-  campo.visible=pe>0&&on>.01;campo.scale.set(2.4+Math.sin(t*3)*.03,2.9+Math.sin(t*2.6)*.03,5.2);
+  campo.visible=pe>0&&on>.01;const czC=L(5.2,3.6,traz(t));campo.scale.set(2.4+Math.sin(t*3)*.03,2.9+Math.sin(t*2.6)*.03,czC); /* no resgate o campo encolhe no comprimento: a porta traseira fica para fora, ao alcance do Caio */
   {bus.updateMatrixWorld();campoU.uHit.value.copy(bus.worldToLocal(teo.position.clone().add(V(0,1.5,0))).sub(campo.position).divide(campo.scale).normalize());}
   const pw=sm(Math.max(0,pe)/.4)*(t<tSolta()?1:Math.max(0,1-(t-tSolta())/.5));
-  faisS.forEach((q,i)=>{const th_=q[0]+t*q[2]*.5,ph=q[1]+Math.sin(t*q[2]+q[3])*.15;faisP[i*3]=Math.sin(ph)*Math.cos(th_)*2.42;faisP[i*3+1]=1.45+Math.cos(ph)*2.92;faisP[i*3+2]=Math.sin(ph)*Math.sin(th_)*5.22;});
+  faisS.forEach((q,i)=>{const th_=q[0]+t*q[2]*.5,ph=q[1]+Math.sin(t*q[2]+q[3])*.15;faisP[i*3]=Math.sin(ph)*Math.cos(th_)*2.42;faisP[i*3+1]=1.45+Math.cos(ph)*2.92;faisP[i*3+2]=Math.sin(ph)*Math.sin(th_)*(czC+.02);});
   faisG.attributes.position.needsUpdate=true;fais.material.opacity=pw*.9;fais.visible=campo.visible;
   azul.intensity=pw*(5+1.5*Math.sin(t*15));azul.position.set(S.x+2.2,S.y+1.5,S.z+1);
   {const e=t-tPega();onda.material.opacity=e>0&&e<.7?(1-e/.7)*.9:0;onda.scale.setScalar(1+Math.max(0,e)*9);onda.position.set(S.x,S.y+1.5,S.z);onda.lookAt(camK.position);}
@@ -75,13 +75,13 @@ function prepara(t){const [k,b]=batida(t);const lg=lugar(t);const dentro=lg==='a
   const pl=posLara(t);lara.position.copy(pl.p);lara.position.y-=.22*ESC_L*(pl.ag||0);
   if(pl.onde==='adj'){lara.position.copy(adjBus.localToWorld(pl.p.clone().sub(ADJ0)));lara.rotation.set(adjBus.rotation.x,pl.ry,0);}else lara.rotation.set(0,pl.ry,0);
   lara.visible=(pl.onde==='adj'&&dentro&&adjBus.visible)||(pl.onde==='ext'&&!dentro);
-  {const vv=(k==='b10'||k==='b11')?(k==='b11'&&b>2.6?0:sm((t-B.b10-.2)/.5)):0; // vira para trás por cima do ombro esquerdo, inclinando para o vão entre os bancos
-  vargas.position.copy(VAR_P).add(V(-.3*vv,.07*vv,.15*vv));vargas.rotation.set(0,Math.PI+2.3*vv,0);}vargas.visible=lg==='adj';
+  {const vv=(k==='b10'||k==='b11')?(k==='b11'&&b>2.6?0:sm((t-B.b10-.15)/.75)+.06*pulso(t-B.b10,.75,.6)):0; // vira para trás por cima do ombro esquerdo, inclinando para o vão entre os bancos
+  vargas.position.copy(VAR_P).add(V(-.22*vv,.05*vv,.1*vv));vargas.rotation.set(0,Math.PI+1.05*vv,0);VGIRO=.75*vv;} /* notas 43.8/46.0: quadril fica no banco, gira tronco + cabeça */vargas.visible=lg==='adj';
   sold.position.copy(SOLD_P);sold.rotation.set(0,Math.PI,0);sold.visible=lg==='adj';
   for(let pass=0;pass<2;pass++){
     if(teo.visible){ET=estadoTeo(t);PK.anima(t);}if(lara.visible){ELa=estadoLara(t);PLa.anima(t);}if(vargas.visible){EV=estadoVargas(t);PV.anima(t);ES=estadoSold(t);PS.anima(t);}if(caio.visible){EC=estadoCaio(t);PC.anima(t);}}
   poderCabelo(poderTeo(t));
-  const n=poePassageiros(t);pasCorpo.visible=pasCab.visible=pasOl.visible=true;
+  const n=poePassageiros(t);
   // reflexo (cubemap): caro; atualiza só de vez em quando, perto do ônibus
   if(!dentro&&Math.abs(t-ultCubo)>(PREVIA?3:.5)){const cv=campo.visible;campo.visible=fais.visible=false;cubo.position.set(S.x,1.2,Math.max(-4,Math.min(30,S.z)));cubo.update(r,cena);campo.visible=cv;fais.visible=cv;ultCubo=t;}
   return n;}
@@ -104,21 +104,21 @@ function camDe(t){const [k,b]=batida(t);let cp,ca,fov=38,esc=0,lento=1;const cz=
   case 'b6':if(b<1.7){cp=V(.9,1.05,Z1+2.9);ca=V(-.2,0,Z1-.2);fov=42;}else if(b<2.6){cp=V(-1.0,1.0,Z1+6.2);ca=V(-3.0,2.4,Z1+1.8);fov=52;} /* rachadura andando → cabos estalando */ else{const f=fT();cp=add(f,V(-.3,.02,-.95));ca=add(f,V(0,-.03,0));fov=36;}break;
   case 'b7':if(b<2.3){cp=V(7,4.5,46-b*.5);ca=V(-1.8,-.5,5);fov=24;} /* nota 30.5: por trás do comboio parado (viatura, carro do Téo) olhando o ônibus no trecho que inclina: a história no quadro */else{const f=fT();cp=add(f,V(-.3,.03,-.95));ca=f;fov=34;}break;
   case 'b8':if(b<3.4){cp=V(9.5,.6,4.5);ca=V(-1,-1.6,-1.5);fov=44;}else{const f=fT();cp=add(f,V(-.3,.02,-.95));ca=f;fov=34;}break;
-  case 'b9':lento=.35;if(b<3.4){cp=V(8.5,1.0,7.5+b*.15);ca=V(-1.0,-1.6,1.5);fov=46;}else{const f=fL();const ad=adjBus.localToWorld(V(-1.15,1.8,-.95));cp=ad;ca=adjBus.localToWorld(adjBus.worldToLocal(f.clone()).add(V(.18,-.22,-.1)));fov=44;}break;
+  case 'b9':lento=.35;if(b<3.4){cp=V(8.5,1.0,7.5+b*.15);ca=V(-1.0,-1.6,1.5);fov=46;}else{const f=fL();const u9=sm((b-3.4)/(DB('b9')-3.4));const ad=adjBus.localToWorld(V(-1.15+.12*u9,1.8-.05*u9,-.95+.2*u9));cp=ad;ca=adjBus.localToWorld(adjBus.worldToLocal(f.clone()).add(V(.18,-.22,-.1)));fov=L(44,38,u9);}break; /* empurra devagar */
   case 'b10':if(b<2.1){cp=PA(-.1,1.62,-.05);ca=PA(.3,1.53,-1.25);fov=50;} // do banco de trás: Vargas vira, grita e aponta para o Téo (rosto 3/4 e mão lidos)
     else{const f=fT();cp=add(f,V(-.42,.05,-.85));ca=add(f,V(-.2,-.03,0));fov=42;}break; // Téo encara o Vargas, sem responder
-  case 'b11':if(b<2.6){const f=fT();cp=add(f,V(-.3,.02,-.95));ca=f;fov=36;}else{const c=CARP(t);cp=add(c,V(5.2,1.7,-4.2));ca=add(c,V(1.6,1.1,.2));fov=40;}break;
-  case 'b12':if(b<3.8){const p=teo.position;cp=add(p,V(1.6,1.3,2.8));ca=add(p,V(-1.2,.9,-6));fov=44;}else{const p=teo.position;cp=V(1.4,1.55,p.z-4.6);ca=add(p,V(0,1.4,0));fov=40;}break;
-  case 'b13':if(b<.85){cp=V(-2.4,2.3,14.5);ca=V(.4,.5,3.6);fov=44;}else if(t<tPega()+.9){const B_=estadoBus(t);cp=V(-8.5,.8,5);ca=V(B_.x,B_.y+1.2,B_.z);fov=L(36,30,sm((t-tPega())/.4));}else{const o=add(TEO_STOP,V(0,1.37,0));cp=V(4.3,2.05,6.0);ca=o;fov=30;}break;
-  case 'b14':{const u=sm(b/DB('b14'));const o=add(TEO_STOP,V(0,1.37,0));cp=V(3.9,1.95,6.2).lerp(V(10,3,6.5),u);ca=o.clone().lerp(V(.9,-.9,4.2),u);fov=L(30,42,u);break;}
+  case 'b11':if(b<2.6){const f=fT();cp=add(f,V(-.3,.02,-.95));ca=f;fov=36;}else{const c=CARP(t);cp=add(c,V(1.7,1.45,4.3));ca=add(c,V(1.15,.85,-.2));fov=46;}break; /* da calçada, por trás da porta que abre: vê a saída */
+  case 'b12':if(b<3.8){const p=teo.position;cp=add(p,V(-1.5,2.0,2.9));ca=add(p,V(.3,.7,-6));fov=44;} /* do lado da pista: grade e cabos não ficam na frente */else{const p=teo.position;cp=V(1.4,1.55,p.z-4.6);ca=add(p,V(0,1.4,0));fov=40;}break;
+  case 'b13':if(b<.85){cp=V(-2.4,2.3,14.5);ca=V(.4,.5,3.6);fov=44;}else if(t<tPega()+.9){const B_=estadoBus(t);cp=V(-8.5,.8,5);ca=V(B_.x,B_.y+1.2,B_.z);fov=L(36,30,sm((t-tPega())/.4));}else{const o=add(TEO_STOP,V(0,1.37,0));cp=V(5.3,2.05,6.0);ca=o;fov=30;}break;
+  case 'b14':{const u=sm(b/DB('b14'));const o=add(TEO_STOP,V(0,1.37,0));cp=V(4.9,1.95,6.2).lerp(V(11,3,6.5),u);ca=o.clone().lerp(V(.9,-.9,4.2),u);fov=L(30,42,u);break;}
   case 'b15':case 'b16':case 'b17':case 'b20':{
     if(k==='b16'&&b<2.8){cp=V(1.2,3.0,3.2);ca=V(-.8,.8,22);fov=46;break;}
     if(k==='b17'&&b<2.8){const c=caio.position;cp=V(-3.6,1.6,c.z+4.5);ca=add(c,V(0,1.0,0));fov=42;break;}
-    if(k==='b17'&&b>=3.9){const f=faceC();cp=V(-1.6,.6,4.4);ca=add(f,V(0,-.05,0));fov=38;break;}
+    if(k==='b17'&&b>=3.9){const f=faceC();cp=V(1.6,1.6,5.0);ca=add(f,V(-.3,-.2,0));fov=42;break;} /* Caio agarra a alavanca e dá os trancos: de lado, fora do ônibus (que agora está na beira) */
     if(k==='b20'&&b<2.0){cp=V(8,2.2,15);ca=V(-1,-3,1);fov=44;break;}
     const f=fT();const d=busW(t).sub(f).setY(0).normalize();const lado_=V(-d.z,0,d.x);cp=add(f,d.clone().multiplyScalar(k==='b15'?1.15:.85).addScaledVector(lado_,.3).add(V(0,.02,0)));ca=add(f,V(0,-.04,0));fov=k==='b15'?L(38,33,sm(b/DB('b15'))):34; /* b15: mais aberto (topo da cabeça e termômetro com folga) */break;}
-  case 'b18':if(b<2.7){cp=V(.2,3.6,12.2);ca=V(-1.1,.2,6.3);fov=46;} /* porta de trás vista da ponte: campo só na borda */else if(b<5.3){cp=V(6.5,7.5,17);ca=V(-1.2,-1,7);fov=40;}else{cp=V(1.6,1.6,2.6);ca=V(-.9,.1,6.2);fov=46;}break;
-  case 'b19':{if(t<tLaraSai()+1.0){cp=V(-2.9,.55,4.3);ca=lara.position.clone().add(V(0,.9,0));fov=44;break;}const f=fL();const d=fT().sub(f).setY(0).normalize();cp=add(f,d.clone().multiplyScalar(.95).addScaledVector(V(-d.z,0,d.x),.25));ca=add(f,V(0,-.04,0));fov=34;break;}
+  case 'b18':if(b<2.7){cp=V(.2,3.6,12.2);ca=V(-1.1,.2,6.3);fov=46;} /* porta de trás vista da ponte: campo só na borda */else if(b<5.3){cp=V(6.5,7.5,17);ca=V(-1.2,-1,7);fov=40;}else{cp=V(1.9,1.5,4.9);ca=V(-.6,1.0,6.5);fov=44;}break; /* por trás do Caio: ele puxa cada um pela mão */
+  case 'b19':{if(t<tLaraSai()+1.0){cp=V(1.9,1.5,4.9);ca=V(-.6,1.0,6.5);fov=44;break;}const f=fL();const d=fT().sub(f).setY(0).normalize();cp=add(f,d.clone().multiplyScalar(.95).addScaledVector(V(-d.z,0,d.x),.25));ca=add(f,V(0,-.04,0));fov=34;break;}
   case 'b21':cp=add(TEO_STOP,V(2.2,1.25,-2.3));ca=add(teo.position,V(-.3,.8,0));fov=44;break;
   case 'b22':{const f=fT();cp=add(f,V(0,.02,0));ca=fL();fov=46;esc=0;break;}
   case 'b23':cp=V(0,1,20);ca=V(0,1,0);esc=1;break;

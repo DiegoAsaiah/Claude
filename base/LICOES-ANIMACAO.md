@@ -130,3 +130,19 @@ Tudo que já deu errado neste projeto e como evitar. Uma linha por item. Ao corr
 | Etiqueta em cima de poste (revisão) | posição fixa | área livre |
 | Close justo demais (revisão) | fov apertado | recuar 0,3 m / fov +15% |
 | Campo de força em 1/3 do quadro (revisão) | plano fechado | abrir o plano, efeito na borda |
+
+## Parte 7 — rodada 2 (notas do cliente)
+- **Veículo x boneco**: veículos andam para −z, o boneco olha para +z em ry=0. Quem pilota/dirige precisa de `ry = veiculo.ry + π`, e as mãos vão em `veiculo.localToWorld(guidão)` (chame `updateMatrixWorld` antes).
+- **Virar sentado**: nunca gire o corpo inteiro (o quadril atravessa o banco). Use `P.giro` (gira só o tronco, em `base/personagem-3d.js`) e mais `faceX` para a cabeça. Vale também em pé, para gritar por cima do ombro.
+- **Plano que conta causa e efeito**: se a fala é "o comboio contra o ônibus", o plano mostra os dois. Um plano só do ônibus é um plano errado.
+- **Mão perto de encosto/apoio de cabeça**: mire no vão entre os bancos ou ao lado do apoio, com a palma aberta. Nunca mire atrás dele.
+- **Carro de fora menor que o cenário de dentro**: o boneco sentado de dentro vaza pelo teto no plano externo. Abaixe-o (`agacha`) nos planos externos.
+- **Chão real**: todo boneco usa `chao(x)` (pista y=0, calçada y=.18) e fica entre as grades. Confira a câmera também: ela não pode ficar fora da grade.
+- **Carro na calçada**: alargue o mundo (ponte 6,4 → 8,4 m) em vez de espremer o carro. Depois confira o gancho (cena01-gancho).
+- **Cotovelo para dentro**: ao empurrar ou estender os braços, defina `P.poloR = V(1,-.7,-.2)` e `P.poloL = V(-1,-.7,-.2)`.
+- **Figurantes instanciados variados**: guarde traços por instância (altura, largura, idade, roupa, calça, pele, 4 cabelos, cor, curvatura). Ponha os mais diferentes nos índices que aparecem de perto. Use 10 chamadas de desenho para todos.
+- **Ninguém nasce de trás de objeto**: quem sai de um ônibus sai por uma porta real (vão escuro + folha que gira), começando *dentro* dele.
+- **Ajuda de mão em mão**: as mãos dos dois saem da **mesma função** (`pasMao`/`macaneta`), para que não haja folga nem atravessamento. O ciclo é: alcança → segura → puxa dando um passo para trás → solta → volta. Cada ajuda dura 1,2 s. A multidão rápida sai sem ajuda num plano aberto.
+- **Forçar uma porta**: 2 trancos falhos (porta −0,07 rad, corpo para trás) e no 3º ela abre com desaceleração e um leve balanço.
+- **Campo/esfera que envolve o veículo**: se alguém precisa alcançar a porta, encolha o campo naquele eixo durante a ação.
+- **Mudança na base**: prove com diferença zero (`compare -metric AE`) em 2 quadros de cada parte, renderizando com o arquivo antigo (`git show <commit>~1:arquivo`). O `git stash` não serve se a mudança já estiver commitada.

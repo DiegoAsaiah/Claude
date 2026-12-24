@@ -31,6 +31,10 @@ const tSolta=()=>F.g49+.9;          // "eu soltei"
 // posição do ônibus ao longo do trecho (s = metros desde a dobradiça)
 function busS(t){if(t<B.b7)return null;return 4+2.5*sm((t-B.b7)/(B.b8+1.8-B.b7));}
 const BUS_HELD={x:-.97,y:-3.35,z:.46,tx:-.4025};   // = estadoBus(2.4) do gancho
+// nota 92.6/97.0: para o resgate o Téo traz o ônibus até a beira (b16, enquanto a moto chega): soleira da porta traseira 5 cm acima da pista, a 25 cm da borda (z=6)
+const BUS_RESC={x:-.97,y:-1.54,z:2.8,tx:-.3};
+const traz=t=>sm((t-B.b16-.3)/3.2);
+const segura=t=>{const u=traz(t);return {x:L(BUS_HELD.x,BUS_RESC.x,u),y:L(BUS_HELD.y,BUS_RESC.y,u),z:L(BUS_HELD.z,BUS_RESC.z,u),tx:L(BUS_HELD.tx,BUS_RESC.tx,u),u};};
 function estadoBus(t){let x=-1.5,y=0,z,tx=0,yaw=0,rl=0;
   if(t<B.b6){z=carZ(t);}
   else if(t<B.b7){const Dd=DB('b6'),tau=t-B.b6,z0=carZ(B.b6),a=2*(2-z0+V0*Dd)/(Dd*Dd);z=z0-V0*tau+a*tau*tau/2;yaw=.04*Math.sin(tau*3)*sm(tau/2);}
@@ -40,6 +44,6 @@ function estadoBus(t){let x=-1.5,y=0,z,tx=0,yaw=0,rl=0;
     y+=Math.max(0,-sw)*1.2;}
   else{const e=t-tCai(),th=tiltT(t),s=busS(t);const x0=-1.1,y0=s*Math.sin(th),z0=Z1-s*Math.cos(th);
     if(t<tPega()){const u=e/.45;x=L(x0,BUS_HELD.x,u);y=L(y0,BUS_HELD.y-.25,u*u);z=L(z0,BUS_HELD.z,u);tx=L(th-.07,BUS_HELD.tx,u);}
-    else if(t<tSolta()){const g=t-tPega();x=BUS_HELD.x;z=BUS_HELD.z;y=BUS_HELD.y+Math.sin(g*9)*.22*Math.exp(-g*2.2)+Math.sin(t*1.7)*.05;tx=BUS_HELD.tx+Math.sin(g*7)*.07*Math.exp(-g*2)+Math.sin(t*1.3)*.02;rl=.07+Math.sin(t*1.1)*.03;}
-    else{const f=t-tSolta();x=BUS_HELD.x;z=BUS_HELD.z-f*1.2;y=BUS_HELD.y-4.9*f*f;tx=BUS_HELD.tx-.25*f;rl=.07+.1*f;if(y<-17.5)y=-60;}}
+    else if(t<tSolta()){const g=t-tPega(),H_=segura(t),q=1-.85*H_.u;x=H_.x;z=H_.z;y=H_.y+(Math.sin(g*9)*.22*Math.exp(-g*2.2)+Math.sin(t*1.7)*.05)*q;tx=H_.tx+q*Math.sin(g*7)*.07*Math.exp(-g*2)+q*Math.sin(t*1.3)*.02;rl=L(.07,.015,H_.u)+q*Math.sin(t*1.1)*.03;}
+    else{const f=t-tSolta(),H_=segura(tSolta());x=H_.x;z=H_.z-f*1.2;y=H_.y-4.9*f*f;tx=H_.tx-.25*f;rl=.07+.1*f;if(y<-17.5)y=-60;}}
   return {x,y,z,tx,yaw,rl};}

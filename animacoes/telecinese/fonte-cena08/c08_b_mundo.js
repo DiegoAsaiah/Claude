@@ -174,6 +174,18 @@ busM.customProgramCacheKey=()=>'busJanelas8';
 const obj=await new OBJLoader().loadAsync('../../base/modelos/onibus/bus.obj');
 {const ms=[];obj.traverse(o=>{if(o.isMesh)ms.push(o);});ms.forEach(o=>{o.material=busM;o.castShadow=o.receiveShadow=true;o.add(new THREE.Mesh(o.geometry,contorno(.025)));});}
 obj.scale.setScalar(1.08);obj.position.y=.54;bus.add(obj);
+// nota 92.6: porta traseira de emergência de verdade (traseira em z=+3,29 local). Dobradiça do lado −x; abre para fora (rotation.y < 0).
+// Atrás dela, um vão escuro com luz quente de dentro: os passageiros saem dele (o casco do modelo continua atrás, escondido pelo vão).
+const PORTA_T={x0:-.42,x1:.43,y0:.55,y1:2.25,z:3.30};
+const vaoT=new THREE.Mesh(new THREE.PlaneGeometry(PORTA_T.x1-PORTA_T.x0,PORTA_T.y1-PORTA_T.y0),new THREE.MeshBasicMaterial({color:'#3a2a18'}));
+vaoT.position.set((PORTA_T.x0+PORTA_T.x1)/2,(PORTA_T.y0+PORTA_T.y1)/2,PORTA_T.z+.005);bus.add(vaoT);
+const portaT=new THREE.Group();portaT.position.set(PORTA_T.x0,PORTA_T.y0,PORTA_T.z+.012);bus.add(portaT);
+{const w=PORTA_T.x1-PORTA_T.x0,h=PORTA_T.y1-PORTA_T.y0;
+ caixa(w,h,.05,'#d89a22',[w/2,h/2,.025],portaT,.012);                                        // folha amarela
+ caixa(w*.78,h*.36,.02,'#1c2433',[w/2,h*.7,.055],portaT,.006);                               // vidro
+ caixa(w*.9,.09,.02,'#c8302a',[w/2,h*.42,.055],portaT,.004);                                 // faixa vermelha "EMERGÊNCIA"
+ caixa(.2,.05,.07,'#b8bcc6',[w*.86,h*.4,.08],portaT,.004);}                                  // maçaneta (alavanca)
+const MACA_T=V(.86*(PORTA_T.x1-PORTA_T.x0),.4*(PORTA_T.y1-PORTA_T.y0),.1);                     // na porta (local de portaT)
 const farois=[-1,1].map(s=>{const f=new THREE.SpotLight('#fff1c8',30,22,.5,.5,1.5);f.position.set(s*.7,.9,-3.1);bus.add(f);const tg=new THREE.Object3D();tg.position.set(s*.7,0,-12);bus.add(tg);f.target=tg;return f;});
 // campo de força azul (o mesmo shader do gancho: casca com fresnel + colmeia + ondas)
 const campoU={uT:{value:0},uOn:{value:0},uHit:{value:V(1,0,0)},uE:{value:-1}};

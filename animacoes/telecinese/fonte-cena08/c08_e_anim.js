@@ -15,15 +15,24 @@ const PA=(x,y,z)=>V(x,y,z).add(ADJ0);
 const lado=t=>t<B.b6;                         // ônibus colado ao lado do carro (planos de dentro)
 const busW=t=>{const s=estadoBus(t);return V(s.x,s.y+1.4,s.z);};
 // ---------- Téo ----------
-const TEO_STOP=V(2.55,.18,8.2);               // onde o gancho mostra o Téo
+// chão: pista y=0, calçada (borda a LARG/2−1,1 do eixo) y=.18. Ponte mais larga (nota 58.6): o Téo fica na calçada, 1 m mais para fora que no gancho
+const CALC=LARG/2-1.1,chao=x=>.18*sm((Math.abs(x)-CALC+.12)/.2);
+const TEO_STOP=V(3.5,.18,8.2);                // onde o gancho mostra o Téo (na calçada)
 const tSai=()=>B.b11+2.8,tRun0=()=>B.b12+.2,tRun1=()=>BF.b12-.4;
 const DOOR_P=t=>V(1.55,0,carZ(t)).add(V(.8*ESC_CAR+.15,0,-.25*ESC_CAR+.55*ESC_CAR));
+const noChao=p=>{p.y=chao(p.x);return p;};
 function posTeo(t){const [k,b]=batida(t);
   if(t<tSai()){const vira=k==='b4'?sm((b-3.4)/.6):k==='b5'?1:0; // b4–b5: vira o tronco para a janela da esquerda (para a Lara)
+    if(k==='b11'&&b>=2.6)return {p:CARP(t).add(V(.5,.57-.47*ESC,.3)),ry:Math.PI,se:1,cd:1,ag:.9,pa:0,ph:0,onde:'ext'}; // plano de fora: ainda sentado, a porta abrindo
     return {p:PA(.5,.57-.47*ESC,.27),ry:Math.PI+.15*vira,giro:.6*vira,se:1,ag:0,pa:0,ph:0,onde:'adj'};} // nota 17.7: sentado, vira só tronco e cabeça (quadril fica no banco)
-  if(t<tRun0()){const u=sm((t-tSai())/1.2),din=CARP(t).add(V(.5,0,.3)),fora=DOOR_P(t).add(V(.55,0,0));return {p:din.lerp(fora,u).setY(.18),ry:angL(Math.PI/2,Math.PI+.12,sm((t-tSai()-.9)/.6)),se:0,ag:1-u,pa:0,ph:0,onde:'ext'};}
-  if(t<tRun1()){const u=(t-tRun0())/(tRun1()-tRun0()),a=DOOR_P(t).add(V(.55,0,0)).setY(.18);const e=u<.85?u/.85*.92:.92+.08*sm((u-.85)/.15);
-    return {p:a.lerp(TEO_STOP,e),ry:Math.PI+.12,se:0,ag:0,pa:u<.9?1:1-sm((u-.9)/.1),ph:(t-tRun0())*9.5,onde:'ext'};}
+  // nota 51.8 (porta e Téo voando): sai SENTADO até a beira do banco (pernas para fora pela porta), põe os pés no chão, levanta abaixando a cabeça sob o teto, vira e corre
+  if(t<tRun0()){const e=t-tSai(),sy=.57-.47*ESC;
+    const s0=CARP(t).add(V(.5,sy,.3)),s1=CARP(t).add(V(1.05,sy,.4)),fora=noChao(DOOR_P(t).add(V(.6,0,.05)));
+    if(e<.5){const u=sm(e/.5);return {p:s0.lerp(s1,u),ry:angL(Math.PI,Math.PI/2,u),se:1,cd:1,ag:.9,pa:0,ph:0,onde:'ext'};} /* cabeça abaixada: o carro de fora é menor que o set de dentro */
+    if(e<1.3){const u=sm((e-.5)/.8);const p=s1.clone().lerp(fora,u);p.y=L(s1.y,fora.y,sm((e-.5)/.6));return {p,ry:Math.PI/2,se:1-u,cd:1-u,ag:Math.max(.9*(1-u/.5),.55*Math.sin(Math.PI*u)),pa:0,ph:0,onde:'ext',mao:1-sm((e-1.1)/.2)};}
+    const u=sm((e-1.3)/.5);return {p:fora,ry:angL(Math.PI/2,Math.PI+.12,u),se:0,ag:0,pa:.6*u,ph:(t-tSai())*9.5,onde:'ext'};}
+  if(t<tRun1()){const u=(t-tRun0())/(tRun1()-tRun0()),a=noChao(DOOR_P(t).add(V(.6,0,.05)));const e=u<.85?u/.85*.92:.92+.08*sm((u-.85)/.15);
+    return {p:noChao(a.lerp(TEO_STOP,e)),ry:Math.PI+.12,se:0,ag:0,pa:u<.9?1:1-sm((u-.9)/.1),ph:(t-tRun0())*9.5,onde:'ext'};}
   const ryB=RY(TEO_STOP,V(BUS_HELD.x,0,BUS_HELD.z));let ag=0;
   if(t>=B.b21)ag=sm((t-B.b21-.2)/.6)*.95;
   return {p:TEO_STOP.clone(),ry:angL(Math.PI+.12,ryB,sm((t-tRun1())/.6)),se:0,ag,pa:0,ph:0,onde:'ext'};}
@@ -55,7 +64,7 @@ function olharTeo(t){const [k,b]=batida(t);const lg=posTeo(t).onde;
   }return busW(t);}
 function estadoTeo(t){const [k,b]=batida(t);const P=POSE0();P.olhar=olharTeo(t);
   const hd=mirar(teo,P.olhar,.5);P.faceX=hd.fx;P.faceY=hd.fy;P.breathe=.012*Math.sin(t*2.2);P.mCurve=0;P.browUp=.2;P.eyeOpen=.85;
-  const ps=posTeo(t);P.passoAmp=ps.pa;P.passo=ps.ph;P.senta=ps.se;P.agacha=ps.ag;P.cadeira=ps.onde==='adj'?1:0; // no banco: pés no assoalho, joelho dobrado
+  const ps=posTeo(t);P.passoAmp=ps.pa;P.passo=ps.ph;P.senta=ps.se;P.agacha=ps.ag;P.cadeira=ps.onde==='adj'?1:(ps.cd||0); // no banco: pés no assoalho, joelho dobrado
   if(ps.giro){P.giro=ps.giro;P.faceX=Math.max(P.faceX,.2*ps.giro/.6);}
   const pw=poderTeo(t);P.poder=pw;P.semPiscar=(t>=tCai()-.2&&t<tSolta())||k==='b8'||k==='b9';
   teo.updateMatrixWorld(true);const fr=(x,y,z)=>teo.localToWorld(V(x,y,z));
@@ -71,12 +80,13 @@ function estadoTeo(t){const [k,b]=batida(t);const P=POSE0();P.olhar=olharTeo(t);
   if(k==='b9'){P.eyeOpen=1.15;P.browUp=.9;P.browSad=.6;P.mOpen=.12;}
   if(k==='b10'){P.browDet=.7;P.eyeOpen=1.0;P.mCurve=-.2;P.armR=[[bt('b10',.2),fr(.13,.62,.32)],[bt('b10',.9),MACA.clone().add(ADJ0)]];P.modeR='grip';}
   if(k==='b11'){P.armR=[[0,MACA.clone().add(ADJ0)]];P.modeR='grip';const s=sm((b-1.2)/.4);P.browDet=L(.6,.95,s);P.browSad=L(.3,0,s);P.mCurve=-.3;P.eyeOpen=L(1,.9,s);P.nod=.05*s;
-    if(ps.onde==='ext'){P.armR=[[0,'rest']];P.modeR='relax';P.slouch=.3*(1-sm((t-tSai())/1.2));}}
+    if(ps.onde==='ext'){P.armR=[[0,'rest']];P.modeR='relax';P.slouch=.3*(1-sm((t-tSai())/1.2));if(ps.se>.5){P.armR=[[0,fr(.13,.62,.32)]];P.armL=[[0,fr(-.13,.62,.32)]];}
+      if(ps.mao>0){COMBOIO.porta.updateMatrixWorld(true);P.armR=[[0,COMBOIO.porta.localToWorld(V(0,.8,.5))]];P.modeR='grip';P.slouch=.35+.3*(ps.ag||0);}}} // mão na beira da porta ao levantar
   if(k==='b12'){P.slouch=.18;P.eyeOpen=1.0;P.browDet=.6;P.mOpen=.08+.04*Math.sin(t*9);P.armR=[[0,'rest']];P.armL=[[0,'rest']];}
   // segurando o ônibus: braço direito esticado para o ônibus (palma para a frente), depois os dois
   const empurra=(s)=>{const f=faceT(),d=busW(t).sub(f).normalize();return f.clone().addScaledVector(d,.62).add(V(0,-.12,0)).addScaledVector(V(-d.z,0,d.x).normalize(),s*.12);};
   if(t>=tCai()-.25&&t<tSolta()+.3){const u=sm((t-tCai()+.25)/.3)*(1-sm((t-tSolta())/.4));
-    P.armR=u>.01?[[0,empurra(1)]]:[[0,'rest']];P.modeR='empurra';if(t>B.b15+1.5){P.armL=[[0,empurra(-1)]];P.modeL='empurra';}
+    P.armR=u>.01?[[0,empurra(1)]]:[[0,'rest']];P.modeR='empurra';P.poloR=V(1,-.7,-.2);P.poloL=V(-1,-.7,-.2); /* nota 78.2: polo do cotovelo para fora/baixo */ if(t>B.b15+1.5){P.armL=[[0,empurra(-1)]];P.modeL='empurra';}
     P.browDet=.95;P.mCurve=-.35;P.eyeOpen=.92;P.mOpen=.05;P.bodyX=Math.sin(t*40)*(t>B.b15?3.5:2)*pw;}
   if(k==='b13'&&t<tCai()){P.eyeOpen=1.0;P.browDet=.6;P.mOpen=.12;P.breathe=.03*Math.sin(t*5);}
   if(k==='b15'){const s=sm(b/DB('b15'));P.eyeOpen=L(.92,.72,s);P.browSad=.6*s;P.browDet=.95;P.mCurve=-.45;P.mOpen=.04+.03*s;P.slouch=.12*s;}
@@ -88,16 +98,16 @@ function estadoTeo(t){const [k,b]=batida(t);const P=POSE0();P.olhar=olharTeo(t);
   if(k==='b21'||k==='b22'){P.eyeOpen=.55;P.browSad=.7;P.slouch=.55;P.mOpen=.08;P.nod=-.1;P.piscar=[bt('b21',1.2),bt('b22',.5)];P.armR=[[0,fr(.2,.3,.25)]];P.armL=[[0,fr(-.2,.3,.25)]];}
   return P;}
 // ---------- Lara ----------
-const tLaraSai=()=>F.l03-1.6;                     // sai por último pela traseira
-const LARA_EDGE=V(-1.25,.15,6.7);
-const busTras=()=>{bus.updateMatrixWorld(true);return bus.localToWorld(V(0,1.05,4.75));};
+const tLaraSai=()=>F.l03-1.6;                     // sai por último pela porta traseira, com a mão do Caio
+const LARA_EDGE=V(-1.15,0,6.75);
 function posLara(t){if(t<B.b11)return {p:PA(-2.45,1.25-.47*ESC_L,.05),ry:Math.PI,se:1,onde:'adj'};
   if(t<tLaraSai())return {p:V(0,-50,0),ry:0,se:0,onde:'fora'};
-  if(t<tLaraSai()+1.0){const u=sm((t-tLaraSai())/1.0);const a=busTras();return {p:a.lerp(LARA_EDGE,u),ry:0,se:0,ag:1-u*.6,onde:'ext'};}
+  const e=t-tLaraSai();
+  if(e<AJ.fim){const r=saida(e,LARA_EDGE,true);return {p:r.p,ry:r.ry,se:0,ag:r.ag||0,onde:'ext',mao:r.a};}
   const ryT=RY(LARA_EDGE,TEO_STOP);
-  if(t<B.b21+.2)return {p:LARA_EDGE.clone(),ry:angL(0,ryT,sm((t-tLaraSai()-1.0)/.5)),se:0,ag:.4*(1-sm((t-tLaraSai()-1.0)/.4)),onde:'ext'};
-  const u=sm((t-B.b21-.2)/2.4);const fim=TEO_STOP.clone().add(V(-.75,0,-.35));return {p:LARA_EDGE.clone().lerp(fim,u),ry:ryT,se:0,pa:u<.95?1:0,ph:t*9,ag:sm((t-B.b21-2.4)/.4)*.7,onde:'ext'};}
-function estadoLara(t){const [k,b]=batida(t);const P=POSE0();const ps=posLara(t);P.senta=ps.se||0;P.cadeira=ps.onde==='adj'?1:0;P.agacha=ps.ag||0;P.passoAmp=ps.pa||0;P.passo=ps.ph||0;
+  if(t<B.b21+.2)return {p:LARA_EDGE.clone(),ry:angL(.35,ryT,sm((e-AJ.fim)/.5)),se:0,ag:0,onde:'ext'};
+  const u=sm((t-B.b21-.2)/2.4);const fim=noChao(TEO_STOP.clone().add(V(-.3,0,-.6)));const p=LARA_EDGE.clone().lerp(fim,u);noChao(p);return {p,ry:ryT,se:0,pa:u<.95?1:0,ph:t*9,ag:sm((t-B.b21-2.4)/.4)*.7,onde:'ext'};}
+function estadoLara(t){const [k,b]=batida(t);const P=POSE0();const ps=posLara(t);P.senta=ps.se||0;P.cadeira=ps.onde==='adj'?1:(ps.cd||0);P.agacha=ps.ag||0;P.passoAmp=ps.pa||0;P.passo=ps.ph||0;
   P.olhar=PA(-.5,1.1,-2.0);P.eyeOpen=.8;P.mCurve=.05;P.roll=.1;P.breathe=.01*Math.sin(t*2.1);
   lara.updateMatrixWorld(true);const fr=(x,y,z)=>lara.localToWorld(V(x,y,z));
   if(ps.onde==='adj'){P.armR=[[0,fr(.12,.55,.3)]];P.armL=[[0,fr(-.12,.55,.3)]];}
@@ -108,9 +118,11 @@ function estadoLara(t){const [k,b]=batida(t);const P=POSE0();const ps=posLara(t)
   if(k==='b5'){P.olhar=faceT();P.armL=[[0,fr(-.25,1.15,.3)]];P.mCurve=.25;P.eyeOpen=.95;P.roll=0;}
   if(k==='b6'){P.olhar=b<1.2?faceT():PA(-1.5,1.0,-6);P.eyeOpen=1.1;P.browUp=.6;P.roll=0;}
   if(k==='b7'||k==='b8'){P.olhar=PA(-1.5,1.0,-6);P.eyeOpen=1.2;P.browUp=.9;P.browSad=.5;P.mOpen=.15;P.roll=0;}
-  if(k==='b9'){P.olhar=adjBus.localToWorld(V(2.5,-.3,6));P.eyeOpen=1.15;P.browUp=.9;P.browSad=.7;P.mOpen=.1;P.roll=0;P.semPiscar=true;
-    P.armL=[[bt('b9',3.6),fr(-.12,.55,.3)],[bt('b9',4.4),adjBus.localToWorld(V(-2.0,1.72,-.5))]];if(b>3.9)P.palmaL=V(-1,0,0);} // palma encostada no vidro (plano x=−1,96 do ônibus)
+  if(k==='b9'){const vb=sm((b-4.3)/1.1);P.olhar=adjBus.localToWorld(V(2.5,-.3,6)).lerp(adjBus.localToWorld(V(-5,1.4,7)),vb); // nota 43.8: em câmera lenta ela vira do vazio para o carro do Téo
+    P.breathe=.022*Math.sin(b*4.2);P.mOpen=.1+.1*pulso(b,4.9,.9);P.browSad=.7+.2*vb;P.nod=-.05*vb;P.shrug=.4*pulso(b,3.5,1.2);P.eyeOpen=1.15;P.browUp=.9;P.browSad=.7;P.mOpen=.1;P.roll=0;P.semPiscar=true;
+    P.armL=[[bt('b9',3.6),fr(-.12,.55,.3)],[bt('b9',4.4),adjBus.localToWorld(V(-2.0,1.72,-.5))],[bt('b9',DB('b9')),adjBus.localToWorld(V(-2.0,1.64,-.42))]];if(b>3.9)P.palmaL=V(-1,0,0);} // palma encostada no vidro (plano x=−1,96 do ônibus)
   if(ps.onde==='ext'){P.olhar=faceT();P.roll=0;P.eyeOpen=1.05;P.browUp=.6;P.browSad=.5;
+    if(ps.mao>0){P.olhar=faceC();P.armR=[[0,maoAjuda(t)||fr(.2,1.0,.4)]];P.modeR='grip';P.armL=[[0,fr(-.3,.95,.25)]];}
     if(k==='b19'){P.mOpen=fala(t,'l03',.36);P.browUp=.9;P.eyeOpen=1.15;P.armR=[[0,fr(.2,1.05,.35)]];}
     if(k==='b20'&&b>1.4){P.olhar=busW(t);P.eyeOpen=1.2;P.browUp=.95;}
     if(k==='b21'||k==='b22'){P.browSad=.8;P.mOpen=.1;P.armR=P.armL=[[0,'rest']];if(t>B.b21+2.4){P.armR=[[0,faceT().add(V(.1,-.25,.15))]];P.modeR='palma';}}}
@@ -121,45 +133,99 @@ function estadoVargas(t){const [k,b]=batida(t);const P=POSE0();P.oculosEsc=0;P.q
   vargas.updateMatrixWorld(true);const fr=(x,y,z)=>vargas.localToWorld(V(x,y,z));P.olhar=PA(.2,1.0,-6);P.armR=[[0,fr(.15,.6,.3)]];P.armL=[[0,fr(-.15,.6,.3)]];
   if(k==='b6'||k==='b7'||k==='b8'||k==='b9'){P.eyeOpen=1.0;P.browUp=.4;P.browDet=.6;}
   if(k==='b10'||k==='b11'){const hd=mirar(vargas,faceT(),.9);P.faceX=hd.fx;P.faceY=hd.fy;}
-  if(k==='b10'){P.olhar=null;P.pupX=-.3;P.pupY=0;P.mOpen=fala(t,'v04',.38);P.browDet=.9;P.eyeOpen=.95;const ap=faceV().lerp(faceT(),.42).add(V(0,-.12,0));P.armR=[[bt('b10',.4),fr(.15,.6,.3)],[bt('b10',.9),ap]];P.modeR='aponta';} // R2.2: olhar fixo para a esquerda da tela (onde está o Téo), os dois olhos iguais
-  if(k==='b11'){P.olhar=faceT();P.browDet=.9;P.mOpen=b<1.4?.1:0;P.armR=[[bt('b11',2.0),fr(.05,1.05,-.25)],[bt('b11',2.5),fr(.1,.95,-.55)]];P.modeR='palma';}
+  P.giro=VGIRO;if(VGIRO>.05)P.faceX=Math.max(P.faceX,.2*VGIRO/.75);
+  if(k==='b10'){P.olhar=null;P.pupX=-.3;P.pupY=0;P.mOpen=fala(t,'v04',.38);P.browDet=.9;P.eyeOpen=.95;const ap=PA(.12,1.45,-.78).add(V(0,.03*Math.sin(t*9)*sm((b-1.2)/.3),.04*Math.sin(t*9)*sm((b-1.2)/.3)));P.armR=[[bt('b10',.5),fr(.15,.6,.3)],[bt('b10',1.1),ap]];P.modeR='aponta';P.poloR=V(1,-.4,-.3);} /* mão pelo vão entre os bancos, por cima do encosto (não atravessa o apoio de cabeça) */ // R2.2: olhar fixo para a esquerda da tela (onde está o Téo), os dois olhos iguais
+  if(k==='b11'){P.olhar=faceT();P.browDet=.9;P.mOpen=b<1.4?.1:0;P.armR=[[0,PA(.12,1.45,-.78)],[bt('b11',2.0),PA(.1,1.4,-.7)],[bt('b11',2.5),PA(.25,1.35,-.4)]];P.modeR='palma';P.poloR=V(1,-.4,-.3);}
   return P;}
 function estadoSold(t){const [k,b]=batida(t);const P=POSE0();P.quepe=1;P.oculosEsc=0;P.senta=1;P.eyeOpen=.7;P.browDet=.15;P.mCurve=-.05;P.olhar=PA(-.4,1.0,-6);
   sold.updateMatrixWorld(true);const fr=(x,y,z)=>sold.localToWorld(V(x,y,z));P.armR=[[0,fr(.18,.85,.42)]];P.armL=[[0,fr(-.18,.85,.42)]];P.modeR=P.modeL='grip';return P;}
 // ---------- Caio e moto ----------
-const MOTO_STOP=V(-2.1,0,10.2),CAIO_EDGE=V(-.55,.18,6.45);
+const MOTO_STOP=V(-2.1,0,10.2),CAIO_EDGE=V(-.3,0,6.45);
 const tMoto=()=>B.b16+.3,tMotoP=()=>B.b16+3.0;
 function estadoMoto(t){if(t<tMoto()){const z=carZ(t)+18;return {p:V(.1,0,z),ry:0,lean:0};}
   const u=cl((t-tMoto())/(tMotoP()-tMoto())),e=1-Math.pow(1-u,2.2);const z=L(carZ(t)+18,MOTO_STOP.z,e);const x=L(.1,MOTO_STOP.x,sm(u*1.6))+.25*Math.sin(u*9)*(1-u);
   return {p:V(x,0,z),ry:-1.1*sm((u-.75)/.25),lean:.25*sm((u-.7)/.2)*(1-sm((u-.95)/.05))};}
 const tDesce=()=>B.b17+.2,tChega=()=>B.b17+2.4;
+// porta traseira: Caio agarra a alavanca (b17+3,6), dá 2 trancos (presa) e no 3º ela abre (b18+0,25)
+const tAgarra=()=>B.b17+3.6,tAbre=()=>B.b18+.25,tSoltaPorta=()=>tAbre()+.4;
+const tranco=t=>pulso(t-B.b17,4.15,.45)+pulso(t-B.b17,4.95,.45)+pulso(t-B.b18,-.15,.4);
+function portaAng(t){if(t<tAbre())return -.07*tranco(t);const u=cl((t-tAbre())/.75);return -1.45*(1-Math.pow(1-u,3))-.06*Math.sin(u*Math.PI)*0+.05*Math.sin(Math.max(0,t-tAbre()-.75)*5)*Math.exp(-Math.max(0,t-tAbre()-.75)*3);}
+const macaneta=()=>{portaT.updateMatrixWorld(true);return portaT.localToWorld(MACA_T.clone());};
 function posCaio(t){const m=estadoMoto(t);
   // nota 5.2 (motoqueiro invertido): a moto anda para −z e o boneco olha para +z com ry=0 → Caio gira π para olhar para o guidão
   if(t<tDesce())return {p:m.p.clone().add(V(0,.18,.3).applyAxisAngle(V(0,1,0),m.ry)),ry:m.ry+Math.PI,ag:.75,moto:true};
-  if(t<tChega()){const u=sm((t-tDesce()-.3)/1.8),a=m.p.clone().add(V(.55,.18,0));return {p:a.lerp(CAIO_EDGE,u),ry:angL(m.ry+Math.PI,Math.PI,sm((t-tDesce())/.5)),ag:sm((t-tChega()+.4)/.4),pa:u>0&&u<1?1:0,ph:t*10};}
-  if(t<B.b20+.5)return {p:CAIO_EDGE.clone(),ry:Math.PI-.15,ag:1};
-  return {p:CAIO_EDGE.clone(),ry:angL(Math.PI-.15,RY(CAIO_EDGE,TEO_STOP),sm((t-B.b20-1.5)/.6)),ag:1-sm((t-B.b20-.5)/.8)};}
+  const ryP=RY(CAIO_EDGE,V(-.97,0,5.7));
+  if(t<tChega()){const u=sm((t-tDesce()-.3)/1.8),a=m.p.clone().add(V(.55,0,0));return {p:a.lerp(CAIO_EDGE,u),ry:angL(m.ry+Math.PI,ryP,sm((t-tDesce())/.5)),ag:0,pa:u>0&&u<1?1:0,ph:t*10};}
+  if(t<B.b20+.5){const p=CAIO_EDGE.clone();let ag=0;
+    // trancos na porta: corpo vai para trás junto
+    if(t<tAbre()+.8)p.z+=.12*tranco(t)+.28*sm((t-tAbre())/.35)*(1-sm((t-tAbre()-.4)/.4));
+    // cada pessoa que ele ajuda: abaixa um pouco ao alcançar, dá um passo para trás ao puxar, volta
+    const h=ajudaAtual(t);if(h){const e=h.e;ag=.28*pulso(e,AJ.s-.05,AJ.p-AJ.s+.35);p.z+=.3*sm((e-AJ.r)/(AJ.p-AJ.r))*(1-sm((e-AJ.p)/(AJ.fim-AJ.p+.25)));p.x+=-.06*sm((e-AJ.s)/.2)*(1-sm((e-AJ.p)/.3));}
+    return {p,ry:ryP,ag};}
+  return {p:CAIO_EDGE.clone(),ry:angL(ryP,RY(CAIO_EDGE,TEO_STOP),sm((t-B.b20-1.5)/.6)),ag:0};}
 function estadoCaio(t){const [k,b]=batida(t);const P=POSE0();const ps=posCaio(t);P.agacha=ps.ag||0;P.passoAmp=ps.pa||0;P.passo=ps.ph||0;
   caio.updateMatrixWorld(true);const fr=(x,y,z)=>caio.localToWorld(V(x,y,z));P.olhar=busW(t);P.eyeOpen=1.0;P.browDet=.6;P.browSad=.4;P.mCurve=-.2;
+  P.poloR=V(1,-.6,-.35);P.poloL=V(-1,-.6,-.35); // nota 78.2: cotovelos para fora/baixo, nunca para dentro
   if(ps.moto){moto.updateMatrixWorld(true);P.olhar=busW(t);P.armR=[[0,moto.localToWorld(V(.3,1.05,-.55))]];P.armL=[[0,moto.localToWorld(V(-.3,1.05,-.55))]];P.modeR=P.modeL='grip';}
   if(k==='b17'&&t>tChega()-.3){P.olhar=faceT();P.mOpen=fala(t,'c07',.4);P.browUp=.6;}
-  if(t>=tR0()&&t<tLaraSai()+1.1){const ph=((t-tR0())/dtR())%1;const baixo=busTras().lerp(CAIO_EDGE,.35),alto=fr(0,.9,.3);
-    const u=sm(ph<.5?ph/.5:1-(ph-.5)/.5);P.armR=[[0,baixo.clone().lerp(alto,u).add(V(.12,0,0))]];P.armL=[[0,baixo.clone().lerp(alto,u).add(V(-.12,0,0))]];P.modeR=P.modeL='grip';P.olhar=baixo;P.mOpen=.06+.05*u;P.slouch=.25;}
+  // porta: estende a mão (0,4 s), agarra a alavanca, trancos (dentes cerrados), abre e solta no meio do giro
+  if(t>=tAgarra()-.45&&t<tSoltaPorta()+.4){const mc=macaneta();const u=sm((t-tAgarra()+.45)/.45),fora=1-sm((t-tSoltaPorta())/.4);
+    const alvo=fr(.2,.95,.45).lerp(mc,u*fora);P.armR=[[0,alvo]];P.modeR=u>.95&&fora>.5?'grip':'relax';
+    if(t>tAgarra()+.3){P.armL=[[0,fr(-.25,.95,.45).lerp(mc.clone().add(V(.08,-.1,.08)),sm((t-tAgarra()-.3)/.4)*fora)]];P.modeL='grip';}
+    P.olhar=mc;P.browDet=.9;P.mCurve=-.35;P.mOpen=Math.max(P.mOpen,.05);P.slouch=.15+.25*tranco(t);}
+  // resgate: mão direita na mão da pessoa (mesma função de posição para os dois), mão esquerda no antebraço/cotovelo dela
+  const h=ajudaAtual(t);
+  if(h){const e=h.e,hp=h.mao,hc=h.cot;const ida=sm((e-AJ.s+.2)/.3),volta=1-sm((e-AJ.p)/.25);const neutro=fr(.18,.95,.4),neutroL=fr(-.18,.95,.4);
+    P.armR=[[0,neutro.lerp(hp,ida*volta)]];P.modeR=ida>.9&&volta>.5?'grip':'relax';P.armL=[[0,neutroL.lerp(hc,sm((e-AJ.s)/.3)*volta)]];P.modeL=P.modeR;
+    P.olhar=h.rosto;P.browDet=.7;P.browSad=.3;P.mCurve=-.1+.25*sm((e-AJ.p)/.3);P.mOpen=.06+.05*pulso(e,AJ.r,.5);P.slouch=.3*pulso(e,AJ.s-.1,.6)-.15*pulso(e,AJ.r,AJ.p-AJ.r+.2);}
+  else if(t>tSoltaPorta()+.4&&t<tLaraSai()+AJ.fim){P.armR=[[0,fr(.2,.95,.42)]];P.armL=[[0,fr(-.2,.95,.42)]];P.olhar=V(-.97,1.2,5.6);} // pronto para o próximo
   if(t>=B.b20+.5){P.olhar=b<2.2?busW(t):faceT();P.eyeOpen=1.1;P.browUp=.7;}
+  // gritando para o Téo com a mão na porta (c07): vira o tronco e a cabeça por cima do ombro, quadril para a porta
+  if(k==='b17'&&t>tChega()-.3){const g=sm((t-tChega()+.3)/.5)*(1-sm((t-F.c07-D.c07+.1)/.4));P.giro=.55*g;if(g>.05){P.olhar=faceT();P.mOpen=fala(t,'c07',.4);}}
+  if(P.olhar){const hd=mirar(caio,P.olhar,.8);P.faceX=Math.max(-.2,Math.min(.2,hd.fx+(P.giro?0:0)));P.faceY=hd.fy;if(P.giro)P.faceX=.2;}
   return P;}
-// ---------- resgate dos 38 ----------
-const tR0=()=>tChega()+.6,dtR=()=>(tLaraSai()-.5-tR0())/NPAS;
-const nSaiu=t=>t<tR0()?0:Math.min(NPAS,Math.floor((t-tR0())/dtR())+1);
-const SLOT=i=>{const c=i%7,r_=Math.floor(i/7);return V(-2.55+c*.42+(r_%2)*.2,.0,11.0+r_*.75);};
-function poePassageiros(t){const bt_=busTras();let n=0;
-  for(let i=0;i<NPAS;i++){const t0=tR0()+i*dtR();const e=t-t0;if(e<0||t>=B.b23){poePas(i,null);continue;}n++;
-    let p,ry=0,inc=0;const edge=V(-1.05+((i%3)-1)*.2,0,6.6);
-    if(e<.7){const u=sm(e/.7);p=bt_.clone().lerp(edge,u);p.y=L(bt_.y-.6,0,u);inc=-.5*(1-u);ry=Math.PI;}
-    else{const u=sm((e-.7)/2.6);p=edge.clone().lerp(SLOT(i),u);ry=u<1?RY(edge,SLOT(i)):Math.PI+(i%5-2)*.15;}
-    poePas(i,p,ry,1.0+(i%4)*.05,inc);}
+// ---------- resgate dos 38 (37 figurantes + Lara) ----------
+// AJ: tempos de uma saída ajudada (s = chega na soleira, r = Caio segura a mão, p = fim do puxão, fim = solta)
+const AJ={s:.4,r:.62,p:1.02,fim:1.22};
+const AJR={s:.22,p:.5,fim:.5};   // saída rápida (plano aéreo, 1 ajuda o outro)
+const AJUDADOS=[[0,1.0],[1,2.05],[NPAS-2,5.35],[NPAS-1,6.2]];   // (pessoa, b18+x): de perto, cada uma com a mão do Caio
+const tR0=()=>B.b18+1.0;
+function t0Pas(i){const a=AJUDADOS.find(q=>q[0]===i);if(a)return B.b18+a[1];return B.b18+2.75+(i-2)*.078;}
+const ajudado=i=>AJUDADOS.some(q=>q[0]===i);
+const SLOT=i=>{const c=i%7,r_=Math.floor(i/7);return V(-2.9+c*.36+(r_%2)*.18,0,10.2+r_*.7);};
+// trajeto de quem sai: dentro (A) → soleira (S) → pista (E, perto do Caio) → lugar no grupo
+function pontosSaida(){bus.updateMatrixWorld(true);return {A:bus.localToWorld(V(0,PORTA_T.y0+.02,2.85)),S:bus.localToWorld(V(0,PORTA_T.y0+.02,PORTA_T.z+.2))};}
+function saida(e,E,ajud){const {A,S}=pontosSaida();const J=ajud?AJ:AJR;let p,ry=.35,a=0,ag=0;
+  if(e<J.s){const u=sm(e/J.s);p=A.clone().lerp(S,u);ry=0;}
+  else if(e<J.p){const u=sm((e-J.s)/(J.p-J.s));const w=ajud?sm((e-J.r)/(J.p-J.r)):u;p=S.clone().lerp(E,w);p.y=L(S.y,E.y,w)+.14*Math.sin(Math.PI*w);ag=.25*Math.sin(Math.PI*w);
+    a=ajud?1.25*sm((e-J.s)/.2):0;}
+  else {p=E.clone();a=ajud?1.25*(1-sm((e-J.p)/(J.fim-J.p))):0;}
+  return {p,ry,a,ag};}
+// mão (e cotovelo) da pessoa que o Caio está ajudando agora: a mesma posição move a mão dele
+function ajudaAtual(t){const lst=AJUDADOS.map(q=>[q[0],B.b18+q[1]]).concat([[-1,tLaraSai()]]);
+  for(const [i,t0] of lst){const e=t-t0;if(e<0||e>AJ.fim+.15)continue;
+    if(i<0){const fr=(x,y,z)=>lara.localToWorld(V(x,y,z));return {e,mao:maoAjuda(t),cot:fr(.25,1.05,.15),rosto:faceL()};}
+    const E=edgeDe(i),r=saida(e,E,true);const mao=pasMao(i,r.p,r.ry,r.a,1),cot=pasMao(i,r.p,r.ry,r.a*.9,1).lerp(r.p.clone().add(V(0,1.1*PTR[i].h,0)),.45);
+    return {e,mao,cot,rosto:r.p.clone().add(V(0,1.32*PTR[i].h,0))};}
+  return null;}
+const edgeDe=i=>V(-.95+((i%3)-1)*.15,0,6.55);
+// mão da Lara quando ajudada: braço direito dela esticado para o Caio
+function maoAjuda(t){const e=t-tLaraSai();if(e<0||e>AJ.fim+.2)return null;const r=saida(e,LARA_EDGE,true);const d=V(Math.sin(r.ry),0,Math.cos(r.ry));
+  return r.p.clone().add(V(0,1.3*ESC_L*.82,0)).addScaledVector(d,.42).add(V(.18,0,0).applyAxisAngle(V(0,1,0),r.ry));}
+let nNoChao=0;
+function poePassageiros(t){let n=0;
+  for(let i=0;i<NPAS;i++){const t0=t0Pas(i),e=t-t0;if(e<0||t>=B.b23){poePas(i,null);continue;}
+    const aj=ajudado(i),J=aj?AJ:AJR,E=edgeDe(i);let p,ry,a=0,ag=0;
+    if(e<J.fim){const r=saida(e,E,aj);p=r.p;ry=r.ry;a=r.a;ag=r.ag;}
+    else{const u=sm((e-J.fim)/2.4);const S_=SLOT(i);p=E.clone().lerp(S_,u);ry=u<1?RY(E,S_):Math.PI+(i%5-2)*.15;
+      const anda=u>0&&u<1?1:0;a=anda*.35*Math.sin((e-J.fim)*9);}
+    if(e>=J.p)n++;
+    const bL=e>=J.fim?-a:0,olhaT=e>J.fim+2.4?1:0;
+    poePas(i,p.clone().add(V(0,-.12*ag,0)),olhaT?RY(p,TEO_STOP)*.6+ry*.4:ry,1,0,a,bL);}
   // três rostos nas janelas do ônibus inclinado (b9, plano de dentro)
-  for(let j=0;j<3;j++){const i=NPAS+j;if(lugar(t)==='adjB'){const p=adjBus.localToWorld(V(-2.45,.75,-2.2+j*1.6-(j>0?.6:0)));poePas(i,p,Math.PI/2*.3,1.05,adjBus.rotation.x);}else poePas(i,null);}
+  for(let j=0;j<3;j++){const i=NPAS+j;if(lugar(t)==='adjB'){const p=adjBus.localToWorld(V(-2.45,.75,-2.2+j*1.6-(j>0?.6:0)));poePas(i,p,Math.PI/2*.3,1.05,adjBus.rotation.x,j===1?.9+.2*Math.sin(t*2):0);}else poePas(i,null);}
   // passageiros sentados no ônibus colado ao carro (b2–b8): dois na frente e dois atrás da Lara
   for(let j=0;j<4;j++){const i=NPAS+3+j;if(lugar(t)==='adj'&&t<B.b9){const p=adjBus.localToWorld(V(j%2?-3.1:-2.45,.75,[-1.8,-1.8,1.8,2.7][j]));poePas(i,p,Math.PI,1.0,0);}else poePas(i,null);}
-  pasCorpo.instanceMatrix.needsUpdate=pasCab.instanceMatrix.needsUpdate=pasOl.instanceMatrix.needsUpdate=true;
+  pasFim();
+  if(t>=tLaraSai()+AJ.p)n++;nNoChao=n;
   busU.uVazio.value=t<tR0()?0:Math.min(1,(t-tR0())/(tLaraSai()+.6-tR0()));return n;}

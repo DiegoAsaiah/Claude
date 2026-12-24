@@ -57,14 +57,52 @@ const moto=new THREE.Group();cena.add(moto);
 const sprayN=120,sprayG=new THREE.BufferGeometry(),sprayP=new Float32Array(sprayN*3);sprayG.setAttribute('position',new THREE.BufferAttribute(sprayP,3));
 const sprayS=[...Array(sprayN)].map((_,i)=>{const rr=rndS(1300+i);return [rr()-.5,rr(),rr()-.5,rr()];});
 const spray=new THREE.Points(sprayG,new THREE.PointsMaterial({color:'#bcd0f0',size:.05,transparent:true,opacity:0,depthWrite:false}));spray.frustumCulled=false;cena.add(spray);
-// ---------- passageiros (38): figuras simples instanciadas (2 chamadas de desenho para todos) ----------
-const NPAS=38;
-const pasCorpo=new THREE.InstancedMesh(new THREE.CapsuleGeometry(.2,.62,4,10).translate(0,.62,0),toon('#ffffff'),NPAS+12);
-const pasCab=new THREE.InstancedMesh(new THREE.SphereGeometry(.15,14,10).translate(0,1.3,0),toon('#e8bc98'),NPAS+12);
-pasCorpo.castShadow=pasCab.castShadow=true;pasCorpo.frustumCulled=pasCab.frustumCulled=false;cena.add(pasCorpo,pasCab);
-{const rr=rndS(321);const roupas=['#c84a4a','#3a6aa8','#4a8a4a','#8a5ac8','#d8a030','#2a2f3a','#a85a3a','#5a8aa8'],peles=['#f1d2bc','#c99470','#8a5a3e','#e8bc98','#a8714f'];
- for(let i=0;i<NPAS+12;i++){pasCorpo.setColorAt(i,new THREE.Color(roupas[Math.floor(rr()*roupas.length)]));pasCab.setColorAt(i,new THREE.Color(peles[Math.floor(rr()*peles.length)]));}}
-const pasOl=new THREE.InstancedMesh(pasCorpo.geometry,contorno(.012),NPAS+12);pasOl.frustumCulled=false;cena.add(pasOl);
-const _m4=new THREE.Matrix4(),_q=new THREE.Quaternion(),_s=V(1,1,1);
-for(let i=0;i<NPAS+12;i++){pasCorpo.setMatrixAt(i,new THREE.Matrix4().makeScale(0,0,0));pasCab.setMatrixAt(i,new THREE.Matrix4().makeScale(0,0,0));pasOl.setMatrixAt(i,new THREE.Matrix4().makeScale(0,0,0));}
-function poePas(i,p,ry,esc=1,inc=0){if(!p){_m4.makeScale(0,0,0);}else{_q.setFromEuler(new THREE.Euler(inc,ry,0));_s.setScalar(esc);_m4.compose(p,_q,_s);}pasCorpo.setMatrixAt(i,_m4);pasCab.setMatrixAt(i,_m4);pasOl.setMatrixAt(i,_m4);}
+// ---------- passageiros: 37 figurantes + a Lara = 38. Nota 92.6 (bonecos genéricos): cada um tem altura, largura, idade (criança/adulto/idoso),
+// roupa, calça, pele, cabelo (careca/curto/comprido/coque) e cor de cabelo próprios; olhos; braços que se mexem (dar a mão ao Caio).
+// Tudo instanciado: 10 chamadas de desenho para todos.
+const NPAS=37,NPT=NPAS+12;
+const pg=(g,x,y,z)=>g.translate(x,y,z);
+const geoPerna=mergeGeometries([pg(new THREE.CapsuleGeometry(.075,.42,3,8),-.09,.29,0),pg(new THREE.CapsuleGeometry(.075,.42,3,8),.09,.29,0)]);
+const geoTronco=pg(new THREE.CapsuleGeometry(.19,.36,4,10),0,.84,0);
+const geoCab=pg(new THREE.SphereGeometry(.14,14,10),0,1.32,0);
+const geoOlhos=mergeGeometries([pg(new THREE.SphereGeometry(.022,8,6),-.05,1.345,.125),pg(new THREE.SphereGeometry(.022,8,6),.05,1.345,.125)]);
+const geoCabC=pg(new THREE.SphereGeometry(.152,14,8,0,Math.PI*2,0,Math.PI*.5).rotateX(-.35),0,1.34,-.012);   // curto (calota puxada para trás, testa livre)
+const geoCabL=mergeGeometries([pg(new THREE.SphereGeometry(.155,14,8,0,Math.PI*2,0,Math.PI*.55).rotateX(-.3),0,1.34,-.015),pg(new THREE.CapsuleGeometry(.12,.22,3,8).scale(1.15,1,.55),0,1.16,-.1)]); // comprido
+const geoCoque=mergeGeometries([pg(new THREE.SphereGeometry(.15,14,8,0,Math.PI*2,0,Math.PI*.5).rotateX(-.35),0,1.34,-.012),pg(new THREE.SphereGeometry(.075,10,8),0,1.47,-.1)]); // coque (idosa)
+const geoBraco=pg(new THREE.CapsuleGeometry(.055,.36,3,8),0,-.21,0);   // pivô no ombro, pendurado
+const mkI=(g,m)=>{const im=new THREE.InstancedMesh(g,m,NPT);im.frustumCulled=false;im.castShadow=true;cena.add(im);return im;};
+const pasPerna=mkI(geoPerna,toon('#ffffff')),pasCorpo=mkI(geoTronco,toon('#ffffff')),pasOl=mkI(geoTronco,contorno(.012)),pasCab=mkI(geoCab,toon('#ffffff')),
+  pasOlho=mkI(geoOlhos,new THREE.MeshBasicMaterial({color:'#15100c'})),pasCabC=mkI(geoCabC,toon('#ffffff')),pasCabL=mkI(geoCabL,toon('#ffffff')),pasCoque=mkI(geoCoque,toon('#ffffff')),
+  pasBrR=mkI(geoBraco,toon('#ffffff')),pasBrL=mkI(geoBraco,toon('#ffffff'));
+pasOl.castShadow=pasOlho.castShadow=false;
+const PAS_TODOS=[pasPerna,pasCorpo,pasOl,pasCab,pasOlho,pasCabC,pasCabL,pasCoque,pasBrR,pasBrL];
+// traços de cada um (fixos, sem sorteio novo a cada quadro)
+const PTR=(()=>{const rr=rndS(321);const pick=a=>a[Math.floor(rr()*a.length)];
+  const roupas=['#c84a4a','#3a6aa8','#4a8a4a','#8a5ac8','#d8a030','#2a2f3a','#a85a3a','#5a8aa8','#e07a9a','#2f7f7a','#f0f0ea','#7a3a5a','#c8b48a','#e8c232'],
+    calcas=['#2a3550','#1d1f26','#4a4038','#3d5a80','#6a6a72','#5a3a2a','#20304a'],peles=['#f1d2bc','#c99470','#8a5a3e','#e8bc98','#a8714f','#6a4230'],
+    cabs=['#15110e','#2a1c14','#5a3a22','#8a5a2a','#d8b46a','#a8452a'];
+  const L_=[];for(let i=0;i<NPT;i++){const r=rr();const idade=r<.14?'cr':r<.8?'ad':'id';
+    let h=idade==='cr'?.62+rr()*.12:idade==='id'?.9+rr()*.08:.95+rr()*.16,w=idade==='cr'?.8:.85+rr()*.4;
+    let hair=idade==='id'?(rr()<.45?3:rr()<.5?1:0):pick([1,1,2,2,0,1,2]),hc=idade==='id'?pick(['#d8d8d8','#b8b8b8','#eeeeea']):pick(cabs);
+    L_.push({h,w,idade,roupa:pick(roupas),calca:pick(calcas),pele:pick(peles),hair,hc,curva:idade==='id'?.14:0});}
+  // alguns marcantes (lidos de perto): idoso de cabelo branco e casaco vinho, mãe e filho, homem grande de capa amarela, moça de vermelho e cabelo comprido
+  Object.assign(L_[0],{idade:'ad',h:1.06,w:1.0,roupa:'#e07a9a',calca:'#20304a',hair:2,hc:'#2a1c14',curva:0});
+  Object.assign(L_[1],{idade:'id',h:.92,w:1.0,roupa:'#7a3a5a',calca:'#4a4038',hair:0,hc:'#eeeeea',pele:'#c99470',curva:.16});
+  Object.assign(L_[2],{idade:'cr',h:.64,w:.8,roupa:'#e8c232',calca:'#3d5a80',hair:1,hc:'#15110e'});
+  Object.assign(L_[3],{idade:'ad',h:1.0,w:.95,roupa:'#2f7f7a',calca:'#1d1f26',hair:2,hc:'#d8b46a'});
+  Object.assign(L_[NPAS-2],{idade:'ad',h:1.14,w:1.3,roupa:'#e8c232',calca:'#1d1f26',hair:1,hc:'#15110e',pele:'#8a5a3e'});
+  Object.assign(L_[NPAS-1],{idade:'id',h:.9,w:.95,roupa:'#c8b48a',calca:'#6a6a72',hair:3,hc:'#d8d8d8',curva:.15});
+  return L_;})();
+for(let i=0;i<NPT;i++){const q=PTR[i];const c=x=>new THREE.Color(x);pasPerna.setColorAt(i,c(q.calca));pasCorpo.setColorAt(i,c(q.roupa));pasCab.setColorAt(i,c(q.pele));
+  pasBrR.setColorAt(i,c(q.roupa));pasBrL.setColorAt(i,c(q.roupa));for(const m of[pasCabC,pasCabL,pasCoque])m.setColorAt(i,c(q.hc));}
+const _m4=new THREE.Matrix4(),_m5=new THREE.Matrix4(),_q=new THREE.Quaternion(),_s=V(1,1,1),_z=new THREE.Matrix4().makeScale(0,0,0);
+// poePas(i, posição dos pés, rumo, escala extra, inclinação, braço direito/esquerdo (ângulo para a frente, 0 = pendurado))
+function pasMat(i,p,ry,esc=1,inc=0){const q=PTR[i];_q.setFromEuler(new THREE.Euler(inc+q.curva,ry,0));_s.set(q.w*esc,q.h*esc,q.w*esc);return _m4.compose(p,_q,_s);}
+function pasMao(i,p,ry,a,lado=1,esc=1,inc=0){const M=pasMat(i,p,ry,esc,inc).clone();const sx=(.22)*lado;return V(sx,1.08,0).add(V(0,-.44,0).applyAxisAngle(V(1,0,0),-a)).applyMatrix4(M);}
+function poePas(i,p,ry,esc=1,inc=0,bR=0,bL=0){if(!p){PAS_TODOS.forEach(m=>m.setMatrixAt(i,_z));return;}
+  const M=pasMat(i,p,ry,esc,inc);const q=PTR[i];
+  for(const m of[pasPerna,pasCorpo,pasOl,pasCab,pasOlho])m.setMatrixAt(i,M);
+  pasCabC.setMatrixAt(i,q.hair===1?M:_z);pasCabL.setMatrixAt(i,q.hair===2?M:_z);pasCoque.setMatrixAt(i,q.hair===3?M:_z);
+  for(const [m,sx,a] of[[pasBrR,.22,bR],[pasBrL,-.22,bL]]){_m5.makeRotationX(-a+.0).premultiply(new THREE.Matrix4().makeTranslation(sx,1.08,0));m.setMatrixAt(i,_m5.premultiply(M).clone());}}
+for(let i=0;i<NPT;i++)poePas(i,null);
+const pasFim=()=>{PAS_TODOS.forEach(m=>{m.instanceMatrix.needsUpdate=true;});};
