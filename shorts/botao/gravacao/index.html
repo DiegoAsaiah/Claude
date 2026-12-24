@@ -16,6 +16,10 @@ canvas{width:100%;height:90px;background:var(--card);border-radius:12px;display:
 </style></head><body>
 <header><div><h1>Estúdio de gravação</h1><p>Grave a fala, disfarce a voz e envie para o Claude.</p></div></header>
 <main>
+<h2>Seus takes com disfarce novo (sem robô)</h2>
+<p>Fiz com uma ferramenta melhor, aqui do meu lado. Ouça e me diga a letra: <b>A</b> = um pouco mais agudo, <b>B</b> = bem mais agudo (desenho), <b>C</b> = mais agudo mantendo o timbre. Falta o "Mais um.".</p>
+<div style="overflow-x:auto"><table style="border-collapse:collapse"><tr><th></th><th>Cru</th><th>A</th><th>B</th><th>C</th></tr><tr><th>Uau!</th><td><audio controls preload="none" src="opcoes/uau_cru.mp3"></audio></td><td><audio controls preload="none" src="opcoes/uau_A.mp3"></audio></td><td><audio controls preload="none" src="opcoes/uau_B.mp3"></audio></td><td><audio controls preload="none" src="opcoes/uau_C.mp3"></audio></td></tr><tr><th>...Oi?</th><td><audio controls preload="none" src="opcoes/oi_cru.mp3"></audio></td><td><audio controls preload="none" src="opcoes/oi_A.mp3"></audio></td><td><audio controls preload="none" src="opcoes/oi_B.mp3"></audio></td><td><audio controls preload="none" src="opcoes/oi_C.mp3"></audio></td></tr><tr><th>Aperta!</th><td><audio controls preload="none" src="opcoes/aperta_cru.mp3"></audio></td><td><audio controls preload="none" src="opcoes/aperta_A.mp3"></audio></td><td><audio controls preload="none" src="opcoes/aperta_B.mp3"></audio></td><td><audio controls preload="none" src="opcoes/aperta_C.mp3"></audio></td></tr><tr><th>Ufa.</th><td><audio controls preload="none" src="opcoes/ufa_cru.mp3"></audio></td><td><audio controls preload="none" src="opcoes/ufa_A.mp3"></audio></td><td><audio controls preload="none" src="opcoes/ufa_B.mp3"></audio></td><td><audio controls preload="none" src="opcoes/ufa_C.mp3"></audio></td></tr></table></div>
+<style>td,th{padding:6px;text-align:left}audio{width:180px}</style>
 <h2>1. Escolha a fala</h2>
 <div class="row" id="falas"></div>
 <p class="mut" id="dica"></p>
@@ -23,7 +27,7 @@ canvas{width:100%;height:90px;background:var(--card);border-radius:12px;display:
 <div class="row"><button id="rec">● Gravar</button><button id="ouvirCru" disabled>▶ Ouvir cru</button></div>
 <p id="msg"></p>
 <canvas id="onda"></canvas>
-<h2>3. Disfarce a voz</h2>
+<h2>3. Disfarce a voz (prévia simples; o disfarce final eu faço)</h2>
 <div class="row" id="presets"></div>
 <div id="ctls"></div>
 <div class="row"><button id="ouvir" disabled>▶ Ouvir com efeitos</button><button id="ouvirOrig">▶ Voz atual do Tito</button></div>
