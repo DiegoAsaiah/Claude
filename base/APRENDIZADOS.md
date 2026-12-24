@@ -71,3 +71,9 @@
 - Publicação: título com emoji + pergunta, descrição curta com pergunta para comentar e hashtags #shorts #animação #humor #recorteemcena. Miniatura = quadro expressivo + texto grande; Taisly só aceita quadro do vídeo (previewTime), a miniatura com texto se troca no YouTube.
 - Taisly não cancela nem reagenda: ele cancela no app.
 - Pedidos fora do projeto (ex.: anúncios da Zagh) precisam de plugin/conector; não há acesso sem ele.
+
+## Dados do YouTube (24/12, análise do próprio YouTube Studio)
+- Canal: 11.227 views, +34 inscritos, 96,6% vem do feed de Shorts, 99,8% espectadores novos, só 8 voltaram. "Continuaram assistindo" médio 55,95%.
+- Melhor: "E se desse pra ver a BATERIA das pessoas?" 2.912 views, 70,55% continuaram, 70,51% visualizado médio, +8 inscritos.
+- "Voz do futuro: NÃO OLHA PRA TRÁS" 61,6% / 1.268 views. Pior: "SUPERVELOCIDADE" 43,35% visualizado médio.
+- Regras daí: 1) primeiros 2–3 s já na pergunta ou na cena mais curiosa, com movimento, sem introdução; 2) sem pausas longas, pequenas revelações a cada poucos segundos até o fim; 3) série fixa "E se..." reconhecível (mesma abertura, mesmo Tito) para virar recorrente; 4) não repetir tema parecido em sequência (ex.: tempo parado duas vezes em poucos dias).
