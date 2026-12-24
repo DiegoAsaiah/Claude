@@ -53,3 +53,8 @@
 - Caio: (2c) já seguia o comboio de moto (pequeno no b2 e farol no vidro de trás no b10), acelera e chega no b16.
 - 38 passageiros: (3a) grupo crescendo + contador "1/38 … 38/38".
 - Gancho do fim: (4b) preto + voz longe da Lara "Téo… Téo…" (feita do início de l03, com eco) + bip de hospital.
+
+## Decisões parte 8 (Asaiah)
+- Corredor: (1a ajustada) Téo e Caio se reconciliam: mão aberta → Caio olha ~1 s → segura → Téo puxa e ele levanta; sorriso pequeno, sem abraço; depois de "Mas eu lembro quem voltou pra ponte".
+- Poder: (2a) só o copo. Helena: (3a) não aparece. Gancho: (4a) celular "Dra. Helena enviou um vídeo" → play → preto.
+- Animação: cena09-parte8.html, fonte em fonte-cena09/ (monta.sh). Começa no global 739.97.

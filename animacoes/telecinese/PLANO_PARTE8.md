@@ -1,8 +1,8 @@
 # Plano da parte 8 · Capítulo 6 "DEPOIS"
 
-**DECISÕES PENDENTES** (ver fim). Animação futura: `cena09-parte8.html`, fonte em `fonte-cena09/` (molde `fonte-cena07/` = laboratório/corredor da parte 6).
+**DECISÕES TOMADAS** pelo Asaiah: 1a (reconciliação), 2a, 3a, 4a (ver fim). Animação: `cena09-parte8.html`, fonte em `fonte-cena09/` (molde `fonte-cena07/` = laboratório/corredor da parte 6).
 
-Começa no global **739.97** (fim da parte 7). Duração alvo **~80 s**, termina perto do global **820.0** (13:40).
+Começa no global **739.97** (fim da parte 7). Duração alvo **~84 s** (com a reconciliação), termina perto do global **824** (13:44).
 Página: t=0 da página = global 739.97.
 Regras: base/FLUXO-EQUIPE.md, base/LICOES-ANIMACAO.md, base/CHECKLIST-REVISAO.md, guia-cabelo.md, PASSAGEM.md, METRICAS.md.
 **Regra deste plano:** tempos são de batida. Voz real mais longa → batida cresce; nunca encolhe abaixo do mínimo (reação 0,8–1,5 s; nada importante < 0,6 s). Cadeia sempre: CAUSA → alguém OLHA → REAÇÃO → CONSEQUÊNCIA.
@@ -37,7 +37,7 @@ Ritmo: capítulo calmo, de respiro. Câmera quase parada, empurrões lentos, sem
 | v05_vargas | Vargas em cena, na porta | 6.19 | 42.0 (781.97) |
 | c08_caio | Caio em cena, baixo | 4.41 | 57.0 (796.97) |
 | g53_teo | Téo narração | 4.96 | 63.0 (802.97) |
-| g54_teo | Téo narração | 5.56 | 70.0 (809.97) |
+| g54_teo | Téo narração | 5.56 | 73.0 (812.97) |
 Ordem = ordem do roteiro. Voz total ~40,2 s; o resto é olhar/reação (capítulo emocional, deixar respirar).
 - t04 tem só 0,73 s: o riso tem que estar NO ROSTO antes e depois (ombros sobem 0,5 s antes, sorriso fica 1 s depois).
 
@@ -56,11 +56,11 @@ Ordem = ordem do roteiro. Voz total ~40,2 s; o resto é olhar/reação (capítul
 | 10 | 49.0–52.0 (789.0–792.0) | Close Téo → Vargas | Téo faz que sim, pequeno. Vargas faz um aceno de cabeça e sai. Lara aperta a mão dele de novo. | Téo olha a porta vazia 0,8 s; respira (ombros descem). | Fecha o conflito com o Estado. | — |
 | 11 | 52.0–57.0 (792.0–797.0) | Corredor, plano aberto, câmera baixa (mesmo eixo do b8 da parte 6) | Téo sai do quarto de camisola, empurrando o suporte de soro (rodinhas). Para. No chão, encostado na parede, Caio sentado, joelhos dobrados, cabeça baixa. | Téo vê o Caio (para no meio do passo, 1 s). Caio ouve as rodinhas, levanta a cabeça devagar (0,8 s) e olha o Téo. | Encontro. | — |
 | 12 | 57.0–62.5 (797.0–802.5) | Plano médio Caio de cima (POV do Téo) → close Caio | Caio fala sem levantar; olha o Téo e baixa os olhos no "não tô pedindo". | Caio olha Téo → chão. Téo, imóvel, olhos no Caio. | Pedido sem pedir. | c08 |
-| 13 | 62.5–69.0 (802.5–809.0) | Close Téo → plano dos dois | Silêncio de corredor. Téo não responde em voz. Final do momento = Decisão 1. | Téo olha o Caio (raiva antiga → cansaço → lembrança da ponte, 1,5 s). | Resposta honesta. | g53 |
-| 14 | 69.0–76.0 (809.0–816.0) | Plano aberto do corredor, câmera recua devagar; luz da janela do fim | Os dois pequenos no corredor iluminado (ou Téo voltando para o quarto, onde a Lara espera na porta — ver Decisão 1). | — | Moral do vídeo. | g54 |
-| 15 | 76.0–80.0 (816.0–820.0) | Gancho (Decisão 4) | Puxa a seção final (Osaka). | — | — | — |
+| 13 | 62.5–72.5 (802.5–812.5) | Close Téo → plano dos dois (perfil 3/4, os dois rostos legíveis) | g53 sobre o close (raiva antiga → cansaço → lembrança da ponte). SÓ DEPOIS de "…quem voltou pra ponte": Téo estende a mão aberta (68.3); Caio olha a mão ~1 s, olha o Téo, segura (69.6); Téo puxa e o Caio levanta (69.8–71.0, peso, Téo dá meio passo para trás); os dois de pé, mãos ainda juntas, sorriso pequeno entre eles (71.0–72.5). Sem abraço. | Téo olha o Caio; Caio: mão → Téo → sorriso tímido. | Perdão que veio depois. | g53 |
+| 14 | 72.5–80.0 (812.5–820.0) | Plano aberto do corredor, câmera recua devagar; luz da janela do fim | Os dois de pé, soltam as mãos; Caio dá um tapinha no ombro do Téo. Lara aparece na porta do quarto e vê os dois (sorri). | Lara olha os dois. | Moral do vídeo. | g54 |
+| 15 | 80.0–84.0 (820.0–824.0) | Close na mesinha do quarto → insert do celular | Celular do Téo vibra ao lado do copo; tela: "Dra. Helena enviou um vídeo" (≥ 1,2 s); o dedo do Téo toca no play; corta para preto. | — | Puxa Osaka. | — |
 
-Total **~80 s**, 15 batidas, global 739.97 → ~820.0.
+Total **~84 s**, 15 batidas, global 739.97 → ~824.
 
 ## Cabelo, olhos, rosto
 - Cabelo: PRETO o tempo todo; **azul fraco** só b6 (copo sobe) e um lampejo em b7; volta em 0,5–0,8 s.
@@ -112,3 +112,9 @@ Total **~80 s**, 15 batidas, global 739.97 → ~820.0.
    a) De volta ao quarto, o celular do Téo vibra na mesinha (ao lado do copo); tela grande: "Dra. Helena enviou um vídeo"; ele aperta play, corta para preto (recomendado: liga com a fala "a Dra. Helena me mandou um vídeo").
    b) Cartão "UMA SEMANA DEPOIS" sobre preto, e o som de um lápis girando numa mesa.
    c) Close no copo da mesinha girando sozinho devagar, sem o Téo no quadro, corta para preto (deixa no ar quem fez).
+
+## Decisões do Asaiah (tomadas)
+1. (a, ajustada) **Reconciliação:** Téo estende a mão aberta, o Caio olha ~1 s, segura e o Téo puxa ele para levantar. Calor, sorriso pequeno entre os dois, sem abraço. O aperto vem DEPOIS de "Mas eu lembro quem voltou pra ponte" (a narração vira perdão que veio depois).
+2. (a) Só o copo (b6, e treme de novo menor no b7).
+3. (a) Helena não aparece; só citada no g52.
+4. (a) Celular vibra na mesinha, "Dra. Helena enviou um vídeo", play, preto.
