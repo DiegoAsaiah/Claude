@@ -74,3 +74,4 @@ Aperto em ordem com contato real (Téo dá um passo e se abaixa; contato em t 71
 - (2a) g57 sobre preto com "E SE FOSSE VOCÊ?". (3b) cartão "O CAIO MERECE PERDÃO?" + "COMENTA: SIM ou NÃO". (4a) tela final 20 s no quarto de Osaka, lápis para apontando para o vídeo, "A HISTÓRIA DELA →".
 - Osaka é a cidade (Japão), não uma pessoa; a menina não tem nome no roteiro.
 - Animação: cena10-parte9.html, fonte em fonte-cena10/ (monta.sh). Começa no global 826.31. Tempos em audio/tempos-parte9.json.
+- Parte 9 animada (rascunho, não revisada pelo revisor-asaiah ainda): 47,5 s, fim global 873,81 (fim do vídeo). Falta: revisão, stem de SFX da parte 9, entrar no player (revisao/).

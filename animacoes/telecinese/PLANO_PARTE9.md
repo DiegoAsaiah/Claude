@@ -107,3 +107,13 @@ Atenção: "A HISTÓRIA DELA →" promete um próximo vídeo com a menina. Se es
 3. (b) Cartão de comentário: "O CAIO MERECE PERDÃO?" + "COMENTA: SIM ou NÃO".
 4. (a) Tela final: quarto de Osaka escurecido, lápis gira e para apontando para o vídeo, "A HISTÓRIA DELA →".
 Pergunta do Asaiah "quem é Osaka?": Osaka não é uma pessoa, é uma cidade do Japão. A menina (sem nome no roteiro) mora lá.
+
+## Ajustes da animação (cena10-parte9.html, fonte-cena10/)
+- Duração **47,5 s**: global 826,31 → **873,81**. Falas (global): g55 827,31 · g56 838,71 · g57 845,31 (audio/tempos-parte9.json). Tela final começa em 853,81.
+- O vídeo da Helena aparece em moldura vertical de celular (9:16 no centro, laterais escuras, granulado, barra de progresso). A tela do celular do Téo mostra o MESMO instante do vídeo (render-to-texture da câmera do tripé).
+- b2: no lugar do "sobre o ombro", um POV do Téo olhando a tela (a cabeça dele some; mão e celular ficam). Depois 3/4 de frente.
+- b4: o insert do lápis é um zoom digital no próprio vídeo (mesmo ponto de vista, "2×" no canto).
+- b5: sem mão na ilha (risco de atravessar sem ganho): o Téo respira fundo e a colher para sozinha. O braço esquerdo fica solto.
+- b7: ele abaixa o celular até a altura da cintura (não apoia na mesa).
+- Tela final: câmera baixa na escrivaninha, lápis gira e para apontando para a direita (para o vídeo indicado). `?guias=1` mostra onde ficam os 2 elementos do YouTube.
+- Chamadas de desenho (prévia): ~120–270 por quadro; 42 na tela final.
