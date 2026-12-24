@@ -32,3 +32,35 @@ Sem trechos corridos. Ponto arrastado leve: 5,0–8,4 (3,4 s de escovar de costa
 - Rosto do Tito no banheiro antes da descoberta; Tito na ponta dos pés na cozinha.
 - Neide sumindo de fato (só roupão/bobs/óculos) com brilho.
 - Som ainda não montado (despertador, torneira, tlec, tlim, gole, farfalhar, tique-taque, brilho, plof, passos) — conferir na próxima etapa.
+
+---
+# Revisão 2 (após correções do PASSAGEM)
+**Veredito: APROVADO COM 1 CORREÇÃO ALTA (óculos da Neide no fim). Resto pode seguir para som.**
+Quadros próprios (base/captura.mjs, 540x960, ESTILO=det): rascunho/revisao2-folha.png (36 tempos: 0 / 1,2 / 2,5 / 5,0 / 6,5 / 8,0 / 8,4 / 9,3 / 11,0 / 12,4 / 13,6 / 14,5 / 15,5 / 16,9 / 17,3 / 18,0 / 18,8 / 20,4 / 24,9 / 25,5 / 26,6 / 28,5 / 29,0 / 29,3 / 29,6 / 30,5 / 31,3 / 31,8 / 32,5 / 33,4 / 34,0 / 34,5 / 34,9 / 35,6 / 36,4 / 37,4).
+
+## Status dos 14 itens
+1. 34,9 quadro creme — **ok** (quarto inteiro, Tito na porta).
+2. Olhos pela nuca 5,0–8,4 — **ok** (não aparecem mais).
+3. Rosto no banheiro 5,0–8,4 — **ok, com ressalva**: rosto 3/4 legível (olho, bochecha, espuma), mas cortado na borda esquerda e a mão/escova tapa o 2º olho. Aceitável.
+4. Corredor 34,0 — **ok** (longe, inteiro no quadro).
+5. Neide some 29,8–31,8 — **ok** (fica só roupão + bobs), mas ver problema novo A.
+6. Piscadela em plano fechado 29,0–29,8 — **ok** (29,3 lê muito bem).
+7. Mãos — **ok** em 9,3/12,4/33,4 (contorno e dedos translúcidos). Em 5,0–8,4 a mão na boca ainda é mancha escura (baixa).
+8. Ponta dos pés / rosto na cozinha 14,5–17,3 — **ok** (rosto visível no gole, sem olhos na nuca; ponta dos pés discreta mas passa).
+9. Neide pega óculos com uma mão 20,4 — **ok** (uma mão; ainda perto da têmpora, aceitável).
+10. Olhar para a xícara 18,8 — **ok**.
+11. Olhar 2,5 — **ok**.
+12. Jornal nos dedos 24,9 / 28,5 — **ok** (dedos atrás do papel, encostados).
+13. Tito deitado 36,4 — **ok** (baixa, mantido).
+14. Cabelo no plano aberto — **ok** (fios leem).
+
+## Problemas novos
+A. **30,5 → 31,3 s — ALTA.** Óculos da Neide: em 30,5 estão no rosto; em 31,3/31,8 caíram para a altura do peito (na gola do roupão), pequenos, quase não leem, e desalinhados dos bobs (bobs flutuam bem mais alto e à esquerda). O plano pede roupão + bobs + ÓCULOS flutuando no lugar da cabeça. Manter os óculos na altura dos olhos (entre os bobs e a gola) até o corte em ~32,5.
+B. **31,3–31,8 s — BAIXA.** Bobs deslocados para a esquerda do roupão (quase na janela); centralizar sobre a gola.
+C. **34,0 s — BAIXA.** Linha vertical do batente ainda atravessa a cabeça translúcida (efeito da transparência; aceitável).
+
+## Pendência do corredor (34,0)
+Decisão: **aceitável de costas.** É fuga; o rosto acabou de ler forte no close 32,5–33,4 (susto) e volta a ler em 35,6 entrando no quarto. Braços para cima + correr de costas comunicam a ação. Não precisa de quadro de rosto extra (adicionaria tempo num trecho que deve ser rápido).
+
+## Ritmo
+Nenhum trecho corrido ou arrastado. Banheiro 5,0–8,4 ficou bom com o rosto. Loop 37,4 = 0,0 confere.

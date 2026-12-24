@@ -26,3 +26,9 @@ Página de escolha de sons: https://claude.ai/artifact/RcQWExZYQ6bwAANA5GhLTb (s
 - Tito na cozinha virado mais para a câmera (-.85). Neide: uma mão só pega os óculos (20,05–20,8 e 25,6–26,55); vira o rosto para a xícara em 18,45.
 - Olhar recentrado em 2,5; jornal encostado nos dedos; cabeloFundo com fantasma mais escuro.
 - Pendente: som; plano do corredor ainda de costas (fuga), conferir na revisão.
+
+## Fix 3 (Revisão 2) — 24/12
+- A: a partir de 29,8 (corte para o aberto) os óculos ficam no lugar do rosto (altura dos olhos), escala 1,35, até o corte 32,5; não caem mais para a gola.
+- B: a partir de 29,8 a cabeça da Neide volta ao centro (faceX 0, roll 0) → bobs centralizados sobre a gola, alinhados com os óculos.
+- C: banheiro 5,0–8,4 câmera mira mais à esquerda (BX-.45): rosto inteiro, dedos claros aparecem; punho ainda um pouco escuro.
+- Rascunho refeito (540x960, 15 fps, 563 quadros) + rascunho/fix3-folha.png (5,5 7,0 8,0 30,5 31,0 31,5 32,0 32,4).
