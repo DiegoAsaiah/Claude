@@ -77,6 +77,9 @@ Tudo que já deu errado neste projeto e como evitar. Uma linha por item. Ao corr
 - Conferir draw calls (`renderer.info.render.calls`) e reduzir.
 - Prévia sem MSAA e na resolução da tela; busca na linha do tempo com pointer events, sem pausar a reprodução.
 
+- Página nova montada por pedaços (monta.sh): o ÚLTIMO pedaço precisa terminar com `</script></body></html>`. Sem isso o módulo nunca roda, nenhum erro aparece e a captura só dá timeout em `window.pronto` (parte 8).
+- Em `printf` para criar monta.sh, não escape `&&` (vira `\&\&` e o cat não roda: página com 0 bytes).
+
 ## 8. Ver o vídeo sem renderizar (estúdio ao vivo)
 - Cada cena é uma página HTML com `window.renderAt(t)` e `window.pronto`: toca no navegador em tempo real, sem exportar vídeo.
 - `revisao/index.html` encadeia as partes em iframes numa linha do tempo global; vozes (lista `FALAS`) e stems de SFX (`TRILHAS`) tocam como áudio e dirigem o relógio mestre.

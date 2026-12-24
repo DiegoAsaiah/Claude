@@ -118,3 +118,10 @@ Total **~84 s**, 15 batidas, global 739.97 → ~824.
 2. (a) Só o copo (b6, e treme de novo menor no b7).
 3. (a) Helena não aparece; só citada no g52.
 4. (a) Celular vibra na mesinha, "Dra. Helena enviou um vídeo", play, preto.
+
+## Ajustes da animação (cena09-parte8.html)
+- Duração real **86,34 s**: global 739,97 → **826,31**. Falas (global): g51 744,47 · l04 753,31 · t04 756,09 · l05 758,59 · g52 771,59 · v05 782,81 · c08 798,40 · g53 803,91 · g54 815,11 (audio/tempos-parte8.json).
+- Aperto de mão: g53 termina em 808,87; a mão abre em ~809,2, o Caio olha a mão ~1 s, segura em ~811,4, levanta até ~813,2, sorrisos até 814,6.
+- Sem suporte de soro (risco de atravessar tubo/corpo sem ganho na história). A jaqueta jeans fica no colo da Lara o tempo todo (não muda de lugar sem mão).
+- Vargas bate no batente com os nós dos dedos (porta já aberta para fora) e tira os óculos antes da fala.
+- O monitor foi para trás da mesinha para não esconder o copo no plano aberto do b6.

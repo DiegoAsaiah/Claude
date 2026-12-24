@@ -58,3 +58,4 @@
 - Corredor: (1a ajustada) Téo e Caio se reconciliam: mão aberta → Caio olha ~1 s → segura → Téo puxa e ele levanta; sorriso pequeno, sem abraço; depois de "Mas eu lembro quem voltou pra ponte".
 - Poder: (2a) só o copo. Helena: (3a) não aparece. Gancho: (4a) celular "Dra. Helena enviou um vídeo" → play → preto.
 - Animação: cena09-parte8.html, fonte em fonte-cena09/ (monta.sh). Começa no global 739.97.
+- Parte 8 animada (rascunho, não revisada pelo revisor-asaiah ainda): 86,34 s, fim global 826,31. Tempos em audio/tempos-parte8.json. Falta: revisão, stem de SFX da parte 8, entrar no player (revisao/).

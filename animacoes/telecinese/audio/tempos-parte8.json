@@ -1,0 +1,94 @@
+{
+ "_nota": "Parte 8 (cap. 6, DEPOIS). inicio/fim globais da animação (cena09-parte8). Durações reais. Bip de hospital continua do fim da parte 7 no b1. Aperto de mão Téo–Caio depois do fim de g53 (~809.3).",
+ "inicio_parte": 739.97,
+ "fim_parte": 826.31,
+ "batidas_global": {
+  "b1": 739.97,
+  "b2": 743.97,
+  "b3": 750.71,
+  "b4": 755.09,
+  "b5": 758.09,
+  "b6": 764.09,
+  "b7": 771.09,
+  "b8": 779.21,
+  "b9": 782.21,
+  "b10": 789.8,
+  "b11": 792.8,
+  "b12": 797.8,
+  "b13": 803.41,
+  "b14": 814.61,
+  "b15": 822.11
+ },
+ "AUDIO_g51_teo.mp3": {
+  "batida": "b2",
+  "texto": "Eu fiquei dois dias apagado. Quando acordei, a primeira coisa que eu vi foi ela.",
+  "inicio": 744.47,
+  "dur": 5.64,
+  "fim": 750.11,
+  "estimada": false
+ },
+ "AUDIO_l04_lara.mp3": {
+  "batida": "b3",
+  "texto": "Foi o vento, né?",
+  "inicio": 753.31,
+  "dur": 1.28,
+  "fim": 754.59,
+  "estimada": false
+ },
+ "AUDIO_t04_teo.mp3": {
+  "batida": "b4",
+  "texto": "Foi o vento.",
+  "inicio": 756.09,
+  "dur": 0.73,
+  "fim": 756.82,
+  "estimada": false
+ },
+ "AUDIO_l05_lara.mp3": {
+  "batida": "b5",
+  "texto": "Da próxima vez que quiser falar comigo, só fala. Não precisa segurar um ônibus.",
+  "inicio": 758.59,
+  "dur": 4.57,
+  "fim": 763.16,
+  "estimada": false
+ },
+ "AUDIO_g52_teo.mp3": {
+  "batida": "b7",
+  "texto": "E o poder? Voltou. Fraco, mas voltou. A Dra. Helena disse que é igual músculo machucado.",
+  "inicio": 771.59,
+  "dur": 6.82,
+  "fim": 778.41,
+  "estimada": false
+ },
+ "AUDIO_v05_vargas.mp3": {
+  "batida": "b9",
+  "texto": "Trinta e oito famílias lá fora querendo te agradecer. Ninguém mais vai te trancar em lugar nenhum.",
+  "inicio": 782.81,
+  "dur": 6.19,
+  "fim": 789.0,
+  "estimada": false
+ },
+ "AUDIO_c08_caio.mp3": {
+  "batida": "b12",
+  "texto": "Eu devolvi o dinheiro. Todo. Não tô pedindo pra tu me perdoar.",
+  "inicio": 798.4,
+  "dur": 4.41,
+  "fim": 802.81,
+  "estimada": false
+ },
+ "AUDIO_g53_teo.mp3": {
+  "batida": "b13",
+  "texto": "Eu não perdoei. Não naquele dia. Mas eu lembro quem voltou pra ponte.",
+  "inicio": 803.91,
+  "dur": 4.96,
+  "fim": 808.87,
+  "estimada": false
+ },
+ "AUDIO_g54_teo.mp3": {
+  "batida": "b14",
+  "texto": "Eu aprendi que o problema nunca foi ter força. Foi saber em quem confiar… e pra que usar.",
+  "inicio": 815.11,
+  "dur": 5.56,
+  "fim": 820.67,
+  "estimada": false
+ }
+}
