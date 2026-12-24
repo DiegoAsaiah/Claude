@@ -89,3 +89,12 @@
 - Miniatura do YouTube (Shorts inclusive) no Studio é 16:9: fazer sempre as duas (9:16 e 16:9 1280x720). Ele troca pelo app YouTube Studio > vídeo > lápis > Miniatura.
 - Repo mudou para DiegoAsaiah/Claude-Animation: link do Taisly = raw.githubusercontent.com/DiegoAsaiah/Claude-Animation/<hash>/...
 - "Publique o vídeo da última atualização" = exportar de novo antes de publicar se o arquivo final estiver velho.
+
+## Lições do short Pensamento (24/12)
+- Ordem que funcionou: roteiro+voz (1 agente, 1 requisição TTS) → cena e som em paralelo → revisão própria com quadros a cada 0,5 s → Estúdio. Ele revisa no Estúdio.
+- Sempre legendas nas falas faladas (estilo Shorts: branco com contorno, palavra falada em amarelo, até 4 palavras, terço inferior); pensamentos/balões não repetem legenda.
+- Mãos segurando pano/roupa: palma no objeto, polegar para dentro, dedos fechando na borda de cima; objeto do lado certo (frente para a câmera).
+- Gemini TTS multi-speaker exige speaker em cada parte (senão 400). Transcrição em lote embaralha a ordem: conferir as suspeitas uma a uma.
+- Monetização: "visualizações qualificadas" (1,9 mil) ≠ total (11 mil); só views intencionais, com atraso de dias. Meta YPP: 1.000 inscritos + 10 mi views qualificadas/90 dias.
+- Taisly não põe miniatura própria; opções: previewTime + ele troca no YouTube Studio.
+- Agendar "no próximo dia livre às 8h": olhar taisly_posts_list para não bater com post já agendado.
