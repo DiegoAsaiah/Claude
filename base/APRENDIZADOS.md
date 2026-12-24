@@ -54,3 +54,9 @@
 - Taisly precisa de link público: usar raw.githubusercontent.com com o hash do commit (o repo é público).
 - "Pode baixar" não é "pode exportar"; perguntar.
 - Comandos /guardar e /lembrar ficam em .claude/skills (precisam ir para o main para valer em toda conversa).
+
+## Aprendido no Short "Invisível" (dez/2026)
+- Gemini TTS deixa uma RAJADA DE RUÍDO nos últimos ~0,17 s de cada áudio (amostras em 0 dBFS): é o "áudio estourado no final". Sempre cortar o fim da última fala de cada pedido e conferir picos nos 200 ms finais.
+- Falas Gemini: todas num pedido só (multi-speaker, uma parte por fala com speechMetadata.speaker). Vozes boas: Tito=Achird, Neide=Sulafat. Não usar rubberband nas falas (soa robô).
+- Loop com frase: fim "E se você…" + começo falado "…acordasse invisível?" (o dono quer a frase falada, não só legenda).
+- Personagem que some: não reativar peças que começam escondidas (linha de olho fechado aparecia no meio do olho).
