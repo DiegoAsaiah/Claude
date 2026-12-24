@@ -1,0 +1,486 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#000;overflow:hidden}
+canvas{display:block}
+#ov{position:fixed;left:0;top:0;pointer-events:none;z-index:4}
+#tit{position:fixed;left:0;right:0;top:8%;text-align:center;font-family:'Arial Black',Arial,sans-serif;font-weight:900;color:#fff;pointer-events:none;opacity:0;z-index:5;
+ text-shadow:0 0 .14em rgba(0,0,0,.85),0 .07em 0 #000,.06em .06em 0 #000,-.06em .06em 0 #000,0 .1em .18em rgba(0,0,0,.6)}
+#tit .a{font-size:7vw;letter-spacing:.08em;-webkit-text-stroke:.09em #000;paint-order:stroke fill}
+#tit .b{font-size:12.4vw;line-height:1.04;margin-top:.8vw;color:#ffe14a;-webkit-text-stroke:.085em #000;paint-order:stroke fill}
+#com{position:fixed;left:4%;right:4%;bottom:7%;text-align:center;font-family:'Arial Black',Arial,sans-serif;font-weight:900;color:#fff;pointer-events:none;opacity:0;z-index:6;
+ background:#e3262e;border:.6vw solid #000;border-radius:5vw;padding:2.2vw 2vw 2.6vw;box-shadow:0 1.2vw 0 #000;transform-origin:50% 100%;
+ -webkit-text-stroke:.085em #000;paint-order:stroke fill;text-shadow:0 .07em 0 #000}
+#com .a{font-size:5vw;line-height:1.15;white-space:nowrap}#com .b{font-size:6.6vw;line-height:1.15;white-space:nowrap}
+#com .sim{color:#3ccf4e}#com .nao{color:#fff;background:#7a0d12;border-radius:.25em;padding:0 .18em}
+#com .seta{display:inline-block;width:0;height:0;border-left:.32em solid transparent;border-right:.32em solid transparent;border-top:.5em solid #fff;filter:drop-shadow(0 0 .06em #000) drop-shadow(0 0 .06em #000);vertical-align:middle;margin-left:.15em}
+</style>
+<script type="importmap">{"imports":{"three":"./base/node_modules/three/build/three.module.js"}}</script></head><body>
+<canvas id="ov"></canvas>
+<div id="tit"><div class="a">E SE VOCÊ</div><div class="b">OUVISSE O<br>PENSAMENTO?</div></div>
+<div id="com"><div class="a">VOCÊ IA QUERER OUVIR<br>OS PENSAMENTOS?</div><div class="b">COMENTA: <span class="sim">SIM</span> ou <span class="nao">NÃO</span> <span class="seta"></span></div></div>
+<script type="module">
+// SHORT "E se você ouvisse o PENSAMENTO das pessoas?" — cena 0–61,8 s (ver PLANO.md, linha do tempo TRAVADA). Loop: quadro 61,8 = quadro 0.
+import * as THREE from 'three';
+import { criaPersonagem3D, tk } from './base/personagem-3d.js';
+import { fechaDedos } from './base/pegada.js';
+const DUR = 61.8;
+const q = new URLSearchParams(location.search), W = +q.get('w') || 540, H = +q.get('h') || 960;
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(W, H); document.body.appendChild(r.domElement);
+const ov = document.getElementById('ov'); ov.width = W; ov.height = H; ov.style.width = W + 'px'; ov.style.height = H + 'px'; const cx = ov.getContext('2d');
+const cena = new THREE.Scene(); cena.background = new THREE.Color('#f6e3c4');
+cena.add(new THREE.HemisphereLight('#fff4e0', '#8a7a66', 1.4));
+const sol = new THREE.DirectionalLight('#ffe2a8', 2.0); sol.position.set(2.5, 3.5, 2); cena.add(sol);
+const cam = new THREE.PerspectiveCamera(40, W / H, .05, 60);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const gm = new THREE.DataTexture(new Uint8Array([125, 195, 255]), 3, 1, THREE.RedFormat); gm.needsUpdate = true;
+const toon = (c, o = {}) => new THREE.MeshToonMaterial({ color: c, gradientMap: gm, ...o });
+const preto = new THREE.MeshBasicMaterial({ color: '#0d0d10', side: THREE.BackSide });
+function obj(geo, cor, pai = cena, ol = .012) { const m = new THREE.Mesh(geo, typeof cor === 'string' ? toon(cor) : cor); pai.add(m);
+  if (ol) { const o = new THREE.Mesh(geo, preto); o.scale.setScalar(1 + ol / .1); m.add(o); } return m; }
+const canvasTex = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d')); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+const caixa = (w, h, d, cor, x, y, z, ol = .008, pai = cena) => { const m = obj(new THREE.BoxGeometry(w, h, d), cor, pai, ol); m.position.set(x, y, z); return m; };
+const sm = u => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
+const quatY = a => new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), a);
+
+// ======================================================================= SALA DA NEIDE (manhã de Natal)
+{ const piso = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.MeshToonMaterial({ gradientMap: gm, map: canvasTex(256, 256, g => { g.fillStyle = '#b98a5e'; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#ad7f55' : '#c09166'; g.fillRect(0, i * 32, 256, 30); g.fillStyle = '#7a5434'; g.fillRect(0, i * 32 + 30, 256, 2); g.fillRect((i * 97) % 256, i * 32, 2, 30); } }) }));
+  piso.material.map.wrapS = piso.material.map.wrapT = THREE.RepeatWrapping; piso.material.map.repeat.set(6, 6); piso.rotation.x = -Math.PI / 2; cena.add(piso);
+  const pap = canvasTex(128, 128, g => { g.fillStyle = '#f3d9a8'; g.fillRect(0, 0, 128, 128); g.fillStyle = '#e9c98e'; for (let i = 0; i < 4; i++) g.fillRect(i * 32 + 12, 0, 8, 128); });
+  pap.wrapS = pap.wrapT = THREE.RepeatWrapping; pap.repeat.set(8, 4);
+  const pa = new THREE.Mesh(new THREE.PlaneGeometry(12, 6), toon('#ffffff', { map: pap })); pa.position.set(0, 3, -1.75); cena.add(pa);
+  const pe = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), toon('#ead1a0')); pe.position.set(-2.6, 3, 1.2); pe.rotation.y = Math.PI / 2; cena.add(pe);
+  caixa(12, .1, .04, '#fffaf0', 0, .05, -1.73, 0);
+  const tap = new THREE.Mesh(new THREE.CircleGeometry(1, 40), toon('#c2453c')); tap.rotation.x = -Math.PI / 2; tap.scale.set(1.6, 1, 1); tap.position.set(-.3, .005, -.4); cena.add(tap);
+  const tap2 = new THREE.Mesh(new THREE.RingGeometry(.86, .92, 40), toon('#f2d27a')); tap2.rotation.x = -Math.PI / 2; tap2.scale.set(1.6, 1, 1); tap2.position.set(-.3, .007, -.4); cena.add(tap2);
+  // janela com neve
+  const ceu = new THREE.Mesh(new THREE.PlaneGeometry(1.0, .9), new THREE.MeshBasicMaterial({ map: canvasTex(64, 64, g => { const gr = g.createLinearGradient(0, 0, 0, 64); gr.addColorStop(0, '#a8d4ff'); gr.addColorStop(1, '#eef6ff'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+    g.fillStyle = '#fff'; for (let i = 0; i < 40; i++) g.fillRect((i * 37) % 64, (i * 23) % 50, 2, 2); g.fillRect(0, 52, 64, 12); }) })); ceu.position.set(.9, 1.75, -1.74); cena.add(ceu);
+  for (const [w, h, x, y] of [[1.1, .06, 0, .48], [1.1, .06, 0, -.48], [.06, 1.0, -.52, 0], [.06, 1.0, .52, 0], [1.0, .035, 0, 0], [.035, .9, 0, 0]]) caixa(w, h, .05, '#fbf7ee', .9 + x, 1.75 + y, -1.72, .006);
+  // quadro na parede
+  const qd = new THREE.Mesh(new THREE.PlaneGeometry(.42, .34), new THREE.MeshBasicMaterial({ map: canvasTex(84, 68, g => { g.fillStyle = '#8fc6e8'; g.fillRect(0, 0, 84, 68); g.fillStyle = '#5a9a4a'; g.beginPath(); g.moveTo(0, 68); g.lineTo(30, 30); g.lineTo(55, 55); g.lineTo(70, 40); g.lineTo(84, 68); g.fill(); g.fillStyle = '#ffe070'; g.beginPath(); g.arc(64, 16, 8, 0, 7); g.fill(); }) }));
+  qd.position.set(-.55, 1.55, -1.73); cena.add(qd); caixa(.48, .4, .02, '#8a5a36', -.55, 1.55, -1.745, .004);
+  // guirlanda de luzinhas
+  for (let i = 0; i < 18; i++) { const x = -1.9 + i * .22; obj(new THREE.SphereGeometry(.022, 8, 6), ['#ff4a4a', '#ffd84a', '#4ad86a', '#4aa8ff'][i % 4], cena, .003).position.set(x, 2.2 - .07 * Math.sin(i * .9) ** 2, -1.7); }
+}
+// sofá (assento .42) — Neide senta em x = NX
+const SX0 = -1.15, SX1 = 1.15, SZ0 = -1.55, SZ1 = -.75, ST = .34;
+caixa(SX1 - SX0, .22, SZ1 - SZ0, '#3f7f6e', 0, .16, (SZ0 + SZ1) / 2, .012);
+for (const x of [-.575, .575]) { const a = caixa(1.12, .1, .66, '#4f9a86', x, ST - .04, -1.1, .01); a.scale.y = 1; }
+caixa(SX1 - SX0, .55, .2, '#3f7f6e', 0, .6, SZ0 + .1, .012);
+for (const x of [-.575, .575]) caixa(1.08, .4, .12, '#4f9a86', x, .7, SZ0 + .24, .01);
+for (const s of [-1, 1]) caixa(.16, .62, SZ1 - SZ0, '#3f7f6e', s * (SX1 + .02), .31, (SZ0 + SZ1) / 2, .012);
+{ const al = obj(new THREE.BoxGeometry(.26, .26, .08), '#e8b84a', cena, .008); al.position.set(.95, .55, -1.3); al.rotation.set(-.2, -.3, .15); }
+// árvore de Natal pequena (à direita, atrás)
+{ const T = new THREE.Group(); T.position.set(1.75, 0, -1.25); cena.add(T);
+  caixa(.22, .2, .22, '#c2453c', 0, .1, 0, .006, T); obj(new THREE.CylinderGeometry(.04, .04, .2), '#6a4026', T, .004).position.y = .25;
+  for (let i = 0; i < 3; i++) obj(new THREE.ConeGeometry(.42 - i * .1, .45, 10), '#2f8a4a', T, .01).position.y = .5 + i * .3;
+  obj(new THREE.OctahedronGeometry(.07), '#ffd84a', T, .006).position.y = 1.42;
+  for (let i = 0; i < 12; i++) { const a = i * 2.1, y = .4 + (i % 4) * .24, rr = .36 - (i % 4) * .085; obj(new THREE.SphereGeometry(.03, 8, 6), ['#ff4a4a', '#4aa8ff', '#ffd84a'][i % 3], T, .003).position.set(Math.sin(a) * rr, y, Math.cos(a) * rr); }
+  for (const [x, z, c] of [[-.3, .3, '#4aa8ff'], [.3, .25, '#ffd84a']]) caixa(.18, .14, .18, c, x, .07, z, .006, T); }
+// telefone de fio (no braço do sofá, perto da Neide)
+const FONE_BASE = V(-1.17, .62, -1.0);
+const base = caixa(.16, .07, .2, '#e8574f', FONE_BASE.x, FONE_BASE.y + .035, FONE_BASE.z, .006); base.rotation.y = .2;
+const fone = new THREE.Group(); cena.add(fone);
+{ const m = obj(new THREE.BoxGeometry(.035, .17, .04), '#e8574f', fone, .005); for (const s of [-1, 1]) { const c = obj(new THREE.BoxGeometry(.055, .045, .055), '#e8574f', fone, .005); c.position.set(.012, s * .085, 0); } }
+const FONE_DESC = new THREE.Matrix4().compose(V(FONE_BASE.x, FONE_BASE.y + .095, FONE_BASE.z), new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, .2, 0, 'YXZ')), V(1, 1, 1));
+const fioMat = toon('#e8574f'); let fio = null;
+function poeFio(a, b) { if (fio) { cena.remove(fio); fio.geometry.dispose(); }
+  const pts = []; for (let i = 0; i <= 40; i++) { const u = i / 40, p = a.clone().lerp(b, u); p.y -= Math.sin(u * Math.PI) * .12; p.x += Math.sin(u * 60) * .008; p.z += Math.cos(u * 60) * .008; pts.push(p); }
+  fio = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, .005, 5), fioMat); cena.add(fio); }
+
+// ---------- SUÉTER FEIO DE PATO (verde com pato amarelo vesgo) ----------
+const texSueter = canvasTex(256, 256, g => { g.fillStyle = '#3f9a4a'; g.fillRect(0, 0, 256, 256);
+  for (const y0 of [14, 222]) { g.fillStyle = '#f5d02a'; g.fillRect(0, y0, 256, 20); g.fillStyle = '#c2453c'; for (let i = 0; i < 16; i++) { g.beginPath(); g.moveTo(i * 16, y0 + 20); g.lineTo(i * 16 + 8, y0 + 4); g.lineTo(i * 16 + 16, y0 + 20); g.fill(); } }
+  g.fillStyle = '#fff'; for (let i = 0; i < 14; i++) g.fillRect((i * 53) % 240 + 6, 50 + (i * 37) % 160, 6, 6);
+  // pato
+  g.fillStyle = '#f5d02a'; g.strokeStyle = '#2a1a08'; g.lineWidth = 4;
+  g.beginPath(); g.ellipse(128, 170, 62, 40, 0, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.arc(120, 105, 38, 0, 7); g.fill(); g.stroke();
+  g.fillStyle = '#ff8a1a'; g.beginPath(); g.ellipse(160, 115, 24, 10, .1, 0, 7); g.fill(); g.stroke();
+  for (const [x, px] of [[106, 114], [132, 124]]) { g.fillStyle = '#fff'; g.beginPath(); g.arc(x, 96, 11, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#111'; g.beginPath(); g.arc(px, 98, 5, 0, 7); g.fill(); }
+  g.strokeStyle = '#2a1a08'; g.beginPath(); g.moveTo(110, 170); g.quadraticCurveTo(140, 150, 170, 172); g.stroke(); });
+const sueter = new THREE.Group(); cena.add(sueter);
+const matSu = new THREE.MeshToonMaterial({ gradientMap: gm, map: texSueter });
+{ const c = obj(new THREE.BoxGeometry(.36, .38, .035), matSu, sueter, .006); c.position.y = -.19;
+  for (const s of [-1, 1]) { const m = obj(new THREE.BoxGeometry(.1, .3, .03), toon('#3f9a4a'), sueter, .006); m.position.set(s * .22, -.15, -.002); m.rotation.z = s * .35;
+    const pu = obj(new THREE.BoxGeometry(.105, .04, .032), toon('#f5d02a'), m, .004); pu.position.y = -.15; }
+  const go = obj(new THREE.TorusGeometry(.06, .016, 8, 16, Math.PI), toon('#f5d02a'), sueter, .004); go.rotation.z = Math.PI; go.position.y = .0; }
+const SU_OMBRO = s => V(s * .15, -.02, -.025); // onde os dedos seguram (atrás da gola, de cada lado)
+// tubo do suéter (vestindo no Tito)
+const tubo = obj(new THREE.CylinderGeometry(.2, .21, .42, 28, 1, true), new THREE.MeshToonMaterial({ gradientMap: gm, map: texSueter, side: THREE.DoubleSide }), cena, .008); tubo.visible = false;
+
+// ---------- PRESENTES ----------
+function presente(cor, fita) { const g = new THREE.Group(); cena.add(g);
+  const caixaP = obj(new THREE.BoxGeometry(.4, .16, .3), '#f2ead8', g, .006); caixaP.position.y = .08;
+  const papel = []; for (const s of [-1, 1]) { const piv = new THREE.Group(); piv.position.set(s * .2, 0, 0); g.add(piv);
+    const p = obj(new THREE.BoxGeometry(.205, .17, .31), cor, piv, .006); p.position.set(-s * .1025, .085, 0);
+    const f = obj(new THREE.BoxGeometry(.03, .172, .312), fita, piv, 0); f.position.set(-s * .2 + s * .015, .085, 0); papel.push(piv); }
+  const tampa = new THREE.Group(); tampa.position.y = .17; g.add(tampa);
+  const tp = obj(new THREE.BoxGeometry(.42, .025, .32), cor, tampa, .006); tp.position.y = .0125;
+  obj(new THREE.BoxGeometry(.03, .027, .322), fita, tampa, 0).position.y = .0125; obj(new THREE.BoxGeometry(.422, .027, .03), fita, tampa, 0).position.y = .0125;
+  for (const s of [-1, 1]) { const l = obj(new THREE.TorusGeometry(.04, .012, 6, 12), fita, tampa, .003); l.position.set(s * .035, .05, 0); l.rotation.z = s * .5; }
+  return { g, papel, tampa }; }
+const pres1 = presente('#d8343c', '#f5d02a'), pres2 = presente('#d8343c', '#f5d02a');
+
+// ======================================================================= PERSONAGENS
+const PELE = '#8d5a3b';
+const COR = { cabeloTipo: 'cachos', cabeloFundo: '#2b1a0e', pele: PELE, cabelo: '#7a4f2e', moletom: '#d8603c', moletomEsc: '#a8402a', calca: '#3a4a72', tenis: '#f2f2f2', sola: '#c2453c', bochecha: '#c76a50', toon: true, contorno: '#0d0d10', pupila: '#120c08', boca: '#2a100a' };
+const CAMV = () => cam.position.clone();
+const BASE = { bodyX: 0, slouch: 0, shrug: 0, roll: 0, breathe: 0, faceY: 0, faceX: 0, nod: 0, eyeOpen: 1, pupX: 0, pupY: 0, mCurve: 0, mOpen: 0, browUp: 0, browArco: 0, browDet: 0, browSad: 0,
+  armL: [[0, 'rest']], armR: [[0, 'rest']], hood: 0, agacha: 0, senta: 0, passo: 0, passoAmp: 0, poder: 0, vapor: -1, gota: -1, gotaCai: -1 };
+const G = { tito: { ...BASE }, neide: { ...BASE } };
+const tito = criaPersonagem3D(() => G.tito, { estilo: 'stick', cabelo: 'fios', cores: COR, semente: 5, camPos: CAMV, dedos: 1.3 }); cena.add(tito.grupo);
+const neide = criaPersonagem3D(() => G.neide, { estilo: 'neide', cabelo: 'fios', semente: 31, camPos: CAMV, dedos: 1.15 }); cena.add(neide.grupo);
+const hex = c => new THREE.Color(c).getHex();
+const cabDe = P => { let c = null; P.grupo.traverse(o => { if (!c && o.isMesh && o.geometry.type === 'SphereGeometry' && o.geometry.parameters.radius === .021 && o.material.isMeshBasicMaterial) c = o.parent.parent.parent.parent; }); return c; };
+const tCab = cabDe(tito), nCab = cabDe(neide);
+let tTronco = null; tito.grupo.traverse(o => { if (!tTronco && o.isMesh && o.geometry.type === 'LatheGeometry' && o.material.color && o.material.color.getHex() === hex(COR.moletom)) tTronco = o.parent; });
+// suéter vestido: materiais do moletom do Tito
+const matsMol = new Set(); tito.grupo.traverse(o => { if (o.isMesh && o.material && o.material.isMeshToonMaterial && o.material.color && [hex(COR.moletom), hex(COR.moletomEsc)].includes(o.material.color.getHex())) matsMol.add(o.material); });
+const molOrig = [...matsMol].map(m => [m, m.color.clone()]);
+const listraVerde = canvasTex(64, 16, g => { g.fillStyle = '#3f9a4a'; g.fillRect(0, 0, 64, 16); g.fillStyle = '#f5d02a'; g.fillRect(0, 6, 64, 4); }); listraVerde.wrapS = listraVerde.wrapT = THREE.RepeatWrapping; listraVerde.repeat.set(1, 4);
+const patoPeito = new THREE.Mesh(new THREE.CircleGeometry(.1, 24), new THREE.MeshToonMaterial({ gradientMap: gm, map: canvasTex(128, 128, g => { g.drawImage(texSueter.image, 50, 60, 156, 150, 0, 0, 128, 128); }), transparent: true }));
+tTronco.add(patoPeito); patoPeito.position.set(0, .24, .145); patoPeito.visible = false;
+function vestido(on) { for (const [m, c] of molOrig) { if (on) { m.color.set('#ffffff'); m.map = listraVerde; } else { m.color.copy(c); m.map = null; } m.needsUpdate = true; } patoPeito.visible = on; }
+let vestEstado = null;
+
+// ---------- GATO LARANJA (toon) ----------
+const gato = new THREE.Group(); cena.add(gato);
+const texGato = canvasTex(64, 64, g => { g.fillStyle = '#f08a2a'; g.fillRect(0, 0, 64, 64); g.fillStyle = '#c8631a'; for (let i = 0; i < 5; i++) g.fillRect(0, 4 + i * 13, 64, 5); });
+const matG = new THREE.MeshToonMaterial({ gradientMap: gm, map: texGato }), matGl = toon('#f08a2a');
+const gCorpo = new THREE.Group(); gato.add(gCorpo);
+{ const b = obj(new THREE.SphereGeometry(.12, 20, 14), matG, gCorpo, .008); b.scale.set(1, .9, 1.45); b.position.set(0, .13, 0);
+  const pe = obj(new THREE.SphereGeometry(.07, 14, 10), '#fff3e0', gCorpo, .004); pe.scale.set(1, 1.1, .6); pe.position.set(0, .12, .14);
+  for (const [x, z] of [[-.06, .1], [.06, .1], [-.06, -.1], [.06, -.1]]) { const p = obj(new THREE.SphereGeometry(.035, 10, 8), '#fff3e0', gCorpo, .004); p.scale.set(1, .6, 1.2); p.position.set(x, .02, z); } }
+const gCab = new THREE.Group(); gCab.position.set(0, .27, .15); gCorpo.add(gCab);
+{ const c = obj(new THREE.SphereGeometry(.1, 22, 16), matGl, gCab, .008); c.scale.set(1.12, .95, 1);
+  for (const s of [-1, 1]) { const o = obj(new THREE.ConeGeometry(.04, .07, 4), matGl, gCab, .005); o.position.set(s * .062, .085, -.01); o.rotation.z = -s * .35;
+    const oi = obj(new THREE.ConeGeometry(.022, .045, 4), '#f4a6a0', gCab, 0); oi.position.set(s * .062, .08, .006); oi.rotation.z = -s * .35; }
+  const fo = obj(new THREE.SphereGeometry(.045, 14, 10), '#fff3e0', gCab, .004); fo.scale.set(1.3, .8, .8); fo.position.set(0, -.04, .075);
+  obj(new THREE.SphereGeometry(.013, 8, 6), '#e86a8a', gCab, .003).position.set(0, -.022, .11);
+  for (const s of [-1, 1]) for (const a of [-.15, .1]) { const bi = obj(new THREE.CylinderGeometry(.002, .002, .08), '#222', gCab, 0); bi.rotation.z = Math.PI / 2 + s * a; bi.position.set(s * .08, -.035 + a * .1, .07); } }
+const gOlhos = [-1, 1].map(s => { const piv = new THREE.Group(); piv.position.set(s * .042, .015, .082); gCab.add(piv);
+  const br = obj(new THREE.SphereGeometry(.026, 14, 10), '#fffbe8', piv, .004); br.scale.set(1, 1.2, .5);
+  const pu = obj(new THREE.SphereGeometry(.013, 10, 8), '#111', piv, 0); pu.scale.set(.7, 1.3, .5); pu.position.z = .012;
+  const lp = new THREE.Group(); piv.add(lp); const tampa = obj(new THREE.SphereGeometry(.029, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), matGl, lp, .004); tampa.scale.set(1, 1.2, .62);
+  return { piv, pu, lp }; });
+const rabo = [...Array(7)].map((_, i) => { const m = obj(new THREE.SphereGeometry(.028 - i * .0015, 10, 8), i === 6 ? '#fff3e0' : matGl, gCorpo, .004); return m; });
+function poeGato(p, yaw, { lid = .3, olharX = 0, chacoalha = 0, t = 0, cabRx = 0 } = {}) {
+  gato.position.copy(p); gato.quaternion.copy(quatY(yaw));
+  gCorpo.position.y = Math.abs(Math.sin(t * 22)) * .012 * chacoalha; gCorpo.rotation.z = Math.sin(t * 22) * .03 * chacoalha;
+  gCab.rotation.set(cabRx + Math.sin(t * 1.3) * .03, Math.sin(t * .9) * .06, 0);
+  for (const o of gOlhos) { o.lp.rotation.x = -1.35 + 1.45 * lid; o.pu.position.x = olharX * .008; o.pu.visible = lid < .92; }
+  rabo.forEach((m, i) => { const u = i / 6; m.position.set(Math.sin(t * 2.2 + u * 2) * .05 * u, .12 + u * .22 + Math.sin(u * 2.5) * .04, -.17 - u * .06); }); }
+
+// ======================================================================= POSIÇÕES
+const NX = -.62, NZ = -.98, NSY = -.15; // Neide sentada
+const NEIDE_P = V(NX, NSY, NZ);
+const TITO_P = V(.12, 0, -.28), TITO_YAW = -.55;
+const TITO_CHAO = V(-.55, -.47 * 1, -.5);
+const GATO_SOFA = V(-.08, ST - .02, -1.05);
+const LAP = () => neide.grupo.localToWorld(V(0, .62, .26));
+const TL = (x, y, z) => tito.grupo.localToWorld(V(x, y, z));
+const titoOlhos = () => tCab.localToWorld(V(0, .01, .19));
+const neideOlhos = () => nCab.localToWorld(V(0, .01, .2));
+const gatoOlhos = () => gCab.localToWorld(V(0, .015, .09));
+const camAlvo = () => cam.position.clone();
+const fala = (t, a, b, k = 1) => t > a && t < b ? (.12 + .3 * Math.abs(Math.sin((t - a) * 13)) * (.6 + .4 * Math.sin((t - a) * 5.3))) * k : 0;
+// olhar com sacada (alvos funções), determinístico
+function olharDe(keys, t) { let i = 0; while (i < keys.length - 1 && t >= keys[i + 1][0]) i++; const f = a => (typeof a === 'function' ? a() : a).clone();
+  let p = f(keys[i][1]); if (i > 0 && t - keys[i][0] < .08) p = f(keys[i - 1][1]).lerp(p, sm((t - keys[i][0]) / .08)); p.x += Math.sin(t * 7.3) * .004; p.y += Math.sin(t * 5.9) * .003; return p; }
+
+// ---------- abrir o presente (u = t no começo, t − 61,8 no fim: mesmo movimento → loop sem emenda) ----------
+function abrePresente(P, pr, u, t) {
+  pr.g.position.copy(LAP()); pr.g.quaternion.copy(neide.grupo.quaternion);
+  const rasga = sm(u / .45); pr.papel.forEach((pv, i) => { const s = i ? 1 : -1; pv.rotation.z = -s * 2.2 * rasga; pv.position.y = .3 * Math.sin(rasga * 3) * rasga; pv.visible = rasga < .95; });
+  pr.tampa.position.set(.35 * sm((u - .1) / .4), .17 + .25 * Math.sin(Math.PI * Math.min(1, Math.max(0, (u - .1) / .5))), .1 * sm((u - .1) / .4)); pr.tampa.rotation.z = -1.5 * sm((u - .1) / .5); pr.tampa.visible = u < .6;
+  const lap = LAP(); const fr = neide.grupo.quaternion;
+  const L = (x, y, z) => lap.clone().add(V(x, y, z).applyQuaternion(fr));
+  // suéter: dentro da caixa → sobe → mostra no alto
+  const su = sm((u - .45) / .8), sh = u > 1.25 ? Math.sin((u - 1.25) * 9) * .015 * (u < 2.4 ? 1 : 0) : 0;
+  sueter.visible = u > .4; sueter.quaternion.copy(fr);
+  sueter.position.copy(L(sh, .16 + .38 * su, .03 + .14 * su));
+  sueter.rotation.x += 0;
+  if (u < -1.3) { P.armL = [[0, L(-.21, .1, 0)]]; P.armR = [[0, L(.21, .1, 0)]]; P.modeL = P.modeR = 'palma'; }
+  else if (u < .45) { const tr = Math.sin(u * 14) * .02 * (u < 0 ? 1 : 0); P.armL = [[0, L(-.09 + tr, .22, .05)]]; P.armR = [[0, L(.09 - tr, .22, .05)]]; P.modeL = P.modeR = 'grip';
+    if (u > 0) { const a = sm(u / .45); P.armL = [[0, L(-.09 - .18 * a, .22 + .08 * a, .05)]]; P.armR = [[0, L(.09 + .18 * a, .22 + .08 * a, .05)]]; } }
+  else { P.armL = [[0, sueter.localToWorld(SU_OMBRO(-1))]]; P.armR = [[0, sueter.localToWorld(SU_OMBRO(1))]]; P.modeL = P.modeR = 'grip'; }
+  P.mCurve = .55 + .25 * sm(u / .5); P.eyeOpen = 1.05 + .15 * sm(u / .5); P.browUp = .4 + .4 * sm(u / .5); P.faceY = .25 - .2 * su;
+  P.mOpen = fala(u, 0, 2.35) * 1.1; P.olhar = u < .5 ? pr.g.position.clone().add(V(0, .1, 0)) : sueter.localToWorld(V(0, -.15, 0));
+}
+
+const tuboU = t => t < 53.8 ? 0 : t < 54.5 ? sm((t - 53.8) / .7) * .55 : t < 55.8 ? .55 + .05 * Math.sin(t * 14) : .55 + .45 * sm((t - 55.8) / .9);
+// ======================================================================= ATUAÇÃO NEIDE
+function estadoNeide(t) {
+  const g = neide.grupo, P = { ...BASE }; let pos = NEIDE_P.clone(), yaw = 0;
+  const fim = t >= 59.6, tl = t > 58 ? t - DUR : t;
+  P.senta = 0; P.slouch = .05; P.breathe = .01 * Math.sin(tl * 2);
+  pres2.g.visible = t >= 58.0; pres1.g.visible = t < 58.0;
+  // ficar de pé para vestir o Tito (53,2–58,0)
+  const pe = tk(t, [[53.15, 0], [53.6, 1], [57.6, 1], [58.1, 0]]);
+  pos.lerp(V(NX + .12, 0, -.7), pe); P.cadeira = { y: .09 - NSY * (1 - pe), z: .3 * (1 - pe), k: 1 - pe }; yaw = tk(t, [[53.15, 0], [53.6, .6], [57.6, .6], [58.1, 0]]);
+  g.position.copy(pos); g.quaternion.copy(quatY(yaw)); g.updateMatrixWorld(true);
+  sueter.visible = false; let foneMao = false;
+  const segura = (fr = .0) => { P.armL = [[0, sueter.localToWorld(SU_OMBRO(-1))]]; P.armR = [[0, sueter.localToWorld(SU_OMBRO(1))]]; P.modeL = P.modeR = 'grip'; };
+  const lap = LAP(), fr = g.quaternion, L = (x, y, z) => lap.clone().add(V(x, y, z).applyQuaternion(fr));
+  if (t < 2.45 || fim) abrePresente(P, t < 2.45 ? pres1 : pres2, tl, t);
+  else {
+    pres1.g.position.copy(V(NX - .42, 0, -.5)); pres1.g.quaternion.copy(quatY(.5)); pres1.papel.forEach(p => p.visible = false); pres1.tampa.visible = false;
+    if (t < 58.0) { pres2.g.visible = false; }
+    // suéter: mostrando (2,45–11,6) → contra o corpo (11,6–27,3) → colo (27,3–51,6) → levanta (51,6–53,6) → tubo no Tito
+    sueter.visible = true; sueter.quaternion.copy(fr);
+    const ALTO = L(0, .5, .2), PEITO = L(0, .47, .07), COLO = L(0, .05, .05);
+    let sp = ALTO.clone();
+    if (t >= 11.3) sp = ALTO.clone().lerp(PEITO, sm((t - 11.3) / .5));
+    if (t >= 11.3 && t < 27.3) { sp.x += Math.sin(t * 2.5) * .01; }
+    if (t >= 27.0 && t < 51.6) { const u = sm((t - 27.0) / .4); sp = PEITO.clone().lerp(COLO, u); sueter.quaternion.copy(fr.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-1.45 * u, 0, 0)))); }
+    if (t >= 51.6 && t < 53.5) { const u = sm((t - 51.6) / .45); sp = COLO.clone().lerp(L(0, .62, .2), u); sueter.quaternion.copy(fr.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-1.45 * (1 - u), 0, 0)))); }
+    if (t >= 2.45 && t < 2.45 + .01) {}
+    if (t >= 53.5) sueter.visible = false;
+    sueter.position.copy(sp); sueter.updateMatrixWorld(true);
+    if (t < 27.25 || (t >= 51.6 && t < 53.5)) segura();
+    else if (t < 51.6) { P.armR = [[0, 'rest'], [27.0, L(.18, .05, .08)], [27.3, 'rest']]; P.armL = [[0, 'rest']]; P.modeL = P.modeR = undefined; }
+    // rosto
+    P.olhar = olharDe([[2.45, camAlvo], [3.6, () => titoOlhos()], [4.2, camAlvo], [11.3, () => sueter.localToWorld(V(0, -.15, 0))], [12.4, () => titoOlhos()], [13.9, camAlvo], [15.6, () => titoOlhos()],
+      [19.1, () => camAlvo().lerp(titoOlhos(), .5)], [19.5, camAlvo], [20.5, () => titoOlhos()], [21.5, () => gatoOlhos()], [24.9, () => titoOlhos()], [27.3, () => FONE_BASE.clone()], [28.2, camAlvo],
+      [30.8, () => V(NX, 2.2, -.5)], [31.9, camAlvo], [33.0, () => V(-1.5, 1.0, .5)], [38.4, () => titoOlhos()], [39.4, camAlvo], [41.5, () => titoOlhos()], [43.2, camAlvo], [46.6, () => FONE_BASE.clone()], [47.1, () => titoOlhos()],
+      [51.6, () => sueter.localToWorld(V(0, -.15, 0))], [52.2, () => titoOlhos()], [54.0, () => tubo.position.clone()], [57.6, () => titoOlhos()], [58.3, () => pres2.g.position.clone()]], t);
+    P.mCurve = .6; P.eyeOpen = 1.05; P.browUp = .4; P.faceY = .1;
+    if (t < 4.3) { P.mCurve = .62; P.eyeOpenR = 1 + .22 * Math.sin(t * 47) * sm((t - 2.6) / .2); P.browDet = .2; P.semPiscar = true; }
+    if (t > 11.8 && t < 13.6) { P.mOpen = fala(t, 11.8, 13.53); P.mCurve = .7; P.nod = .1 * Math.sin(t * 5); }
+    if (t > 13.9 && t < 15.6) { P.mCurve = .25; P.eyeOpen = .72; P.browDet = .4; P.faceX = -.12; }
+    if (t > 17.3 && t < 19.0) { P.mOpen = fala(t, 17.3, 18.85); P.mCurve = .65; P.browUp = .8; P.faceY = .05; P.roll = .12; }
+    if (t >= 19.0 && t < 21.4) { P.mCurve = .35; P.eyeOpen = 1.25; P.browUp = 1; P.browSad = .3; P.semPiscar = true; P.faceX = .05 * Math.sin(t * 30); }
+    if (t >= 21.4 && t < 25.0) { P.mCurve = .2; P.browUp = .6; P.eyeOpen = 1.1; }
+    // telefone: toca 27,3; atende 27,85–46,8 (mão esquerda leva o fone à orelha)
+    if (t >= 27.3 && t < 47.0) {
+      const vai = sm((t - 27.4) / .45), volta = sm((t - 46.45) / .4);
+      const ouv = nCab.localToWorld(V(-.2, -.04, .03));
+      if (t < 27.85 || t > 46.45) { const a = t < 27.85 ? vai : 1 - volta; P.armL = [[0, FONE_BASE.clone().add(V(.02, .12, 0)).lerp(ouv, sm((a - .5) * 2))]]; P.modeL = 'grip'; foneMao = a > .5; }
+      else { P.armL = [[0, ouv]]; P.modeL = 'grip'; foneMao = true; }
+      P.roll = -.08 * vai * (1 - volta); P.faceX = -.1;
+      if (t > 28.0 && t < 30.6) { P.mOpen = fala(t, 28.0, 30.5); P.mCurve = .75; P.browUp = .7; P.eyeOpen = 1.0; }
+      if (t > 30.8 && t < 32.7) { const rv = Math.sin(Math.min(1, (t - 30.9) / 1.2) * Math.PI); P.eyeOpen = .7; P.mCurve = .05; P.browDet = .3; P.olhar = V(NX + .3 * Math.cos(t * 4), 1.6 + .3 * rv, -.2); P.semPiscar = true; }
+      if (t > 32.7 && t < 38.3) { P.mOpen = fala(t, 32.9, 37.9, .5) * (Math.sin(t * 1.7) > -.3 ? 1 : 0); P.mCurve = .5; }
+      if (t > 38.3 && t < 41.3) { P.mCurve = .8; P.eyeOpen = .85; P.browSad = .2; P.browUp = .3; }
+      if (t > 43.1 && t < 45.1) { P.mCurve = .3; P.browDet = .2; P.eyeOpen = .8; }
+    }
+    if (t >= 46.8 && t < 50.0) { P.faceX = tk(t, [[46.8, -.1], [47.3, .32]]); P.faceY = .02; P.mCurve = .45; P.browArco = .6; P.eyeOpen = tk(t, [[46.8, 1], [47.3, .72]]); P.mOpen = fala(t, 47.4, 49.82) * .9; P.semPiscar = t < 47.6; }
+    if (t >= 50.0 && t < 53.5) { P.faceX = .3; P.mCurve = .55; P.browArco = .6; P.eyeOpen = .8; P.mOpen = fala(t, 51.8, 52.75); }
+    // vestir: as duas mãos puxam o tubo
+    if (t >= 53.5 && t < 57.0) { P.faceX = .1; P.mCurve = .7; P.browDet = .5; P.eyeOpen = .9; const tc = tubo.position;
+      const u = tuboU(t), lg = 1.35 + .25 * sm((u - .6) / .3), bor = s => tCab.getWorldPosition(V(0, 0, 0)).add(V(0, .55 - .7 * u + .19, 0)).add(V(s * .19 * lg, 0, 0).applyQuaternion(tito.grupo.quaternion)); P.armL = [[0, bor(-1)]]; P.armR = [[0, bor(1)]]; P.modeL = P.modeR = 'grip'; }
+    if (t >= 57.0 && t < 58.0) { P.armL = [[57.0, TL(-.25, .75, .05)], [57.6, 'rest']]; P.armR = [[57.0, TL(.25, .75, .05)], [57.6, 'rest']]; P.mCurve = .8; }
+    // recebe o novo presente (58,3–59,6)
+    if (t >= 58.0) { abrePresente({ ...BASE }, pres2, -2.2, t); sueter.visible = false; const u = sm((t - 58.5) / 1.0);
+      const ini = tito.grupo.localToWorld(V(0, .66, .3)); pres2.g.position.copy(ini.lerp(LAP(), u)); pres2.g.quaternion.copy(quatY(TITO_YAW).slerp(g.quaternion, u)); pres2.g.updateMatrixWorld(true); }
+    if (t >= 58.0) { const b = pres2.g.position; P.armL = [[58.0, 'rest'], [58.7, b.clone().add(V(-.2, .1, .02))]]; P.armR = [[58.0, 'rest'], [58.7, b.clone().add(V(.2, .1, .02))]]; P.modeL = P.modeR = 'palma'; P.mCurve = .7; P.browUp = .5; }
+  }
+  if (fim || t < .6) P.semPiscar = true;
+  P.olhar = P.olhar || camAlvo();
+  G.neide = P; return { foneMao, tl };
+}
+
+// ======================================================================= ATUAÇÃO TITO
+function estadoTito(t) {
+  const g = tito.grupo, P = { ...BASE, breathe: .012 * Math.sin(t * 2.2) }; let pos = TITO_P.clone(), yaw = TITO_YAW;
+  P.olhar = olharDe([[0, () => neideOlhos()], [3.7, () => neideOlhos()], [4.3, camAlvo], [11.4, () => neideOlhos()], [15.9, () => neideOlhos()], [19.1, () => neideOlhos()], [21.4, () => gatoOlhos()],
+    [25.1, camAlvo], [25.6, () => gatoOlhos()], [27.3, () => FONE_BASE.clone()], [28.2, () => neideOlhos()], [32.9, camAlvo], [35.9, () => neideOlhos()], [43.2, () => neideOlhos()], [45.0, () => gatoOlhos()],
+    [46.6, () => neideOlhos()], [50.2, camAlvo], [50.9, () => neideOlhos()], [53.6, () => neideOlhos()], [57.8, camAlvo], [58.6, () => neideOlhos()], [60.5, camAlvo]], t);
+  // vira o corpo: p/ câmera (4,3–11,1) e (33–35,6)
+  const pCam = tk(t, [[4.1, 0], [4.5, 1], [11.0, 1], [11.5, 0], [24.9, 0], [25.15, 1], [26.8, 1], [27.1, 0], [32.7, 0], [33.1, 1], [35.8, 1], [38.2, 0]]);
+  yaw = TITO_YAW + .5 * pCam;
+  if (t >= 15.8 && t < 16.1) yaw = TITO_YAW + .5 * (1 - sm((t - 15.8) / .2)) * 0 - .15 * Math.sin((t - 15.8) / .3 * Math.PI);
+  // 3,7–4,3: arregala o olho
+  if (t >= 3.6 && t < 7.4) { P.eyeOpen = tk(t, [[3.7, 1], [3.9, 1.35]]); P.browUp = tk(t, [[3.7, 0], [3.9, 1]]); P.mCurve = -.1; P.mOpen = t < 4.3 ? .08 : 0; P.semPiscar = t < 4.4; }
+  P.mOpen = Math.max(P.mOpen, fala(t, 4.3, 7.21), fala(t, 7.9, 11.1), fala(t, 16.0, 16.89, 1.3), fala(t, 25.2, 26.53, 1.2), fala(t, 33.0, 35.55, 1.1), fala(t, 36.3, 37.84), fala(t, 41.5, 42.81, .8), fala(t, 50.3, 51.25, 1.4));
+  if (t >= 4.3 && t < 7.3) { P.mCurve = .2; P.browUp = .6; P.faceY = -.05; }
+  if (t >= 7.9 && t < 11.2) { P.mCurve = .35; P.browUp = .3;
+    const bate = Math.max(0, Math.sin((t - 7.9) * 9)) * (t < 9.6 ? 1 : 0); const ore = tCab.localToWorld(V(.25 + .03 * bate, -.02, .02));
+    P.armR = [[7.9, 'rest'], [8.3, ore], [9.7, ore], [10.1, 'rest']]; P.modeR = 'aponta'; }
+  if (t >= 11.3 && t < 16.0) { P.mCurve = .1; P.browSad = t > 13.9 ? .4 : 0; P.browUp = t > 13.9 ? .4 : .1; P.eyeOpen = t > 13.9 ? 1.2 : 1; }
+  if (t >= 16.0 && t < 17.3) { P.browUp = 1; P.eyeOpen = 1.25; P.faceY = -.1; P.armL = [[16.0, 'rest'], [16.3, 'abre'], [17.0, 'abre'], [17.3, 'rest']]; }
+  if (t >= 19.1 && t < 21.4) { P.eyeOpen = tk(t, [[20.4, 1], [20.6, 1.3]]); P.browUp = tk(t, [[20.4, .2], [20.6, 1]]); P.mCurve = tk(t, [[20.4, .1], [20.7, .5]]); P.nod = tk(t, [[20.5, 0], [20.9, .25]]) * (t > 20.5 ? Math.max(0, Math.sin((t - 20.5) * 9)) : 0); }
+  if (t >= 21.4 && t < 25.1) { P.eyeOpen = 1.25; P.browUp = .9; P.mCurve = -.1; P.mOpen = Math.max(P.mOpen, t > 22 ? .1 : 0); P.semPiscar = true; }
+  if (t >= 25.1 && t < 27.0) { P.armR = [[25.1, 'rest'], [25.35, gatoOlhos().add(V(0, .05, 0))]]; P.modeR = 'aponta'; P.browUp = 1; P.eyeOpen = 1.3; P.faceY = -.05; }
+  if (t >= 27.0 && t < 32.7) { P.mCurve = .1; P.browUp = .3; if (t > 30.8) { P.mCurve = -.1; P.browSad = .5; } }
+  if (t >= 32.9 && t < 36.0) { P.armL = [[32.9, 'rest'], [33.25, 'topo'], [35.6, 'topo'], [36.0, 'rest']]; P.armR = [[32.9, 'rest'], [33.25, 'topo'], [35.6, 'topo'], [36.0, 'rest']]; P.browUp = 1; P.eyeOpen = 1.3; P.mCurve = -.2; P.roll = .1 * Math.sin(t * 3); }
+  if (t >= 36.0 && t < 38.4) { P.mCurve = .4; P.browUp = .7; P.browSad = .2; P.faceY = .05; }
+  if (t >= 38.4 && t < 43.1) { const d = sm((t - 38.7) / 1.0); P.mCurve = .4 + .5 * d; P.eyeOpen = 1 - .35 * d; P.browSad = .5 * d; P.browUp = .4; P.slouch = -.1 * d; P.roll = -.1 * d; P.semPiscar = true;
+    if (t > 41.3) { P.armR = [[41.3, 'rest'], [41.7, TL(.05, 1.0, .21)]]; P.modeR = 'palma'; } }
+  if (t >= 43.1 && t < 46.8) { const m = sm((t - 43.4) / .8); P.mCurve = .9 - 1.3 * m; P.eyeOpen = .65 + .25 * m; P.browSad = .5 + .4 * m; P.slouch = .4 * m; P.shrug = -.3 * m; P.faceY = .2 * m;
+    if (t < 43.8) { P.armR = [[43.1, TL(.05, 1.0, .21)], [43.8, 'rest']]; P.modeR = 'palma'; } }
+  if (t >= 46.8 && t < 50.2) { P.slouch = .2; P.eyeOpen = tk(t, [[48.6, .95], [49.0, 1.3]]); P.browUp = tk(t, [[48.6, .2], [49.0, 1]]); P.mCurve = tk(t, [[48.6, 0], [49.0, -.4]]); }
+  if (t >= 50.2 && t < 53.5) { P.eyeOpen = 1.4; P.browUp = 1; P.mCurve = -.5; P.armL = [[50.2, 'rest'], [50.4, 'boch']]; P.armR = [[50.2, 'rest'], [50.4, 'boch']]; P.modeL = P.modeR = 'palma'; P.semPiscar = true;
+    if (t > 51.8) { P.armL = [[51.8, 'boch'], [52.2, 'rest']]; P.armR = [[51.8, 'boch'], [52.2, 'rest']]; P.modeL = P.modeR = undefined; P.slouch = -.1; } }
+  // vestir à força: puxado pro chão (53,5–53,8), sentado com braços para cima, gola presa na cabeça
+  vestEstado = 0; tubo.visible = false;
+  if (t >= 53.5 && t < 58.1) {
+    const cai = sm((t - 53.5) / .3), lev = sm((t - 57.4) / .55);
+    pos = TITO_P.clone().lerp(TITO_CHAO, cai).lerp(TITO_P, lev); P.senta = cai * (1 - lev); yaw = TITO_YAW + (0 - TITO_YAW) * cai * (1 - lev);
+    P.armL = [[53.6, 'rest'], [53.85, 'agita'], [56.4, 'agita'], [56.8, 'rest']]; P.armR = [[53.6, 'rest'], [53.85, 'agita'], [56.4, 'agita'], [56.8, 'rest']];
+    P.browUp = 1; P.eyeOpen = 1.3; P.mCurve = -.4; P.mOpen = .15;
+  }
+  if (t >= 57.4) { P.mCurve = -.25; P.browSad = .6; P.browUp = .3; P.eyeOpen = .8; P.slouch = .15; }
+  // entrega outro presente (58,0–59,1) e sai do quadro
+  if (t >= 58.0) { const sai = sm((t - 59.2) / 1.2); pos = TITO_P.clone().lerp(V(.55, 0, -.25), sai); P.passo = (t - 59.2) * 9; P.passoAmp = t > 59.2 && t < 60.4 ? .6 : 0; yaw = TITO_YAW;
+    const b = pres2.g.position; if (t < 59.1) { P.armL = [[0, pres2.g.localToWorld(V(-.23, .08, .02))]]; P.armR = [[0, pres2.g.localToWorld(V(.23, .08, .02))]]; P.modeL = P.modeR = 'palma'; } }
+  g.position.copy(pos); g.quaternion.copy(quatY(yaw)); g.updateMatrixWorld(true);
+  G.tito = P;
+}
+
+// ======================================================================= GATO
+function estadoGato(t) {
+  let p = V(.4, 0, .6), yaw = -.4, lid = .55, olharX = 0, ch = 0, cabRx = 0;
+  if (t < 21.35 || t > 59.0) { gato.visible = t > 21.0 && t < 59.0; poeGato(p, yaw, { t }); return; }
+  gato.visible = true;
+  if (t < 21.9) { const u = sm((t - 21.4) / .45); p = V(.4, 0, .6).lerp(GATO_SOFA, u); p.y += Math.sin(u * Math.PI) * .35; yaw = -.4 + .5 * u; lid = .2; }
+  else { p = GATO_SOFA.clone(); yaw = .1; }
+  if (t >= 22.0 && t < 25.0) { lid = .62; olharX = -.6; cabRx = -.08; yaw = .25; }
+  if (t >= 25.0 && t < 45.0) { lid = .5 + .1 * Math.sin(t * .7); olharX = .4; }
+  if (t >= 45.0 && t < 47.0) { lid = tk(t, [[45.1, .5], [45.35, 1]]); cabRx = -.12; yaw = .2; }
+  if (t >= 53.6 && t < 57.6) { lid = 1; ch = 1; cabRx = .1; }
+  poeGato(p, yaw, { lid, olharX, chacoalha: ch, t, cabRx });
+}
+
+// ======================================================================= BALÕES DE PENSAMENTO (2D por cima)
+const BAL = [ // [ini, fim, quem, texto, desenho, opções]
+  [2.45, 4.14, 'n', 'Que coisa mais horrorosa.', null],
+  [13.9, 15.6, 'n', 'Vai virar pano de chão.', 'pano'],
+  [19.1, 20.6, 'n', 'Ai, meu Deus, será que ele ouviu?', null, { treme: 1 }],
+  [22.0, 24.95, 'g', 'Humano inútil. Cadê o meu sachê?', 'sache'],
+  [30.8, 32.6, 'n', 'Lá vem uma hora de fofoca.', 'relogio'],
+  [38.4, 41.2, 'n', 'O Tito é o menino mais querido do mundo.', 'coracao'],
+  [43.2, 45.0, 'n', 'Pena que ele dá cada presente feio.', 'sueterX'],
+  [45.1, 46.1, 'g', 'Concordo.', null],
+  [60.5, 61.4, 't', 'E se você...', null]];
+const proj = v => { const p = v.clone().project(cam); return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H, z: p.z }; };
+function quebra(txt, max) { const ws = txt.split(' '), L = []; let l = ''; for (const w of ws) { const n = l ? l + ' ' + w : w; if (cx.measureText(n).width > max && l) { L.push(l); l = w; } else l = n; } L.push(l); return L; }
+function desenho(tipo, x, y, s, t) { cx.save(); cx.translate(x, y); cx.scale(s, s); cx.lineWidth = 3; cx.strokeStyle = '#111'; cx.lineJoin = 'round';
+  const suet = (cor = '#3f9a4a') => { cx.fillStyle = cor; cx.beginPath(); cx.moveTo(-22, -18); cx.lineTo(-40, -6); cx.lineTo(-32, 6); cx.lineTo(-22, 0); cx.lineTo(-22, 22); cx.lineTo(22, 22); cx.lineTo(22, 0); cx.lineTo(32, 6); cx.lineTo(40, -6); cx.lineTo(22, -18); cx.closePath(); cx.fill(); cx.stroke();
+    cx.fillStyle = '#f5d02a'; cx.beginPath(); cx.arc(0, 4, 9, 0, 7); cx.fill(); cx.stroke(); };
+  if (tipo === 'pano') { cx.rotate(.15 * Math.sin(t * 6)); cx.translate(Math.sin(t * 6) * 10, 0); suet(); cx.fillStyle = '#8ad0ff'; for (let i = 0; i < 4; i++) { cx.beginPath(); cx.arc(-30 + i * 20, 32, 4, 0, 7); cx.fill(); } cx.fillStyle = '#8a5a36'; cx.fillRect(-3, -60, 6, 40); cx.strokeRect(-3, -60, 6, 40); }
+  if (tipo === 'sache') { cx.fillStyle = '#4aa8ff'; cx.beginPath(); cx.moveTo(-24, -28); cx.lineTo(24, -28); cx.lineTo(28, 28); cx.lineTo(-28, 28); cx.closePath(); cx.fill(); cx.stroke(); cx.fillStyle = '#ff8a1a'; cx.beginPath(); cx.ellipse(-2, 2, 14, 8, 0, 0, 7); cx.fill(); cx.stroke(); cx.beginPath(); cx.moveTo(12, 2); cx.lineTo(22, -7); cx.lineTo(22, 11); cx.closePath(); cx.fill(); cx.stroke(); }
+  if (tipo === 'relogio') { cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(0, 0, 28, 0, 7); cx.fill(); cx.stroke(); cx.lineWidth = 4; cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(Math.sin(t * 9) * 20, -Math.cos(t * 9) * 20); cx.moveTo(0, 0); cx.lineTo(Math.sin(t * .9) * 13, -Math.cos(t * .9) * 13); cx.stroke(); }
+  if (tipo === 'coracao') for (let i = 0; i < 3; i++) { cx.save(); cx.translate((i - 1) * 34, -6 * Math.abs(Math.sin(t * 5 + i)) + (i === 1 ? -6 : 4)); const k = i === 1 ? 1.25 : .9; cx.scale(k, k); cx.fillStyle = '#ff4a6a';
+    cx.beginPath(); cx.moveTo(0, 12); cx.bezierCurveTo(-26, -6, -12, -24, 0, -10); cx.bezierCurveTo(12, -24, 26, -6, 0, 12); cx.fill(); cx.stroke(); cx.restore(); }
+  if (tipo === 'sueterX') { suet(); cx.strokeStyle = '#e3262e'; cx.lineWidth = 8; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(-34, -26); cx.lineTo(34, 30); cx.moveTo(34, -26); cx.lineTo(-34, 30); cx.stroke(); }
+  cx.restore(); }
+function balao(b, t) { const [a, f, quem, txt, des, op = {}] = b; const u = t - a; if (t < a || t > f) return;
+  const cab = quem === 'n' ? nCab.localToWorld(V(0, .2, 0)) : quem === 't' ? tCab.localToWorld(V(0, .2, 0)) : gCab.localToWorld(V(0, .08, 0));
+  const h = proj(cab); if (h.z > 1) return; h.x = Math.min(W * .97, Math.max(W * .03, h.x)); h.y = Math.min(H * .9, Math.max(H * .02, h.y));
+  const pop = u < .14 ? 1.12 * sm(u / .14) : u < .3 ? 1.12 - .12 * sm((u - .14) / .16) : 1; const al = Math.min(1, (f - t) / .18);
+  const fs = W * .06; cx.font = `900 ${fs}px "Arial Black", Arial, sans-serif`; const linhas = quebra(txt, W * .54);
+  const lw = Math.max(...linhas.map(l => cx.measureText(l).width)), dh = des ? fs * 2.4 : 0;
+  const bw = Math.max(lw, des ? W * .3 : 0) + W * .12, bh = linhas.length * fs * 1.15 + dh + W * .1;
+  let bx = h.x + (h.x < W * .5 ? W * .16 : -W * .16), by = h.y - H * .1 - bh / 2;
+  bx = Math.min(W - bw / 2 - W * .03, Math.max(bw / 2 + W * .03, bx)); by = Math.min(H * .62, Math.max(bh / 2 + H * .05, by));
+  // não cobrir rostos: testa posições (acima, lados, baixo) e fica com a que menos cobre algum rosto
+  if (quem !== 't') { const rostos = [[nCab, .2], [tCab, .22], [gCab, .1]].map(([c, r]) => { const cc = c.getWorldPosition(V(0, 0, 0)), p = proj(cc), q = proj(cc.clone().add(V(r, 0, 0).applyQuaternion(cam.quaternion))); return { x: p.x, y: p.y, r: Math.hypot(q.x - p.x, q.y - p.y), z: p.z }; }).filter(f => f.z < 1);
+    const cobre = (x, y) => { let a = 0; for (const f of rostos) { const ox = Math.max(0, Math.min(x + bw / 2, f.x + f.r) - Math.max(x - bw / 2, f.x - f.r)), oy = Math.max(0, Math.min(y + bh / 2, f.y + f.r * .9) - Math.max(y - bh / 2, f.y - f.r * .75)); a += ox * oy; } return a; };
+    const cl = (x, y) => [Math.min(W - bw / 2 - W * .03, Math.max(bw / 2 + W * .03, x)), Math.min(H * .8 - bh / 2, Math.max(bh / 2 + H * .03, y))];
+    const me = rostos[quem === 'n' ? 0 : 2] || { x: h.x, y: h.y, r: 0 };
+    const cand = [[bx, by], [me.x, me.y - me.r * .8 - bh / 2 - W * .04], [W - bw / 2, by], [bw / 2, by], [W - bw / 2, H * .03 + bh / 2], [bw / 2, H * .03 + bh / 2], [me.x, me.y + me.r * .95 + bh / 2]].map(([x, y]) => cl(x, y));
+    const lim = Math.max(...rostos.map(f => f.r * f.r)) * .25; let mel = null, sc = 1e18; if (cobre(...cand[0]) <= lim) cand.length = 1; cand.forEach(([x, y], i) => { const v = cobre(x, y) + i * 50 + Math.hypot(x - h.x, y - h.y) * .5; if (v < sc) { sc = v; mel = [x, y]; } }); [bx, by] = mel; }
+  if (quem === 't') { bx = W - bw / 2 - W * .03; by = Math.max(bh / 2 + H * .05, Math.min(by, H * .2)); }
+  const tr = op.treme ? W * .006 : 0; bx += Math.sin(t * 61) * tr; by += Math.cos(t * 53) * tr;
+  cx.save(); cx.globalAlpha = al;
+  // bolinhas do caminho (cabeça → nuvem)
+  const hx = Math.min(W * .97, Math.max(W * .03, h.x)), hy = h.y;
+  for (let i = 0; i < 3; i++) { const k = (i + 1) / 4, px = hx + (bx - hx) * k * .8, py = hy + (by + bh * .35 - hy) * k, rr = W * (.012 + .008 * i) * Math.min(1, u / (.08 + i * .05));
+    cx.fillStyle = '#111'; cx.beginPath(); cx.arc(px, py, rr + W * .006, 0, 7); cx.fill(); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(px, py, rr, 0, 7); cx.fill(); }
+  cx.translate(bx, by); cx.scale(pop, pop);
+  // nuvem: círculos em volta da elipse
+  const bolas = []; const n = 12; for (let i = 0; i < n; i++) { const ang = i / n * Math.PI * 2; bolas.push([Math.cos(ang) * bw * .45, Math.sin(ang) * bh * .42, Math.min(bw, bh) * (.26 + .05 * Math.sin(i * 2.3))]); }
+  bolas.push([0, 0, Math.min(bw, bh) * .5]);
+  cx.fillStyle = '#111'; for (const [x, y, rr] of bolas) { cx.beginPath(); cx.arc(x, y, rr + W * .009, 0, 7); cx.fill(); }
+  cx.fillStyle = '#fff'; for (const [x, y, rr] of bolas) { cx.beginPath(); cx.arc(x, y, rr, 0, 7); cx.fill(); }
+  cx.beginPath(); cx.ellipse(0, 0, bw * .47, bh * .44, 0, 0, 7); cx.fill();
+  if (des) desenho(des, 0, -bh / 2 + W * .05 + dh / 2, W / 540 * .9, t);
+  cx.fillStyle = '#1a1a1a'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+  linhas.forEach((l, i) => cx.fillText(l, 0, -bh / 2 + W * .05 + dh + fs * (.6 + 1.15 * i)));
+  cx.restore(); }
+function ondinhas(t) { const on = (t > 4.3 && t < 7.4) || (t > 8.2 && t < 9.8); if (!on) return; const e = proj(tCab.localToWorld(V(.2, 0, 0))); if (e.z > 1) return;
+  cx.save(); cx.strokeStyle = '#fff'; cx.lineCap = 'round'; for (let i = 0; i < 3; i++) { const k = ((t * 1.6 + i / 3) % 1); cx.globalAlpha = 1 - k; cx.lineWidth = W * .012;
+    cx.shadowColor = '#000'; cx.shadowBlur = 0; cx.strokeStyle = '#111'; cx.lineWidth = W * .018; cx.beginPath(); cx.arc(e.x, e.y, W * (.03 + .07 * k), -.7, .7); cx.stroke();
+    cx.strokeStyle = '#6ad4ff'; cx.lineWidth = W * .009; cx.beginPath(); cx.arc(e.x, e.y, W * (.03 + .07 * k), -.7, .7); cx.stroke(); } cx.restore(); }
+function gotaSuor(t) { if (t < 19.15 || t > 21.4) return; const e = proj(nCab.localToWorld(V(.17, .1, .06))); const k = ((t - 19.15) * .5) % 1; const y = e.y + W * .06 * k, s = W * .022;
+  cx.save(); cx.fillStyle = '#8ad8ff'; cx.strokeStyle = '#111'; cx.lineWidth = W * .005; cx.beginPath(); cx.moveTo(e.x, y - s * 1.6); cx.quadraticCurveTo(e.x + s, y, e.x, y + s); cx.quadraticCurveTo(e.x - s, y, e.x, y - s * 1.6); cx.fill(); cx.stroke(); cx.restore(); }
+function trim(t) { if (t < 27.3 || t > 27.95) return; const e = proj(FONE_BASE.clone().add(V(0, .1, 0))); cx.save(); cx.strokeStyle = '#111'; cx.lineCap = 'round'; cx.lineWidth = W * .01;
+  for (const s of [-1, 1]) for (let i = 0; i < 2; i++) { cx.beginPath(); cx.arc(e.x, e.y, W * (.06 + i * .035 + .01 * Math.sin(t * 40)), s < 0 ? Math.PI - .5 : -.5, s < 0 ? Math.PI + .5 : .5); cx.stroke(); } cx.restore(); }
+
+// ======================================================================= CÂMERA (cortes; todo plano anda)
+const dz = (p, a, f, d = V(0, 0, -.05), da = V(0, 0, 0)) => t0 => t => { const k = t - t0; return { p: p.clone().addScaledVector(d, k), a: a.clone().addScaledVector(da, k), f }; };
+const F0 = u => ({ p: V(NX + .03 + .012 * u, 1.12 - .004 * u, .78 - .05 * u), a: V(NX, .96, NZ + .05), f: 38 }); // quadro 0 (e fim)
+const NC = () => neideOlhos(), TC = () => titoOlhos(), GC = () => gatoOlhos();
+const perto = (alvo, off, f = 34, d = V(0, 0, -.04), oa = V(0, -.03, 0)) => t0 => t => { const h = alvo(), k = t - t0; return { p: h.clone().addScaledVector(off, 1.45).addScaledVector(d, k), a: h.clone().add(oa), f }; };
+const PL = [
+  [0, t => F0(t)],
+  [2.45, perto(NC, V(.1, -.02, .85), 34, V(-.01, 0, -.06))],
+  [3.65, perto(TC, V(-.25, -.02, .75), 34, V(0, 0, -.08))],
+  [4.3, perto(TC, V(.1, -.02, .95), 36, V(.03, 0, -.05))],
+  [5.9, perto(TC, V(-.25, .02, .85), 36, V(.03, 0, -.04))],
+  [7.6, dz(V(.0, 1.05, 1.5), V(.08, .85, -.3), 38, V(.03, 0, -.06))],
+  [9.5, perto(TC, V(.08, 0, .8), 36, V(-.03, 0, -.03))],
+  [11.3, dz(V(-.05, 1.2, .5), V(NX, .78, NZ), 38, V(-.02, 0, -.05), V(.01, 0, 0))],
+  [13.8, perto(NC, V(-.12, -.05, .8), 36, V(.02, 0, -.05), V(0, -.07, 0))],
+  [15.6, perto(TC, V(.35, 0, 1.0), 38, V(-.05, 0, -.03))],
+  [17.1, perto(NC, V(.25, -.02, .9), 36, V(-.03, 0, -.04))],
+  [19.0, perto(NC, V(-.05, -.02, .65), 34, V(0, 0, -.06))],
+  [20.6, perto(TC, V(-.2, 0, .7), 34, V(0, 0, -.05))],
+  [21.4, dz(V(-.5, 1.25, 2.0), V(-.2, .65, -.7), 42, V(0, -.03, -.05))],
+  [22.0, perto(GC, V(-.14, .02, .42), 34, V(0, 0, -.04))],
+  [23.5, perto(GC, V(-.22, -.02, .3), 34, V(.02, 0, -.03))],
+  [25.0, dz(V(-.55, 1.3, 1.95), V(-.1, .85, -.6), 40, V(-.03, 0, -.04))],
+  [27.2, t0 => t => { const k = t - t0; return { p: FONE_BASE.clone().add(V(.45, .45, .85 - .1 * k)), a: FONE_BASE.clone().add(V(.08, .05, 0)), f: 36 }; }],
+  [28.0, dz(V(-.35, 1.05, .45), V(NX - .15, .82, NZ), 38, V(.03, 0, -.05))],
+  [30.7, perto(NC, V(.05, .0, .75), 34, V(-.02, 0, -.05))],
+  [32.6, perto(TC, V(.1, -.05, 1.0), 36, V(.04, 0, -.04))],
+  [34.2, perto(TC, V(-.25, .05, .8), 36, V(.02, 0, -.06))],
+  [35.8, dz(V(-.7, 1.25, .8), V(.12, 1.05, -.28), 40, V(.02, 0, -.05))],
+  [38.2, dz(V(-.05, 1.05, 1.2), V(-.25, .8, -.7), 40, V(0, 0, -.07))],
+  [41.3, perto(TC, V(-.1, -.03, .8), 34, V(0, 0, -.05))],
+  [43.1, dz(V(-.3, 1.05, 1.05), V(-.2, .82, -.7), 40, V(.02, 0, -.06))],
+  [45.0, perto(GC, V(-.28, .03, .36), 34, V(0, 0, -.04))],
+  [46.1, dz(V(.3, 1.05, .8), V(NX + .1, .8, NZ), 38, V(-.03, 0, -.04))],
+  [47.3, perto(NC, V(.25, -.03, .65), 34, V(-.02, 0, -.05))],
+  [50.1, perto(TC, V(-.1, -.02, .6), 34, V(0, 0, -.07))],
+  [51.6, dz(V(.2, 1.0, .7), V(NX + .1, .85, NZ), 38, V(-.03, 0, -.04))],
+  [53.4, dz(V(.1, 1.15, 1.6), V(-.4, .55, -.6), 42, V(-.03, 0, -.06))],
+  [55.4, perto(GC, V(.26, .05, .38), 36, V(-.03, 0, -.03))],
+  [56.4, dz(V(-.2, 1.1, 1.4), V(-.4, .6, -.6), 42, V(.03, 0, -.05))],
+  [58.0, t0 => t => { const A = { p: V(.05, 1.15, 1.25), a: V(-.3, .75, -.7), f: 42 }, B = F0(t - DUR), e = sm((t - 59.0) / 2.0); return { p: A.p.lerp(B.p, e), a: A.a.lerp(B.a, e), f: A.f + (B.f - A.f) * e }; }]];
+const planoF = PL.map(([t0, f], i) => [t0, i === 0 ? f : f(t0)]);
+const tit = document.getElementById('tit'), com = document.getElementById('com');
+
+window.renderAt = t => {
+  t = ((t % DUR) + DUR) % DUR;
+  let pl = planoF[0]; for (const p of planoF) if (t >= p[0]) pl = p;
+  // câmera provisória (para olhar) → personagens → câmera final (planos que seguem cabeças)
+  for (let it = 0; it < 2; it++) {
+    const c = pl[1](t); cam.position.copy(c.p); cam.fov = c.f; cam.updateProjectionMatrix(); cam.lookAt(c.a); cam.updateMatrixWorld(true);
+    estadoTito(t); const en = estadoNeide(t); estadoGato(t);
+    tito.anima(t); neide.anima(en.tl);
+    // fone
+    if (en.foneMao) { const m = neide.maos.esq; if (fone.parent !== m) m.add(fone); fone.position.set(0, -.07, .035); fone.rotation.set(0, 0, 0); fone.updateMatrixWorld(true); fechaDedos(m, fone.children[0], [.0175, .085, .02]); }
+    else { if (fone.parent !== cena) cena.add(fone); FONE_DESC.decompose(fone.position, fone.quaternion, fone.scale); if (t >= 27.3 && t < 27.85) { fone.position.y += Math.abs(Math.sin(t * 60)) * .01; } }
+    fone.updateMatrixWorld(true); poeFio(FONE_BASE.clone().add(V(.06, .03, 0)), fone.localToWorld(V(0, -.09, 0)));
+    // suéter nas mãos da Neide: dedos fecham no tecido
+    if (sueter.visible) { for (const m of [neide.maos.esq, neide.maos.dir]) fechaDedos(m, sueter.children[0], [.18, .19, .0175]); }
+    // tubo do suéter descendo pela cabeça do Tito
+    if (t >= 53.8 && t < 57.0) { const hc = tCab.getWorldPosition(new THREE.Vector3()); const u = tuboU(t);
+      tubo.visible = true; tubo.position.copy(hc).add(V(0, .55 - .7 * u, 0)); const lg = 1.35 + .25 * sm((u - .6) / .3); tubo.scale.set(lg, 1, lg); tubo.quaternion.copy(tito.grupo.quaternion); tubo.rotation.z += Math.sin(t * 17) * .05 * (t < 55.8 ? 1 : 0); tubo.updateMatrixWorld(true); }
+    const vest = t >= 56.75 && t < 61.8 && !(t < 2); if (vest !== vestEstado) { vestido(vest); vestEstado = vest; }
+  }
+  // ---- 2D por cima ----
+  cx.clearRect(0, 0, W, H);
+  for (const b of BAL) balao(b, t);
+  ondinhas(t); gotaSuor(t); trim(t);
+  // título (4,30–7,21)
+  const ti = tk(t, [[4.3, 0], [4.5, 1], [7.0, 1], [7.3, 0]]); tit.style.opacity = ti.toFixed(3); tit.style.transform = `scale(${(1 + .05 * Math.sin(Math.min(1, Math.max(0, (t - 4.3) / .4)) * Math.PI)).toFixed(3)})`;
+  // chamada SIM/NÃO (53,5–59,3)
+  { const on = t >= 53.5 && t < 59.3; const u = (t - 53.5) / .3; const sc = u < 0 ? 0 : u < .6 ? 1.1 * sm(u / .6) : u < 1 ? 1.1 - .1 * sm((u - .6) / .4) : 1;
+    com.style.opacity = on ? Math.min(1, (59.3 - t) / .3).toFixed(3) : 0; com.style.transform = `scale(${sc.toFixed(3)})`; }
+  r.render(cena, cam);
+};
+window.dbg = { r, cena, cam, tito, neide, gato, sueter, tubo, tCab, nCab }; window.renderAt(0); window.pronto = true;
+</script></body></html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estúdio ao vivo · Pensamento</title>
+<meta name="claude:search" content="Estúdio ao vivo de um short animado em 3D: a cena roda no navegador com o som, sem exportar vídeo. Tem player com tocar, pausar e linha do tempo, e notas marcadas no segundo exato, que ficam salvas para a equipe resolver.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6d6,#16120a);--ink:light-dark(#1a1508,#fff3cf);--card:light-dark(#ffffff,#241d10);--ac:#e8202a;--am:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito",system-ui,sans-serif;overflow-x:clip}
+h1{font:900 30px/1.05 "Nunito",sans-serif;margin:0}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,360px) minmax(0,1fr)}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+.tela{position:relative;aspect-ratio:9/16;width:min(100%,calc(70vh*9/16));margin:0 auto;background:#000;border-radius:14px;overflow:hidden;border:4px solid #000}
+iframe{position:absolute;left:0;top:0;width:540px;height:960px;border:0;pointer-events:none;transform-origin:0 0}
+.esp[hidden]{display:none}
+.esp{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;background:#000a}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+button{font:800 16px "Nunito",sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:3px solid #000;background:var(--am);color:#000;cursor:pointer}
+button.r{background:var(--ac);color:#fff}button.s{background:var(--card);color:var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--ac);height:44px}
+.t{font-variant-numeric:tabular-nums;font-weight:800;min-width:6.5em}
+.card{background:var(--card);border:3px solid #000;border-radius:14px;padding:14px}
+textarea{width:100%;font:16px "Nunito",sans-serif;min-height:80px;border-radius:10px;border:2px solid #000;padding:8px;background:var(--bg);color:var(--ink)}
+ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+li{display:flex;gap:8px;align-items:center;border-bottom:1px solid #0003;padding-bottom:8px}
+li span{flex:1}li.ok span{text-decoration:line-through;opacity:.6}
+.p{opacity:.75;font-size:14px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;800;900&display=swap">
+</head>
+<body>
+<main>
+<section>
+<h1>E se você PAUSASSE o tempo?</h1>
+<p class="p">A cena roda aqui ao vivo, com o som. Nada é exportado.</p>
+<div class="tela"><iframe id="cena" src="cena.html?w=540&h=960" title="Cena 3D"></iframe><div class="esp" id="esp">Carregando a cena…</div></div>
+<div class="ctl">
+<button id="play">▶ Tocar</button>
+<input type="range" id="barra" min="0" max="61.8" step="0.01" value="0" aria-label="Linha do tempo">
+<span class="t" id="tempo">0,0 / 61,8 s</span>
+</div>
+<div class="ctl">
+<button class="s" id="volta">−1 s</button><button class="s" id="frente">+1 s</button><button class="s" id="mudo">🔊 Som</button><button class="s" id="loop">🔁 Loop: ligado</button>
+</div>
+</section>
+<section>
+<div class="card">
+<h2 style="margin:0 0 6px">Anotar neste segundo</h2>
+<p class="p" id="marca">Pause no ponto e escreva o que mudar.</p>
+<textarea id="texto" placeholder="Ex.: a mão está atravessando o controle"></textarea>
+<div class="ctl"><button class="r" id="salva">Salvar nota</button><span class="p" id="estado"></span></div>
+</div>
+<div class="card" style="margin-top:16px">
+<h2 style="margin:0">Notas</h2>
+<ul id="notas"><li><span class="p">Nenhuma nota ainda.</span></li></ul>
+</div>
+</section>
+</main>
+<audio id="som" preload="auto"></audio>
+<script>
+{
+const $=i=>document.getElementById(i),DUR=61.8,som=$("som"),fr=$("cena");
+let pronto=false,loop=true,db=null,notas=[];
+const fmt=t=>t.toFixed(1).replace(".",",");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function desenha(t){try{if(pronto)fr.contentWindow.renderAt(Math.min(t,DUR-0.001));}catch(e){}
+ $("barra").value=t;$("tempo").textContent=fmt(t)+" / "+fmt(DUR)+" s";$("marca").textContent="Nota no segundo "+fmt(t);}
+let tAt=0,tocando=false,base=0,t0=0;
+fetch("mix.mp3").then(r=>r.blob()).then(b=>{const u=URL.createObjectURL(b);som.src=u;}).catch(()=>{});
+function agora(){return tocando?Math.min(DUR,base+(performance.now()-t0)/1000):tAt;}
+function sinc(){try{if(Math.abs(som.currentTime-tAt)>0.08)som.currentTime=tAt;}catch(e){}}
+function vai(t){tAt=Math.max(0,Math.min(DUR,t));if(tocando){base=tAt;t0=performance.now();}sinc();desenha(tAt);}
+const tela=document.querySelector('.tela');new ResizeObserver(()=>{fr.style.transform='scale('+(tela.clientWidth/540)+')';}).observe(tela);
+const espera=setInterval(()=>{try{const w=fr.contentWindow;if(w&&w.pronto&&w.renderAt){pronto=true;$("esp").hidden=true;clearInterval(espera);desenha(0);}}catch(e){}},300);
+function quadro(){if(tocando){let t=agora();if(t>=DUR-0.02){if(loop){vai(0);}else{tocando=false;som.pause();tAt=DUR;$("play").textContent="▶ Tocar";}}else{tAt=t;if(!som.paused&&Math.abs(som.currentTime-t)>0.15)try{som.currentTime=t;}catch(e){}}desenha(tAt);}requestAnimationFrame(quadro);}
+requestAnimationFrame(quadro);
+$("play").onclick=()=>{if(!tocando){tocando=true;base=tAt;t0=performance.now();sinc();som.play().catch(()=>{});$("play").textContent="⏸ Pausar";}else{tAt=agora();tocando=false;som.pause();$("play").textContent="▶ Tocar";desenha(tAt);}};
+$("barra").oninput=e=>vai(+e.target.value);
+$("volta").onclick=()=>vai(agora()-1);$("frente").onclick=()=>vai(agora()+1);
+$("mudo").onclick=()=>{som.muted=!som.muted;$("mudo").textContent=som.muted?"🔇 Mudo":"🔊 Som";};
+$("loop").onclick=()=>{loop=!loop;$("loop").textContent="🔁 Loop: "+(loop?"ligado":"desligado");};
+function lista(){const ul=$("notas");if(!notas.length){ul.innerHTML='<li><span class="p">Nenhuma nota ainda.</span></li>';return;}
+ ul.innerHTML=notas.sort((a,b)=>a.t-b.t).map(n=>`<li class="${n.feito?"ok":""}"><button class="s" data-t="${+n.t||0}">${fmt(+n.t||0)} s</button><span>${esc(n.texto||"")}</span><button class="s" data-ok="${esc(n.id)}">${n.feito?"Reabrir":"Feito"}</button></li>`).join("");}
+$("notas").onclick=async e=>{const a=e.target.closest("[data-t]"),o=e.target.closest("[data-ok]");if(a)vai(+a.dataset.t);
+ if(o&&db){const n=notas.find(x=>x.id===o.dataset.ok);if(n)try{await db.doc("notas/"+n.id).update({feito:!n.feito});}catch(_){}}};
+$("salva").onclick=async()=>{const txt=$("texto").value.trim();if(!txt)return;if(!db){$("estado").textContent="Notas indisponíveis: abra no Claude, logado.";return;}
+ const id="n"+Date.now();try{await db.doc("notas/"+id).set({t:Math.round(agora()*100)/100,texto:txt,feito:false,criado:new Date().toISOString()});$("texto").value="";$("estado").textContent="Salva.";}catch(_){$("estado").textContent="Não deu para salvar.";}};
+if(self.claude&&claude.use)claude.use("db").then(d=>{if(!d){$("estado").textContent="Notas indisponíveis aqui.";return;}db=d;
+ db.collection("notas").onSnapshot(s=>{notas=s.docs.map(x=>({id:x.id,...x.data()}));lista();},()=>{$("estado").textContent="Não deu para carregar as notas.";});}).catch(()=>{});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('textarea').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
