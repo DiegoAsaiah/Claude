@@ -20,7 +20,7 @@ const tSai=()=>B.b11+2.8,tRun0=()=>B.b12+.2,tRun1=()=>BF.b12-.4;
 const DOOR_P=t=>V(1.55,0,carZ(t)).add(V(.8*ESC_CAR+.15,0,-.25*ESC_CAR+.55*ESC_CAR));
 function posTeo(t){const [k,b]=batida(t);
   if(t<tSai()){const vira=k==='b4'?sm((b-3.4)/.6):k==='b5'?1:0; // b4–b5: vira o tronco para a janela da esquerda (para a Lara)
-    return {p:PA(.5,.57-.47*ESC,.27),ry:Math.PI+1.2*vira,se:1,ag:0,pa:0,ph:0,onde:'adj'};}
+    return {p:PA(.5,.57-.47*ESC,.27),ry:Math.PI+.15*vira,giro:.6*vira,se:1,ag:0,pa:0,ph:0,onde:'adj'};} // nota 17.7: sentado, vira só tronco e cabeça (quadril fica no banco)
   if(t<tRun0()){const u=sm((t-tSai())/1.2),din=CARP(t).add(V(.5,0,.3)),fora=DOOR_P(t).add(V(.55,0,0));return {p:din.lerp(fora,u).setY(.18),ry:angL(Math.PI/2,Math.PI+.12,sm((t-tSai()-.9)/.6)),se:0,ag:1-u,pa:0,ph:0,onde:'ext'};}
   if(t<tRun1()){const u=(t-tRun0())/(tRun1()-tRun0()),a=DOOR_P(t).add(V(.55,0,0)).setY(.18);const e=u<.85?u/.85*.92:.92+.08*sm((u-.85)/.15);
     return {p:a.lerp(TEO_STOP,e),ry:Math.PI+.12,se:0,ag:0,pa:u<.9?1:1-sm((u-.9)/.1),ph:(t-tRun0())*9.5,onde:'ext'};}
@@ -56,6 +56,7 @@ function olharTeo(t){const [k,b]=batida(t);const lg=posTeo(t).onde;
 function estadoTeo(t){const [k,b]=batida(t);const P=POSE0();P.olhar=olharTeo(t);
   const hd=mirar(teo,P.olhar,.5);P.faceX=hd.fx;P.faceY=hd.fy;P.breathe=.012*Math.sin(t*2.2);P.mCurve=0;P.browUp=.2;P.eyeOpen=.85;
   const ps=posTeo(t);P.passoAmp=ps.pa;P.passo=ps.ph;P.senta=ps.se;P.agacha=ps.ag;P.cadeira=ps.onde==='adj'?1:0; // no banco: pés no assoalho, joelho dobrado
+  if(ps.giro){P.giro=ps.giro;P.faceX=Math.max(P.faceX,.2*ps.giro/.6);}
   const pw=poderTeo(t);P.poder=pw;P.semPiscar=(t>=tCai()-.2&&t<tSolta())||k==='b8'||k==='b9';
   teo.updateMatrixWorld(true);const fr=(x,y,z)=>teo.localToWorld(V(x,y,z));
   if(ps.onde==='adj'){P.armR=[[0,fr(.13,.62,.32)]];P.armL=[[0,fr(-.13,.62,.32)]];}
@@ -133,13 +134,14 @@ function estadoMoto(t){if(t<tMoto()){const z=carZ(t)+18;return {p:V(.1,0,z),ry:0
   return {p:V(x,0,z),ry:-1.1*sm((u-.75)/.25),lean:.25*sm((u-.7)/.2)*(1-sm((u-.95)/.05))};}
 const tDesce=()=>B.b17+.2,tChega=()=>B.b17+2.4;
 function posCaio(t){const m=estadoMoto(t);
-  if(t<tDesce())return {p:m.p.clone().add(V(0,.18,.32).applyAxisAngle(V(0,1,0),m.ry)),ry:m.ry,ag:.75,moto:true};
-  if(t<tChega()){const u=sm((t-tDesce()-.3)/1.8),a=m.p.clone().add(V(.55,.18,0));return {p:a.lerp(CAIO_EDGE,u),ry:angL(m.ry,Math.PI,sm((t-tDesce())/.5)),ag:sm((t-tChega()+.4)/.4),pa:u>0&&u<1?1:0,ph:t*10};}
+  // nota 5.2 (motoqueiro invertido): a moto anda para −z e o boneco olha para +z com ry=0 → Caio gira π para olhar para o guidão
+  if(t<tDesce())return {p:m.p.clone().add(V(0,.18,.3).applyAxisAngle(V(0,1,0),m.ry)),ry:m.ry+Math.PI,ag:.75,moto:true};
+  if(t<tChega()){const u=sm((t-tDesce()-.3)/1.8),a=m.p.clone().add(V(.55,.18,0));return {p:a.lerp(CAIO_EDGE,u),ry:angL(m.ry+Math.PI,Math.PI,sm((t-tDesce())/.5)),ag:sm((t-tChega()+.4)/.4),pa:u>0&&u<1?1:0,ph:t*10};}
   if(t<B.b20+.5)return {p:CAIO_EDGE.clone(),ry:Math.PI-.15,ag:1};
   return {p:CAIO_EDGE.clone(),ry:angL(Math.PI-.15,RY(CAIO_EDGE,TEO_STOP),sm((t-B.b20-1.5)/.6)),ag:1-sm((t-B.b20-.5)/.8)};}
 function estadoCaio(t){const [k,b]=batida(t);const P=POSE0();const ps=posCaio(t);P.agacha=ps.ag||0;P.passoAmp=ps.pa||0;P.passo=ps.ph||0;
   caio.updateMatrixWorld(true);const fr=(x,y,z)=>caio.localToWorld(V(x,y,z));P.olhar=busW(t);P.eyeOpen=1.0;P.browDet=.6;P.browSad=.4;P.mCurve=-.2;
-  if(ps.moto){P.olhar=busW(t);P.armR=[[0,fr(.32,.82,.42)]];P.armL=[[0,fr(-.32,.82,.42)]];P.modeR=P.modeL='grip';}
+  if(ps.moto){moto.updateMatrixWorld(true);P.olhar=busW(t);P.armR=[[0,moto.localToWorld(V(.3,1.05,-.55))]];P.armL=[[0,moto.localToWorld(V(-.3,1.05,-.55))]];P.modeR=P.modeL='grip';}
   if(k==='b17'&&t>tChega()-.3){P.olhar=faceT();P.mOpen=fala(t,'c07',.4);P.browUp=.6;}
   if(t>=tR0()&&t<tLaraSai()+1.1){const ph=((t-tR0())/dtR())%1;const baixo=busTras().lerp(CAIO_EDGE,.35),alto=fr(0,.9,.3);
     const u=sm(ph<.5?ph/.5:1-(ph-.5)/.5);P.armR=[[0,baixo.clone().lerp(alto,u).add(V(.12,0,0))]];P.armL=[[0,baixo.clone().lerp(alto,u).add(V(-.12,0,0))]];P.modeR=P.modeL='grip';P.olhar=baixo;P.mOpen=.06+.05*u;P.slouch=.25;}

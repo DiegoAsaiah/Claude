@@ -692,6 +692,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     corpo.position.x = P.bodyX * .0009;
     tronco.rotation.x = P.slouch * .13 + P.shrug * .03;
     tronco.rotation.z = -P.roll * .15;
+    tronco.rotation.y = P.giro || 0; // opcional: girar só o tronco (sentado, virar para o lado sem girar o quadril)
     const br = 1 + P.breathe; torso.scale.set(br, 1 + P.breathe * .5, .72 * br);
     const sh = P.shrug * .035;
     // cabeça

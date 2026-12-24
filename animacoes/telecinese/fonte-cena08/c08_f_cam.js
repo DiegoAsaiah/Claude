@@ -102,7 +102,7 @@ function camDe(t){const [k,b]=batida(t);let cp,ca,fov=38,esc=0,lento=1;const cz=
   case 'b4':if(b<3.3){const f=fL();cp=add(f,V(-.42,.02,-.85));ca=add(f,V(.05,-.03,0));fov=38;}else{({cp,ca,fov}=camLT());}break;
   case 'b5':({cp,ca,fov}=camLT(.9));break;
   case 'b6':if(b<1.7){cp=V(.9,1.05,Z1+2.9);ca=V(-.2,0,Z1-.2);fov=42;}else if(b<2.6){cp=V(-1.0,1.0,Z1+6.2);ca=V(-3.0,2.4,Z1+1.8);fov=52;} /* rachadura andando → cabos estalando */ else{const f=fT();cp=add(f,V(-.3,.02,-.95));ca=add(f,V(0,-.03,0));fov=36;}break;
-  case 'b7':if(b<2.3){cp=V(16,9,24);ca=V(-1,-1,1);fov=40;}else{const f=fT();cp=add(f,V(-.3,.03,-.95));ca=f;fov=34;}break;
+  case 'b7':if(b<2.3){cp=V(7,4.5,46-b*.5);ca=V(-1.8,-.5,5);fov=24;} /* nota 30.5: por trás do comboio parado (viatura, carro do Téo) olhando o ônibus no trecho que inclina: a história no quadro */else{const f=fT();cp=add(f,V(-.3,.03,-.95));ca=f;fov=34;}break;
   case 'b8':if(b<3.4){cp=V(9.5,.6,4.5);ca=V(-1,-1.6,-1.5);fov=44;}else{const f=fT();cp=add(f,V(-.3,.02,-.95));ca=f;fov=34;}break;
   case 'b9':lento=.35;if(b<3.4){cp=V(8.5,1.0,7.5+b*.15);ca=V(-1.0,-1.6,1.5);fov=46;}else{const f=fL();const ad=adjBus.localToWorld(V(-1.15,1.8,-.95));cp=ad;ca=adjBus.localToWorld(adjBus.worldToLocal(f.clone()).add(V(.18,-.22,-.1)));fov=44;}break;
   case 'b10':if(b<2.1){cp=PA(-.1,1.62,-.05);ca=PA(.3,1.53,-1.25);fov=50;} // do banco de trás: Vargas vira, grita e aponta para o Téo (rosto 3/4 e mão lidos)

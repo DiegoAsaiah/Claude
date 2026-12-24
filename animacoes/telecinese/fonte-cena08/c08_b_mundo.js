@@ -14,7 +14,7 @@ const caboM=toon('#c9d2e4');
 const cabosFixos=[];function geoCabo(a,b){const d=b.clone().sub(a),Lc=d.length();const g=new THREE.CylinderGeometry(.03,.03,Lc,6);
   const m=new THREE.Matrix4().compose(a.clone().addScaledVector(d,.5),new THREE.Quaternion().setFromUnitVectors(V(0,1,0),d.clone().normalize()),V(1,1,1));g.applyMatrix4(m);return g;}
 const pistaM=new THREE.MeshStandardMaterial({color:'#3a4258',metalness:.25,roughness:.25,envMap:cubeRT.texture,envMapIntensity:1.1});
-const LARG=6.4,Z0=-6,Z1=6;
+const LARG=8.4,Z0=-6,Z1=6; // nota do cliente (58.6): ponte mais larga que no gancho (6,4) para carro e viaturas caberem na pista, sem subir na calçada
 const faixaM=toon('#e8c232');
 function deck(z0,z1,pai,dz=0){const g=new THREE.Group();pai.add(g);const Lp=z1-z0,c=(z0+z1)/2-dz;
   caixa(LARG,.4,Lp,pistaM,[0,-.2,c],g);caixa(LARG*.8,.5,Lp,'#2c3348',[0,-.65,c],g,.02);
