@@ -12,16 +12,19 @@ canvas{display:block}
 #com .a{font-size:5vw;line-height:1.15;white-space:nowrap}#com .b{font-size:6.6vw;line-height:1.15;white-space:nowrap}
 #com .sim{color:#3ccf4e}#com .nao{color:#fff;background:#7a0d12;border-radius:.25em;padding:0 .18em}
 #com .seta{display:inline-block;width:0;height:0;border-left:.32em solid transparent;border-right:.32em solid transparent;border-top:.5em solid #fff;filter:drop-shadow(0 0 .06em #000) drop-shadow(0 0 .06em #000);vertical-align:middle;margin-left:.15em}
+#leg{position:fixed;left:3%;right:3%;top:68%;text-align:center;font-family:'Arial Black',Arial,sans-serif;font-weight:900;color:#fff;pointer-events:none;z-index:5;font-size:8.6vw;line-height:1.1;
+ -webkit-text-stroke:.16em #000;paint-order:stroke fill;text-shadow:0 .08em 0 #000,0 0 .12em rgba(0,0,0,.7);transform-origin:50% 50%}
+#leg .on{color:#ffd84a}
 </style>
 <script type="importmap">{"imports":{"three":"./base/node_modules/three/build/three.module.js"}}</script></head><body>
 <canvas id="ov"></canvas>
 <div id="tit"><div class="a">E SE VOCÊ</div><div class="b">OUVISSE O<br>PENSAMENTO?</div></div>
-<div id="com"><div class="a">VOCÊ IA QUERER OUVIR<br>OS PENSAMENTOS?</div><div class="b">COMENTA: <span class="sim">SIM</span> ou <span class="nao">NÃO</span> <span class="seta"></span></div></div>
+<div id="leg"></div><div id="com"><div class="a">VOCÊ IA QUERER OUVIR<br>OS PENSAMENTOS?</div><div class="b">COMENTA: <span class="sim">SIM</span> ou <span class="nao">NÃO</span> <span class="seta"></span></div></div>
 <script type="module">
 // SHORT "E se você ouvisse o PENSAMENTO das pessoas?" — cena 0–61,8 s (ver PLANO.md, linha do tempo TRAVADA). Loop: quadro 61,8 = quadro 0.
 import * as THREE from 'three';
 import { criaPersonagem3D, tk } from './base/personagem-3d.js';
-import { fechaDedos } from './base/pegada.js';
+import { fechaDedos, ajustaMao } from './base/pegada.js';
 const DUR = 61.8;
 const q = new URLSearchParams(location.search), W = +q.get('w') || 540, H = +q.get('h') || 960;
 const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(W, H); document.body.appendChild(r.domElement);
@@ -104,7 +107,7 @@ const matSu = new THREE.MeshToonMaterial({ gradientMap: gm, map: texSueter });
   for (const s of [-1, 1]) { const m = obj(new THREE.BoxGeometry(.1, .3, .03), toon('#3f9a4a'), sueter, .006); m.position.set(s * .22, -.15, -.002); m.rotation.z = s * .35;
     const pu = obj(new THREE.BoxGeometry(.105, .04, .032), toon('#f5d02a'), m, .004); pu.position.y = -.15; }
   const go = obj(new THREE.TorusGeometry(.06, .016, 8, 16, Math.PI), toon('#f5d02a'), sueter, .004); go.rotation.z = Math.PI; go.position.y = .0; }
-const SU_OMBRO = s => V(s * .15, -.02, -.025); // onde os dedos seguram (atrás da gola, de cada lado)
+const SU_OMBRO = s => V(s * .14, -.085, -.045); // punho atrás do suéter, abaixo da borda de cima: palma no tecido, dedos passam por cima da borda
 // tubo do suéter (vestindo no Tito)
 const tubo = obj(new THREE.CylinderGeometry(.2, .21, .42, 28, 1, true), new THREE.MeshToonMaterial({ gradientMap: gm, map: texSueter, side: THREE.DoubleSide }), cena, .008); tubo.visible = false;
 
@@ -452,6 +455,22 @@ const PL = [
 const planoF = PL.map(([t0, f], i) => [t0, i === 0 ? f : f(t0)]);
 const tit = document.getElementById('tit'), com = document.getElementById('com');
 
+// ---- legendas (falas em voz alta; início do PLANO, fim = duração real do wav) ----
+const FALA_LEG = [[0.00, 2.346, 'Ai, que lindo! Adorei!'], [4.30, 2.908, 'E se você ouvisse o pensamento das pessoas?'],
+  [7.90, 3.205, 'Hoje eu acordei assim: escuto tudo o que os outros pensam.'], [11.80, 1.725, 'Vou usar todo domingo!'],
+  [16.00, .893, 'Dona Neide!'], [17.30, 1.548, 'Que foi, meu filho?'], [25.20, 1.331, 'Até o gato pensa!'], [28.00, 2.499, 'Oi, Cida! Que saudade!'],
+  [33.00, 2.546, 'Todo mundo fala uma coisa e pensa outra!'], [36.30, 1.538, 'Mas, e o que pensam de mim?'], [41.50, 1.314, 'Ah, Dona Neide...'],
+  [47.40, 2.416, 'Tito... eu também ouço pensamento.'], [50.30, .954, 'Desde quando?!'], [51.80, .954, 'Desde o presente.']];
+const LEG = []; for (const [a, d, txt] of FALA_LEG) { const ws = txt.split(' '), n = ws.map(w => w.replace(/[^\p{L}]/gu, '').length + 1), tot = n.reduce((x, y) => x + y, 0);
+  const nb = Math.ceil(ws.length / 4), por = Math.ceil(ws.length / nb); let acc = 0; const pal = ws.map((w, i) => { const p = { w, a: a + d * acc / tot }; acc += n[i]; p.f = a + d * acc / tot; return p; });
+  for (let i = 0; i < ws.length; i += por) { const bl = pal.slice(i, i + por); LEG.push({ a: bl[0].a, f: bl[bl.length - 1].f, pal: bl }); } }
+const leg = document.getElementById('leg'); let legChave = '';
+function legenda(t) { const b = LEG.find((b, i) => t >= b.a && t < (LEG[i + 1] && LEG[i + 1].a - b.f < .35 ? LEG[i + 1].a : b.f + .15));
+  if (!b) { if (legChave) { leg.innerHTML = ''; legChave = ''; } return; }
+  let k = b.pal.findIndex(p => t < p.f); if (k < 0) k = b.pal.length - 1; const ch = b.a + ':' + k;
+  if (ch !== legChave) { leg.innerHTML = b.pal.map((p, i) => i === k ? `<span class="on">${p.w}</span>` : p.w).join(' '); legChave = ch; }
+  const u = Math.min(1, (t - b.a) / .18); leg.style.transform = `translateY(${(-1.2 * Math.sin(u * Math.PI)).toFixed(2)}vw) scale(${(.9 + .1 * sm(u) + .04 * Math.sin(u * Math.PI)).toFixed(3)})`; }
+
 window.renderAt = t => {
   t = ((t % DUR) + DUR) % DUR;
   let pl = planoF[0]; for (const p of planoF) if (t >= p[0]) pl = p;
@@ -465,7 +484,10 @@ window.renderAt = t => {
     else { if (fone.parent !== cena) cena.add(fone); FONE_DESC.decompose(fone.position, fone.quaternion, fone.scale); if (t >= 27.3 && t < 27.85) { fone.position.y += Math.abs(Math.sin(t * 60)) * .01; } }
     fone.updateMatrixWorld(true); poeFio(FONE_BASE.clone().add(V(.06, .03, 0)), fone.localToWorld(V(0, -.09, 0)));
     // suéter nas mãos da Neide: dedos fecham no tecido
-    if (sueter.visible) { for (const m of [neide.maos.esq, neide.maos.dir]) fechaDedos(m, sueter.children[0], [.18, .19, .0175]); }
+    if (sueter.visible) { sueter.updateMatrixWorld(true); const sq = sueter.getWorldQuaternion(new THREE.Quaternion());
+      const Zs = V(0, 0, 1).applyQuaternion(sq), Ys = V(0, -1, 0).applyQuaternion(sq), Xs = new THREE.Vector3().crossVectors(Ys, Zs);
+      const qm = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(Xs, Ys, Zs)); // palma p/ o suéter, dedos p/ cima, polegar p/ dentro
+      for (const m of [neide.maos.esq, neide.maos.dir]) { ajustaMao(m, qm); fechaDedos(m, sueter.children[0], [.18, .19, .0175]); } }
     // tubo do suéter descendo pela cabeça do Tito
     if (t >= 53.8 && t < 57.0) { const hc = tCab.getWorldPosition(new THREE.Vector3()); const u = tuboU(t);
       tubo.visible = true; tubo.position.copy(hc).add(V(0, .55 - .7 * u, 0)); const lg = 1.35 + .25 * sm((u - .6) / .3); tubo.scale.set(lg, 1, lg); tubo.quaternion.copy(tito.grupo.quaternion); tubo.rotation.z += Math.sin(t * 17) * .05 * (t < 55.8 ? 1 : 0); tubo.updateMatrixWorld(true); }
@@ -480,6 +502,7 @@ window.renderAt = t => {
   // chamada SIM/NÃO (53,5–59,3)
   { const on = t >= 53.5 && t < 59.3; const u = (t - 53.5) / .3; const sc = u < 0 ? 0 : u < .6 ? 1.1 * sm(u / .6) : u < 1 ? 1.1 - .1 * sm((u - .6) / .4) : 1;
     com.style.opacity = on ? Math.min(1, (59.3 - t) / .3).toFixed(3) : 0; com.style.transform = `scale(${sc.toFixed(3)})`; }
+  legenda(t);
   r.render(cena, cam);
 };
 window.dbg = { r, cena, cam, tito, neide, gato, sueter, tubo, tCab, nCab }; window.renderAt(0); window.pronto = true;

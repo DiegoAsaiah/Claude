@@ -25,3 +25,7 @@
 - Sofá mais baixo (ST .34), Neide em NZ -.98 / NSY -.15. FONE_BASE fixo em y .62.
 - Balões evitam rostos (testa posições) e aparecem mesmo com a cabeça fora do quadro.
 - Tempos não mudaram. montar.sh não rodado.
+
+## Legendas + mãos no suéter (animação)
+- Legendas estilo Shorts em `cena.html` (#leg, função `legenda`): só falas em voz alta (n00,t00–t07,n01–n03,n06,n07), texto do falas.py, início do PLANO e fim = duração real do wav; blocos de até 4 palavras, karaokê por nº de letras (palavra atual #ffd84a), pulinho na entrada, 68% da altura. Pensamentos não legendados (já têm balão). Sem conflito com título (topo) nem SIM/NÃO (sem fala 53,5–59,3). 61,8 = 0 mantido.
+- Nota do Estúdio 1,1 s (mãos invertidas): mãos da Neide reorientadas no suéter (palma no tecido, dedos para cima fechando por cima da borda, polegar para dentro); punho atrás do suéter (`SU_OMBRO`). Vale para todo trecho em que ela segura.
