@@ -65,7 +65,7 @@ const CAM_DBG=(new URLSearchParams(location.search).get('cam')||'').split(',').f
 function prepara(tw){const [k,b]=batida(tw);const lg=lugar(tw);
   const pt=posTeo(tw);teo.position.copy(pt.p);teo.rotation.set(0,pt.ry,0);teo.visible=lg!=='cai';
   const ph=posHelena(tw);helena.position.copy(ph.p);helena.rotation.set(0,ph.ry,0);helena.visible=lg==='lab';
-  cadeira.position.copy(k==='b6'?CAD0.clone().lerp(CAD1,sm((b-1.7)/.7)).sub(LAB):(tw>=B.b7?CAD1.clone().sub(LAB):CAD0.clone().sub(LAB)));cadeira.rotation.y=Math.PI;
+  cadeira.position.copy(cadW(tw).sub(LAB));cadeira.rotation.y=Math.PI;
   const pv=posVargas(tw);vargas.position.copy(pv.p);vargas.rotation.set(0,pv.ry,0);vargas.visible=lg==='cor';
   caio.position.copy(CAIO_P);caio.rotation.set(0,0,0);caio.visible=lg==='cai';
   const sv=k==='b21'&&b>.7&&b<3.7;sold.visible=sv;sold.position.copy(SOLD_P);sold.rotation.set(0,-Math.PI/2,0);
@@ -115,7 +115,7 @@ function camDe(t){const [k,b]=batida(t);let cp,ca,fov=38,esc=0;const fT=faceT,fH
   case 'b3':cp=PL(lab,-1.2,1.6,2.7);ca=PL(lab,.45,1.25,-.3);fov=42;break;
   case 'b4':cp=PL(lab,-1.2,1.6,2.7);ca=MON_C();break;
   case 'b5':{const f=fT();cp=add(f,teo.localToWorld(V(.15,0,.95)).sub(teo.position).add(V(0,.02,0)));ca=add(f,V(0,-.06,0));fov=34;break;}
-  case 'b6':{const f=fT(),h=fH();if(b<2.8){cp=PL(lab,-1.2,1.6,2.9);ca=PL(lab,.4,1.2,.3);fov=44;break;}cp=add(f,V(-.62,.1,-.25));ca=add(h,V(.1,-.1,0));fov=42;break;}
+  case 'b6':{const f=fT(),h=fH();if(b<4.8){cp=PL(lab,-1.2,1.6,2.9);ca=PL(lab,.4,1.2,.3);fov=44;break;}cp=add(f,V(-.62,.1,-.25));ca=add(h,V(.1,-.1,0));fov=42;break;}
   case 'b7':{const f=fT();cp=add(f,V(.4,.0,1.1));ca=add(f,V(0,-.12,0));fov=36;break;}
   case 'b8':cp=PL(cor,-.6,.45,3.6);ca=add(teo.position,V(0,1.0,0));fov=46;break;
   case 'b9':cp=PL(cor,-.7,1.5,2.0);ca=PL(cor,.75,1.4,-.15);fov=44;break;

@@ -19,9 +19,17 @@ function posTeo(t){const [k,b]=batida(t);let p,ry,se=0,pa=0,ph=0;
   return {p,ry,se,pa,ph};}
 const angL=(a,b,u)=>{let d=((b-a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;return a+d*u;};
 const HEL0=PL(lab,.95,0,.0);
-function posHelena(t){const [k,b]=batida(t);if(k==='b6'){const u=sm((b-1.4)/1.6);return {p:HEL0.clone().lerp(PL(lab,.15,-.12,1.25),u),ry:angL(RY(HEL0,PL(lab,0,0,-.45)),Math.PI,u),se:sm((b-2.2)/.8),pa:pulso(b,1.4,1.3)*.5,ph:b*8};}
-  if(t>=B.b7)return {p:PL(lab,.15,-.12,1.25),ry:Math.PI,se:1};return {p:HEL0.clone(),ry:RY(HEL0,PL(lab,0,0,-.45))+.35,se:0};}
 const CAD0=PL(lab,1.5,0,1.1),CAD1=PL(lab,.15,0,1.25);
+// pegar a cadeira (b6): olha 1.1 → anda até ela 1.4–2.4 → alcança 1.9–2.5 → segura → puxa junto 2.7–3.8 → senta 3.9–4.7
+const HPS=PL(lab,1.2,0,.8),HPD=V(0,0,0).add(CAD1).sub(CAD0),HSE=PL(lab,.15,-.12,1.25);
+function cadW(t){const [k,b]=batida(t);if(t>=B.b7)return CAD1.clone();if(k!=='b6')return CAD0.clone();return CAD0.clone().lerp(CAD1,sm((b-2.7)/1.1));}
+const CADPEGA=t=>cadW(t).add(V(-.17,1.12,.17));
+function posHelena(t){const [k,b]=batida(t);if(k==='b6'){
+    const yC=p=>RY(p,cadW(t));
+    if(b<2.7){const u=sm((b-1.4)/1.0),p=HEL0.clone().lerp(HPS,u);const y0=RY(HEL0,PL(lab,0,0,-.45))+.35;return {p,ry:angL(y0,yC(p),sm((b-1.1)/.6)),se:0,pa:pulso(b,1.4,1.0)*.5,ph:b*8};}
+    if(b<3.9){const u=sm((b-2.7)/1.1),p=HPS.clone().add(HPD.clone().multiplyScalar(u));return {p,ry:yC(p),se:0,pa:pulso(b,2.7,1.1)*.4,ph:b*8};}
+    const S2=HPS.clone().add(HPD),u=sm((b-3.9)/.8);return {p:S2.lerp(HSE,u),ry:angL(RY(HPS.clone().add(HPD),CAD1),Math.PI,sm((b-3.8)/.6)),se:sm((b-4.0)/.8),pa:0,ph:0};}
+  if(t>=B.b7)return {p:HSE.clone(),ry:Math.PI,se:1};return {p:HEL0.clone(),ry:RY(HEL0,PL(lab,0,0,-.45))+.35,se:0};}
 const VAR0=PL(cor,3.3,0,-.6);
 function posVargas(t){const [k,b]=batida(t);let p=VAR0.clone(),ry=0,pa=0,ph=0;
   if(k==='b9'||k==='b10'){const s=Math.sin(t*.55);p=PL(cor,3.0+s*.6,0,-.1);ry=s>0?Math.PI/2*.3:-Math.PI/2*.3;pa=.6;ph=t*7;}
@@ -109,7 +117,8 @@ function estadoHelena(t){const [k,b]=batida(t);const P=POSE0();P.olhar=faceT();P
     if(b>.8&&b<11.5){P.armR=[[bt('b3',.8),REST],[bt('b3',1.3),MON_C().add(V(-.25,-.05,.25))]];P.modeR='aponta';}}
   if(k==='b6'){P.mOpen=fala(t,'h04',.28);P.mCurve=-.05;P.browSad=.35;
     if(b<1.4){const OC=cabH.localToWorld(V(.05,.01,.28));P.armR=[[bt('b6',.2),REST],[bt('b6',.55),OC],[bt('b6',.7),OC],[bt('b6',1.2),fr(.12,1.0,.3)]];P.modeR='grip';}
-    else{P.armR=[[0,fr(.12,1.0,.3)]];P.modeR='grip';P.armL=[[bt('b6',1.4),RESTL],[bt('b6',1.7),cadeira.localToWorld(V(0,1.15,-.19))],[bt('b6',2.4),cadeira.localToWorld(V(0,1.15,-.19))],[bt('b6',2.8),fr(-.1,.55,.3)]];P.modeL='grip';}}
+    else{P.armR=[[0,fr(.12,1.0,.3)]];P.modeR='grip';const c=CADPEGA(t);P.armL=b<2.5?[[bt('b6',1.85),RESTL],[bt('b6',2.0),fr(-.25,.55,-.02)],[bt('b6',2.5),c]]:b<4.0?[[0,c]]:[[bt('b6',4.0),c],[bt('b6',4.6),fr(-.1,.55,.3)]];P.modeL='grip';
+      if(b>1.05&&b<3.6)P.olhar=cadW(t).add(V(0,.9,0));}}
   if(t>=B.b7){P.armR=[[0,fr(.1,.6,.3)]];P.modeR='grip';P.armL=[[0,fr(-.1,.55,.3)]];P.browSad=.3;}
   return P;}
 // ---------- Vargas ----------
