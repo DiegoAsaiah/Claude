@@ -2,10 +2,11 @@
 body{margin:0;background:#000;overflow:hidden}
 canvas{display:block}
 #tit{position:fixed;left:0;right:0;top:9%;text-align:center;font-family:'Arial Black',Arial,sans-serif;font-weight:900;color:#fff;pointer-events:none;opacity:0;z-index:5;
- text-shadow:0 0 .12em #000,0 .06em 0 #000,.05em .05em 0 #000,-.05em .05em 0 #000}
-#tit .a{font-size:5.6vw;letter-spacing:.08em}#tit .b{font-size:11.5vw;line-height:1.05;margin-top:.6vw;color:#ffe14a}
+ text-shadow:0 0 .14em rgba(0,0,0,.85),0 .07em 0 #000,.06em .06em 0 #000,-.06em .06em 0 #000,0 .1em .18em rgba(0,0,0,.6)}
+#tit .a{font-size:7vw;letter-spacing:.08em;-webkit-text-stroke:.09em #000;paint-order:stroke fill}
+#tit .b{font-size:15.5vw;line-height:1.02;margin-top:.8vw;color:#ffe14a;-webkit-text-stroke:.085em #000;paint-order:stroke fill}
 .cam{position:fixed;inset:0;pointer-events:none;opacity:0}
-#frio{background:#4f86ff;mix-blend-mode:multiply}
+#frio{background:#5a8cff;mix-blend-mode:multiply}
 #escuro{background:radial-gradient(ellipse at 50% 45%,rgba(0,0,8,.55) 0%,rgba(0,0,8,.9) 55%,rgba(0,0,6,1) 100%)}
 #flash{background:#fff}
 </style>
@@ -174,6 +175,8 @@ const BTN_Y = .042;
 const btn = obj(new THREE.CylinderGeometry(.02, .021, .008, 28), '#ef3426', ctrl, .003); btn.rotation.x = Math.PI / 2; btn.position.set(0, BTN_Y, .015);
 const btnFace = new THREE.Mesh(new THREE.CircleGeometry(.0185, 28), new THREE.MeshBasicMaterial({ map: texPausa })); btnFace.position.set(0, BTN_Y, .0192); ctrl.add(btnFace);
 const BTN_LOCAL = V(0, BTN_Y, .021);
+const brilho = new THREE.Sprite(new THREE.SpriteMaterial({ map: canvasTex(64, 64, g => { const rr = g.createRadialGradient(32, 32, 1, 32, 32, 31); rr.addColorStop(0, 'rgba(255,90,60,1)'); rr.addColorStop(1, 'rgba(255,40,20,0)'); g.fillStyle = rr; g.fillRect(0, 0, 64, 64); }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }));
+brilho.position.set(0, BTN_Y, .03); brilho.scale.setScalar(.09); ctrl.add(brilho);
 // controle deitado no criado-mudo (mesmo lugar no começo e no fim = loop)
 const CS = .78; // escala do controle
 const CTRL_MESA = { p: V(NX + .19, NT + .01, NZ - .17), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, .5)) };
@@ -220,7 +223,7 @@ xadrez.wrapS = xadrez.wrapT = THREE.RepeatWrapping; xadrez.repeat.set(4, 2.5);
 { const tm = new THREE.MeshToonMaterial({ gradientMap: gm, map: xadrez });
   const top = obj(new THREE.BoxGeometry(MESA.w + .06, .03, MESA.d + .06), tm, SALA, .006); top.position.set(MESA.x, MESA.y - .015, MESA.z);
   const sp = [[.0, 0], [.72, 0], [.735, -.03], [.75, -.48]].map(p => new THREE.Vector2(p[0], p[1]));
-  const saia = obj(new THREE.CylinderGeometry(1, 1.03, .5, 4, 1, true), new THREE.MeshToonMaterial({ gradientMap: gm, map: xadrez, side: THREE.DoubleSide }), SALA, .006); saia.rotation.y = Math.PI / 4; saia.scale.set((MESA.w + .06) / 1.414, 1, (MESA.d + .06) / 1.414); saia.position.set(MESA.x, MESA.y - .17, MESA.z); saia.scale.y = .6;
+  const saia = obj(new THREE.CylinderGeometry(1, 1.03, .5, 4, 1, true).rotateY(Math.PI / 4), new THREE.MeshToonMaterial({ gradientMap: gm, map: xadrez, side: THREE.DoubleSide }), SALA, .006); saia.scale.set((MESA.w + .06) / 1.414, 1, (MESA.d + .06) / 1.414); saia.position.set(MESA.x, MESA.y - .17, MESA.z); saia.scale.y = .6;
   // cadeira da Neide
   caixa(.46, .05, .44, '#b07a4a', 0, .44, -1.34); caixa(.46, .55, .05, '#b07a4a', 0, .74, -1.58);
   for (const [x, z] of [[-.2, -1.15], [.2, -1.15], [-.2, -1.54], [.2, -1.54]]) caixa(.04, .44, .04, '#8a5a36', x, .22, z, .005);
@@ -264,7 +267,7 @@ function poeJato() { bule.updateMatrixWorld(true); const a = bule.localToWorld(B
 // respingos parados na superfície + a GOTA solta que o Tito cutuca
 const respingo = [...Array(6)].map((_, i) => { const m = obj(new THREE.SphereGeometry(.0045, 8, 6), CAFE, cena, .0015); return m; });
 const gota = obj(new THREE.SphereGeometry(.011, 14, 10), CAFE, cena, .003); gota.scale.set(1, 1.35, 1);
-const GOTA_P = V(KX - .41, .935, -.39);
+const GOTA_P = V(KX - .4, .96, -.27);
 // passarinho parado no ar na janela (asas abertas)
 const passaro = new THREE.Group(); cena.add(passaro);
 const asas = [];
@@ -276,7 +279,7 @@ const asas = [];
   const rabo = obj(new THREE.BoxGeometry(.05, .006, .04), '#e0a820', passaro, .003); rabo.position.set(-.07, .01, 0); rabo.rotation.z = .35;
   for (const s of [-1, 1]) { const piv = new THREE.Group(); piv.position.set(.005, .025, s * .03); passaro.add(piv);
     const asa = obj(new THREE.SphereGeometry(.05, 14, 8), '#f0b820', piv, .004); asa.scale.set(.55, .12, 1.15); asa.position.set(-.01, 0, s * .05); asas.push([piv, s]); } }
-const PASS0 = V(KX + .36, 1.63, -1.9);
+const PASS0 = V(KX + .36, 1.63, -1.9); passaro.scale.setScalar(1.5);
 function poePassaro(tw, voa) { // voa: segundos desde o play
   let p = PASS0.clone(), fl = Math.sin(tw * 22);
   if (voa > 0) { p.add(V(voa * .5, voa * .55 + Math.sin(voa * 9) * .02, voa * .15)); fl = Math.sin(voa * 30); }
@@ -285,7 +288,7 @@ function poePassaro(tw, voa) { // voa: segundos desde o play
 
 // ======================================================================= TITO (op2 do Short Botão) de pijama de botões — NORMAL (opaco)
 SALA = cena;
-const COR = { cabeloTipo: 'cachos', cabeloFundo: '#0d0906', pele: PELE, cabelo: '#17100b', moletom: '#4f86d9', moletomEsc: '#2f5fae', calca: '#4f86d9', tenis: '#23417e', sola: '#e9edf5', bochecha: '#c76a50', toon: true, contorno: '#0d0d10', pupila: '#120c08', boca: '#2a100a' };
+const COR = { cabeloTipo: 'cachos', cabeloFundo: '#2b1a0e', pele: PELE, cabelo: '#7a4f2e', moletom: '#4f86d9', moletomEsc: '#2f5fae', calca: '#4f86d9', tenis: '#23417e', sola: '#e9edf5', bochecha: '#c76a50', toon: true, contorno: '#0d0d10', pupila: '#120c08', boca: '#2a100a' };
 const CAMV = () => cam.position.clone();
 const BASE = { bodyX: 0, slouch: 0, shrug: 0, roll: 0, breathe: 0, faceY: 0, faceX: 0, nod: 0, eyeOpen: 1, pupX: 0, pupY: 0, mCurve: 0, mOpen: 0, browUp: 0, browArco: 0, browDet: 0, browSad: 0,
   armL: [[0, 'rest']], armR: [[0, 'rest']], hood: 0, agacha: 0, senta: 0, passo: 0, passoAmp: 0, poder: 0, vapor: -1, gota: -1, gotaCai: -1 };
@@ -325,6 +328,7 @@ const M_BOLSO = new THREE.Matrix4().compose(V(-.075, .36, .118), new THREE.Quate
 // frente do bolsinho por cima do controle (o controle fica DENTRO do bolso)
 const bolsoFrente = obj(new THREE.BoxGeometry(.075, .07, .005), new THREE.MeshToonMaterial({ gradientMap: gm, map: listraP }), tTronco, .003); bolsoFrente.position.set(-.077, .33, .132); bolsoFrente.rotation.y = -.35;
 const ROXO = new THREE.Color('#7b4fb8');
+const linguaM = obj(new THREE.SphereGeometry(.03, 14, 10), '#e0607a', tCab, .004); linguaM.scale.set(1, .45, 1.2); linguaM.position.set(0, -.15, .2); linguaM.visible = false;
 
 // ======================================================================= DONA NEIDE (op1) — congela servindo café
 const neide = criaPersonagem3D(() => G.neide, { estilo: 'neide', cabelo: 'fios', semente: 31, camPos: CAMV }); cena.add(neide.grupo);
@@ -345,16 +349,22 @@ const titoOlhos = () => tCab.localToWorld(V(0, .01, .19));
 const neideOlhos = () => nCab.localToWorld(V(0, .01, .2));
 const camAlvo = () => cam.position.clone();
 const JANELA = V(KX + .45, 1.6, -1.95);
-const olharT = trilhaOlhar([[0, ctrlW], [3.0, ctrlW], [8.3, V(NX - .12, .8, NZ + .06)], [9.1, V(-1.6, 1.2, .5)], [9.9, V(1.2, 1.2, .2)], [10.6, camAlvo],
-  [11.5, () => neideOlhos()], [14.2, () => GOTA_P.clone()], [15.3, () => PASS0.clone()], [16.6, () => neideOlhos()], [19.0, camAlvo], [20.5, camAlvo],
-  [22.9, camAlvo], [25.0, () => GOTA_P.clone()], [27.3, camAlvo], [30.0, V(KX - .4, .3, .6)], [31.4, camAlvo], [35.0, () => JANELA.clone()], [38.6, () => LT(-.075, 1.0, .2)],
+const olharT = trilhaOlhar([[0, ctrlW], [3.0, ctrlW], [8.3, V(NX - .12, .8, NZ + .06)], [9.65, ctrlW], [10.4, camAlvo],
+  [11.5, () => neideOlhos()], [13.6, () => XIC0.clone().add(V(0, .08, 0))], [14.9, () => PASS0.clone()], [16.6, () => neideOlhos()], [17.0, () => XIC2.clone()], [17.6, camAlvo], [19.0, camAlvo], [20.5, () => neideOlhos()],
+  [22.6, camAlvo], [24.9, () => GOTA_P.clone()], [27.6, camAlvo], [30.0, V(KX - .4, .3, .6)], [31.4, camAlvo], [35.0, () => JANELA.clone()], [38.6, () => LT(-.075, 1.0, .2)],
   [39.4, V(KX - .3, 0, .25)], [43.0, ctrlW], [45.0, camAlvo], [47.2, () => neideOlhos()], [53.4, ctrlW], [54.3, () => neideOlhos()], [55.2, camAlvo],
   [57.5, ctrlW], [58.2, V(-.6, 2.0, -.6)], [60.0, ctrlW]]);
 const olharN = trilhaOlhar([[0, () => XIC0.clone()], [46.9, () => titoOlhos()], [53.0, ctrlW], [53.8, () => titoOlhos()]]);
 // posições na cozinha
-const P_PORTA = V(KX + 1.25, 0, -1.75), P_CANTO = V(KX + .95, 0, -.1), P_ENT = V(KX - .05, 0, -.12), P_CAR = V(KX - .42, 0, .0), P_GOTA = V(KX - .2, 0, -.24);
+const P_PORTA = V(KX + 1.25, 0, -1.75), P_CANTO = V(KX + .95, 0, -.1), P_ENT = V(KX - .05, 0, -.12), P_CAR = V(KX - .42, 0, .0), P_GOTA = V(KX - .2, 0, .02);
 const yawDe = (a, b) => Math.atan2(b.x - a.x, b.z - a.z);
-const YAW_GOTA = -Math.PI / 2 + .45;
+const YAW_GOTA = -Math.PI / 2 + .45, YAW_NEIDE = -1.35; // meio-termo: careta pra Neide com o rosto pra câmera
+// 2ª xícara da Neide (cheia, na mesa): o Tito toma um gole
+const XIC2 = V(KX - .17, .8225, -.36);
+const xic2 = new THREE.Group(); cena.add(xic2); obj(new THREE.CylinderGeometry(.042, .034, .085, 20), '#ffffff', xic2, .006);
+{ const l = obj(new THREE.CylinderGeometry(.0425, .04, .018, 20, 1, true), '#e8574f', xic2, 0); l.position.y = .018; const a = obj(new THREE.TorusGeometry(.024, .007, 8, 16), '#ffffff', xic2, .004); a.position.set(.045, 0, 0);
+  const c = new THREE.Mesh(new THREE.CircleGeometry(.037, 20), toon('#5a3018')); c.rotation.x = -Math.PI / 2; c.position.y = .03; xic2.add(c); }
+let cup2Mao = false, lingua = false;
 const CHAO_CTRL = V(KX - .25, .012, .14);
 let ctrlQueda = null, ctrlPega = null;
 const cobEstado = { c: .3, cheio: 0 };
@@ -370,10 +380,10 @@ const ROSTO = V(-.5, .86, -.42);
 const NAO = 0; let M_MAOE = null;
 
 function estadoTito(t) {
-  const g = tito.grupo, P = { ...BASE, olhar: olharT(t) }; let pos = V(0, -50, 0), quat = quatY(0);
+  cup2Mao = false; lingua = false; const g = tito.grupo, P = { ...BASE, olhar: olharT(t) }; let pos = V(0, -50, 0), quat = quatY(0);
   g.visible = true; let ctrlModo = 'mesa', polAlvo = null; mangaEstado.vis = false;
   const roxo = tk(t, [[31, 0], [34, .45], [38, .75], [44.4, 1], [44.6, .9], [48.5, .2], [52, 0]]);
-  const sopro = t >= 30.85 && t < 46 ? tk(t, [[30.85, 0], [31.15, .75], [34, .8], [43.5, 1], [44.55, 1], [45.0, .15], [46, 0]]) : 0;
+  const sopro = t >= 30.0 && t < 30.85 ? tk(t, [[30.0, 0], [30.25, .45], [30.45, .05], [30.65, .5], [30.85, .1]]) : t >= 30.85 && t < 46 ? tk(t, [[30.85, 0], [31.15, .75], [34, .8], [43.5, 1], [44.55, 1], [45.0, .15], [46, 0]]) : 0;
   if (t < 3.0 || t >= 59.1) { // DEITADO (abertura e fim): rosto pra fora da coberta
     pos = DEIT.clone(); quat = QUAT_DEIT.clone(); P.faceX = -.55; P.faceY = -.15;
     const fim = t >= 59.1;
@@ -399,20 +409,19 @@ function estadoTito(t) {
       if (t > 7.2 && t < 8.6) { const h = BTN_LOCAL.clone().applyMatrix4(M_MAO); const k = tk(t, [[7.3, 0], [7.6, 1], [8.0, 1], [8.15, 0], [8.45, 0], [8.6, 1]]);
         polAlvo = h.clone().add(V(0, 0, .022 * k)); P.semPiscar = true; }
       if (t >= 8.2) { P.eyeOpen = tk(t, [[8.2, 1], [8.45, 1.3], [9.6, 1.25]]); P.browUp = 1; P.mCurve = tk(t, [[8.2, .2], [8.5, -.1], [10.0, .1]]); P.mOpen = Math.max(fala(t, 9.0, 10.83), tk(t, [[8.25, 0], [8.45, .35], [8.9, .3], [9.0, 0]]));
-        P.faceY = tk(t, [[8.2, .32], [8.5, .05]]); P.faceX = tk(t, [[9.0, 0], [9.4, .5], [9.8, .5], [10.2, -.5], [10.6, -.4], [10.9, 0]]); P.semPiscar = t < 9.6; } }
+        P.faceY = tk(t, [[8.2, .32], [8.5, .05], [9.5, .05], [9.8, .3], [10.3, .3], [10.6, 0]]); P.faceX = tk(t, [[8.7, 0], [9.0, .45], [9.5, .45], [9.8, 0]]); P.semPiscar = t < 10.4; } }
   }
   else if (t < 57.5) { // COZINHA
     let yaw = -1.05;
     if (t < 12.5) { const u = (t - 11.5) / 1.0; pos = P_PORTA.clone().lerp(P_CANTO, u); yaw = yawDe(P_PORTA, P_CANTO); }
     else if (t < 13.3) { const u = (t - 12.5) / .8; pos = P_CANTO.clone().lerp(P_ENT, u); yaw = yawDe(P_CANTO, P_ENT); }
     else if (t < 16.6) { pos = P_ENT.clone(); yaw = tk(t, [[13.3, yawDe(P_CANTO, P_ENT)], [13.7, -1.05]]); }
-    else if (t < 17.4) { const u = sm((t - 16.6) / .8); pos = P_ENT.clone().lerp(P_CAR, u); yaw = tk(t, [[16.6, -1.05], [16.9, -Math.PI / 2]]); }
-    else if (t < 25.0) { pos = P_CAR.clone(); yaw = tk(t, [[16.9, -Math.PI / 2], [17.3, -.6], [18.9, -.6], [19.25, -.25]]);
-      if (t > 20.5 && t < 22.2) yaw = -.25 - Math.PI * 2 * sm((t - 20.6) / 1.3);
-      pos.y = (t > 19.0 && t < 20.4 ? Math.abs(Math.sin((t - 19.0) * 7)) * .05 : 0) + (t > 20.6 && t < 21.9 ? Math.abs(Math.sin((t - 20.6) * 5)) * .06 : 0); }
-    else if (t < 25.6) { const u = sm((t - 25.0) / .6); pos = P_CAR.clone().lerp(P_GOTA, u); yaw = tk(t, [[25.0, -.25], [25.6, YAW_GOTA]]); }
+    else if (t < 17.0) { const u = sm((t - 16.6) / .4); pos = P_ENT.clone().lerp(P_CAR, u); yaw = tk(t, [[16.6, -1.05], [16.9, 2.5]]); }
+    else if (t < 24.85) { pos = P_CAR.clone(); yaw = tk(t, [[16.9, 2.5], [17.2, 2.5], [17.55, -.25], [18.65, -.25], [18.85, 2.5], [19.0, 2.5], [19.25, -.25], [20.45, -.25], [20.8, YAW_NEIDE], [22.25, YAW_NEIDE], [22.6, -.25]]);
+      pos.y = (t > 19.0 && t < 20.4 ? Math.abs(Math.sin((t - 19.0) * 7)) * .05 : 0); }
+    else if (t < 25.25) { const u = sm((t - 24.85) / .4); pos = P_CAR.clone().lerp(P_GOTA, u); yaw = tk(t, [[24.85, -.25], [25.25, YAW_GOTA]]); }
     else { pos = P_GOTA.clone(); yaw = YAW_GOTA; if (t > 44.5 && t < 49.4) yaw = tk(t, [[46.8, YAW_GOTA], [47.4, -1.25]]); if (t >= 49.4) yaw = tk(t, [[49.4, -1.25], [49.9, -1.0]]); }
-    const anda = t < 13.3 || (t > 16.6 && t < 17.4) || (t > 25.0 && t < 25.6);
+    const anda = t < 13.3 || (t > 16.6 && t < 17.0) || (t > 24.85 && t < 25.25);
     if (anda) { P.passo = t * 9; P.passoAmp = .6; pos.y = Math.max(0, Math.sin(P.passo)) * .025; P.ponta = t < 13.3 ? 1 : 0; }
     // agachar (procura no chão / ofegante)
     const se = tk(t, [[39.2, 0], [39.8, .95], [49.4, .95], [49.95, 0]]); P.senta = se; pos.y -= .47 * se;
@@ -421,18 +430,30 @@ function estadoTito(t) {
     P.mOpen = Math.max(P.mOpen, fala(t, 13.0, 16.59));
     if (t > 16.6 && t < 22.6) { // travessura
       P.mCurve = .8; P.browUp = .2; P.browArco = .8; P.eyeOpen = 1;
-      if (t > 17.4 && t < 19.0) { const w = Math.sin(t * 18) * .025; P.armR = [[17.4, 'rest'], [17.7, LT(.2, 1.2, .06).add(V(0, w, 0))]]; P.armL = [[17.4, 'rest'], [17.7, LT(-.2, 1.2, .06).add(V(0, -w, 0))]]; P.modeR = P.modeL = 'empurra'; P.mOpen = .55; P.mCurve = 1; P.eyeOpen = .45; P.slouch = .25; P.roll = w * 3; }
-      if (t >= 19.0) { P.armR = [[19.0, LT(.2, 1.2, .06)], [19.3, 'abre']]; P.armL = [[19.0, LT(-.2, 1.2, .06)], [19.3, 'abre']]; P.mOpen = Math.max(.15, fala(t, 19.0, 20.41, 1.3)); P.eyeOpen = 1.15; P.browUp = .8; }
-      if (t > 22.0) { P.armR = [[22.0, 'abre'], [22.5, 'rest']]; P.armL = [[22.0, 'abre'], [22.5, 'rest']]; } }
+      if (t >= 16.8 && t < 19.0) { // GOLE: pega a xícara da Neide (17,0 tlim), bebe de frente pra câmera (17,6), devolve
+        const naMesa = XIC2.clone().add(V(0, .0, .03)), boca = LT(-.02, 1.08, .25);
+        P.armR = [[16.8, 'rest'], [17.0, naMesa], [17.1, naMesa], [17.55, boca], [18.6, boca], [18.85, naMesa], [18.95, naMesa], [19.2, 'abre']]; P.modeR = 'grip';
+        cup2Mao = t >= 17.05 && t < 18.9;
+        if (t > 17.55 && t < 18.6) { P.eyeOpen = .15; P.mCurve = .6; P.mOpen = .05; P.faceY = -.12; P.semPiscar = true; P.browArco = 1; }
+        if (t >= 18.6) { P.mCurve = 1; P.eyeOpen = 1.1; } }
+      if (t >= 19.0) { P.armR = [[19.0, t < 19.2 ? XIC2.clone() : 'abre'], [19.3, 'abre']]; P.armL = [[19.0, 'rest'], [19.3, 'abre']]; P.mOpen = Math.max(.15, fala(t, 19.0, 20.41, 1.3)); P.eyeOpen = 1.15; P.browUp = .8; }
+      if (t >= 20.45) { // CARETA pra Neide: polegares nas orelhas, mãos abanando, língua de fora
+        const w = Math.sin((t - 20.8) * 14) * .03;
+        P.armR = [[20.45, 'abre'], [20.8, LT(.2, 1.22, .05)]]; P.armL = [[20.45, 'abre'], [20.8, LT(-.2, 1.22, .05)]]; P.modeR = P.modeL = 'palma';
+        if (t > 20.8) { P.armR = [[0, LT(.2, 1.22 + w, .05)]]; P.armL = [[0, LT(-.2, 1.22 - w, .05)]]; }
+        P.mOpen = .55; P.mCurve = .9; P.eyeOpen = tk(t, [[20.7, 1], [20.9, .35]]); P.browArco = 1; P.roll = w * 2; P.semPiscar = true; lingua = t > 20.9 && t < 22.25; }
+      if (t > 22.25) { P.armR = [[22.25, LT(.2, 1.22, .05)], [22.6, 'rest']]; P.armL = [[22.25, LT(-.2, 1.22, .05)], [22.6, 'rest']]; P.modeR = P.modeL = undefined; } }
     if (t >= 22.6 && t < 25.6) { P.mCurve = tk(t, [[22.6, .8], [22.95, -.05]]); P.browDet = tk(t, [[22.6, 0], [22.95, .45]]); P.browUp = 0; P.eyeOpen = .95; P.mOpen = fala(t, 23.0, 24.8); P.faceY = .05; }
-    if (t >= 25.6 && t < 30.0) { // cutuca a gota: não mexe
+    if (t >= 25.0 && t < 30.0) { // cutuca a gota: não mexe
       const om = LT(.19, 1.02, .02), d = GOTA_P.clone().sub(om).normalize();
-      const toca = GOTA_P.clone().addScaledVector(d, -.105), perto = toca.clone().addScaledVector(d, -.06);
-      P.armR = [[25.6, 'rest'], [25.95, perto], [26.2, toca], [26.45, toca.clone().addScaledVector(d, .006)], [26.7, toca], [27.0, perto], [27.4, 'rest']]; P.modeR = t < 27.3 ? 'aponta' : undefined;
-      P.browDet = tk(t, [[26.1, 0], [26.4, .6]]); P.mCurve = tk(t, [[26.1, .3], [26.4, -.2]]); P.eyeOpen = 1.1; P.mOpen = fala(t, 26.5, 29.49); P.browUp = tk(t, [[27.3, 0], [27.8, .5]]); }
+      const toca = GOTA_P.clone().addScaledVector(d, -.1), perto = toca.clone().addScaledVector(d, -.06);
+            const tras = toca.clone().addScaledVector(d, -.035);
+      P.armR = [[25.0, 'rest'], [25.35, perto], [25.5, toca], [25.72, tras], [25.95, toca], [26.15, tras], [26.35, toca], [27.2, toca], [27.6, perto], [28.0, 'rest']]; P.modeR = t < 27.9 ? 'aponta' : undefined;
+      P.browDet = tk(t, [[25.5, 0], [25.95, .7], [27.2, .7], [27.7, 0]]); P.mCurve = tk(t, [[25.5, .3], [26.0, -.2], [27.4, -.2], [27.9, -.35]]); P.eyeOpen = tk(t, [[25.5, 1.05], [27.4, 1.05], [27.8, 1.35]]); P.mOpen = fala(t, 26.5, 29.49);
+      P.browUp = tk(t, [[27.3, 0], [27.8, .9]]); P.nod = t > 28.0 && t < 29.0 ? .08 * Math.sin((t - 28) * Math.PI * 2) : 0; P.semPiscar = t > 25.3 && t < 27.4; }
     if (t >= 30.0 && t < 44.5) { // sem ar
       P.mCurve = -.5; P.browUp = 1; P.browSad = .6; P.eyeOpen = 1.25; P.semPiscar = true;
-      P.breathe = t < 30.9 ? tk(t, [[30.0, 0], [30.3, .03], [30.5, 0], [30.7, .03], [30.9, 0]]) : 0;
+      P.breathe = t < 30.9 ? tk(t, [[30.0, 0], [30.25, .07], [30.45, .01], [30.65, .07], [30.9, 0]]) : 0;
       P.mOpen = t < 30.9 ? tk(t, [[30.0, .1], [30.25, .6], [30.45, .2], [30.65, .6], [30.9, 0]]) : fala(t, 31.5, 34.0, .7) + fala(t, 36.0, 38.55, .7) + fala(t, 40.5, 42.12, .7);
       P.armL = [[30.0, 'rest'], [30.35, LT(-.05, .93, .17)]]; P.modeL = 'palma';
       if (t >= 31.3 && t < 35) { P.armR = [[31.3, 'rest'], [31.6, LT(.06, 1.03, .12)]]; P.armL = [[31.3, LT(-.05, .93, .17)], [31.6, LT(-.06, 1.03, .12)]]; P.modeR = P.modeL = 'grip'; P.shrug = .4; }
@@ -450,12 +471,12 @@ function estadoTito(t) {
       P.armR = [[44.5, LT(.06, .62, .32)], [45.2, LT(.1, .55, .28)]]; P.modeR = 'palma'; ctrlModo = 'mao';
       if (t < 44.9) { const h = BTN_LOCAL.clone().applyMatrix4(M_MAO); polAlvo = h.add(V(0, 0, .02 * tk(t, [[44.5, 0], [44.8, 1]]))); }
       if (t >= 49.4) { P.mCurve = tk(t, [[49.6, .1], [49.9, .5]]); P.browSad = .45; P.browUp = .4; P.armL = [[49.6, 'rest'], [50.0, 'nuca']]; P.mOpen = fala(t, 49.8, 51.91);
-        P.armR = [[0, LT(.12, .7, .26)]]; }
+        P.armR = [[0, LT(.1, .82, .3)]]; }
       if (t >= 52.4) { P.armL = [[52.4, 'nuca'], [52.8, 'rest']]; P.mCurve = .3; }
       if (t >= 53.3) { P.eyeOpen = tk(t, [[53.4, .9], [53.7, 1.2]]); P.browUp = .8; P.mCurve = tk(t, [[53.4, .3], [53.7, -.1], [54.4, .2]]); P.faceY = tk(t, [[53.3, 0], [53.6, .25], [54.3, .25], [54.5, 0]]); }
       if (t >= 55.0) { P.mOpen = fala(t, 55.0, 56.21); P.mCurve = .35; P.browSad = .3; P.eyeOpen = 1;
         const bw = tTronco.localToWorld(BOLSO.clone().add(V(0, .12, .06)));
-        P.armR = [[55.3, LT(.12, .7, .26)], [55.9, bw], [56.3, bw], [56.8, 'rest']]; P.modeR = t < 56.3 ? 'grip' : undefined; if (t >= 56.1) ctrlModo = 'bolso'; else ctrlModo = 'mao'; } }
+        P.armR = [[55.3, LT(.1, .82, .3)], [55.9, bw], [56.3, bw], [56.8, 'rest']]; P.modeR = t < 56.3 ? 'palma' : undefined; if (t >= 56.1) ctrlModo = 'bolso'; else ctrlModo = 'mao'; } }
     if (t >= 30.6 && t < 43.5) ctrlModo = t < 31.15 ? 'cai' : 'chao';
   }
   // rosto roxo + bochechas
@@ -485,7 +506,7 @@ function estadoNeide(t) {
   if (t >= 46.9) { P.faceY = tk(t, [[46.9, .28], [47.3, .05]]); P.faceX = tk(t, [[46.9, 0], [47.3, .3]]); P.eyeOpen = tk(t, [[47.0, .9], [47.3, 1.15]]); P.browUp = tk(t, [[47.0, 0], [47.3, .8]]); P.browSad = .3; P.mCurve = -.1;
     P.mOpen = fala(t, 47.0, 49.22); }
   if (t >= 49.4) { P.browUp = .2; P.browDet = tk(t, [[50.5, 0], [51.0, .6]]); P.mCurve = tk(t, [[50.5, 0], [51.0, -.3]]); P.eyeOpen = .8; }
-  if (t >= 52.6) { P.armR = [[52.6, 'rest'], [53.0, LT(.12, .7, .26).add(V(.0, .05, 0)).lerp(NEIDE_P.clone().add(V(0, 1.0, 0)), .55)]]; P.modeR = 'aponta'; P.mOpen = fala(t, 53.0, 54.07); P.browDet = .7; P.mCurve = -.2;
+  if (t >= 52.6) { P.armR = [[52.6, 'rest'], [53.0, LT(.1, .82, .3).lerp(NEIDE_P.clone().add(V(0, 1.0, 0)), .55)]]; P.modeR = 'aponta'; P.mOpen = fala(t, 53.0, 54.07); P.browDet = .7; P.mCurve = -.2;
     if (t > 54.7) { P.armR = [[54.7, NEIDE_P.clone().add(V(.45, .95, .2))], [55.2, 'rest']]; P.modeR = undefined; } }
   G.neide = P;
 }
@@ -500,21 +521,25 @@ const PLANOS = [
   [3.0, 'Q', t => SENTA],
   [6.0, 'Q', t => { const c = ctrlW(); return { p: c.clone().add(V(.14, .5, .8)), a: c.clone().add(V(0, .24, 0)), f: 36 }; }],
   [8.2, 'Q', t => ({ p: V(NX + .25, .95, NZ + .75), a: V(NX - .12, .76, NZ + .06), f: 34 })],
-  [9.0, 'Q', t => mix(SENTA, { p: V(-.45, 1.25, 2.1), a: V(-.6, .9, -.6), f: 40 }, sm((t - 9) / 2.5))],
+  [8.8, 'Q', t => { const h = titoCab(); return { p: h.clone().add(V(-.2, .0, 1.5)), a: h.clone().add(V(-.08, -.16, 0)), f: 38 }; }],
+  [10.6, 'Q', t => mix(SENTA, { p: V(-.45, 1.25, 2.1), a: V(-.6, .9, -.6), f: 40 }, sm((t - 10.6) / 1.0))],
   [11.5, 'K', t => ({ p: V(KX - .1, 1.5, 3.0), a: V(KX - .35, .95, -.8), f: 46 })],
-  [14.2, 'K', t => ({ p: V(KX - .38, 1.12, .32), a: V(KX - .47, .97, -.42), f: 40 })],
-  [15.3, 'K', t => ({ p: V(KX + .3, 1.5, -.9), a: PASS0.clone().add(V(0, -.05, 0)), f: 36 })],
+  [13.6, 'K', t => ({ p: V(KX - .36, 1.1, .2), a: V(KX - .48, .98, -.42), f: 38 })],
+  [14.9, 'K', t => ({ p: V(KX + .05, 1.45, -.45), a: PASS0.clone().add(V(-.05, -.08, 0)), f: 34 })],
   [16.6, 'K', t => ({ p: V(KX - .3, 1.3, 2.7), a: V(KX - .66, .98, -.3), f: 40 })],
+  [20.45, 'K', t => ({ p: V(KX - 1.55, 1.4, 1.5), a: V(KX - .62, 1.02, -.15), f: 40 })],
   [22.6, 'K', t => { const h = titoCab(); return { p: h.clone().add(V(.05, -.05, 1.15)), a: h.clone().add(V(0, -.12, 0)), f: 36 }; }],
-  [25.0, 'K', t => ({ p: V(KX - .85, 1.22, .95), a: V(KX - .32, 1.06, -.3), f: 42 })],
+  [24.85, 'K', t => ({ p: V(KX - .85, 1.22, .95), a: V(KX - .32, 1.06, -.3), f: 42 })],
+  [25.3, 'K', t => ({ p: GOTA_P.clone().add(V(-.27, .15, .25)), a: GOTA_P.clone().add(V(.05, -.01, 0)), f: 34 })],
+  [27.6, 'K', t => { const h = titoCab(); return { p: h.clone().add(V(-.75, .0, 1.05)), a: h.clone().add(V(0, -.14, 0)), f: 38 }; }],
   [30.0, 'K', t => ({ p: V(KX - .8, 1.25, 2.0), a: V(KX - .25, .9, -.2), f: 40 })],
   [32.5, 'K', t => { const h = titoCab(); return { p: h.clone().add(V(-.45, -.02, .85)), a: h.clone().add(V(0, -.08, 0)), f: 36 }; }],
   [35.0, 'K', t => ({ p: V(KX - .6, 1.3, 1.8), a: V(KX - .3, .95, -.4), f: 42 })],
   [39.0, 'K', t => ({ p: V(KX - .75, 1.0, 1.6), a: V(KX - .18, .5, -.1), f: 42 })],
-  [44.0, 'K', t => { const c = ctrlW(); return { p: c.clone().add(V(-.2, .3, .45)), a: c.clone().add(V(0, .04, 0)), f: 40 }; }],
+  [44.0, 'K', t => { const c = ctrlW(); return { p: c.clone().add(V(-.42, .32, .25)), a: c.clone().add(V(0, .03, 0)), f: 40 }; }],
   [45.0, 'K', t => ({ p: V(KX - .3, 1.5, 2.7), a: V(KX - .12, 1.05, -.8), f: 46 })],
   [47.0, 'K', t => ({ p: V(KX - .5, 1.25, 2.4), a: V(KX - .6, .82, -.35), f: 40 })],
-  [49.4, 'K', t => { const h = titoCab(); return { p: h.clone().add(V(-.3, -.05, 1.1)), a: h.clone().add(V(0, -.15, 0)), f: 38 }; }],
+  [49.4, 'K', t => { const h = titoCab(); return { p: h.clone().add(V(-.4, .0, 1.55)), a: h.clone().add(V(0, -.2, 0)), f: 38 }; }],
   [52.6, 'K', t => ({ p: V(KX - .5, 1.3, 2.5), a: V(KX - .58, .92, -.3), f: 40 })],
   [54.6, 'K', t => ({ p: V(KX - .65, 1.25, 1.45), a: V(KX - .2, .95, -.24), f: 40 })],
   [57.5, 'Q', t => mix({ p: V(.4, 1.5, 3.2), a: V(-.2, .7, -.8), f: 40 }, FECHADO, sm((t - 59.9) / 1.0))]];
@@ -559,6 +584,8 @@ window.renderAt = t => {
       poeCtrlMundo(p, ctrlQueda.q.clone().slerp(qf, v)); }
     else poeCtrlMundo(CHAO_CTRL, qf); }
   if (st.polAlvo) polegar(maoD, st.polAlvo);
+  xic2.visible = K; if (cup2Mao) { maoD.updateWorldMatrix(true, false); xic2.position.copy(maoD.localToWorld(V(0, -.07, .045))); xic2.rotation.set(0, 0, 0); } else xic2.position.copy(XIC2);
+  linguaM.visible = false;
   // botão: ícone ▶ enquanto o tempo está parado; afunda quando apertado
   btnFace.material.map = parado(t) ? texPlay : texPausa;
   const aperto = (t > 8.05 && t < 8.35) || (t > 44.35 && t < 44.65) ? .004 : 0; btn.position.z = .015 - aperto; btnFace.position.z = .0192 - aperto;
@@ -578,12 +605,13 @@ window.renderAt = t => {
   // ---- título ----
   const ti = tk(t, [[0, 1], [2.75, 1], [3.0, 0]]); tit.style.opacity = t < 3 ? ti : 0; tit.style.transform = `scale(${1 + .03 * Math.sin(Math.min(1, t / .5) * Math.PI)})`;
   // ---- congelado (azul/dessaturado), escuro, flash ----
+  brilho.material.opacity = parado(t) ? .9 * tk(t, [[35, 0], [40, 1]]) * (.75 + .25 * Math.sin(t * 6)) : 0;
   const fr = parado(t) ? Math.min(1, (t - PAUSA) / .12) : 0;
   const esc = parado(t) ? tk(t, [[35, 0], [43, 1]]) : 0;
-  frio.style.opacity = (.36 * fr).toFixed(3); escuro.style.opacity = (.92 * esc).toFixed(3);
+  frio.style.opacity = (.62 * fr).toFixed(3); escuro.style.opacity = (.8 * esc).toFixed(3);
   flash.style.opacity = (Math.max(0, 1 - Math.abs(t - PAUSA - .04) / .1) * .7 + Math.max(0, 1 - Math.abs(t - PLAY - .04) / .1) * .7).toFixed(3);
-  r.domElement.style.filter = `saturate(${(1 - .55 * fr).toFixed(3)}) brightness(${(1 - .62 * esc).toFixed(3)})`;
+  r.domElement.style.filter = `saturate(${(1 - .62 * fr).toFixed(3)}) brightness(${(1 - .5 * esc).toFixed(3)}) contrast(${(1 + .08 * fr).toFixed(3)})`;
   r.render(cena, cam);
 };
-window.dbg = { cam, ctrl, r, cena, tito }; window.renderAt(0); window.pronto = true;
+window.dbg = { cam, ctrl, r, cena, tito, tCab }; window.renderAt(0); window.pronto = true;
 </script></body></html>
