@@ -1,6 +1,6 @@
 # Plano da parte 7 · Capítulo 5 "A PONTE"
 
-**PLANO PARA REVISÃO** (não animar antes das decisões do Asaiah).
+**DECISÕES TOMADAS** pelo Asaiah: 1a, 2c, 3a, 4b (ver fim). Animação: `cena08-parte7.html`.
 
 Começa no global **624.19** (fim da parte 6). Duração alvo **~113 s**, termina perto do global **737.2** (12:17).
 Página: `cena08-parte7.html` (t=0 da página = global 624.19), fonte em `fonte-cena08/`.
@@ -130,3 +130,15 @@ Total **~113 s**, 23 batidas, global 624.19 → ~737.2.
    a) Preto total, ouve-se só um bip de monitor cardíaco que começa a acelerar.
    b) Preto, e a voz da Lara longe chamando "Téo… Téo…", com um bip de hospital.
    c) Preto, cartão "DIA 4" e o primeiro piscar de olho com luz branca de hospital.
+
+## Decisões do Asaiah (tomadas)
+1. (a) Frente do ônibus pendurada no vazio, rodas de trás na borda, balançando; despenca quando o Téo chega a 10 m.
+2. (c) O Caio já seguia o comboio de moto: aparece pequeno no b2 (atrás do comboio) e no vidro de trás no b10 (farol); no b16 acelera e chega.
+3. (a) Grupo crescendo na ponte + contador "1/38 … 38/38".
+4. (b) Preto + voz da Lara longe "Téo… Téo…" + bip de hospital. Não existe arquivo gravado: montado do começo de l03_lara ("Téo!") com filtro de distância e eco, duas vezes (audio/AUDIO_l03b_lara_eco.mp3).
+
+## Ajustes da animação (lógica do mundo)
+- O Téo vai no banco de trás à DIREITA (sai pela porta +x, como no gancho); o ônibus passa pela esquerda, do outro lado do carro. No b5 ele se inclina para a janela (não alcança o vidro).
+- Carro preto e viaturas em escala 1,35 (no gancho eram pequenos perto das pessoas).
+- O carro para a ~28 m do ônibus (a corrida existe); no gancho o carro aparecia ao lado do Téo — o enquadramento do b14 repete o do gancho sem mostrar o carro.
+- Trecho que cai: o mesmo do gancho (dobradiça do lado do Téo). Inclina no b7; a ponta de lá quebra no b8 (o ônibus fica com a frente no vazio); o resto quebra no b13 e o ônibus cai até a posição exata do gancho, onde o campo segura.

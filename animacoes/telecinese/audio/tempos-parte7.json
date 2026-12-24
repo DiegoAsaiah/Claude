@@ -1,0 +1,150 @@
+{
+ "_nota": "Parte 7 (cap. 5, A PONTE). inicio/fim globais da animação (cena08-parte7). Durações reais dos arquivos. l03b_lara_eco = 'Téo… Téo…' construído do início de l03 ('Téo!') com distância/eco (não é gravação nova). SFX a definir pelo cliente: estalo da ponte, ônibus deslizando, derrapagem da moto, bipe de hospital no b23 (a partir de B.b23+.3 junto com l03b).",
+ "inicio_parte": 624.19,
+ "fim_parte": 739.97,
+ "batidas_global": {
+  "b1": 624.19,
+  "b2": 626.69,
+  "b3": 634.56,
+  "b4": 637.56,
+  "b5": 644.35,
+  "b6": 646.85,
+  "b7": 652.85,
+  "b8": 656.35,
+  "b9": 661.85,
+  "b10": 668.47,
+  "b11": 671.97,
+  "b12": 676.54,
+  "b13": 684.04,
+  "b14": 687.54,
+  "b15": 695.69,
+  "b16": 704.7,
+  "b17": 708.7,
+  "b18": 714.54,
+  "b19": 722.54,
+  "b20": 726.54,
+  "b21": 730.04,
+  "b22": 733.04,
+  "b23": 736.17
+ },
+ "AUDIO_g40_teo.mp3": {
+  "batida": "b2",
+  "texto": "",
+  "inicio": 627.19,
+  "dur": 6.87,
+  "fim": 634.06,
+  "estimada": false
+ },
+ "AUDIO_g41_teo.mp3": {
+  "batida": "b4",
+  "texto": "",
+  "inicio": 637.86,
+  "dur": 5.69,
+  "fim": 643.55,
+  "estimada": false
+ },
+ "AUDIO_g42_teo.mp3": {
+  "batida": "b7",
+  "texto": "",
+  "inicio": 653.35,
+  "dur": 1.02,
+  "fim": 654.37,
+  "estimada": false
+ },
+ "AUDIO_g43_teo.mp3": {
+  "batida": "b9",
+  "texto": "",
+  "inicio": 662.15,
+  "dur": 5.72,
+  "fim": 667.87,
+  "estimada": false
+ },
+ "AUDIO_v04_vargas.mp3": {
+  "batida": "b10",
+  "texto": "",
+  "inicio": 668.97,
+  "dur": 2.09,
+  "fim": 671.06,
+  "estimada": false
+ },
+ "AUDIO_g44_teo.mp3": {
+  "batida": "b11",
+  "texto": "",
+  "inicio": 672.57,
+  "dur": 3.37,
+  "fim": 675.94,
+  "estimada": false
+ },
+ "AUDIO_g45_teo.mp3": {
+  "batida": "b12",
+  "texto": "",
+  "inicio": 677.04,
+  "dur": 5.93,
+  "fim": 682.97,
+  "estimada": false
+ },
+ "AUDIO_g46_teo.mp3": {
+  "batida": "b14",
+  "texto": "",
+  "inicio": 688.04,
+  "dur": 7.05,
+  "fim": 695.09,
+  "estimada": false
+ },
+ "AUDIO_g47_teo.mp3": {
+  "batida": "b15",
+  "texto": "",
+  "inicio": 696.19,
+  "dur": 7.81,
+  "fim": 704.0,
+  "estimada": false
+ },
+ "AUDIO_c07_caio.mp3": {
+  "batida": "b17",
+  "texto": "",
+  "inicio": 709.3,
+  "dur": 4.44,
+  "fim": 713.74,
+  "estimada": false
+ },
+ "AUDIO_g48_teo.mp3": {
+  "batida": "b18",
+  "texto": "",
+  "inicio": 715.04,
+  "dur": 5.93,
+  "fim": 720.97,
+  "estimada": false
+ },
+ "AUDIO_l03_lara.mp3": {
+  "batida": "b19",
+  "texto": "",
+  "inicio": 723.14,
+  "dur": 2.43,
+  "fim": 725.57,
+  "estimada": false
+ },
+ "AUDIO_g49_teo.mp3": {
+  "batida": "b20",
+  "texto": "",
+  "inicio": 727.04,
+  "dur": 2.12,
+  "fim": 729.16,
+  "estimada": false
+ },
+ "AUDIO_g50_teo.mp3": {
+  "batida": "b22",
+  "texto": "",
+  "inicio": 734.04,
+  "dur": 1.33,
+  "fim": 735.37,
+  "estimada": false
+ },
+ "AUDIO_l03b_lara_eco.mp3": {
+  "batida": "b23",
+  "texto": "",
+  "inicio": 736.47,
+  "dur": 3.03,
+  "fim": 739.5,
+  "estimada": false
+ }
+}

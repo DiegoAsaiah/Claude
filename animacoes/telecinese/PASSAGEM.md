@@ -47,3 +47,9 @@
   Faltam 11: h03, h04, g35, v02, t02, v03, g36, t03, g37, g38, g39. Textos e vozes em audio/bin/parte6/*.txt|*.voz;
   `bash audio/bin/parte6/gera.sh` gera as que faltam (pula as prontas) em raw_*.mp3; depois cortar 12 ms e salvar como audio/AUDIO_<id>.mp3, transcrever com audio/bin/stt.py.
 - Sem a cota: animar com estimativas (Puck ~2,3 palavras/s) e trocar pelas durações reais quando a cota voltar. tempos-parte6.json ainda NÃO foi escrito (só depois da animação travar os tempos).
+
+## Decisões parte 7 (Asaiah)
+- Ponte: (1a) frente do ônibus pendurada, rodas de trás na borda, balança; despenca quando o Téo chega a 10 m.
+- Caio: (2c) já seguia o comboio de moto (pequeno no b2 e farol no vidro de trás no b10), acelera e chega no b16.
+- 38 passageiros: (3a) grupo crescendo + contador "1/38 … 38/38".
+- Gancho do fim: (4b) preto + voz longe da Lara "Téo… Téo…" (feita do início de l03, com eco) + bip de hospital.
