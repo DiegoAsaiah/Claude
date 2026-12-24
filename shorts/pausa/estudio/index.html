@@ -60,7 +60,7 @@ li span{flex:1}li.ok span{text-decoration:line-through;opacity:.6}
 </div>
 </section>
 </main>
-<audio id="som" src="mix.mp3" preload="auto"></audio>
+<audio id="som" preload="auto"></audio>
 <script>
 {
 const $=i=>document.getElementById(i),DUR=64.2,som=$("som"),fr=$("cena");
@@ -69,14 +69,18 @@ const fmt=t=>t.toFixed(1).replace(".",",");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function desenha(t){try{if(pronto)fr.contentWindow.renderAt(Math.min(t,DUR-0.001));}catch(e){}
  $("barra").value=t;$("tempo").textContent=fmt(t)+" / "+fmt(DUR)+" s";$("marca").textContent="Nota no segundo "+fmt(t);}
-function vai(t){som.currentTime=Math.max(0,Math.min(DUR,t));desenha(som.currentTime);}
+let tAt=0,tocando=false,base=0,t0=0;
+fetch("mix.mp3").then(r=>r.blob()).then(b=>{const u=URL.createObjectURL(b);som.src=u;}).catch(()=>{});
+function agora(){return tocando?Math.min(DUR,base+(performance.now()-t0)/1000):tAt;}
+function sinc(){try{if(Math.abs(som.currentTime-tAt)>0.08)som.currentTime=tAt;}catch(e){}}
+function vai(t){tAt=Math.max(0,Math.min(DUR,t));if(tocando){base=tAt;t0=performance.now();}sinc();desenha(tAt);}
 const tela=document.querySelector('.tela');new ResizeObserver(()=>{fr.style.transform='scale('+(tela.clientWidth/540)+')';}).observe(tela);
 const espera=setInterval(()=>{try{const w=fr.contentWindow;if(w&&w.pronto&&w.renderAt){pronto=true;$("esp").hidden=true;clearInterval(espera);desenha(0);}}catch(e){}},300);
-function quadro(){if(!som.paused){let t=som.currentTime;if(t>=DUR-0.02||som.ended){if(loop){som.currentTime=0;som.play().catch(()=>{});t=0;}else{som.pause();$("play").textContent="▶ Tocar";}}desenha(t);}requestAnimationFrame(quadro);}
+function quadro(){if(tocando){let t=agora();if(t>=DUR-0.02){if(loop){vai(0);}else{tocando=false;som.pause();tAt=DUR;$("play").textContent="▶ Tocar";}}else{tAt=t;if(!som.paused&&Math.abs(som.currentTime-t)>0.15)try{som.currentTime=t;}catch(e){}}desenha(tAt);}requestAnimationFrame(quadro);}
 requestAnimationFrame(quadro);
-$("play").onclick=()=>{if(som.paused){som.play().then(()=>$("play").textContent="⏸ Pausar").catch(()=>{});}else{som.pause();$("play").textContent="▶ Tocar";}};
+$("play").onclick=()=>{if(!tocando){tocando=true;base=tAt;t0=performance.now();sinc();som.play().catch(()=>{});$("play").textContent="⏸ Pausar";}else{tAt=agora();tocando=false;som.pause();$("play").textContent="▶ Tocar";desenha(tAt);}};
 $("barra").oninput=e=>vai(+e.target.value);
-$("volta").onclick=()=>vai(som.currentTime-1);$("frente").onclick=()=>vai(som.currentTime+1);
+$("volta").onclick=()=>vai(agora()-1);$("frente").onclick=()=>vai(agora()+1);
 $("mudo").onclick=()=>{som.muted=!som.muted;$("mudo").textContent=som.muted?"🔇 Mudo":"🔊 Som";};
 $("loop").onclick=()=>{loop=!loop;$("loop").textContent="🔁 Loop: "+(loop?"ligado":"desligado");};
 function lista(){const ul=$("notas");if(!notas.length){ul.innerHTML='<li><span class="p">Nenhuma nota ainda.</span></li>';return;}
@@ -84,7 +88,7 @@ function lista(){const ul=$("notas");if(!notas.length){ul.innerHTML='<li><span c
 $("notas").onclick=async e=>{const a=e.target.closest("[data-t]"),o=e.target.closest("[data-ok]");if(a)vai(+a.dataset.t);
  if(o&&db){const n=notas.find(x=>x.id===o.dataset.ok);if(n)try{await db.doc("notas/"+n.id).update({feito:!n.feito});}catch(_){}}};
 $("salva").onclick=async()=>{const txt=$("texto").value.trim();if(!txt)return;if(!db){$("estado").textContent="Notas indisponíveis: abra no Claude, logado.";return;}
- const id="n"+Date.now();try{await db.doc("notas/"+id).set({t:Math.round(som.currentTime*100)/100,texto:txt,feito:false,criado:new Date().toISOString()});$("texto").value="";$("estado").textContent="Salva.";}catch(_){$("estado").textContent="Não deu para salvar.";}};
+ const id="n"+Date.now();try{await db.doc("notas/"+id).set({t:Math.round(agora()*100)/100,texto:txt,feito:false,criado:new Date().toISOString()});$("texto").value="";$("estado").textContent="Salva.";}catch(_){$("estado").textContent="Não deu para salvar.";}};
 if(self.claude&&claude.use)claude.use("db").then(d=>{if(!d){$("estado").textContent="Notas indisponíveis aqui.";return;}db=d;
  db.collection("notas").onSnapshot(s=>{notas=s.docs.map(x=>({id:x.id,...x.data()}));lista();},()=>{$("estado").textContent="Não deu para carregar as notas.";});}).catch(()=>{});
 }
