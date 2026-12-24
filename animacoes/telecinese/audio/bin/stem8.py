@@ -3,7 +3,7 @@ import subprocess,numpy as np,json,sys,os
 # Opções (copo-sobe, celular-mesinha, amb-quarto-manha) e sons menores: bin/sfx8.py. Bip = bip-hospital op2 da parte 7 (escolhido), continua.
 R=48000; T0=739.97; T=json.load(open("/home/user/claude/animacoes/telecinese/audio/tempos-parte8.json"))["fim_parte"]-T0; N=int(R*T)
 S='/home/user/claude/revisao/sfx/'; A='/home/user/claude/animacoes/telecinese/audio/'
-ESC={'copo-sobe':'op1','celular-mesinha':'op1','amb-quarto-manha':'op1'}   # ESCOLHAS DO ASAIAH (op1 = provisório até ele escolher)
+ESC={'copo-sobe':'op2','celular-mesinha':'op1','amb-quarto-manha':'op2'}   # ESCOLHAS DO ASAIAH
 for a in sys.argv[1:]:
   k,v=a.split('='); ESC[k]=v
 def F(k): return S+k+'_'+ESC[k]+'.mp3'
