@@ -45,6 +45,12 @@ const cab = obj(new THREE.SphereGeometry(.06, 20, 14), '#ffd21f', pato); cab.pos
 const bico = obj(new THREE.SphereGeometry(.03, 12, 8), '#ff7a1a', pato, .006); bico.scale.set(1.4, .5, 1); bico.position.set(.12, .085, 0);
 for (const z of [-.03, .03]) { const o = new THREE.Mesh(new THREE.SphereGeometry(.009, 8, 6), new THREE.MeshBasicMaterial({ color: '#111' })); o.position.set(.095, .11, z); pato.add(o); }
 
+// ---- sincronia labial: envoltória de volume de voz/*.mp3 (30 por s, 0-1), gerada por numpy; início = tempo da fala na faixa ----
+const LIP = {"mais1":[0.0,0.0,0.0,0.12,0.74,0.94,0.89,0.85,0.87,0.61,0.58,0.75,1.0,0.77,0.46,0.28,0.17,0.1,0.06,0.04],"uau":[0.0,0.0,0.0,0.0,0.13,0.18,0.22,0.42,0.81,1.0,0.9,0.79,0.8,0.82,0.85,0.79,0.8,0.73,0.53,0.39,0.33,0.27,0.22,0.18,0.11,0.06,0.04,0.02,0.01,0.01,0.01,0.0,0.0],"oi":[0.0,0.0,0.81,1.0,0.97,0.83,0.97,0.91,0.74,0.56,0.6,0.43,0.26,0.16,0.09],"aperta":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.55,0.73,0.44,0.26,0.37,0.98,1.0,0.87,0.52,0.43,0.33,0.21,0.13,0.08,0.37,0.3,0.29,0.17,0.17,0.1,0.06,0.04,0.02,0.01,0.01],"ufa":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.17,1.0,0.81,0.63,0.38,0.45,0.53,0.52,0.55,0.51,0.36,0.49,0.77,0.77,0.63,0.38,0.43,0.44,0.37,0.22,0.13,0.08,0.05,0.03,0.02,0.01]};
+const FALA_T = [['mais1', 7.55], ['uau', 9.75], ['oi', 17.45], ['ufa', 27.45]];
+function lip(nome, t0, t) { const v = LIP[nome], x = (t - t0 + .03) * 30, i = Math.floor(x); if (i < 0 || i >= v.length - 1) return 0; return v[i] + (v[i + 1] - v[i]) * (x - i); }
+const lipTito = t => Math.max(...FALA_T.map(([n, t0]) => lip(n, t0, t)));
+
 // ---- Tito (opção 2 escolhida) ----
 const COR = { cabeloTipo: 'cachos', cabeloFundo: '#0d0906', pele: '#8d5a3b', cabelo: '#17100b', moletom: '#ffc531', moletomEsc: '#b8860b', calca: '#3a4a72', tenis: '#ffffff', sola: '#2f7fd6', bochecha: '#c76a50', toon: true, contorno: '#0d0d10', pupila: '#120c08', boca: '#2a100a' };
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -88,7 +94,7 @@ function atuTito(t, tk) {
   return { ...BASE, modeR: pertoBtn ? 'aperta' : undefined, olhar: olhar(t), breathe: Math.sin(t * 2.2) * .008, armR: ARMR, armL: [[0, 'rest'], [9.4, 'palma'], [11.6, 'palma'], [13.2, 'palma'], [13.42, 'abre'], [13.66, 'agita'], [13.78, 'abre'], [13.9, 'agita'], [14.0, CHAO_E()], [15.85, CHAO_E()], [16.25, 'rest'], [17.5, 'rest'], [18, 'frente'], [20.5, 'frente'], [21, 'rest']],
     // boca: maroto 1.6-2.8, confuso 5-6, ri 6.3-7.4, susto 9.8, animado 11, medo 17-21, olhos fechados 24-25.5, alívio 27.4
     mCurve: k([[0, .3], [1.6, .3], [1.9, 1.1], [2.8, 1.1], [3.2, .2], [4.3, -.6], [5.8, -.4], [6.3, 1.2], [7.4, 1.0], [8, .3], [9.8, -.8], [10.8, -.6], [11.2, 1.2], [13, 1], [13.35, -.7], [14.0, -.7], [14.3, -.3], [16.9, -.2], [17.4, -.9], [21, -.8], [24.5, -.5], [27.4, -.2], [27.8, .9], [29.2, .6], [30.1, 1.1], [32, .3]]),
-    mOpen: k([[0, 0], [4.2, 0], [4.35, .3], [5.4, .25], [5.8, 0], [9.6, 0], [9.8, .35], [10.8, .3], [11, 0], [13.3, 0], [13.4, .45], [13.9, .4], [14.15, 0], [16.7, 0], [17.2, .2], [21.4, .2], [21.6, 0]]),
+    mOpen: Math.max(lipTito(t) * .6, k([[0, 0], [4.2, 0], [4.35, .3], [5.4, .25], [5.8, 0], [10.7, 0], [10.95, .12], [11.1, 0], [13.3, 0], [13.4, .45], [13.9, .4], [14.15, 0], [17.85, 0], [18.1, .2], [21.4, .2], [21.6, 0]])),
     browUp: k([[0, .1], [1.6, .1], [1.9, -.4], [2.8, -.4], [3.2, 0], [4.3, .9], [6, .5], [7, .2], [9.8, 1], [11, .7], [13.3, .7], [13.4, 1.1], [14.0, 1], [14.3, -.3], [16, -.2], [17.2, 1], [21, .9], [24, .2], [27.4, .2], [28, .5], [30, -.4], [32, .1]]),
     browArco: k([[0, .3], [1.6, .3], [1.9, .8], [2.8, .8], [3.2, .3], [14.1, .3], [14.4, -.6], [15.6, -.6], [16.2, .3], [29.6, .3], [30.1, .9], [32, .3]]),
     browSad: k([[0, 0], [16.9, 0], [17.4, .7], [21, .7], [21.4, 0]]),
@@ -112,7 +118,7 @@ for (let i = 0; i < 10; i++) {
   const a = -1.25 + i / 9 * 2.5, R = 1.9 + (i % 2) * .5, p = V(Math.sin(a) * R * 1.1, 0, -Math.cos(a) * R * .75 - .25);
   const ti = 16.75; // surgem juntas
   const atu = (t, tk) => ({ ...BASE, olhar: t < 21.4 ? tito.grupo.position.clone().add(V(0, 1.35, 0)) : BTN, breathe: Math.sin(t * 2 + i) * .008,
-    faceY: (t < 21.4 ? .05 : .2) + Math.sin(t * .9 + i * 2.3) * .04, faceX: Math.sin(t * .7 + i * 1.7) * .08, roll: Math.sin(t * 1.1 + i) * .03, mCurve: tk(t, [[0, .9], [21.3, .9], [21.6, .4]]), mOpen: tk(t, [[0, 0], [22.6, 0], [22.75, .45], [23.5, .4], [23.7, 0]]),
+    faceY: (t < 21.4 ? .05 : .2) + Math.sin(t * .9 + i * 2.3) * .04, faceX: Math.sin(t * .7 + i * 1.7) * .08, roll: Math.sin(t * 1.1 + i) * .03, mCurve: tk(t, [[0, .9], [21.3, .9], [21.6, .4]]), mOpen: lip('aperta', 22.7 + (i % 4) * .015, t) * .6,
     browUp: tk(t, [[0, .3], [21.4, .3], [21.6, -.5]]), browArco: .3, semPiscar: t > 21.4 && t < 24, modeR: t > 21.5 && t < 24.6 ? 'aponta' : undefined,
     armR: [[0, 'rest'], [21.5, 'rest'], [21.95, BTN.clone().lerp(p.clone().add(V(0, 1.25, 0)), .2)], [24.4, BTN.clone().lerp(p.clone().add(V(0, 1.25, 0)), .2)], [24.9, 'rest']] });
   const c = criaPersonagem3D(atu, { estilo: 'stick', cabelo: 'fios', cores: COR, semente: 20 + i, camPos: CAMV });

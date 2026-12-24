@@ -26,7 +26,7 @@ def put(buf, x, t, g=0.0, pan=0.0):
     buf[i:i + len(x)] += x
 
 # ---- vozes (início da fala, dB) ----
-FALAS = [('mais1', 7.55, 0), ('uau', 9.75, 0), ('oi', 17.35, 0), ('ufa', 27.45, 0)]
+FALAS = [('mais1', 7.55, 0), ('uau', 9.75, 0), ('oi', 17.45, 0), ('ufa', 27.45, 0)]
 for nome, t, g in FALAS: put(voz, fade_in(load(f'voz/{nome}.mp3')), t, g)
 # coro "Aperta!" das 10 cópias: camadas com atraso 0–60 ms, pitch ±3%, pan espalhado
 coro = [(0.000, 1.00, 0.0), (0.018, 1.03, -.6), (0.031, .97, .6), (0.045, 1.05, -.35), (0.060, .95, .35), (0.025, 1.015, -.85), (0.052, .985, .85)]
@@ -46,13 +46,13 @@ z *= env([(0, -20), (1.2, -20), (2.0, -30), (25.4, -30), (25.6, -80), (27.4, -80
 m = load('som/opcoes/musica1.mp3', atrim=32)[:N]
 mp = [(0, -14)]
 for nome, t, _ in FALAS + [('aperta', 22.7, 0)]:
-    dur = {'mais1': .68, 'uau': 1.12, 'oi': .52, 'ufa': .94, 'aperta': 1.18}[nome]
+    dur = {'mais1': .68, 'uau': 1.12, 'oi': .52, 'ufa': 1.08, 'aperta': 1.18}[nome]
     mp += [(t - .12, -14), (t - .02, -21), (t + dur, -21), (t + dur + .25, -14)]
 mp = [p for p in mp if not (25.3 < p[0] < 28.6)] + [(25.3, -14), (25.6, -60), (27.4, -60)]
 mp += [(28.4, -21), (28.6, -21), (29.6, -14), (32, -14)]
 m *= env(sorted(mp))
 fx_duck = env(sorted([(0, 0), (32, 0)] + sum([[(t - .05, 0), (t + .02, -5), (t + d, -5), (t + d + .15, 0)] for t, d in
-          [(7.55, .68), (9.75, 1.12), (17.35, .52), (22.7, 1.18), (27.45, .94)]], [])))
+          [(7.55, .68), (9.75, 1.12), (17.45, .52), (22.7, 1.18), (27.45, 1.08)]], [])))
 mix = m + z + fx * fx_duck + voz
 # loop: o fim emenda no começo sem estalo (micro-fade de 4 ms nas pontas)
 f = int(SR * .004); mix[:f] *= np.linspace(0, 1, f)[:, None]; mix[-f:] *= np.linspace(1, 0, f)[:, None]
