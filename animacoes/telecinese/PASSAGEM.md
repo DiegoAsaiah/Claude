@@ -31,3 +31,9 @@
 - Coronel Vargas: opção 2 (estilo vargas2), cabeça triângulo invertido; voz Algenib.
 - Gancho do fim da parte 5: opção A ("PROJETO ..." cortado no tablet do Vargas, ele bloqueia a tela, corta para preto).
 - Sons da parte 5: celular-madeira op3, multidao-rua op1, motor-carros op1, amb-lab op3, caixa-sobe op2. Botas: usar passos-equipamento até ter créditos.
+
+## Decisões parte 6 (Asaiah)
+- Vargas fala atrás da porta: (a) celular/rádio, sem personagem novo.
+- Quem tranca a porta do Téo: (c) um soldado.
+- Ligação com o Caio: (a) mostrar o Caio no quarto, papéis "ALUGUEL ATRASADO".
+- Gancho do fim: (A) close no relógio "23:59:59" caindo.
