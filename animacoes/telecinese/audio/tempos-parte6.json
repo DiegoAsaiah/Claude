@@ -1,0 +1,136 @@
+{
+ "_nota": "Parte 6 (cap. 4, O PREÇO). inicio/fim globais da animação (cena07-parte6). estimada=true: duração estimada (~2,3 palavras/s + folga), a voz ainda não existe (cota do Gemini). Trocar pela duração real e ajustar D em fonte-cena07/c07_d_tempo.js.",
+ "inicio_parte": 477.52,
+ "fim_parte": 633.02,
+ "batidas_global": {
+  "b1": 477.52,
+  "b2": 480.02,
+  "b3": 483.52,
+  "b4": 497.32,
+  "b5": 504.82,
+  "b6": 507.32,
+  "b7": 515.02,
+  "b8": 521.32,
+  "b9": 525.82,
+  "b10": 535.32,
+  "b11": 539.12,
+  "b12": 543.62,
+  "b13": 549.12,
+  "b14": 559.62,
+  "b15": 563.12,
+  "b16": 568.62,
+  "b17": 574.72,
+  "b18": 579.72,
+  "b19": 590.22,
+  "b20": 594.52,
+  "b21": 598.02,
+  "b22": 603.52,
+  "b23": 617.92,
+  "b24": 623.92,
+  "b25": 628.42
+ },
+ "AUDIO_h03_helena.mp3": {
+  "batida": "3",
+  "texto": "Seu cérebro normalmente gasta uns 20% da energia do corpo. Quando você levanta o carro, ele pede quase o triplo. Sua temperatura chegou a 39 e meio.",
+  "inicio": 484.02,
+  "dur": 12.3,
+  "fim": 496.32,
+  "estimada": true
+ },
+ "AUDIO_g34_teo.mp3": {
+  "batida": "4",
+  "texto": "39 e meio é febre alta. Com 42, o cérebro começa a se machucar.",
+  "inicio": 498.12,
+  "dur": 4.91,
+  "fim": 503.03,
+  "estimada": false
+ },
+ "AUDIO_h04_helena.mp3": {
+  "batida": "6",
+  "texto": "Você tem um limite, Téo. E ele é bem mais perto do que parece.",
+  "inicio": 507.92,
+  "dur": 6.1,
+  "fim": 514.02,
+  "estimada": true
+ },
+ "AUDIO_g35_teo.mp3": {
+  "batida": "7",
+  "texto": "Um superpoder com bateria. E a bateria era eu.",
+  "inicio": 515.42,
+  "dur": 4.7,
+  "fim": 520.12,
+  "estimada": true
+ },
+ "AUDIO_v02_vargas.mp3": {
+  "batida": "9",
+  "texto": "…se ele aguenta um carro, com treino aguenta um tanque. E o amigo dele? Já recebeu?",
+  "inicio": 526.22,
+  "dur": 8.3,
+  "fim": 534.52,
+  "estimada": true
+ },
+ "AUDIO_t02_teo.mp3": {
+  "batida": "10",
+  "texto": "O amigo dele.",
+  "inicio": 536.62,
+  "dur": 1.6,
+  "fim": 538.22,
+  "estimada": true
+ },
+ "AUDIO_v03_vargas.mp3": {
+  "batida": "13",
+  "texto": "Ele vendeu o vídeo pra um canal grande. Depois vendeu pra gente o seu endereço. Duzentos mil. Não foi difícil.",
+  "inicio": 549.52,
+  "dur": 9.2,
+  "fim": 558.72,
+  "estimada": true
+ },
+ "AUDIO_g36_teo.mp3": {
+  "batida": "16",
+  "texto": "Meu melhor amigo desde os seis anos. Duzentos mil.",
+  "inicio": 569.92,
+  "dur": 3.9,
+  "fim": 573.82,
+  "estimada": true
+ },
+ "AUDIO_c06_caio.mp3": {
+  "batida": "18",
+  "texto": "Mano… eu ia te contar. Minha mãe tá devendo o aluguel faz três meses. Eu achei que ninguém ia se machucar.",
+  "inicio": 580.22,
+  "dur": 7.92,
+  "fim": 588.14,
+  "estimada": false
+ },
+ "AUDIO_t03_teo.mp3": {
+  "batida": "19",
+  "texto": "Tu prometeu. Olhando no meu olho.",
+  "inicio": 590.62,
+  "dur": 3.0,
+  "fim": 593.62,
+  "estimada": true
+ },
+ "AUDIO_g37_teo.mp3": {
+  "batida": "22",
+  "texto": "Eu podia arrancar aquela porta. Ia sangrar, ia ter febre, mas eu podia. Só que aí eu provava exatamente o que o Coronel queria: que eu era perigoso.",
+  "inicio": 604.12,
+  "dur": 12.8,
+  "fim": 616.92,
+  "estimada": true
+ },
+ "AUDIO_g38_teo.mp3": {
+  "batida": "23",
+  "texto": "Então eu esperei. Achei que tinha tempo pra pensar.",
+  "inicio": 618.72,
+  "dur": 4.3,
+  "fim": 623.02,
+  "estimada": true
+ },
+ "AUDIO_g39_teo.mp3": {
+  "batida": "24",
+  "texto": "Eu tinha menos de 24 horas.",
+  "inicio": 624.92,
+  "dur": 2.5,
+  "fim": 627.42,
+  "estimada": true
+ }
+}
