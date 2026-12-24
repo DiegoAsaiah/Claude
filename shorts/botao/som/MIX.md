@@ -2,7 +2,8 @@
 
 Faixa: `som/faixa.wav` (32,000 s, 48 kHz, estéreo, 24 bit). Script: `python3 shorts/botao/som/fonte/mix.py` (da raiz).
 Rascunho com imagem: `estudio/rascunho-som.mp4` (540x960, vídeo copiado + AAC 192k). NÃO é o export final.
-Medido: **-17,4 LUFS** integrado, pico real **-2,0 dBTP**, LRA 8,4 LU. Final: loudnorm I=-17 + limitador -2 dB.
+Medido: **-17,3 LUFS** integrado, pico real **-2,0 dBTP**, LRA 7,9 LU.
+Vozes: **gravação do dono com disfarce C** (crus em `voz/cru/`): highpass 80, rubberband pitch 1,26 formant preservado, EQ +3 dB em 3 kHz, loudnorm -18; silêncio aparado nas pontas. Final: loudnorm I=-17 + limitador -2 dB.
 
 | Segundo | Som | Ganho (antes da normalização) |
 |---|---|---|
@@ -18,25 +19,24 @@ Medido: **-17,4 LUFS** integrado, pico real **-2,0 dBTP**, LRA 8,4 LU. Final: lo
 | 16,0 | passinho | -9 dB |
 | 16,72 | pop das cópias (16,75) | -6 dB |
 | 17,45 | "...Oi?" (atrasado 0,1 s para sair da cauda do pop) | 0 dB |
-| 22,70 | coro "Aperta!" (bocas das cópias com sincronia, leve defasagem 0–45 ms): 7 camadas, atraso 0–60 ms, pitch ±5 %, pan ±0,85 | -7,5 dB cada |
+| 22,70 | coro "Aperta!": 6 camadas da voz C, atraso 8–25 ms, tom ±1 semitom (rubberband), pan ±0,85, -13 dB cada + camada seca no centro a -2 dB (o "t" claro) | ver ao lado |
 | 25,45 | flash3 | -3 dB |
-| 27,45 | "Ufa!" take novo, 1,09 s (alívio 27,4) | 0 dB |
+| 27,45 | "Ufa!" 0,51 s (alívio 27,4), com +4 dB em 6 kHz para o "f" | 0 dB |
 | 29,4 | ding da placa (troca 29,4) | -6 dB |
 
 - Efeitos baixam 5 dB sob as falas. Vozes: cortados os 10 ms iniciais + fade de 10 ms nas pontas.
 - Loop: música e zumbido são loops inteiros; micro-fade de 4 ms em 0 e 32 s, sem estalo na emenda.
 
-## Transcrição (Gemini gemini-3.5-flash-lite)
+## Transcrição (Gemini gemini-3.5-flash-lite) — voz do dono, disfarce C
 | Fala | Trecho da faixa | Arquivo puro |
 |---|---|---|
-| Mais um. | "Mesmo?" | "mesmo" |
-| Uau! | "Uau." | — |
-| ...Oi? | "Poe." | "Oi." |
-| Aperta! (coro) | "aperda" | "aperta" |
-| Ufa. | "Puff." | "Puff" |
+| Mais um. | "mais um" | "mais um" |
+| Uau! | "Uau" | "Uau" |
+| ...Oi? | "Oi." | "Oi." |
+| Aperta! (coro) | "Aperta." / "aperte" | "Aperta" |
+| Ufa. | "Opa!" | "Opa" / "ufa" (o cru já sai "uva") |
 
-Problemas: os takes `mais1` e `ufa` já soam como "mesmo"/"puff" no arquivo original (regravar ou usar narração do cliente).
-"Oi" fica embolado na cauda do pop das cópias na faixa.
+Pendente: "Ufa" é ambíguo no próprio take; regravar com o "f" mais soprado se quiser.
 
 ## Sincronia labial (cena.html)
 Tabela `LIP` no cena.html: envoltória RMS (janela 30 ms, 30 valores/s, normalizada pelo máximo, liberação suave) de cada voz/*.mp3,
