@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+#EFEITO_vinheta{z-index:5;position:fixed;inset:0;pointer-events:none;opacity:.35;background:radial-gradient(ellipse 80% 75% at 50% 50%,rgba(0,0,0,0) 50%,rgba(20,24,40,.6) 100%)}
+#EFEITO_ui{z-index:7;position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none}
+#EFEITO_flash{z-index:8;position:fixed;inset:0;pointer-events:none;opacity:0;background:#fff}
+#EFEITO_escuro{z-index:9;position:fixed;inset:0;pointer-events:none;opacity:0;background:#000}
+#TEXTO_dia{z-index:10;position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;color:#fff;font-family:'Inter Display','Inter',sans-serif;
+  text-shadow:0 0 1.6vw rgba(70,160,255,.75),0 0 .4vw rgba(150,210,255,.8)}
+#TEXTO_dia .a{font-weight:900;font-size:6.2vw;letter-spacing:.14em}#TEXTO_dia .b{font-weight:700;font-size:3.1vw;letter-spacing:.22em;margin-top:.8vw;opacity:.92}
+</style>
+<script type="importmap">{"imports":{"three":"../../base/node_modules/three/build/three.module.js","three/addons/":"../../base/node_modules/three/examples/jsm/"}}</script></head><body>
+<div id="EFEITO_vinheta"></div><canvas id="EFEITO_ui"></canvas><div id="EFEITO_flash"></div><div id="EFEITO_escuro"></div>
+<div id="TEXTO_dia"><div class="a">DIA 3</div><div class="b">QUINTA-FEIRA</div></div>
+<script type="module">
+// CENA 08 · PARTE 7 · Capítulo 5 "A PONTE" (global 624.19 → fim). t=0 da página = global 624.19. Plano: PLANO_PARTE7.md. Fonte: fonte-cena08/ (monta.sh).
+// Lugares: a ponte do gancho (cena01, eixo z, trecho que cai entre z=-6 e z=6) · ADJ x=300: interior do carro preto com o lado do ônibus colado (planos de dentro).
+import * as THREE from 'three';
+import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { criaPersonagem3D } from '../../base/personagem-3d.js';
+const G0=624.19;
+const W=innerWidth||1920,H=innerHeight||1080,PX=W/1920;
+const PREVIA=/[?&]previa=1/.test(location.search); // prévia na página de revisão: sem MSAA, resolução interna menor, reflexo e sombra atualizados menos vezes (render final igual)
+const r=new THREE.WebGLRenderer(PREVIA?{antialias:false,powerPreference:"high-performance"}:{antialias:true,preserveDrawingBuffer:true});if(PREVIA)r.setPixelRatio(Math.min(1,+(new URLSearchParams(location.search).get("px"))||1));r.setSize(W,H);r.shadowMap.enabled=true;
+if(PREVIA){r.shadowMap.autoUpdate=false;let nS=0,uS=0;const R0=r.render.bind(r);r.render=(s,c)=>{const a=performance.now();if(a-uS>300||++nS%3===0){r.shadowMap.needsUpdate=true;nS=0;}uS=a;R0(s,c);};}
+r.shadowMap.type=THREE.PCFShadowMap;
+r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.15;document.body.appendChild(r.domElement);
+const $=id=>document.getElementById(id);
+const L=(a,b,x)=>a+(b-a)*x;const cl=x=>Math.min(1,Math.max(0,x));const sm=x=>{x=cl(x);return x*x*(3-2*x);};
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const acharCabeca=g=>{let c=null;g.traverse(o=>{if(!c&&o.isMesh&&o.geometry.type==='SphereGeometry'&&Math.abs(o.geometry.parameters.radius-.19)<1e-6&&o.geometry.parameters.widthSegments===40)c=o.parent;});if(!c)g.traverse(o=>{if(!c&&o.isGroup&&Math.abs(o.position.y-.17)<1e-6&&Math.abs(o.position.z-.01)<1e-6)c=o;});return c;};
+const gm=new THREE.DataTexture(new Uint8Array([110,190,255]),3,1,THREE.RedFormat);gm.minFilter=gm.magFilter=THREE.NearestFilter;gm.needsUpdate=true;
+const toon=(c,o={})=>new THREE.MeshToonMaterial({color:c,gradientMap:gm,...o});
+const olM=new THREE.MeshBasicMaterial({color:'#05060a',side:THREE.BackSide});
+function caixa(w,h,d,c,p,pai,ol=.04){const g=new THREE.BoxGeometry(w,h,d);const m=new THREE.Mesh(g,typeof c==='string'?toon(c):c);m.castShadow=m.receiveShadow=true;
+  if(ol){const o=new THREE.Mesh(g,olM);o.scale.set(1+ol*2/w,1+ol*2/h,1+ol*2/d);m.add(o);}m.position.set(...p);(pai||cena).add(m);return m;}
+function contorno(w){const m=new THREE.MeshBasicMaterial({color:'#05060a',side:THREE.BackSide});
+  m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','vec3 transformed = position + normal * '+w.toFixed(3)+';');};return m;}
+const brilhoT=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.3,'rgba(255,255,255,.4)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
+const brilho=(cor,esc,pai,p)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:brilhoT,color:cor,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));s.scale.setScalar(esc);s.position.set(...p);pai.add(s);return s;};
+const rndS=s=>{let sd=s;return ()=>(sd=(sd*9301+49297)%233280)/233280;};
