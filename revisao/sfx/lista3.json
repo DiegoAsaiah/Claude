@@ -236,5 +236,62 @@
     "arquivo": "sfx/bip-hospital_op3.mp3"
    }
   ]
+ },
+ {
+  "id": "amb-quarto-manha",
+  "momento": "b2→b10 e b15: manhã no quarto do hospital (luz da janela abre)",
+  "t": 744.0,
+  "opcoes": [
+   {
+    "nome": "op1 · ar-condicionado + passarinhos lá fora",
+    "arquivo": "sfx/amb-quarto-manha_op1.mp3"
+   },
+   {
+    "nome": "op2 · cidade acordando pela janela",
+    "arquivo": "sfx/amb-quarto-manha_op2.mp3"
+   },
+   {
+    "nome": "op3 · quarto quieto + passarinhos cantando",
+    "arquivo": "sfx/amb-quarto-manha_op3.mp3"
+   }
+  ]
+ },
+ {
+  "id": "copo-sobe",
+  "momento": "b6: copo de plástico sobe tremendo, água balança, desce e pousa torto",
+  "t": 766.39,
+  "opcoes": [
+   {
+    "nome": "op1 · copo de plástico tremendo + água",
+    "arquivo": "sfx/copo-sobe_op1.mp3"
+   },
+   {
+    "nome": "op2 · objeto leve tremendo + água",
+    "arquivo": "sfx/copo-sobe_op2.mp3"
+   },
+   {
+    "nome": "op3 · vibração fina + zumbido do poder",
+    "arquivo": "sfx/copo-sobe_op3.mp3"
+   }
+  ]
+ },
+ {
+  "id": "celular-mesinha",
+  "momento": "b15: celular vibra 2 vezes na mesinha",
+  "t": 822.44,
+  "opcoes": [
+   {
+    "nome": "op1 · vibrando na madeira",
+    "arquivo": "sfx/celular-mesinha_op1.mp3"
+   },
+   {
+    "nome": "op2 · vibrando mais grave",
+    "arquivo": "sfx/celular-mesinha_op2.mp3"
+   },
+   {
+    "nome": "op3 · zumbido curto + chacoalho",
+    "arquivo": "sfx/celular-mesinha_op3.mp3"
+   }
+  ]
  }
 ]
