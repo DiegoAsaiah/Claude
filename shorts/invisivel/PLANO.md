@@ -1,5 +1,5 @@
 # PLANO · Short "E se você acordasse invisível?"
-Vertical 1080×1920, 60 fps no final (rascunho 15 fps), duração sai do roteiro (estimativa ~32 s). Tom: comédia leve com virada no fim. Público: todos.
+Vertical 1080×1920, 60 fps no final (rascunho 15 fps), duração sai do roteiro (34,5 s após revisão). Tom: comédia leve com virada no fim. Público: todos.
 
 ## Ideia visual (como mostrar o invisível)
 - Para o PÚBLICO, o Tito aparece **translúcido** (≈25% de opacidade, contorno preto fino visível): assim os olhos e as reações do rosto continuam legíveis.
@@ -21,18 +21,18 @@ Sons do mundo: passarinhos lá fora, despertador, chinelo no piso, água da torn
 ## Batidas
 | # | Tempo | O que acontece | Quem olha | Fala / som |
 |---|---|---|---|---|
-| 1 | 0,0–2,5 | GANCHO: close na cama. Despertador toca. A coberta se levanta sozinha e um braço de pijama sem mão desliga o despertador. Título na tela: "E SE VOCÊ ACORDASSE INVISÍVEL?" (grande, dentro da área segura). | — | despertador · plim |
+| 1 | 0,0–2,5 | GANCHO: close na cama. Despertador toca. A coberta se levanta sozinha e um braço de pijama sem mão desliga o despertador. Título na tela: "E SE VOCÊ ACORDASSE INVISÍVEL?" (grande, dentro da área segura). | — | despertador · plim · whoosh do título |
 | 2 | 2,5–5,0 | Plano aberto do quarto: Tito (translúcido) senta, espreguiça, boceja de olhos fechados, calça os chinelos (os chinelos "andam"). | — → chinelos | bocejo · passos de chinelo |
 | 3 | 5,0–7,5 | Banheiro. Ele escova os dentes de olhos meio abertos. A escova flutua no espelho. | escova | torneira · escovando |
 | 4 | 7,5–10,5 | Ele olha o espelho: no reflexo só o pijama e a escova. Para de escovar (0,6 s). Olha o espelho → olha as mãos (translúcidas) → olha o espelho de novo. Reação: olhos arregalados (1 s). | espelho → mãos → espelho | silêncio (torneira continua) |
 | 5 | 10,5–12,0 | Susto: a escova cai na pia. | câmera | "Cadê eu?!" · tlec |
 | 6 | 12,0–14,5 | Pausa. Ele olha as mãos de novo, depois a câmera; o susto vira sorriso maroto (duas batidas: sério 0,8 s → sorriso 1 s). | mãos → câmera | "Peraí…" |
-| 7 | 14,5–17,5 | Cozinha. Dona Neide lendo jornal, café na mesa. Tito entra na ponta dos pés (só o pijama "andando" para ela). Pega a xícara dela; a xícara flutua e ele toma um gole. | Neide → jornal; Tito → xícara | passos leves · gole |
-| 8 | 17,5–21,0 | Neide abaixa o jornal, olha a xícara no ar, olha em volta, põe os óculos (corrente), olha de novo. Tito congela segurando a xícara, prendendo o riso. Ele devolve a xícara bem devagar. | Neide → xícara → em volta; Tito → Neide | tique-taque · tlim (xícara) |
-| 9 | 21,0–24,0 | Neide dá de ombros e volta ao jornal. Tito olha a câmera, ri sem som, e puxa o jornal da mão dela. O jornal flutua. | Tito → câmera → jornal | farfalhar |
-| 10 | 24,0–27,5 | VIRADA: Neide não se assusta. Olha direto nos olhos dele (sem óculos), sorri. Tito congela (reação 1 s). | Neide → Tito (olhos dele) | "Bom dia, Tito." |
-| 11 | 27,5–30,0 | Neide pisca para ele e fica translúcida também, até sumir: só o roupão, os bobs e os óculos flutuando. Tito boquiaberto, olha dela para a câmera. | Tito → Neide → câmera | "Achou que era só você?" · brilho/sumir |
-| 12 | 30,0–32,0 | Close no Tito apontando para a câmera (para o público). Corta seco. | câmera | "…E se VOCÊ também for?" |
+| 7 | 14,5–18,0 | Cozinha. Dona Neide lendo jornal, café na mesa. Tito entra na ponta dos pés (só o pijama "andando" para ela). Pega a xícara dela; a xícara flutua e ele toma um gole. | Neide → jornal; Tito → xícara | passos leves · tlim (pega xícara) · gole |
+| 8 | 18,0–22,5 | Neide abaixa o jornal, olha a xícara no ar (0,8 s), olha em volta, põe os óculos (corrente), olha de novo (1 s). Tito congela segurando a xícara, prendendo o riso. Ele devolve a xícara bem devagar. | Neide → xícara → em volta; Tito → Neide | tique-taque · tlim (xícara) |
+| 9 | 22,5–25,5 | Neide dá de ombros e volta ao jornal. Tito olha a câmera, ri sem som, e puxa o jornal da mão dela. O jornal flutua. | Tito → câmera → jornal | farfalhar |
+| 10 | 25,5–29,0 | VIRADA: Neide não se assusta. Tira os óculos, olha direto nos olhos dele, sorri. Tito congela (reação 1 s). | Neide → Tito (olhos dele) | "Bom dia, Tito." |
+| 11 | 29,0–32,5 | Neide pisca para ele e fica translúcida também, até sumir: só o roupão, os bobs e os óculos flutuando. Tito boquiaberto, olha dela para a câmera. | Tito → Neide → câmera | "Achou que era só você?" · brilho/sumir |
+| 12 | 32,5–34,5 | Close no Tito apontando para a câmera (para o público). Corta seco. | câmera | "…E se VOCÊ também for?" |
 
 ## Falas
 - Tito: "Cadê eu?!" · "Peraí…" · "…E se VOCÊ também for?"
