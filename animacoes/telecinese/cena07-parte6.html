@@ -169,8 +169,8 @@ function desenhaRelogio(h,m,s,cont,ca){const g=RELT.g;g.clearRect(0,0,512,512);g
   g.strokeStyle='#2a2a30';for(let i=0;i<60;i++){const a=i/60*Math.PI*2,r0=i%5?212:190;g.lineWidth=i%5?4:10;g.beginPath();g.moveTo(256+Math.sin(a)*r0,256-Math.cos(a)*r0);g.lineTo(256+Math.sin(a)*226,256-Math.cos(a)*226);g.stroke();}
   const pont=(a,c,w,cor)=>{g.strokeStyle=cor||'#1a1a20';g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(256-Math.sin(a)*c*.15,256+Math.cos(a)*c*.15);g.lineTo(256+Math.sin(a)*c,256-Math.cos(a)*c);g.stroke();};
   pont((h%12+m/60)/12*Math.PI*2,110,18);pont(m/60*Math.PI*2,165,11);pont(s/60*Math.PI*2,190,4,'#c0201c');g.fillStyle='#c0201c';g.beginPath();g.arc(256,256,14,0,7);g.fill();
-  if(cont&&ca>0){g.save();g.globalAlpha=ca;g.fillStyle='rgba(10,12,18,.72)';g.beginPath();g.roundRect(46,196,420,120,24);g.fill();
-    g.font='900 104px Inter,sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineWidth=12;g.strokeStyle='#05060a';g.strokeText(cont,256,258);g.fillStyle='#ffffff';g.fillText(cont,256,258);g.restore();}
+  if(cont&&ca>0){g.save();g.globalAlpha=ca;g.fillStyle='rgba(10,12,18,.72)';g.beginPath();g.roundRect(106,214,300,86,20);g.fill();
+    g.font='900 64px Inter,sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineWidth=10;g.strokeStyle='#05060a';g.strokeText(cont,256,258);g.fillStyle='#ffffff';g.fillText(cont,256,258);g.restore();}
   RELT.t.needsUpdate=true;}
 desenhaRelogio(10,47,0);
 const relogio=new THREE.Mesh(new THREE.CircleGeometry(.26,48),new THREE.MeshBasicMaterial({map:RELT.t,transparent:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
@@ -438,11 +438,11 @@ function tabPose(t){const [k,b]=batida(t);vargas.updateMatrixWorld(true);
   if(k==='b13'&&t>F.v03+6.9){return null;}
   const C=PV.maos.esq.getWorldPosition(V());const n=faceT().sub(C).normalize();const up=vargas.localToWorld(V(1,0,0)).sub(vargas.position).normalize();const u=up.clone().addScaledVector(n,-up.dot(n)).normalize();
   const fd=vargas.localToWorld(V(0,-1,0)).sub(vargas.position).normalize();
-  return {...poseMao(C,u,n,fd,V(0,-.055,.02)),C,u,n};}
+  return {...poseMao(C,u,n,fd,V(0,-.075,.075)),C,u,n};}
 // ---------- Caio ----------
 const CAIO_P=PL(cai,.1,-.6,-1.05);
 function estadoCaio(t){const [k,b]=batida(t);const P=POSE0();P.senta=1;P.slouch=.35;P.eyeOpen=.95;P.browSad=.8;P.browUp=.5;P.mCurve=-.25;
-  caio.updateMatrixWorld(true);P.olhar=caio.localToWorld(V(-.05,-.45,.55));P.nod=-.2;const hd=mirar(caio,P.olhar,.5);P.faceX=hd.fx;P.faceY=hd.fy;
+  caio.updateMatrixWorld(true);{caio.updateMatrixWorld(true);const hp=cabC.getWorldPosition(V());const fw=caio.localToWorld(V(0,0,1)).sub(caio.getWorldPosition(V())).setY(0).normalize();P.olhar=hp.clone().addScaledVector(fw,.9).add(V(0,-1.1,0));}P.nod=-.4;P.eyeOpen=.6;const hd=mirar(caio,P.olhar,.5);P.faceX=hd.fx;P.faceY=hd.fy;P.olhar=null;P.pupY=1;P.nod=-.3;
   P.armR=[[0,cabC.localToWorld(V(.22,-.04,.04))]];P.modeR='grip';P.armL=[[0,caio.localToWorld(V(-.15,.42,.38))]];
   if(k==='b18')P.mOpen=fala(t,'c06',.25);
   if(k==='b20'){P.mOpen=.12*pulso(b,.2,1.0);P.nod=-.3*sm((b-.9)/.6);}
@@ -554,7 +554,7 @@ function prepara(tw){const [k,b]=batida(tw);const lg=lugar(tw);
   celCH.visible=caio.visible;if(celCH.visible){segura(PC,PC.maos.dir,celCH,celOrelha(EC,cabC),CEL_OFS,CEL_H,1/ESC_C);celC.updateMatrixWorld(true);luzCaiCel.position.copy(celC.localToWorld(V(0,0,-.1)));luzCaiCel.intensity=1.2;}
   const vCel=vargas.visible&&(k==='b9'||k==='b10'||(k==='b11'&&b<3.1));celVH.visible=vCel;if(vCel)segura(PV,PV.maos.esq,celVH,celOrelhaE(),CEL_OFS,CEL_H,1/ESC_V);
   const tp=vargas.visible&&(k==='b12'||k==='b13')?tabPose(tw):null;tabH.visible=(vargas.visible&&tw>=B.b12);
-  if(tp)segura(PV,PV.maos.esq,tabH,tp,V(0,-.055,.02),TAB_HALF,1/ESC_V);else if(tabH.visible){if(tabH.parent!==cena)cena.add(tabH);tabH.scale.setScalar(1);tabH.position.copy(PL(cor,3.2,.795,-1.42));tabH.rotation.set(-Math.PI/2,0,.2);}
+  if(tp)segura(PV,PV.maos.esq,tabH,tp,V(0,-.075,.075),TAB_HALF,1/ESC_V);else if(tabH.visible){if(tabH.parent!==cena)cena.add(tabH);tabH.scale.setScalar(1);tabH.position.copy(PL(cor,3.2,.795,-1.42));tabH.rotation.set(-Math.PI/2,0,.2);}
   if(tabH.visible){desenhaTablet(TABT.g,TAB_W,TAB_HH);TABT.t.needsUpdate=true;}
   copoH.visible=teo.visible&&tw>=B.b8&&tw<B.b17;if(copoH.visible){segura(PK,PK.maos.esq,copoH,copoPose(),V(0,-.05,.05),COPO_H,1/ESC);const am=k==='b14'?sm((b-.6)/1.2):(tw>=B.b15?1:0);copo.scale.set(1-.22*am,1-.06*am,1+.08*am);}
   // óculos da Helena

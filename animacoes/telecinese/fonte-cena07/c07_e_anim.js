@@ -127,11 +127,11 @@ function tabPose(t){const [k,b]=batida(t);vargas.updateMatrixWorld(true);
   if(k==='b13'&&t>F.v03+6.9){return null;}
   const C=PV.maos.esq.getWorldPosition(V());const n=faceT().sub(C).normalize();const up=vargas.localToWorld(V(1,0,0)).sub(vargas.position).normalize();const u=up.clone().addScaledVector(n,-up.dot(n)).normalize();
   const fd=vargas.localToWorld(V(0,-1,0)).sub(vargas.position).normalize();
-  return {...poseMao(C,u,n,fd,V(0,-.055,.02)),C,u,n};}
+  return {...poseMao(C,u,n,fd,V(0,-.075,.075)),C,u,n};}
 // ---------- Caio ----------
 const CAIO_P=PL(cai,.1,-.6,-1.05);
 function estadoCaio(t){const [k,b]=batida(t);const P=POSE0();P.senta=1;P.slouch=.35;P.eyeOpen=.95;P.browSad=.8;P.browUp=.5;P.mCurve=-.25;
-  caio.updateMatrixWorld(true);P.olhar=caio.localToWorld(V(-.05,-.45,.55));P.nod=-.2;const hd=mirar(caio,P.olhar,.5);P.faceX=hd.fx;P.faceY=hd.fy;
+  caio.updateMatrixWorld(true);{caio.updateMatrixWorld(true);const hp=cabC.getWorldPosition(V());const fw=caio.localToWorld(V(0,0,1)).sub(caio.getWorldPosition(V())).setY(0).normalize();P.olhar=hp.clone().addScaledVector(fw,.9).add(V(0,-1.1,0));}P.nod=-.4;P.eyeOpen=.6;const hd=mirar(caio,P.olhar,.5);P.faceX=hd.fx;P.faceY=hd.fy;P.olhar=null;P.pupY=1;P.nod=-.3;
   P.armR=[[0,cabC.localToWorld(V(.22,-.04,.04))]];P.modeR='grip';P.armL=[[0,caio.localToWorld(V(-.15,.42,.38))]];
   if(k==='b18')P.mOpen=fala(t,'c06',.25);
   if(k==='b20'){P.mOpen=.12*pulso(b,.2,1.0);P.nod=-.3*sm((b-.9)/.6);}

@@ -92,7 +92,7 @@ function prepara(tw){const [k,b]=batida(tw);const lg=lugar(tw);
   celCH.visible=caio.visible;if(celCH.visible){segura(PC,PC.maos.dir,celCH,celOrelha(EC,cabC),CEL_OFS,CEL_H,1/ESC_C);celC.updateMatrixWorld(true);luzCaiCel.position.copy(celC.localToWorld(V(0,0,-.1)));luzCaiCel.intensity=1.2;}
   const vCel=vargas.visible&&(k==='b9'||k==='b10'||(k==='b11'&&b<3.1));celVH.visible=vCel;if(vCel)segura(PV,PV.maos.esq,celVH,celOrelhaE(),CEL_OFS,CEL_H,1/ESC_V);
   const tp=vargas.visible&&(k==='b12'||k==='b13')?tabPose(tw):null;tabH.visible=(vargas.visible&&tw>=B.b12);
-  if(tp)segura(PV,PV.maos.esq,tabH,tp,V(0,-.055,.02),TAB_HALF,1/ESC_V);else if(tabH.visible){if(tabH.parent!==cena)cena.add(tabH);tabH.scale.setScalar(1);tabH.position.copy(PL(cor,3.2,.795,-1.42));tabH.rotation.set(-Math.PI/2,0,.2);}
+  if(tp)segura(PV,PV.maos.esq,tabH,tp,V(0,-.075,.075),TAB_HALF,1/ESC_V);else if(tabH.visible){if(tabH.parent!==cena)cena.add(tabH);tabH.scale.setScalar(1);tabH.position.copy(PL(cor,3.2,.795,-1.42));tabH.rotation.set(-Math.PI/2,0,.2);}
   if(tabH.visible){desenhaTablet(TABT.g,TAB_W,TAB_HH);TABT.t.needsUpdate=true;}
   copoH.visible=teo.visible&&tw>=B.b8&&tw<B.b17;if(copoH.visible){segura(PK,PK.maos.esq,copoH,copoPose(),V(0,-.05,.05),COPO_H,1/ESC);const am=k==='b14'?sm((b-.6)/1.2):(tw>=B.b15?1:0);copo.scale.set(1-.22*am,1-.06*am,1+.08*am);}
   // óculos da Helena
