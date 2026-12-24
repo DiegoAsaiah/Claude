@@ -129,7 +129,7 @@ const texParA = rep(texRocha('#a88a66', '#7a6248', '#5f8f3a'), 4, 5);
 const cipo = new THREE.Group(); cipo.position.set(0, 6, 0); PAI.add(cipo);
 { const c = obj(new THREE.CylinderGeometry(.022, .026, 6.2, 8), '#5f8a2a', cipo, .006); c.position.y = -3.1; for (let i = 0; i < 9; i++) { const f = obj(new THREE.SphereGeometry(.05, 8, 6), '#4aa84a', cipo, .004); f.scale.set(1.4, .3, .7); f.position.set(.04 * (i % 2 ? 1 : -1), -.4 - i * .6, 0); f.rotation.z = i % 2 ? -.5 : .5; } }
 // agarras da escalada (x ≈ 1.5)
-const CLX = 1.5, PZ = -.7;
+const ROTD = -.9; const CLX = 1.5, PZ = -.7;
 const agarras = []; for (let i = 0; i < 12; i++) { const a = obj(new THREE.SphereGeometry(.06, 10, 8), '#8a7050', PAI, .006); a.scale.set(1.4, .6, .8); a.position.set(CLX + (i % 2 ? .17 : -.17) + Math.sin(i) * .03, 1.0 + i * .2, PZ + .03); agarras.push(a); }
 // plataforma que racha (topo y = 2.55)
 const PLY = 2.55;
@@ -430,7 +430,7 @@ function atuaRasgo(t) {
     P.eyeOpen = t < 22.25 ? (t > 18.3 ? 1.3 : 1.1) : P.eyeOpen; P.browUp = t < 22.25 ? (t > 18.3 ? .9 : .4) : P.browUp; if (t < 22.25) P.mCurve = t > 18.3 ? -.4 : -.1; P.semPiscar = t > 18.3 && t < 22.6;
     P.faceX = t < 22.25 ? -.25 : 0; }
   // ---------------- C · porta dos discos (24–36)
-  else if (t < 36) { const ang = .45; pos.set(tk(t, [[24, -.6], [25.0, -.05]]), 0, -.62); rot.y = Math.PI - .6 * tk(t, [[24.6, 0], [25.0, 1], [27.6, 1], [27.75, 1]]) * (t < 27.75 ? 1 : 0) + (t >= 31.75 ? -.4 : 0);
+  else if (t < 36) { const ang = .45; pos.set(tk(t, [[24, -.6], [25.0, -.05]]), 0, -.62); rot.y = Math.PI - .6 * tk(t, [[24.6, 0], [25.0, 1], [27.6, 1], [27.75, 1]]) * (t < 27.9 ? 1 : 0) + (t >= 31.75 ? -.4 : 0);
     if (t < 25) { P.passo = t * 7; P.passoAmp = .7; }
     const disco = i => porta.localToWorld(V(DR * .7 * (i === 1 ? 1 : 1), DY[i], .1));
     const mao = (i, a) => { const c = porta.localToWorld(V(0, DY[i], .11)); return c.add(V(Math.cos(a) * DR * .82, Math.sin(a) * DR * .82, 0)); };
@@ -442,12 +442,13 @@ function atuaRasgo(t) {
     for (const [i, t0, sg] of turns) if (t > t0 - .3 && t < t0 + .9) { const u = sm((t - t0) / .55); const a0 = .3; const a = a0 + sg * 2.094 * u * -1;
       P.armR = t < t0 ? [[t0 - .3, i === 0 ? 'rest' : mao(i - 1, a0 - 2.094 * (turns[i - 1] ? -turns[i - 1][2] : 1))], [t0, mao(i, a0)]] : t < t0 + .55 ? [[0, mao(i, a)]] : [[t0 + .55, mao(i, a0 - sg * 2.094)], [t0 + .9, 'rest']]; }
     // abaixa dos dardos (26,85–27,5)
+    if (t >= 26.7 && t < 27.9) rot.y += ROTD; // plano dos dardos: rosto para a câmera
     const ab = tk(t, [[26.75, 0], [26.9, 1], [27.6, 1], [27.95, 0]]); P.agacha = ab * .75; pos.y -= .22 * P.agacha; P.shrug = ab; P.slouch = .3 * ab;
     // aponta a pista (30,0–31,6)
     if (t > 29.9 && t < 31.7) { P.armL = [[29.9, 'rest'], [30.25, V(1.15, 1.35, -.95)], [31.3, V(1.15, 1.35, -.95)], [31.7, 'rest']]; P.modeL = 'aponta'; }
     P.olhar = olharDe([[24, () => porta.localToWorld(V(0, 1.0, .1))], [25.2, () => disco(0)], [26.75, () => V(-.85, 1.3, -.62)], [27.15, () => V(.9, 1.3, -.62)], [27.9, CAM], [28.6, () => V(1.55, 1.3, -1.19)],
       [31.05, CAM], [31.7, () => disco(0)], [32.7, () => disco(1)], [33.45, () => disco(2)], [34.2, () => porta.localToWorld(V(0, 1.6, .1))], [35.2, CAM]], t);
-    P.faceX = t > 28.6 && t < 31.05 ? -.55 : t > 27.15 && t < 27.9 ? -.4 : t > 26.75 && t < 27.15 ? .4 : 0; if (t > 27.9 && t < 28.6) P.faceX = .5; if (t > 35.2) P.faceX = .5; if (t > 31.05 && t < 31.7) P.faceX = .5;
+    P.faceX = t > 28.6 && t < 31.05 ? -.55 : t > 27.15 && t < 27.9 ? -.4 : t > 26.75 && t < 27.15 ? .4 : 0; if (t > 26.75 && t < 27.9) P.faceX = .45; if (t > 26.75 && t < 27.9) P.olhar = olharDe([[26.75, () => V(-.85, 1.3, -.62)], [27.35, CAM]], t); if (t > 27.9 && t < 28.6) P.faceX = .5; if (t > 35.2) P.faceX = .5; if (t > 31.05 && t < 31.7) P.faceX = .5;
     P.eyeOpen = t > 26.8 && t < 28.6 ? 1.4 : t > 29.3 && t < 30 ? .8 : 1.05; P.browUp = t > 26.8 && t < 28.6 ? 1 : .3; P.mCurve = t > 26.8 && t < 28.6 ? -.5 : t > 30 && t < 32 ? .5 : t > 34.3 ? .8 : .1;
     if (t > 29.0 && t < 30.0) { P.browDet = .6; P.mCurve = 0; } P.semPiscar = (t > 26.7 && t < 28.6) || (t > 32 && t < 34);
     if (t > 27.75 && t < 31.75) rot.y = Math.PI - 2.3 * tk(t, [[27.75, 0], [28.05, 1], [31.45, 1], [31.75, 0]]);
@@ -548,21 +549,21 @@ const PLANOS = [ // [t0, set, função câmera (t, k = t - t0)]
   [22.6, 'B', (t, k) => ({ p: rH().add(V(.15, .05, .9 - .05 * k)), a: rH().add(V(0, -.1, 0)), f: 36 })],
   [24.0, 'C', (t, k) => ({ p: V(.25, 1.3, 2.0 - .1 * k), a: V(0, 1.1, -1.1), f: 46 })],
   [25.15, 'C', (t, k) => ({ p: V(.7, 1.45, -.5), a: V(-.1, 1.2, -.85), f: 50 })],
-  [26.7, 'C', (t, k) => ({ p: V(.65, 1.1, -.88), a: V(-.3, .8, -.6), f: 72 })],
-  [27.9, 'C', (t, k) => fc(-.35, 1.05)],
+  [26.7, 'C', (t, k) => ({ p: V(.7, 1.2, -.9), a: V(-.3, 1.12, -.6), f: 74 })],
+  [27.75, 'C', (t, k) => ({ p: rH().add(V(.55, .02, .6)), a: rH().add(V(0, -.08, 0)), f: 40 })],
   [29.0, 'C', (t, k) => ({ p: V(1.55, 1.25, -.25 + .04 * k), a: V(1.55, 1.25, -1.19), f: 44 })],
-  [30.6, 'C', (t, k) => fc(-.35, 1.05)],
+  [30.6, 'C', (t, k) => ({ p: rH().add(V(.55, .02, .6)), a: rH().add(V(0, -.08, 0)), f: 40 })],
   [31.7, 'C', (t, k) => ({ p: V(.55, 1.2, .1), a: V(0, 1.0, -1.15), f: 42 })],
-  [34.05, 'C', (t, k) => ({ p: V(.4, 1.1, 1.9 + .1 * k), a: V(0, 1.2, -1.1), f: 48 })],
+  [34.05, 'C', (t, k) => ({ p: V(1.0, 1.3, -.2), a: V(0, 1.1, -1.0), f: 48 })],
   [36.0, 'D', (t, k) => ({ p: V(.35, 1.6, st.pos.z + 1.9), a: V(0, .6, st.pos.z - .3), f: 46 })],
   [37.0, 'D', (t, k) => ({ p: V(.15, .55, st.pos.z + .6), a: V(0, .0, st.pos.z), f: 46 })],
   [37.35, 'D', (t, k) => ({ p: V(.3, 1.5, st.pos.z + 2.4), a: V(0, 1.1, st.pos.z - 1.2), f: 50 })],
   [38.6, 'D', (t, k) => ({ p: rH().add(V(.15, .05, .8)), a: rH().add(V(0, -.1, 0)), f: 38 })],
   [39.6, 'D', (t, k) => ({ p: V(.2, 2.3, st.pos.z + 1.3), a: V(0, 0, st.pos.z - 1.0), f: 50 })],
   [40.6, 'D', (t, k) => ({ p: V(.4, 1.6, st.pos.z + 2.0), a: V(0, .7, st.pos.z - .5), f: 48 })],
-  [44.0, 'E', (t, k) => ({ p: V(.3, 1.9, 2.4 - .1 * k), a: V(.2, 1.2, -1.2), f: 50 })],
+  [44.0, 'E', (t, k) => ({ ...fc(.25, 1.5, .15), f: 48 })],
   [45.1, 'E', (t, k) => ({ p: V(.75, 1.3, .35), a: V(-.45, 1.1, -.45), f: 46 })],
-  [46.4, 'E', (t, k) => ({ p: V(.9, 1.6, 1.6), a: V(-.6, 1.0, -1.2), f: 52 })],
+  [46.4, 'E', (t, k) => ({ ...fc(.45, 1.4, .1), f: 50 })],
   [47.1, 'E', (t, k) => fc(.15, 1.0)],
   [49.0, 'E', (t, k) => ({ p: V(.35, 1.9, 2.0), a: V(.35, .9, -.8), f: 50 })],
   [50.55, 'E', (t, k) => ({ p: V(.1, 1.35, .35), a: V(1.15, 1.05, -.45), f: 46 })],
@@ -660,7 +661,7 @@ window.renderAt = t => {
   hemi.intensity = set === 'C' || set === 'B' || set === 'A' || set === 'Q' ? 1.35 : 1.0; sol.intensity = 'DEFG'.includes(set) ? 1.2 : 2.0;
   rasgo.grupo.visible = set !== 'Q';
   mundo(t, set);
-  for (let it = 0; it < 2; it++) {
+  for (let it = 0; it < 3; it++) {
     const c = pl[2](t, t - pl[0]); const sh = tremor(t); cam.position.copy(c.p).add(V(Math.sin(t * 61) * sh, Math.sin(t * 47) * sh, 0)); cam.fov = c.f; cam.updateProjectionMatrix(); cam.lookAt(c.a); cam.updateMatrixWorld(true);
     if (set === 'Q') { atuaTito(t); tito.grupo.position.set(0, TOP + .1, BZ0 + .3 + 1.32); tito.grupo.rotation.set(-Math.PI / 2 + (t >= 74 ? 1.05 * tk(t, [[74, 0], [74.25, 1], [78.4, 1], [79.2, 0]]) : 0), 0, 0); tito.anima(t); }
     else { atuaRasgo(t); rasgo.grupo.position.copy(st.pos); rasgo.grupo.rotation.copy(st.rot); rasgo.grupo.updateMatrixWorld(true); rasgo.anima(t); }
