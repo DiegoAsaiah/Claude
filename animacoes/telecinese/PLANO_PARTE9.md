@@ -1,6 +1,6 @@
 # Plano da parte 9 · Final "NÃO SOU O ÚNICO" + "E SE FOSSE VOCÊ?" + tela final
 
-**Ainda NÃO animado.** Esperando as Decisões do Asaiah (fim do arquivo). Animação futura: `cena10-parte9.html`, fonte em `fonte-cena10/` (molde: `fonte-cena03/` / cena03-parte2.html = cozinha, e `fonte-cena09/` = celular do Téo e dedo do play).
+**DECISÕES TOMADAS** pelo Asaiah: 1a, 2a, 3b, 4a (todas as recomendadas; ver fim). Animação futura: `cena10-parte9.html`, fonte em `fonte-cena10/` (molde: `fonte-cena03/` / cena03-parte2.html = cozinha, e `fonte-cena09/` = celular do Téo e dedo do play).
 
 Começa no global **826,31** (fim da parte 8: preto logo depois do play no vídeo da Dra. Helena).
 Página: t=0 da página = global 826,31. Duração prevista **47,5 s** (27,5 s de história + 20 s de tela final), termina no global **873,81** (14:33,8).
@@ -100,3 +100,10 @@ Sem música de encerramento (roteiro). Opcional: só um tom grave baixo sob o pr
    c) Preto com uma luz azul fraca e o texto "A HISTÓRIA DELA →".
 
 Atenção: "A HISTÓRIA DELA →" promete um próximo vídeo com a menina. Se esse vídeo ainda não existir na publicação, o elemento pode apontar para "melhor para o espectador" e o texto vira só "PRÓXIMO →".
+
+## Decisões do Asaiah (tomadas)
+1. (a) Menina 3D nova e simples (9 anos, cabelo preto curto, presilha amarela, camiseta azul-clara); olha para a câmera e sorri no fim.
+2. (a) Durante o g57: só preto com "E SE FOSSE VOCÊ?".
+3. (b) Cartão de comentário: "O CAIO MERECE PERDÃO?" + "COMENTA: SIM ou NÃO".
+4. (a) Tela final: quarto de Osaka escurecido, lápis gira e para apontando para o vídeo, "A HISTÓRIA DELA →".
+Pergunta do Asaiah "quem é Osaka?": Osaka não é uma pessoa, é uma cidade do Japão. A menina (sem nome no roteiro) mora lá.

@@ -68,3 +68,9 @@ Sem anel no olho (cabeças sem sombra), curativo pequeno na ponte do nariz, cont
 
 ### Parte 8 — notas do Asaiah 811,86 e 817,57 (aplicadas)
 Aperto em ordem com contato real (Téo dá um passo e se abaixa; contato em t 71,44, segura até 71,89, Caio sobe 71,99–73,24), plano de cima-lado. Lara sai do quarto pela porta a partir de t 75,0 (câmera do b14 à direita, porta livre), Caio a vê em 76,1, Téo segue o olhar em 76,8; contraplano dela de frente. Tempos iguais (tempos-parte8.json sem mudança).
+
+## Decisões parte 9 (Asaiah)
+- (1a) menina de Osaka 3D simples (estilo 'lara' com paleta própria, cabeça 1,14×, presilha amarela), olha para a câmera e sorri depois de "Eu fui o primeiro".
+- (2a) g57 sobre preto com "E SE FOSSE VOCÊ?". (3b) cartão "O CAIO MERECE PERDÃO?" + "COMENTA: SIM ou NÃO". (4a) tela final 20 s no quarto de Osaka, lápis para apontando para o vídeo, "A HISTÓRIA DELA →".
+- Osaka é a cidade (Japão), não uma pessoa; a menina não tem nome no roteiro.
+- Animação: cena10-parte9.html, fonte em fonte-cena10/ (monta.sh). Começa no global 826.31. Tempos em audio/tempos-parte9.json.
