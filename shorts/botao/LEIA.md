@@ -1,7 +1,7 @@
 # Short "O Botão Proibido"
 
 Estado: FINAL EXPORTADO (shorts/botao/final/botao-proibido.mp4, 1080x1920 60 fps) + miniaturas em final/.
-Falta: ele dizer "pode publicar" para agendar no Taisly.
+AGENDADO no Taisly em 24/12 (historyId 6b2d28da56aa27bf901c2351) para 25/12 8h Brasília, 3 contas. Conferir status depois.
 
 Agendamento aprovado (falta só "pode publicar"):
 - Contas: YouTube Recorte em Cena, TikTok @recorteemcena, Instagram @recorteemcen4.
