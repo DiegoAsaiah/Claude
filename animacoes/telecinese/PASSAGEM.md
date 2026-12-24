@@ -62,3 +62,6 @@
 
 ### Parte 8 — correções da revisão 1 (aplicadas)
 Insert do copo (t 24,6–28,4), Caio com a roupa da P7, aperto 3/4 + close dos sorrisos (t 73,3–74,6), Lara fora da silhueta + contraplano dela (t 78,6–80), close g53 frontal-3/4 com raiva→cansaço→lembrança, insert da batida (t 39,2–40,5), dedo de verdade no play. Tempos inalterados (tempos-parte8.json igual).
+
+### Parte 8 — revisão 2 (aplicada)
+Sem anel no olho (cabeças sem sombra), curativo pequeno na ponte do nariz, contraplano da Lara de frente 3/4 (t 78,6–80), corredor com as cores, o rodapé, a porta de madeira com vidro fosco e o bebedouro da parte 6, só com mais luz. Tempos iguais.

@@ -111,18 +111,18 @@ const MON_C=()=>monitor.localToWorld(V(0,1.45,.04));
 const cadeira=new THREE.Group();cadeira.position.set(1.15,0,.05);cadeira.rotation.y=-Math.PI/2;qua.add(cadeira);
 {caixa(.46,.05,.46,'#3a3f48',[0,.46,0],cadeira,.005);caixa(.46,.45,.05,'#3a3f48',[0,.72,-.21],cadeira,.005);for(const x of [-.19,.19])for(const z of [-.19,.19])caixa(.03,.45,.03,'#8a929c',[x,.22,z],cadeira,0);}
 // ---------- CORREDOR (o da parte 6, de dia) ----------
-const pisoCor=new THREE.MeshStandardMaterial({color:'#b8c0c8',roughness:.25,metalness:.15});
-{plano(2.4,16,pisoCor,[0,.002,0],-Math.PI/2,0,cor);plano(2.4,16,'#e6eaee',[0,2.8,0],Math.PI/2,0,cor);
- const pw='#dfe5ea';plano(16,2.8,pw,[-1.2,1.4,0],0,Math.PI/2,cor);
+const pisoCor=new THREE.MeshStandardMaterial({color:'#7d8794',roughness:.18,metalness:.35});
+{plano(2.4,16,pisoCor,[0,.002,0],-Math.PI/2,0,cor);plano(2.4,16,'#9aa2ae',[0,2.8,0],Math.PI/2,0,cor);
+ const pw='#b9c2cc';plano(16,2.8,pw,[-1.2,1.4,0],0,Math.PI/2,cor);
  plano(5.5,2.8,pw,[1.2,1.4,-5.25],0,-Math.PI/2,cor);plano(9.5,2.8,pw,[1.2,1.4,3.25],0,-Math.PI/2,cor);plano(1.0,.6,pw,[1.2,2.5,-2],0,-Math.PI/2,cor);
  plano(2.4,2.8,pw,[0,1.4,-8],0,0,cor);
- caixa(.02,.12,16,'#7a838e',[-1.19,.06,0],cor,0);caixa(.02,.12,16,'#7a838e',[1.19,.06,0],cor,0);
+ caixa(.02,.12,16,'#4a525c',[-1.19,.06,0],cor,0);caixa(.02,.12,16,'#4a525c',[1.19,.06,0],cor,0);
  caixa(.04,.08,14,'#a8b4c0',[-1.17,.95,0],cor,0); // corrimão de hospital
  for(let z=-7;z<=7;z+=3){caixa(.5,.03,1.1,'#f4f8ff',[0,2.78,z],cor,0);}
  // bebedouro
- caixa(.4,.95,.35,'#d8dde3',[1.0,.48,3.2],cor,.008);caixa(.32,.06,.28,'#9aa2ae',[.98,.98,3.2],cor,.004);
+ caixa(.4,.95,.35,'#d8dde3',[1.0,.48,3.2],cor,.008);caixa(.32,.06,.28,'#9aa2ae',[.98,.98,3.2],cor,.004);caixa(.06,.05,.06,'#4a8ad8',[.92,1.04,3.2],cor,0);
  // porta do quarto do Téo (vão na parede x=+1.2, z −2.5…−1.5), batente
- caixa(.1,2.25,.08,'#a8b0b8',[1.2,1.1,-2.54],cor,.006);caixa(.1,2.25,.08,'#a8b0b8',[1.2,1.1,-1.46],cor,.006);caixa(.1,.08,1.16,'#a8b0b8',[1.2,2.22,-2],cor,.006);
+ caixa(.1,2.25,.08,'#6a727c',[1.2,1.1,-2.54],cor,.006);caixa(.1,2.25,.08,'#6a727c',[1.2,1.1,-1.46],cor,.006);caixa(.1,.08,1.16,'#6a727c',[1.2,2.22,-2],cor,.006);
  plano(1.0,2.2,'#eef0f2',[2.2,1.1,-2],0,-Math.PI/2,cor);plano(1.0,1.0,'#d6dade',[1.7,.002,-2],-Math.PI/2,0,cor);
  // janela no fim do corredor (z=+8) com a manhã
  plano(2.4,.7,pw,[0,.35,8],0,Math.PI,cor);plano(2.4,.6,pw,[0,2.5,8],0,Math.PI,cor);
@@ -130,7 +130,12 @@ const pisoCor=new THREE.MeshStandardMaterial({color:'#b8c0c8',roughness:.25,meta
  caixa(.06,1.5,.06,'#f2f2f0',[0,1.45,7.98],cor,.004);caixa(2.4,.06,.06,'#f2f2f0',[0,1.45,7.98],cor,.004);
  // banco encostado na parede (vazio: o Caio prefere o chão)
  caixa(1.2,.06,.4,'#6a8aa8',[-1.0,.45,4.5],cor,.006);for(const z of [4.0,5.0])caixa(.35,.45,.05,'#4a5a6a',[-1.0,.22,z],cor,0);}
-const luzesCor=[-6,-2,2,6].map(z=>{const l=new THREE.PointLight('#f4f6ff',2.4,6,1.5);l.position.set(0,2.6,z);cor.add(l);return l;});
+// porta de madeira com vidro fosco (igual à da parte 6), aberta para dentro do quarto
+{const pd=new THREE.Group();pd.position.set(1.22,0,-2.5);pd.rotation.y=1.35;cor.add(pd);
+ caixa(.05,2.15,.08,'#8a7060',[0,1.075,.04],pd,.005);caixa(.05,2.15,.08,'#8a7060',[0,1.075,.96],pd,.005);caixa(.05,.9,1.0,'#8a7060',[0,.45,.5],pd,.005);caixa(.05,.25,1.0,'#8a7060',[0,2.02,.5],pd,.005);
+ for(const sx of[-1,1]){const v=new THREE.Mesh(new THREE.PlaneGeometry(.84,1.0),toon('#e2d8c2'));v.position.set(.028*sx,1.4,.5);v.rotation.y=sx*Math.PI/2;pd.add(v);}
+ caixa(.06,.04,.14,'#d8c070',[-.05,1.0,.86],pd,.003);}
+const luzesCor=[-6,-2,2,6].map(z=>{const l=new THREE.PointLight('#f4f6ff',4.2,6.5,1.4);l.position.set(0,2.6,z);cor.add(l);return l;});
 const solCor=new THREE.SpotLight('#fff0d0',14,14,.5,.7,1.2);solCor.position.set(0,1.8,8.6);solCor.target.position.set(0,0,-1);cor.add(solCor);cor.add(solCor.target);
 // =====================================================================================
 // PERSONAGENS E OBJETOS
@@ -154,7 +159,8 @@ const cabK=acharCabeca(teo);const faceT=()=>{teo.updateMatrixWorld(true);return 
 const bochT=[];teo.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshBasicMaterial&&o.material.color.getHexString()==='f0a090')bochT.push(o.material);});const bochT0=bochT.map(m=>m.opacity);
 function rubor(u){bochT.forEach((m,i)=>{m.opacity=L(bochT0[i],.85,u);m.color.set('#f0a090').lerp(new THREE.Color('#ff4a4a'),u);});}
 // curativo pequeno na testa (lembrança da ponte)
-{const m=comOl(new THREE.Mesh(new THREE.BoxGeometry(.05,.022,.006),toon('#f2e2cc')),.0015);m.position.set(-.07,.1,Math.sqrt(.19*.19-.07*.07-.1*.1)+.002);m.lookAt(V(-.14,.2,.32));cabK.add(m);}
+teo.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshBasicMaterial&&o.material.color.getHexString()==='dedad0')o.material.color.set('#f3f1ec');}); // branco do olho = cor da cabeça: sem anel/disco no close (rev. P8 #8)
+{const m=comOl(new THREE.Mesh(new THREE.BoxGeometry(.03,.011,.004),toon('#f4e6d4')),.001);const n=V(0,.035,0);n.z=Math.sqrt(.19*.19-n.y*n.y)+.004;m.position.copy(n);m.lookAt(n.clone().multiplyScalar(2));cabK.add(m);} // curativo na ponte do nariz
 // cabelo do poder (mesma função das partes 6–7): 0 preto · .35 pontas · .55 médio
 const PODER_C=new THREE.Color('#47c8ff'),PODER_F=new THREE.Color('#2a8fca');
 const pontaTex=(()=>{const c=document.createElement('canvas');c.width=64;c.height=2;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,64,0);
@@ -192,7 +198,9 @@ oculosMao.scale.setScalar(1/ESC_V);oculosMao.visible=false;
 let EC=POSE0();
 const PC=criaPersonagem3D(()=>EC,{estilo:'caio',camPos:()=>camK.position});const caio=PC.grupo;caio.scale.setScalar(ESC_C);cena.add(caio);
 matsDe(caio,'c8502e').forEach(m=>m.color.set('#5a1a14'));matsDe(caio,'7d2c17').forEach(m=>m.color.set('#3a100c'));matsDe(caio,'2f3542').forEach(m=>m.color.set('#1c1e26'));
-const cabC=acharCabeca(caio);const faceC=()=>{caio.updateMatrixWorld(true);return cabC.localToWorld(V(0,0,0));};
+const cabC=acharCabeca(caio);
+// rosto sem sombra própria: a sombra do olho/sobrancelha virava um disco em volta do olho nos closes (rev. P8 #8)
+for(const c of [cabK,cabL,cabV,cabC])c.traverse(o=>{if(o.isMesh){o.receiveShadow=false;o.castShadow=false;}});const faceC=()=>{caio.updateMatrixWorld(true);return cabC.localToWorld(V(0,0,0));};
 // ---------- copo de plástico (o mesmo da parte 6) na mesinha ----------
 const copo=new THREE.Group();cena.add(copo);
 {const m=comOl(new THREE.Mesh(new THREE.CylinderGeometry(.036,.028,.1,18,1,true),toon('#eef2f6',{side:THREE.DoubleSide})),.002);copo.add(m);
@@ -449,7 +457,7 @@ function camDe(t){const [k,b]=batida(t);let cp,ca,fov=38,esc=0,blur=0;const fT=f
   case 'b13':{const f=fT();if(b<5.6){cp=add(f,V(-.95,.02,.55));ca=add(f,V(0,-.04,0));fov=32;}
     else if(b<9.9){cp=PL(cor,-.1,1.25,1.65);ca=PL(cor,-.2,.95,-.1);fov=48;}
     else{const c=faceC(),m=f.clone().lerp(c,.5);cp=add(m,V(0,-.05,1.25));ca=add(m,V(0,-.05,0));fov=40;}break;}
-  case 'b14':{if(b>4.0&&b<5.4){const l=faceL();cp=add(l,V(-.9,0,.55));ca=add(l,V(0,-.08,0));fov=34;break;}const u=sm(b/DB('b14'));cp=PL(cor,L(-.7,-.8,u),L(1.4,1.6,u),L(2.2,4.6,u));ca=PL(cor,.2,1.05,-1.0);fov=46;break;}
+  case 'b14':{if(b>4.0&&b<5.4){const l=faceL();cp=add(l,V(-1.25,.02,-.45));ca=add(l,V(0,-.18,0));fov=40;break;}const u=sm(b/DB('b14'));cp=PL(cor,L(-.7,-.8,u),L(1.4,1.6,u),L(2.2,4.6,u));ca=PL(cor,.2,1.05,-1.0);fov=46;break;}
   case 'b15':{const c=celT.getWorldPosition(V());cp=add(c,V(.25,.55,.45));ca=c;fov=42;esc=sm((b-3.9)/.25);break;}
   }
   if(t>=FIM)esc=1;

@@ -89,7 +89,7 @@ function camDe(t){const [k,b]=batida(t);let cp,ca,fov=38,esc=0,blur=0;const fT=f
   case 'b13':{const f=fT();if(b<5.6){cp=add(f,V(-.95,.02,.55));ca=add(f,V(0,-.04,0));fov=32;}
     else if(b<9.9){cp=PL(cor,-.1,1.25,1.65);ca=PL(cor,-.2,.95,-.1);fov=48;}
     else{const c=faceC(),m=f.clone().lerp(c,.5);cp=add(m,V(0,-.05,1.25));ca=add(m,V(0,-.05,0));fov=40;}break;}
-  case 'b14':{if(b>4.0&&b<5.4){const l=faceL();cp=add(l,V(-.9,0,.55));ca=add(l,V(0,-.08,0));fov=34;break;}const u=sm(b/DB('b14'));cp=PL(cor,L(-.7,-.8,u),L(1.4,1.6,u),L(2.2,4.6,u));ca=PL(cor,.2,1.05,-1.0);fov=46;break;}
+  case 'b14':{if(b>4.0&&b<5.4){const l=faceL();cp=add(l,V(-1.25,.02,-.45));ca=add(l,V(0,-.18,0));fov=40;break;}const u=sm(b/DB('b14'));cp=PL(cor,L(-.7,-.8,u),L(1.4,1.6,u),L(2.2,4.6,u));ca=PL(cor,.2,1.05,-1.0);fov=46;break;}
   case 'b15':{const c=celT.getWorldPosition(V());cp=add(c,V(.25,.55,.45));ca=c;fov=42;esc=sm((b-3.9)/.25);break;}
   }
   if(t>=FIM)esc=1;

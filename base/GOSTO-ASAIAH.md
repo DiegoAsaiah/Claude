@@ -15,6 +15,9 @@ Tempo global = tempo da página revisao/. Inícios: Gancho 0 · P1 12 · P2 52 �
 - Player leve: travar/engasgar na revisão é inaceitável.
 
 ## Ele sempre pega (padrão · exemplo real · correção)
+- Disco/anel claro em volta de um olho (monóculo) · closes do Téo na P8 (revisor, rodada 2) · rosto sem sombra própria (receiveShadow/castShadow=false na cabeça) e acessório do rosto pequeno longe do olho; conferir closes a 1280 px.
+- Contraplano com rosto coberto · Lara com o cabelo na cara e cortada pela borda (P8) · câmera na frente dela, 3/4, boca visível ≥ 1 s.
+- Cenário repetido sem continuidade · corredor da P8 todo branco, sem bebedouro (P8) · reaproveitar cores, rodapé, porta e objetos do cenário original; mudar só a luz.
 - Objeto-chave pequeno no plano aberto · 763,5 copo com ~10 px (P8, revisor) · insert do objeto ≥ 1,5 s no momento-chave; nunca aumentar a escala (quebra continuidade).
 - Roupa trocada entre partes · Caio de moletom laranja na P8, jaqueta vermelho-escura na P7 · copiar cores/roupa do fim da parte anterior antes de animar.
 - Momento emocional sem rosto · aperto de mão com nuca/perfil (P8) · 3/4 com os dois rostos + close ≥ 1 s das reações.

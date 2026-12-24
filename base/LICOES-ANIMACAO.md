@@ -161,3 +161,11 @@ Tudo que já deu errado neste projeto e como evitar. Uma linha por item. Ao corr
 - Dois personagens juntos: gire os dois ~0,45 rad para a câmera e posicione o terceiro fora da silhueta deles.
 - Trocar câmera de várias linhas com script: apague o resto do `case` antigo (sobrou um `else` solto e a página não carregou).
 - Mão em insert 2D (canvas): punho grande saindo da borda + indicador com unha + nós dobrados; nada de retângulo.
+
+## Parte 8 — rodada 2 (revisor)
+- Closes de rosto: tirar sombra da cabeça dos personagens (`cab.traverse(o=>{if(o.isMesh){o.receiveShadow=false;o.castShadow=false;}})`). A sombra do olho/sobrancelha (luz direcional com sombra) vira um disco claro em volta de UM olho. Revisar closes a 1280 px, não em miniatura.
+- Para descobrir o que é um artefato: copie a página, exponha `window.__pick(x,y)` com Raycaster(camK) e liste geometria/material/cor do que está no pixel. Se nada bate, é sombra/luz.
+- Acessório no rosto (curativo): pequeno (≈ 1/5 do olho), na ponte do nariz, na superfície da cabeça com lookAt para fora.
+- Cenário que volta: copiar o bloco do mundo da parte original (cores, rodapé, porta, objetos) e mudar só a luz.
+- Contraplano: câmera na direção para onde o personagem olha (vetor de frente pelo `ry`), um pouco de lado, fov ~40.
+- Em `sed`, `&` na substituição vira o texto achado: use python para inserir código com `&&`.

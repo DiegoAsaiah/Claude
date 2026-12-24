@@ -20,7 +20,8 @@ const cabK=acharCabeca(teo);const faceT=()=>{teo.updateMatrixWorld(true);return 
 const bochT=[];teo.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshBasicMaterial&&o.material.color.getHexString()==='f0a090')bochT.push(o.material);});const bochT0=bochT.map(m=>m.opacity);
 function rubor(u){bochT.forEach((m,i)=>{m.opacity=L(bochT0[i],.85,u);m.color.set('#f0a090').lerp(new THREE.Color('#ff4a4a'),u);});}
 // curativo pequeno na testa (lembrança da ponte)
-{const m=comOl(new THREE.Mesh(new THREE.BoxGeometry(.05,.022,.006),toon('#f2e2cc')),.0015);m.position.set(-.07,.1,Math.sqrt(.19*.19-.07*.07-.1*.1)+.002);m.lookAt(V(-.14,.2,.32));cabK.add(m);}
+teo.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshBasicMaterial&&o.material.color.getHexString()==='dedad0')o.material.color.set('#f3f1ec');}); // branco do olho = cor da cabeça: sem anel/disco no close (rev. P8 #8)
+{const m=comOl(new THREE.Mesh(new THREE.BoxGeometry(.03,.011,.004),toon('#f4e6d4')),.001);const n=V(0,.035,0);n.z=Math.sqrt(.19*.19-n.y*n.y)+.004;m.position.copy(n);m.lookAt(n.clone().multiplyScalar(2));cabK.add(m);} // curativo na ponte do nariz
 // cabelo do poder (mesma função das partes 6–7): 0 preto · .35 pontas · .55 médio
 const PODER_C=new THREE.Color('#47c8ff'),PODER_F=new THREE.Color('#2a8fca');
 const pontaTex=(()=>{const c=document.createElement('canvas');c.width=64;c.height=2;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,64,0);
@@ -58,7 +59,9 @@ oculosMao.scale.setScalar(1/ESC_V);oculosMao.visible=false;
 let EC=POSE0();
 const PC=criaPersonagem3D(()=>EC,{estilo:'caio',camPos:()=>camK.position});const caio=PC.grupo;caio.scale.setScalar(ESC_C);cena.add(caio);
 matsDe(caio,'c8502e').forEach(m=>m.color.set('#5a1a14'));matsDe(caio,'7d2c17').forEach(m=>m.color.set('#3a100c'));matsDe(caio,'2f3542').forEach(m=>m.color.set('#1c1e26'));
-const cabC=acharCabeca(caio);const faceC=()=>{caio.updateMatrixWorld(true);return cabC.localToWorld(V(0,0,0));};
+const cabC=acharCabeca(caio);
+// rosto sem sombra própria: a sombra do olho/sobrancelha virava um disco em volta do olho nos closes (rev. P8 #8)
+for(const c of [cabK,cabL,cabV,cabC])c.traverse(o=>{if(o.isMesh){o.receiveShadow=false;o.castShadow=false;}});const faceC=()=>{caio.updateMatrixWorld(true);return cabC.localToWorld(V(0,0,0));};
 // ---------- copo de plástico (o mesmo da parte 6) na mesinha ----------
 const copo=new THREE.Group();cena.add(copo);
 {const m=comOl(new THREE.Mesh(new THREE.CylinderGeometry(.036,.028,.1,18,1,true),toon('#eef2f6',{side:THREE.DoubleSide})),.002);copo.add(m);
