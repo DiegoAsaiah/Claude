@@ -6,6 +6,20 @@
 - Se a revisão reprovar uma etapa, corrige e volta pra revisão até aprovar. Só segue em frente com etapa aprovada.
 - Só o que a revisão aprovou no fim vai pro Asaiah.
 
+
+## Leitura obrigatória e registro de lições
+- Animadores e revisores leem **base/LICOES-ANIMACAO.md** e **base/CHECKLIST-REVISAO.md** antes de começar.
+- Ao corrigir nota do cliente ou achado da revisão, acrescente a lição em LICOES-ANIMACAO.md (seção certa + tabela de erros).
+- Ver o vídeo sem renderizar: player ao vivo em revisao/ (seção 8 de LICOES-ANIMACAO.md).
+- **Regra permanente:** toda técnica, ferramenta, script ou melhoria nova (animação, voz, som, player, fluxo) é documentada nestes arquivos de base/ no mesmo commit que a introduz. Ferramentas reutilizáveis ficam em base/, não dentro de um projeto.
+
+## Ferramentas
+- base/captura.mjs — render de quadros/vídeo final via Playwright (`renderAt(t)`, `pronto`).
+- base/personagem-3d.js — personagens 3D; opções: `P.cadeira` (sentado), `P.palma`/`P.palmaL` (palma em superfície), gaze/pupilas, poder do cabelo, estilo soldado. base/pegada.js — pegar objetos.
+- base/voz-gemini.py — geração de vozes (sem instrução de estilo); corte por pausas com DP por frase.
+- revisao/montar.sh + revisao/index.html — estúdio ao vivo (player encadeado com vozes e SFX).
+- animacoes/telecinese/audio/bin/stem*.py, sfx*.py — modelos de montagem de stems de SFX (ducking -12,5 dB, limiter na janela da voz); copie para base/ ao reutilizar.
+
 ## Pontos de revisão em cada serviço
 
 **Som**

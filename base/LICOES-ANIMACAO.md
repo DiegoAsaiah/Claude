@@ -1,0 +1,103 @@
+# Lições de animação (leia antes de começar)
+
+Tudo que já deu errado neste projeto e como evitar. Uma linha por item. Ao corrigir nota do cliente ou da revisão, **acrescente a lição aqui**.
+
+## 1. Regras de ouro
+- Cadeia de toda ação: CAUSA → alguém PERCEBE (olha) → REAÇÃO no rosto (0,8–1,5 s) → CONSEQUÊNCIA.
+- Nada importante dura menos de ~0,6 s; na dúvida, mais longo. Feito para olho humano.
+- Nada atravessa nada: mão, perna, braço, cabeça, parede, móvel, câmera.
+- Plano no papel (PLANO_PARTEn.md) aprovado antes de animar; som só depois da imagem travada.
+- Nenhuma cena (memória/flashback) sem contexto: cartão, fala ou transição que explique.
+- Confira você mesmo em quadros renderizados (base/captura.mjs); não aprove pela palavra de outro agente.
+
+## 2. Corpo e mãos
+- Contato antes de movimento: objeto só se mexe depois que a mão encosta. Use **uma função de posição compartilhada** para objeto e mão.
+- Pegar cadeira: olha → anda → antecipação → agarra → cadeira se move só após o contato → senta.
+- Sentado: `P.cadeira` (pés no chão, joelho dobrado); mãos sobre os joelhos, nunca dentro das pernas.
+- Segurar caderno/livro: pelas bordas laterais, palmas para dentro (não invertidas).
+- Segurar copo: palma virada para o copo (para dentro); confira a mão espelhada.
+- Mão em vidro/parede: `P.palma`/`P.palmaL` com a palma no plano da superfície.
+- Braços cruzados: um braço por cima do outro com folga; confira de 3 ângulos.
+- Mãos livres com casaco (Helena): pose de descanso por fora do casaco, nunca enfiada no quadril.
+- Carro/ônibus: interior em escala real (cabeça não bate no teto, perna não atravessa console).
+
+## 3. Olhos, piscar, cabelo
+- Os dois olhos olham o mesmo alvo, com o mesmo desvio; nunca convergentes.
+- Se o alvo de gaze não move a pupila, defina as pupilas diretamente.
+- Cabeça vira com easing (sem ida-e-volta ao olhar o celular).
+- Pálpebra nunca abaixo de ~50% fora de piscada. Piscar a cada 2,5–5 s (0,12–0,15 s); sem piscar em esforço/poder.
+- Poder do cabelo: no escuro < ~.55 lê como preto; corrida ~.6–.65; esforço máximo 1,0. Teste em 640x360.
+- Fios de cabelo: uma malha só (merge) com balanço na GPU.
+
+## 4. Ritmo e câmera
+- Close não corta o topo da cabeça: recue 0,3 m ou fov +15%.
+- Câmera nunca dentro de cabeça, objeto ou parede; confira o 1º quadro após cada corte.
+- Efeito grande (campo de força) ≤ ~1/4 do quadro; abra o plano.
+- Objeto pequeno importante grande o bastante para ler; detalhe fino (rachadura) largo, borda clara, tempo em quadro.
+- Etiquetas/texto longe de postes e estruturas.
+- Reação em duas batidas (sério → sorriso), não uma.
+
+## 5. Objetos e cenário
+- Z-fighting (relógio piscando/atravessando armário): afaste alguns mm do plano do pôster/parede, `polygonOffset` e/ou `renderOrder`.
+- Casas são ocas: janela de verdade (buraco, peitoril, cortinas, interior); nada de vizinho em janela “pintada”.
+- Interiores em escala humana; meça com o personagem dentro.
+- Objeto não sai pela borda sem motivo (colher vai à frente do rosto, não para fora do quadro).
+- Sangue de nariz: filete fino escuro; seco = marca plana. Nunca bola vermelha.
+- Gráfico/texto fica dentro do papel/tela onde está.
+
+## 6. Continuidade com cenas anteriores
+- Plano do gancho repetido depois bate exatamente com a abertura (carro, faróis, porta, posição); compare com cena01-gancho.
+- Personagem que aparece num plano está lá desde antes (Caio na moto desde b2).
+- Mudou base/personagem-3d.js: renderize partes antigas antes/depois, 0 pixels diferentes.
+- Figurino, cabelo, objetos e hora do dia iguais entre cortes.
+
+## 7. Desempenho do player
+- Carregar a parte seguinte só nos últimos 12 s da atual.
+- Flags só de prévia `?previa=1&px=K`: limita pixel ratio, sombra a cada 3º quadro; render final (captura.mjs) não muda.
+- Mesclar geometrias estáticas com BufferGeometryUtils; cabelo numa malha só.
+- Conferir draw calls (`renderer.info.render.calls`) e reduzir.
+
+## 8. Ver o vídeo sem renderizar (estúdio ao vivo)
+- Cada cena é uma página HTML com `window.renderAt(t)` e `window.pronto`: toca no navegador em tempo real, sem exportar vídeo.
+- `revisao/index.html` encadeia as partes em iframes numa linha do tempo global; vozes (lista `FALAS`) e stems de SFX (`TRILHAS`) tocam como áudio e dirigem o relógio mestre.
+- `revisao/montar.sh` copia páginas, áudio e base para `revisao/`.
+- Publicado como artifact privado do claude.ai com banco: `notas` (cliente marca tempo na linha), `sons` (3 opções + escolha), `diario`. Agentes escrevem em `revisao/diario-pendente.txt`.
+- Parte nova no player: iframe novo; atualizar `VIDEOS`, `CEN`, `ARQ`, `NOME`, `FIM`, `existe`, loops (`k<8`, `i>7`, lista de HEAD), `TRILHAS`, `FALAS`; incluir a cena e dependências em `montar.sh`; smoke test com Playwright clicando no botão da parte e esperando `pronto`.
+- Exportação final HD só quando o cliente disser “pode exportar”.
+
+## 9. Vozes
+- Gemini: sem instrução de estilo (faz inventar palavras via API); emoção vem da pontuação.
+- AI Studio: lote por personagem para poupar cota (~10 pedidos/modelo/voz/dia). Gerar cedo, logo após o plano.
+- Modelo lite tem clique nos primeiros 10–12 ms: corte o início.
+- Cortar nas pausas com DP por frase; verificar por transcrição quando possível.
+
+## 10. Sons
+- Página com 3 opções por som; cliente escolhe. Síntese provisória até a escolha.
+- Alinhar arquivos de opção pelo momento-chave (impacto), não pelo início.
+- Ducking sob a fala: pico ≈ -12,5 dB; limiter sobre toda a janela da voz, incluindo pausas internas.
+
+## 11. Erros que o cliente pegou
+| Erro | Causa | Como evitar |
+|---|---|---|
+| Colher sai da tela | trajetória sem alvo | animar até a frente do rosto, conferir no quadro |
+| Cena de memória sem explicação | sem contexto narrativo | cartão/fala/transição |
+| Relógio bugando, atravessando armário, piscando | z-fighting no plano do pôster | afastar do plano, polygonOffset, renderOrder |
+| Vizinho em janela bugada | casa maciça, janela pintada | casa oca, janela real, peitoril, cortinas |
+| Mãos invertidas no caderno | rotação errada | bordas laterais, palmas para dentro |
+| Cabeça indo e voltando ao olhar celular | sem easing; gaze não movia pupila | easing na cabeça, pupilas direto |
+| Bola vermelha sob o nariz | sangue como esfera | filete fino escuro; seco = marca plana |
+| Braços cruzados do Vargas se atravessando | poses sem folga | camadas com folga, vários ângulos |
+| Mãos do Téo dentro das pernas | pose de pé reaproveitada | mãos sobre os joelhos |
+| Mão virada no copo | mão espelhada | palma para dentro, conferir os dois lados |
+| Mãos da Helena enfiadas no casaco | pose atravessa roupa | descanso por fora do casaco |
+| Pegar cadeira ruim | objeto andava sem contato | olha→anda→antecipa→agarra→move→senta; posição compartilhada |
+| Player pesado/travando | tudo carregado, sombras, draw calls | carregar nos últimos 12 s, ?previa=1, px limitado, sombra 1/3, merges |
+| Gancho não batia (revisão) | plano refeito sem comparar | comparar com cena01-gancho |
+| Perna no console / cabeça no teto (revisão) | carro pequeno, pose de pé | P.cadeira, interior em escala |
+| Pupilas convergindo (revisão) | cada olho com alvo próprio | mesmo desvio nos dois olhos |
+| Câmera dentro de cabeça/objeto (revisão) | não conferido após corte | 1º quadro após cada corte |
+| Rachadura invisível (revisão) | linha fina escura | larga, borda clara, lascas |
+| Cabelo sem azul no escuro (revisão) | poder baixo | ≥ .6 na corrida |
+| Etiqueta em cima de poste (revisão) | posição fixa | área livre |
+| Close justo demais (revisão) | fov apertado | recuar 0,3 m / fov +15% |
+| Campo de força em 1/3 do quadro (revisão) | plano fechado | abrir o plano, efeito na borda |
