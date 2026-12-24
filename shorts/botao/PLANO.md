@@ -35,3 +35,8 @@ clique do botão · música de fundo (comédia leve) · flash/sumir.
 
 ## Regras
 Olhos juntos e para a ação; piscar a cada 2,5–5 s, nunca no gancho. Reações ≥ 0,8 s. Plaquinha grande o bastante para ler no celular.
+
+## Ajuste 16,6–25 s (pedido do dono: virar, dar oi, virar de volta e apertar)
+- 16,95–17,4: Tito gira o tronco (~0,9 rad) para as cópias atrás; aceno de mão aberta 17,35–18,55 (fala "...Oi?" mantida em 17,45). Saiu a pose 'frente' do braço esquerdo.
+- Plano VOLTA (contraplano do rosto dele com as cópias ao fundo) de 17,3 a 21,5 (antes ROSTO em 18,5).
+- Cópias apontam e falam "Aperta!" (22,7, mantido); 22,9–23,5 ele vira de volta; clique 24,8 e flash 25,45 sem mudança. Faixa de som não mudou.

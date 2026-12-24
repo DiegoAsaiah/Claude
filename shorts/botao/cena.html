@@ -67,11 +67,13 @@ function olhar(t) { if (t > 15.8 && t < 16.2) return V(0, 0, .7).lerp(BTN, tk(t,
   let i = 0; while (i < olharT.length - 1 && t >= olharT[i + 1][0]) i++; return olharT[i][1](); }
 const aperto = (a, d = .5) => [[a - .5, 'rest'], [a - .15, BTN.clone().add(V(0, .1, 0))], [a, BTN.clone().add(V(-.03, .075, .07))], [a + d, BTN.clone().add(V(0, .1, 0))], [a + d + .5, 'rest']];
 const CHAO_M = t => V(-.27 + .3, .06, .08), CHAO_E = t => V(-.27 - .3, .06, .08); // mãos apoiadas no piso (ao lado do quadril do pouso) // mãos apoiadas no piso
+const YAW = t => tk(t, [[16.95, 0], [17.4, .9], [22.9, .9], [23.5, 0]]); // vira o tronco para as cópias (atrás) e volta ao botão
+const ACN = (x, y, z) => V(x, y, z).applyAxisAngle(V(0, 1, 0), .9); // aceno: mão aberta ao lado da cabeça (no giro de .9)
 const ARMR = [[0, BTN.clone().add(V(0, .16, .05))], [.9, BTN.clone().add(V(0, .12, .02))], [1.2, BTN.clone().add(V(-.02, .2, .1))], [2.4, BTN.clone().add(V(-.02, .22, .1))],
   [2.9, BTN.clone().add(V(-.03, .15, .07))], [3.1, BTN.clone().add(V(-.03, .18, .07))], [3.3, BTN.clone().add(V(-.03, .075, .07))], [3.7, BTN.clone().add(V(-.03, .15, .07))], [4.2, 'rest'],
   [7.9, BTN.clone().add(V(-.03, .15, .07))], [8.1, BTN.clone().add(V(-.03, .18, .07))], [8.3, BTN.clone().add(V(-.03, .075, .07))], [8.7, 'rest'],
   [9.4, 'palma'], [11.6, 'palma'], [13.2, 'palma'], [13.42, 'abre'], [13.6, 'agita'], [13.72, 'abre'], [13.84, 'agita'], [14.0, CHAO_M()], [15.85, CHAO_M()],
-  [16.3, BTN.clone().add(V(-.03, .19, .07))], [16.6, BTN.clone().add(V(-.03, .075, .07))], [16.8, BTN.clone().add(V(-.03, .13, .07))], [17.2, 'rest'],
+  [16.3, BTN.clone().add(V(-.03, .19, .07))], [16.6, BTN.clone().add(V(-.03, .075, .07))], [16.8, BTN.clone().add(V(-.03, .13, .07))], [17.1, 'rest'], [17.35, ACN(.3, 1.42, .12)], [17.55, ACN(.44, 1.4, .1)], [17.8, ACN(.28, 1.44, .12)], [18.05, ACN(.44, 1.4, .1)], [18.3, ACN(.28, 1.44, .12)], [18.55, ACN(.4, 1.38, .1)], [19.0, 'rest'], [23.5, 'rest'],
   [24.0, BTN.clone().add(V(-.03, .15, .07))], [24.55, BTN.clone().add(V(-.03, .19, .07))], [24.8, BTN.clone().add(V(-.03, .075, .07))], [25.5, 'rest'],
   [30.4, 'rest'], [31.25, BTN.clone().add(V(-.02, .2, .1))], [31.7, BTN.clone().add(V(0, .16, .05))], [32, BTN.clone().add(V(0, .16, .05))]];
 // queda (13,3–16): susto 13,3–13,6 · cai acelerando 13,6–14,0 · aterrissa sentado · levanta 15,2–15,8
@@ -91,7 +93,7 @@ function alturaTito(t, g) {
 function atuTito(t, tk) {
   const k = keys => tk(t, keys);
   const pertoBtn = [[-1, 4.0], [7.7, 8.8], [16.05, 17.1], [23.8, 25.6], [30.85, 33]].some(([x, y]) => t > x && t < y);
-  return { ...BASE, modeR: pertoBtn ? 'aperta' : undefined, olhar: olhar(t), breathe: Math.sin(t * 2.2) * .008, armR: ARMR, armL: [[0, 'rest'], [9.4, 'palma'], [11.6, 'palma'], [13.2, 'palma'], [13.42, 'abre'], [13.66, 'agita'], [13.78, 'abre'], [13.9, 'agita'], [14.0, CHAO_E()], [15.85, CHAO_E()], [16.25, 'rest'], [17.5, 'rest'], [18, 'frente'], [20.5, 'frente'], [21, 'rest']],
+  return { ...BASE, modeR: pertoBtn ? 'aperta' : t > 17.25 && t < 18.75 ? 'empurra' : undefined, olhar: olhar(t), breathe: Math.sin(t * 2.2) * .008, armR: ARMR, armL: [[0, 'rest'], [9.4, 'palma'], [11.6, 'palma'], [13.2, 'palma'], [13.42, 'abre'], [13.66, 'agita'], [13.78, 'abre'], [13.9, 'agita'], [14.0, CHAO_E()], [15.85, CHAO_E()], [16.25, 'rest']],
     // boca: maroto 1.6-2.8, confuso 5-6, ri 6.3-7.4, susto 9.8, animado 11, medo 17-21, olhos fechados 24-25.5, alívio 27.4
     mCurve: k([[0, .3], [1.6, .3], [1.9, 1.1], [2.8, 1.1], [3.2, .2], [4.3, -.6], [5.8, -.4], [6.3, 1.2], [7.4, 1.0], [8, .3], [9.8, -.8], [10.8, -.6], [11.2, 1.2], [13, 1], [13.35, -.7], [14.0, -.7], [14.3, -.3], [16.9, -.2], [17.4, -.9], [21, -.8], [24.5, -.5], [27.4, -.2], [27.8, .9], [29.2, .6], [30.1, 1.1], [32, .3]]),
     mOpen: Math.max(lipTito(t) * .6, k([[0, 0], [4.2, 0], [4.35, .3], [5.4, .25], [5.8, 0], [10.7, 0], [10.95, .12], [11.1, 0], [13.3, 0], [13.4, .45], [13.9, .4], [14.15, 0], [17.85, 0], [18.1, .2], [21.4, .2], [21.6, 0]])),
@@ -132,8 +134,9 @@ const MEDIO = { p: V(.15, 1.15, 3.1), a: V(.15, .95, 0) };
 const ROSTO = { p: V(0, 1.42, 1.35), a: V(.05, 1.3, 0) };
 const ALTO = { p: V(.1, 1.6, 3.6), a: V(.1, 1.2, 0) };
 const ABERTO = { p: V(0, 1.9, 5.6), a: V(0, .8, -.6) };
+const VOLTA = { p: V(2.3, 1.75, 1.05), a: V(-.1, 1.15, -.2) }; // contraplano: rosto dele virado para as cópias
 const PLACA = { p: V(PX - .05, 1.0, PZ + .95), a: V(PX, .82, PZ + .15) };
-const PLANOS = [[0, CLOSE], [1.2, MEDIO], [5.8, ROSTO], [7.5, MEDIO], [9.0, ALTO], [16.6, ABERTO], [18.5, ROSTO], [21.5, ABERTO], [24.0, MEDIO], [25.5, ABERTO], [27.2, ROSTO], [29.0, PLACA], [30.0, ROSTO], [30.9, CLOSE]];
+const PLANOS = [[0, CLOSE], [1.2, MEDIO], [5.8, ROSTO], [7.5, MEDIO], [9.0, ALTO], [16.6, ABERTO], [17.3, VOLTA], [21.5, ABERTO], [24.0, MEDIO], [25.5, ABERTO], [27.2, ROSTO], [29.0, PLACA], [30.0, ROSTO], [30.9, CLOSE]];
 function plano(t) { let i = 0; while (i < PLANOS.length - 1 && t >= PLANOS[i + 1][0]) i++; const P = PLANOS[i][1];
   if (P === ALTO) { const u = tk(t, [[13.75, 0], [14.3, 1], [15.6, 1], [16.25, 0]]), e = u * u * (3 - 2 * u), y = -.47 * .9 * e, x = XT(t - .1) * .75; /* desce suave, com atraso; acompanha o pouso à esquerda */ return { p: P.p.clone().add(V(x, y, -y * .6)), a: P.a.clone().add(V(x, y, 0)) }; } // segue ele até o chão
   if (P === ROSTO) { const y = tito.grupo.position.y; return { p: P.p.clone().add(V(0, y, 0)), a: P.a.clone().add(V(0, y, 0)) }; } return P; }
@@ -167,7 +170,7 @@ window.renderAt = t => {
   const gr = t < 13.6 ? g : tk(t, [[13.6, 1], [13.95, 0]]);
   tito.grupo.position.set(XT(t), alturaTito(t, g), 0);
   const imp = t > T_POUSO && t < T_POUSO + .45 ? Math.sin((t - T_POUSO) / .45 * Math.PI) * Math.exp(-(t - T_POUSO) * 4) : 0;
-  tito.grupo.rotation.set(gr * Math.sin(t * .9) * .12 - imp * .18, 0, gr * Math.sin(t * 1.2) * .1);
+  tito.grupo.rotation.set(gr * Math.sin(t * .9) * .12 - imp * .18, YAW(t), gr * Math.sin(t * 1.2) * .1);
   const sq = t > T_POUSO && t < T_POUSO + .35 ? Math.sin((t - T_POUSO) / .35 * Math.PI * 1.5) * Math.exp(-(t - T_POUSO) * 7) : 0;
   tito.grupo.scale.set(1 + sq * .08, 1 - sq * .12, 1 + sq * .08);
   // poeira do pouso
