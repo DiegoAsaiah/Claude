@@ -26,3 +26,20 @@ Pós-processo próprio (render target + quad): aberração de cor, glitch por li
 - 160–162,8: a Torre ao longe aparece pouco por causa da chuva e o urubu-drone quase não aparece. Se quiser, suba mais a câmera ou abra a névoa.
 - O último quadro é um close da pulseira montado aqui; confira se bate com o enquadramento real do quadro 0 da parte 1.
 - Nenhum bug encontrado nos arquivos comuns. Os drones 1 e 2 do baile ficam `livre` com rota alta (y 6,2) para não atravessar a Nina no paredão.
+
+## Correções da revisão do rascunho (itens 30–46)
+- 30 loop: feito. 164,35–165 copia o quadro 0 da parte 1 (pose, armR (.2,1,.34), faceY .32/faceX .12, pulseira #ff8a8a, câmera pulso+(.3,.08,.12), luz pontual #ffe6c8, sem luz direcional/recorte, vinheta→0). 164,97 conferido lado a lado com 0,0: igual.
+- 31: drone 0,4 m mais alto (DR0 y 2,85); câmeras reapontadas. Sem contato com o cabelo.
+- 32: jaqueta: na parte 2 a nina2 verde-ácido aparece AMARELA sob a luz rosa #ff3aa8. Pus a mesma luz (6, 5 m) nas cenas da Nina; design sem troca. 116 e 148 agora iguais à parte 2 e a 128.
+- 33: holograma preso na tela (helper naTela), texto ajustado à largura; ele olha para baixo, para o holograma, a partir de 124,2; câmera de frente.
+- 34: Nina gira 3/4 para a câmera depois de pegar o drone e olha o Kauã só com os olhos; câmera mais aberta pega os dois.
+- 35/39: sangue = filete fino de uma narina com gota, termina antes da boca; cabeça menos baixa.
+- 36: "R$ 0,00" dentro do quadro, perto do pulso.
+- 37: LZ-00 num painel maior, no terço médio, acima do drone; "LOTE ZERO" legível.
+- 38: o renderAt re-anima os atores depois de pôr a câmera; reset restaura o estado inteiro (determinístico em t).
+- 40: luz frontal mais fraca e neon rosa/ciano no beco. A parede do fundo ainda fica clara (luz do cenário comum, não mexi).
+- 41/42: pousa de corpo inteiro, agacha e fica agachada; close com lágrima (135,5–136,9); calçada dourada molhada (placa com reflexos); liga em 136,4+.
+- 43: câmera 3/4 frontal na sobrecarga, dentes cerrados à mostra.
+- 44: névoa abre na direção da Torre a partir de 160; urubu num fio em primeiro plano (aparece pouco, pequeno).
+- 45: câmera da corrida lateral/frontal.
+- 46: zoom mostra o contorno dos Cubos e o rótulo "CUBOS / BECO".
