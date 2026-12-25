@@ -117,3 +117,7 @@ Fonte completa: branch claude/ecstatic-albattani-iyohiv, base/APRENDIZADOS.md.
 - Retenção do canal: gancho nos primeiros 2–3 s, sem introdução; uma pequena revelação a cada poucos segundos.
 - Retenção do canal: não repetir tema parecido em sequência.
 - Revisão só no Estúdio ao vivo; nada de vídeo exportado antes de "pode exportar".
+
+## Sobre o projeto (dito por ele, 25/12)
+- O canal Recorte em Cena é um **canal dark** pessoal: ele produz, mas não aparece nem usa a própria voz (vozes da biblioteca).
+- **Não tem ligação com a Um Sucesso Digital** (lá ele é gestor de tráfego). Nunca misturar os dois nem sugerir vender pela agência.
