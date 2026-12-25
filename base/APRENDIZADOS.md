@@ -112,3 +112,5 @@
 ## Decisão do dono no episódio LIMITE (25/12)
 - "Não quero mais me envolver na criação": decidir tudo (designs, sons, ritmo) sem pedir permissão nem escolha; só entregar no Estúdio ao vivo para a revisão final dele e esperar "pode exportar".
 - Designs escolhidos pelo Claude: Kauã op2, Jussara op1, Iara op2, Nina op2.
+- 25/12: Taisly bateu o limite do plano (PLAN_LIMIT_REACHED). Agendar pelo Buffer (org "My organization"; limite de 10 agendados; YouTube só 1 post por dia → usar o próximo dia livre e avisar).
+- Vozes por personagem: um texto completo e uma chamada TTS por personagem (gerar_vozes.py). Apagar a fala antiga pelos tempos ORIGINAIS (narracao_tempos_kaua.json), senão sobra voz por cima. Conferir com transcrição (gemini-flash-latest).
