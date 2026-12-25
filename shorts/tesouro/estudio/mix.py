@@ -24,15 +24,16 @@ ev=[('selva_loop.mp3',3,-14,24),('cachoeira_loop.mp3',3,-20,17),
  ('cipo_rangendo.wav',3.3,-8),('cipo_rangendo.wav',5.4,-10),('pedra_solta.wav',9.3,-6),
  ('pulo_agarra.wav',14.35,-6),('splash.wav',15.95,-8),('cipo_rangendo.wav',17.3,-9),('tabua_quebrando.wav',18.35,-4),
  ('pulo_agarra.wav',19.2,-7),('cipo_rangendo.wav',21,-10),('pulo_agarra.wav',21.6,-7),
- ('disco_pedra_girando_clique.wav',25.6,-6),('dardos.wav',26.85,-5),('disco_pedra_girando_clique.wav',32.5,-6),
- ('porta_pedra_abrindo.wav',33.2,-5),('passos_correndo.wav',36.5,-10),('pendulo_passando.wav',37.2,-7),('pendulo_passando.wav',39.4,-7),
- ('passos_correndo.wav',40,-10),('pendulo_passando.wav',41.6,-7),('espelho_pedra_girando.wav',46,-6),('espelho_pedra_girando.wav',50,-6),
- ('luz_acendendo.wav',51,-6),('porta_pedra_abrindo.wav',52.6,-6),('moedas.wav',56.2,-6),('moedas.wav',60,-5),('tremor.wav',60.3,-4),
- ('bola_pedra_rolando.wav',64,-4),('passos_correndo.wav',64.5,-8),('passos_correndo.wav',66.5,-8),('deslize.wav',69.55,-5),
- ('grade_fechando.wav',70.6,-4),('splash.wav',73,-6)]
+ ('disco_pedra_girando_clique.wav',26.25,-6),('dardos.wav',26.85,-5),('pulo_agarra.wav',27.47,-9),
+ ('disco_pedra_girando_clique.wav',32.55,-6),('disco_pedra_girando_clique.wav',33.3,-6),('disco_pedra_girando_clique.wav',34.05,-6),
+ ('porta_pedra_abrindo.wav',34.3,-5),('pedra_solta.wav',37.0,-8),('pendulo_passando.wav',37.05,-7),('pendulo_passando.wav',39.4,-7),
+ ('passos_correndo.wav',38,-10),('pendulo_passando.wav',41.6,-7),('espelho_pedra_girando.wav',46,-6),('espelho_pedra_girando.wav',50,-6),
+ ('luz_acendendo.wav',51,-6),('porta_pedra_abrindo.wav',52.6,-6),('moedas.wav',56.2,-6),('moedas.wav',60.1,-5),('tremor.wav',60.3,-4),
+ ('pedra_solta.wav',64.0,-6),('bola_pedra_rolando.wav',64.5,-4),('passos_correndo.wav',64.8,-8),('passos_correndo.wav',66.8,-8),
+ ('grade_fechando.wav',68.6,-8),('deslize.wav',69.55,-5),('grade_fechando.wav',70.25,-4),('splash.wav',72.61,-6)]
 for e in ev: put(fx,W(e[0]),e[1],e[2],e[3] if len(e)>3 else None,fade=.3 if len(e)>3 else .01)
 for t,g in [(0,-6),(74.1,-8)]: put(fx,O('despertador_1_campainha.wav'),t,g,fade=.005)
-for t in (12.3,60.4): put(fx,O('desabamento_1_estrondo.wav'),t,-3,fade=.01)
+for t,g in [(12.3,-3),(60.4,-3),(64.45,-6)]: put(fx,O('desabamento_1_estrondo.wav'),t,g,fade=.01)
 for t,g in [(55,-5),(74.4,-6)]: put(fx,O('brilho_1_harpa.wav'),t,g,fade=.01)
 put(mus,ld(f'{T}/som/opcoes/{mu}'),3,-16,74,fade=.8)
 # ducking -5 dB sob a fala

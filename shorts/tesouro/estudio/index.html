@@ -37,11 +37,11 @@ li span{flex:1}li.ok span{text-decoration:line-through;opacity:.6}
 <section class="sons"><div class="card"><h2 style="margin:0">Sons para escolher</h2>
 <p class="p">Toque ▶ para ouvir e aperte ✓ na que você quer. A escolha fica salva e eu monto a mix com ela.</p>
 <div class="grade" id="grade"></div>
-<p class="p" style="margin-top:8px">Música no player: <button class="s on" data-mix="mix.mp3">1 selva</button><button class="s" data-mix="mix-musica2.mp3">2 mistério</button><button class="s" data-mix="mix-musica3.mp3">3 corrida</button></p>
+
 </div>
 <div class="card" style="margin-top:16px"><h2 style="margin:0">Diário</h2><ul>
 <li><span>Som provisório pronto: vozes, sons da selva e do templo nos momentos certos.</span></li>
-<li><span>Escolha 1 despertador, 1 música, 1 desabamento e 1 brilho no painel acima.</span></li>
+<li><span>Sons escolhidos já estão na mix: despertador 1, selva, estrondo e harpa.</span></li>
 <li><span>Anote no segundo exato o que mudar na cena ou no som.</span></li>
 </ul></div></section>
 <main>
@@ -115,8 +115,7 @@ const cache={};let sfxSrc=null,sfxBt=null;
 $("grade").onclick=async e=>{const b=e.target.closest("[data-sfx]");if(!b)return;if(sfxSrc){try{sfxSrc.stop()}catch(_){}sfxSrc=null;if(sfxBt){sfxBt.classList.remove("on");if(sfxBt===b){sfxBt=null;return;}}}
  try{AC.resume();const u=b.dataset.sfx;cache[u]=cache[u]||await fetch(u).then(r=>r.arrayBuffer()).then(a=>new Promise((ok,no)=>AC.decodeAudioData(a,ok,no)));
  sfxSrc=AC.createBufferSource();sfxSrc.buffer=cache[u];sfxSrc.connect(AC.destination);sfxSrc.start();sfxBt=b;b.classList.add("on");sfxSrc.onended=()=>b.classList.remove("on");}catch(_){new Audio(b.dataset.sfx).play();}};
-document.querySelectorAll("[data-mix]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-mix]").forEach(x=>x.classList.toggle("on",x===b));
- fetch(b.dataset.mix).then(r=>r.arrayBuffer()).then(a=>new Promise((ok,no)=>AC.decodeAudioData(a,ok,no))).then(nb=>{const t=on;if(t)desl();pos=som.currentTime;buf=nb;if(t)liga();}).catch(()=>{});});
+
 function lista(){const ul=$("notas");if(!notas.length){ul.innerHTML='<li><span class="p">Nenhuma nota ainda.</span></li>';return;}
  ul.innerHTML=notas.sort((a,b)=>a.t-b.t).map(n=>`<li class="${n.feito?"ok":""}"><button class="s" data-t="${+n.t||0}">${fmt(+n.t||0)} s</button><span>${esc(n.texto||"")}</span><button class="s" data-ok="${esc(n.id)}">${n.feito?"Reabrir":"Feito"}</button></li>`).join("");}
 $("notas").onclick=async e=>{const a=e.target.closest("[data-t]"),o=e.target.closest("[data-ok]");if(a)vai(+a.dataset.t);
