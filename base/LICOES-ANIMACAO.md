@@ -249,3 +249,5 @@ Modelo pronto: revisao/index.html + revisao/montar.sh (copiar e trocar as tabela
 - Pega levantada a ≥25–30 cm do rosto. Achado em "Tube#0d0d10" = tubo invisível da boca: antebraço raspando o queixo.
 - Pupila sumida (olho branco) = posição NaN. Conferir `E.olhar` com números; função de mistura sem a duração dá NaN.
 - Pegada de cabo: medir a distância do centro da palma à linha do cabo (normal 3–4 cm); acima de ~5 cm a mão não segura (IK no limite, sentado alcança pouco para baixo). Lupa: câmera a ~1 m da mão, de frente e de lado.
+
+- **Anti-cache (erro real, Rei Arthur):** o navegador guardava as cenas antigas e o Asaiah não via nenhuma correção. O estúdio carrega cada cena com `&v=Date.now()` e o montar.sh troca os imports `./comum/*.js` por `?v=<timestamp>` a cada montagem. Todo estúdio novo deve fazer isso.
