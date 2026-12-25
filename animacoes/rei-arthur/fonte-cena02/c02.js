@@ -123,7 +123,7 @@ function atuaBatalha(t, b) {
   INI.g.position.copy(INI_B).add(V(-.12 * rec, 0, 0)); ry(INI, Math.PI / 2); I.olhar = cabeca(AR); I.browDet = .5; I.mCurve = -.2; I.slouch = .1 + .15 * imp - .05 * rec; I.agacha = .15;
   INI.g.position.y = -.22 * 1.06 * I.agacha;
   const sC = loc(INI, -.14, 1.1, .4).add(V(-.06 * imp, 0, 0)); ESC.position.copy(sC); ESC.quaternion.setFromRotationMatrix(new THREE.Matrix4().lookAt(V(0, 0, 0), dirL(INI, 0, 0, -1), V(0, 1, 0))); ESC.visible = true; /* frente do escudo para o Arthur */
-  I.armL = [[0, sC.clone().add(dirL(INI, 0, -.02, -.08))]]; I.modeL = 'aperto'; I.apertoCurl = 1.1; I.poloL = V(-1, -.8, -.1);
+  I.armL = [[0, sC.clone().add(dirL(INI, 0, -.02, -.08).multiplyScalar(.082))]]; /* dirL normaliza: sem a escala a mão ia 1 m para trás (nota 52,07: escudo flutuando, braço para trás) */ I.modeL = 'aperto'; I.apertoCurl = 1.1; I.poloL = V(-1, -.8, -.1);
   INI.P.anima(t); INI.g.visible = true;
   // fundo: dois cavaleiros em guarda, longe (vivos: respiram e balançam a espada)
   [[1, V(XB - 1.9, 0, -2.6), .9], [2, V(XB + 1.6, 0, -3.0), -2.3]].forEach(([i, p, a], j) => { const A = CAV[i]; A.g.visible = true; A.g.position.copy(p); ry(A, a); A.E.breathe = resp(t, i);

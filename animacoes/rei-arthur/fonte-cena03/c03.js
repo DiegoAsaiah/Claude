@@ -157,7 +157,7 @@ function jardim(t, k, b) {
   G.mOpen = Math.max(G.mOpen, boca(falaDe('g01'), t));
   // mãos dadas → soltam (b4) → ela leva a mão ao peito; ele deixa cair
   E.armR = [[AP.solta, MD.wL], [AP.soltaF, LA.g.localToWorld(V(-.24 * ESC_L, .7 * ESC_L, .16 * ESC_L))]]; /* fica com a mão na frente da coxa até sair do quadro: ir ao descanso passava pela coxa/tronco */; /* solta pela frente e pelo lado: direto para o descanso a mão passava pelo tronco */ E.modeR = 'relax'; E.poloR = V(.6, -1, -.3);
-  const peito = GU.g.localToWorld(V(.03, 1.1, .2));
+  const peito = GU.g.localToWorld(V(.05, 1.08, .27)); /* 7 cm mais à frente do peito: em .2 o antebraço entrava no tronco (nota 104,41) */
   G.armL = [[AP.solta, MD.wG], [AP.soltaF, peito]]; G.poloL = V(-.6, -1, -.3);
   // ---- Arthur: sai da sombra do vão do fundo, anda, para ----
   if (AR.g.visible) { const ca = anda(AR, t, [[AP.aAnda, AR_INI], [AP.aPara, AR_FIM]], ESC_R, .6); ry(AR, rumo(AR_INI, AR_FIM) + L(0, rumo(AR_FIM, V(0, 0, 0)) - rumo(AR_INI, AR_FIM), sm((t - AP.aPara + .3) / .8)));
@@ -166,7 +166,7 @@ function jardim(t, k, b) {
   LA.P.anima(t); GU.P.anima(t); if (AR.g.visible) AR.P.anima(t);
   const wS = 1 - sm((t - AP.solta) / (AP.soltaF - AP.solta));
   giraMao(LA.P.maos.dir, MD.qL, Math.max(wS, 1e-4), quatRelax(LA.g, 1));
-  giraMao(GU.P.maos.esq, MD.qG, Math.max(wS, 1e-4), quatRelax(GU.g, -1)); /* peso nunca 0: com 0 a mão voltava à orientação do rig num quadro (11,1) */
+  giraMao(GU.P.maos.esq, MD.qG, wS); /* sem q0: com o peso caindo a mão volta suave à orientação do rig, alinhada ao antebraço (com quatRelax ela ficava 'pendurada' e dobrava o punho: nota 104,41 'mãos quebradas') */ /* peso nunca 0: com 0 a mão voltava à orientação do rig num quadro (11,1) */
 }
 function salao(t, k, b) {
   const G = GU.E, A = AR.E, E = LA.E;
@@ -188,15 +188,17 @@ function salao(t, k, b) {
     const q = segura(A2, -s, C, eixo, A2.cor.esc); A2.P.anima(t); giraMao(-s > 0 ? A2.P.maos.dir : A2.P.maos.esq, q, 1); poeObjeto(TG[j], C, eixo); A2.alvoTocha = C; });
   // ---- Arthur no trono ----
   if (AR.g.visible) { AR.g.position.copy(AR_TRONO); ry(AR, 0); A.senta = 1; A.cadeira = 1; A.breathe = resp(t, 3);
-    A.armR = [[0, AR.g.localToWorld(V(-.33, .62, .12))]]; A.armL = [[0, AR.g.localToWorld(V(.33, .62, .12))]]; A.poloR = V(1, -.5, -.3); A.poloL = V(-1, -.5, -.3); // mãos nos braços do trono
+    A.armR = [[0, AR.g.localToWorld(V(-.37, .74, .02))]]; A.armL = [[0, AR.g.localToWorld(V(.37, .74, .02))]]; /* em cima do braço do trono (topo y .93, x ±.37, z −4,83…−4,28); antes a mão ficava 8 cm dentro dele (nota 110,53 'mãos inseridas') */ A.poloR = V(1, -.5, -.3); A.poloL = V(-1, -.5, -.3); // mãos nos braços do trono
     A.olhar = mixV(V(100, 1.0, 1.5), cabeca(GU), t, AP.rOlha, .5); const vira = sm((t - AP.rVira) / (AP.rViraF - AP.rVira)); A.faceX = .75 * vira; A.faceY = .15 * vira; A.olhar = mixV(A.olhar, V(103, .8, -3.2), t, AP.rVira, .7);
     A.browSad = L(.3, .8, vira); A.browDet = .3 * (1 - vira); A.mCurve = -.25; A.eyeOpen = L(.95, .7, vira);
     if (k === 'b7') { A.faceX = .75; A.olhar = V(103, .8, -3.2); } }
+  const qApoio = s => quatCabo(V(1, 0, 0), V(0, -1, 0), s); // palma para baixo, dedos para a frente, em cima do braço do trono
   // ---- Lancelot entra correndo pela porta ----
   if (k === 'b7') { const c = anda(LA, t, L_ENTRA, ESC_L, .9); E.passoAmp *= sm((t - AP.lEntra + .3) / .6) * (1 - sm((t - AP.lPara + .35) / .4)); /* arranque e parada suaves das pernas */ ry(LA, t < AP.lPara - .3 ? Math.PI / 2 : L(Math.PI / 2, rumo(LA.g.position, G_SAL), sm((t - AP.lPara + .3) / .7))); E.breathe = resp(t, 1) * 1.6;
     E.slouch = .25 * (1 - sm((t - AP.lPara + .5) / .6)); E.olhar = cabeca(GU); E.browDet = .4; E.browSad = .3; E.mCurve = -.05;
     /* braços em descanso: o gesto de abrir o braço passava a mão pelo tronco (21,4) */ }
   [GU, AR, LA].forEach(A3 => { if (A3.g.visible) A3.P.anima(t); });
+  if (AR.g.visible) { giraMao(AR.P.maos.dir, qApoio(1), 1, quatRelax(AR.g, 1)); giraMao(AR.P.maos.esq, qApoio(-1), 1, quatRelax(AR.g, -1)); }
 }
 // espada da luta: punho/eixo por quadro (uma função para mão e espada)
 const GUARDA = (A, s) => ({ C: A.g.localToWorld(V(-.12 * s, 1.0, .34)), eixo: frente(A, .55).add(V(0, .83, 0)).normalize() });

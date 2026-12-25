@@ -47,15 +47,16 @@ export function ceu(cena, cores) {
 // ---------- espada (lâmina para +y a partir do cabo; origem = centro do cabo) ----------
 export function espada(o = {}) {
   const g = new THREE.Group(); const aco = toon(o.aco || '#c9d2dc'), ouro = toon(o.ouro || '#d9a93a'), couro = toon(o.couro || '#4a2c1a');
-  peca(new THREE.CylinderGeometry(.016, .018, .17, 10), couro, g, [0, 0, 0], .004);                       // cabo
-  peca(new THREE.SphereGeometry(.028, 14, 10), ouro, g, [0, -.1, 0], .004);                                 // pomo
-  peca(new THREE.BoxGeometry(.22, .028, .04), ouro, g, [0, .1, 0], .004);                                   // guarda
-  const lam = new THREE.Group(); lam.position.y = .114; g.add(lam);
+  const cb = o.cabo || .17; /* cabo mais longo (o.cabo) para pegada de duas mãos sem os punhos se cruzarem */
+  peca(new THREE.CylinderGeometry(.016, .018, cb, 10), couro, g, [0, 0, 0], .004);                       // cabo
+  peca(new THREE.SphereGeometry(.028, 14, 10), ouro, g, [0, -cb / 2 - .015, 0], .004);                      // pomo
+  peca(new THREE.BoxGeometry(.22, .028, .04), ouro, g, [0, cb / 2 + .015, 0], .004);                        // guarda
+  const lam = new THREE.Group(); lam.position.y = cb / 2 + .029; g.add(lam);
   const comp = o.comp || .78; const lg = new THREE.BoxGeometry(.05, comp, .012); lg.translate(0, comp / 2, 0);
   const lamina = peca(lg, aco, lam, [0, 0, 0], .004); const pg = new THREE.ConeGeometry(.0354, .07, 4); pg.rotateY(Math.PI / 4); pg.scale(1, 1, .24);
   const ponta = peca(pg, aco, lam, [0, comp + .035, 0], .004);
   const fio = new THREE.Mesh(new THREE.BoxGeometry(.012, comp * .92, .014), new THREE.MeshBasicMaterial({ color: '#eef4ff' })); fio.position.y = comp * .48; lam.add(fio);
-  g.userData = { lam, lamina, ponta, comp, aco };
+  g.userData = { lam, lamina, ponta, comp, aco, cabo: cb };
   return g;
 }
 // segura uma espada pelo cabo com a mão (mão do rig: y local aponta para o punho; os dedos fecham em volta do cabo)

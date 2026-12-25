@@ -17,11 +17,11 @@ function castelo(cena, x0) { const g = new THREE.Group(); g.position.x = x0; cen
   chao2('#6e8a4e', 120, 80, g, [0, 0, -10]);
   const morro = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2), toon('#5e7a44')); morro.scale.set(16, 3.2, 12); morro.position.set(0, -.2, -22); g.add(morro);
   const pedraC = '#c8bca4', telha = '#8a2a24';
-  caixa(14, 4.2, .9, pedraC, g, [0, 5.0, -16], .04); caixa(.9, 4.2, 8, pedraC, g, [-7, 5.0, -20], .04); caixa(.9, 4.2, 8, pedraC, g, [7, 5.0, -20], .04);
+  caixa(14, 6.1, .9, pedraC, g, [0, 4.05, -16], .04); caixa(.9, 6.1, 8, pedraC, g, [-7, 4.05, -20], .04); caixa(.9, 6.1, 8, pedraC, g, [7, 4.05, -20], .04); /* base em y=1 (dentro do morro): antes a base ficava em 2,9 e o morro na frente tem 2,2–2,6 (nota 75,67 'castelo flutuando') */
   for (let i = 0; i < 14; i++) caixa(.5, .5, .95, pedraC, g, [-6.5 + i, 7.35, -16], .02); // ameias
-  caixa(2.2, 2.8, .2, '#3a2418', g, [0, 4.3, -15.5], .01); // portão
-  [[-7, -16], [7, -16], [-7, -24], [7, -24]].forEach(([x, z]) => { cil(1.2, 1.3, 7.5, pedraC, g, [x, 6.6, z], .04, 20); peca(new THREE.ConeGeometry(1.6, 2.6, 20), telha, g, [x, 11.6, z], .04); estandarte(g, [x, 12.6, z], '#b0262a', 1.4); });
-  cil(1.8, 1.9, 11, pedraC, g, [0, 8.4, -21], .04, 20); peca(new THREE.ConeGeometry(2.3, 3.4, 20), telha, g, [0, 15.6, -21], .04); estandarte(g, [0, 17.0, -21], '#b0262a', 1.8); // torre de menagem
+  caixa(2.2, 3.3, .2, '#3a2418', g, [0, 4.05, -15.5], .01); // portão
+  [[-7, -16], [7, -16], [-7, -24], [7, -24]].forEach(([x, z]) => { cil(1.2, 1.3, 9.35, pedraC, g, [x, 5.675, z], .04, 20); peca(new THREE.ConeGeometry(1.6, 2.6, 20), telha, g, [x, 11.6, z], .04); estandarte(g, [x, 12.6, z], '#b0262a', 1.4); });
+  cil(1.8, 1.9, 12.4, pedraC, g, [0, 7.7, -21], .04, 20); peca(new THREE.ConeGeometry(2.3, 3.4, 20), telha, g, [0, 15.6, -21], .04); estandarte(g, [0, 17.0, -21], '#b0262a', 1.8); // torre de menagem
   for (let i = 0; i < 6; i++) { const w = caixa(.35, .6, .05, '#2a2a3a', g, [-5 + i * 2, 5.6, -15.53], 0); }
   // estrada até o portão
   const est = chao2('#a89878', 2.6, 14, g, [0, .01, -8]); est.material = toon('#a89878');

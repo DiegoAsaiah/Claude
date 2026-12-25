@@ -43,7 +43,7 @@ const AJ = ator('arthurJovem', cena, cam, { esc: ESCJ, semente: 23 }); tunica(AJ
 const MER = ator('merlin', cena, cam, { esc: 1.04, semente: 5 }); barba(MER, '#eeece6', .2); chapeuMago(MER); saia(MER, '#24306a', .6, .32);
 const CAV = [0, 1, 2, 3, 4, 5].map(i => cavaleiro(i, cena, cam));
 const EXC = espada({ comp: .78 }); cena.add(EXC);           // Excalibur do gancho (fincada ao lado do Arthur velho)
-const ESP = espada({ comp: .78, aco: '#bcc6d0', ouro: '#c8a050' }); cena.add(ESP); // espada da pedra
+const ESP = espada({ comp: .78, aco: '#bcc6d0', ouro: '#c8a050', cabo: .22 }); /* cabo de 22 cm: com 17 cm os dois punhos (±4,2 cm) se atravessavam (nota 21,0 e 29,8) */ cena.add(ESP); // espada da pedra
 const VAS = new THREE.Group(); cena.add(VAS); peca(new THREE.CylinderGeometry(.016, .016, 1.25, 8), '#8a6a40', VAS, [0, .625 + .12, 0], .004); peca(new THREE.ConeGeometry(.13, .26, 10, 1, true), toon('#c8a860', { side: THREE.DoubleSide }), VAS, [0, .13, 0], .006).rotation.x = Math.PI; // vassoura: origem na base, eixo +y
 const CAJ = cajado(); cena.add(CAJ);
 const brilhoEsp = brilho('#fff0b0', 1.2, cena, [0, 0, 0]); brilhoEsp.material.opacity = 0;
@@ -62,19 +62,23 @@ const resp = (t, s = 0) => Math.sin(t * 1.9 + s) * .012;
 // mãos num cabo: devolve as chaves para o braço e a orientação; w = peso (0 descanso → 1 no cabo)
 function maoNoCabo(A, s, C, eixo, palma, t0, t1, esc) { const q = quatCabo(eixo, palma, s); const Wr = punhoPara(C, q, esc); const k = s > 0 ? 'armR' : 'armL';
   A.E[k] = [[t0, A.E[k][0][1]], [t1, Wr]]; A.E[s > 0 ? 'modeR' : 'modeL'] = 'aperto'; return q; }
+// palma virada para dentro (para a outra mão): com as duas palmas para o corpo o punho dobrava 90° e o punho da manga cortava a mão (nota 20,58 'silhuetas estranhas na espada')
+const palmaLado = (A, palma, s, k = 1) => palma.clone().normalize().addScaledVector(V(1, 0, 0).applyQuaternion(A.g.quaternion).setY(0).normalize(), LADO * k * s).normalize();
+const LADO = .9;
 // ===================== ESPADA DA PEDRA (uma função de posição para espada e mãos) =====================
-const H0 = PEDRA_TOPO + .4 + .114;                   // centro do cabo com a lâmina fincada (40 cm de lâmina à mostra)
+const H0 = PEDRA_TOPO + .4 + ESP.userData.lam.position.y;                   // centro do cabo com a lâmina fincada (40 cm de lâmina à mostra)
 const SAIDA = .78 - .4 + .02;                        // quanto sobe até a ponta sair da bigorna
 function espPose(t) { // centro do cabo e eixo (para onde a lâmina aponta)
   let C = V(PRX, H0, 0), eixo = V(0, -1, 0);
   if (t >= AP.aPuxa) { const u = sm((t - AP.aPuxa) / (AP.aSai - AP.aPuxa)); const tranco = t < AP.aPuxa + .5 ? 0 : u; C.y = H0 + SAIDA * Math.pow(tranco, 1.4); }
   if (t >= AP.aErgue) { const u = sm((t - AP.aErgue) / (AP.aErgueF - AP.aErgue)); const ang = u * Math.PI; // gira pela frente: lâmina para baixo → para a frente → para cima
-    eixo = V(Math.sin(ang) * .6, -Math.cos(ang), Math.sin(ang) * .2).normalize(); /* arco de lado: eixo nunca paralelo à palma (antes degenerava em ang=π/2) */ { const S0 = V(PRX, H0 + SAIDA, 0), K = V(PRX - .02, 1.16, .02), E0 = V(PRX - .04, .98, .04); C = S0.multiplyScalar((1 - u) * (1 - u)).add(K.multiplyScalar(2 * u * (1 - u))).add(E0.multiplyScalar(u * u)); /* Bezier: termina na frente do peito (abaixo do queixo, ~30 cm à frente), lâmina para cima (mais perto do rosto o cotovelo subia ao lado do queixo; mais alto o braço não alcançava) */ } /* arco para a frente: longe do queixo */ /* cabo ao lado do rosto (lado oposto à câmera do close): na frente tapava o rosto; com 1,42/−.28 o antebraço passava na boca (32,3–33,1) */ }
+    eixo = V(Math.sin(ang) * .6, -Math.cos(ang), Math.sin(ang) * .2).normalize(); /* arco de lado: eixo nunca paralelo à palma (antes degenerava em ang=π/2) */ { const S0 = V(PRX, H0 + SAIDA, 0), K = V(PRX - .02, 1.12, .02), E0 = V(PRX - .04, .98, .04); C = S0.multiplyScalar((1 - u) * (1 - u)).add(K.multiplyScalar(2 * u * (1 - u))).add(E0.multiplyScalar(u * u)); /* Bezier: termina na frente do peito (abaixo do queixo, ~30 cm à frente), lâmina para cima (mais perto do rosto o cotovelo subia ao lado do queixo; mais alto o braço não alcançava) */ } /* arco para a frente: longe do queixo */ /* cabo ao lado do rosto (lado oposto à câmera do close): na frente tapava o rosto; com 1,42/−.28 o antebraço passava na boca (32,3–33,1) */ }
   if (t >= AP.aBaixa) { const r0 = cl((t - AP.aBaixa) / (AP.aBaixaF - AP.aBaixa)), u = sm(r0), uy = sm(cl((r0 - .3) / .7)); /* primeiro afasta do rosto, depois desce */ const y0 = C.y; C.lerp(V(PRX - .08, .9, -.1), u); C.y = L(y0, .9, uy); /* perto do centro: a mão E cruzando muito esticava o braço até o limite (cotovelo 50 m/s² em 42,1) */ /* baixa pela frente, longe da cabeça (antes a mão E entrava 12 cm na cabeça em 41,87) */ eixo.lerp(V(-.2, .95, .2), u).normalize(); }
   return { C, eixo };
 }
 // pontos de pegada do quadro (para o medidor de contato do detector: caixa de objeto inclinado engole a mão e não mede nada)
 const ALV = {};
+const MD = .064, ME = .036; /* 10,2 cm entre os centros das mãos; a E fica perto do meio (mais longe ela não alcança com a espada no alto, 32,2–33,1) */ const mdArthur = t => L(MD, 0, sm((t - AP.aBaixa - .3) / .8)); // meia distância das mãos no cabo (punho ~9 cm: com ±4,2 cm as mãos se atravessavam)
 // ===================== ATUAÇÃO POR QUADRO =====================
 function prepara(t, k, b) {
   const all = [AV, AJ, MER, ...CAV]; all.forEach(reset);
@@ -121,11 +125,13 @@ function praçaAtua(t, k, b) {
   let qR = null, qL = null, w = 0, wL = 0;
   if (t >= AP.aVai) {
     const palma = AJ.g.localToWorld(V(0, 0, -1)).sub(AJ.g.position).setY(0); /* direção fixa do corpo: com a espada acima da cabeça (corpo−cabo) virava e as mãos giravam num quadro */
-    const pR = sp.C.clone().addScaledVector(sp.eixo, .042), pL = sp.C.clone().addScaledVector(sp.eixo, -.042);
-    qR = maoNoCabo(AJ, 1, pR, sp.eixo, palma, AP.aVai, AP.aToca, ESCJ); qL = maoNoCabo(AJ, -1, pL, sp.eixo, palma, AP.aVai, AP.aToca, ESCJ);
+    const kAJ = 1 - sm((t - AP.aSai + .8) / .6); /* espada saindo: palmas voltam para o corpo (virada para dentro o antebraço E cruzava o D com a espada no alto, 32,3–33) */
+    const mdR = mdArthur(t); /* ao baixar, só a direita segura: desliza para o meio do cabo (antes ficava encostada na guarda: nota 44,18 'pegada errada') */
+    const pR = sp.C.clone().addScaledVector(sp.eixo, mdR), pL = sp.C.clone().addScaledVector(sp.eixo, -ME);
+    qR = maoNoCabo(AJ, 1, pR, sp.eixo, palmaLado(AJ, palma, 1, kAJ), AP.aVai, AP.aToca, ESCJ); qL = maoNoCabo(AJ, -1, pL, sp.eixo, palmaLado(AJ, palma, -1, kAJ), AP.aVai, AP.aToca, ESCJ);
     w = sm((t - AP.aVai) / (AP.aToca - AP.aVai)); wL = w; E.apertoCurl = L(.45, 1.15, w); const pz = sm((t - AP.aErgue) / .6) * (t >= AP.aErgue ? 1 : 0); E.poloR = V(1, -.7, -.2).lerp(V(.6, -1, -.5), pz); E.poloL = V(-1, -.7, -.2).lerp(V(-.6, -1, -.5), pz); /* espada no alto: cotovelos para baixo e para trás (com o polo antigo o IK virava o cotovelo E num quadro ao baixar) */
     if (t >= AP.aBaixa) { /* ao baixar: só a direita segura; a esquerda solta (já parada no cabo) e volta ao descanso em 1,4 s. Descer com as duas fazia o cotovelo E dar tranco (42,1) */
-      const s0 = espPose(AP.aBaixa), pL0 = s0.C.clone().addScaledVector(s0.eixo, -.042); qL = quatCabo(s0.eixo, palma, -1);
+      const s0 = espPose(AP.aBaixa), pL0 = s0.C.clone().addScaledVector(s0.eixo, -ME); qL = quatCabo(s0.eixo, palmaLado(AJ, palma, -1, 0), -1);
       E.armL = [[AP.aBaixa, punhoPara(pL0, qL, ESCJ)], [AP.aBaixa + 1.4, 'rest']]; wL = 1 - sm((t - AP.aBaixa) / 1.4); E.poloL = V(-1, -.7, -.2).lerp(V(-.6, -1, -.5), wL); }
   }
   // corpo durante o puxão: agacha um pouco, puxa para trás e para cima
@@ -175,8 +181,8 @@ function atuaCav0(A, t, sp) { const E = A.E; // o cavaleiro grande: tenta e falh
   E.olhar = t < AP.cRecua ? sp.C.clone() : (t < AP.aOlhaM ? cabeca(AJ) : cabeca(MER));
   let q = null, w = 0;
   if (t >= AP.cVai && t < AP.cSoltaF) { const palma = A.g.localToWorld(V(0, .9, 0)).sub(sp.C).setY(0);
-    const pR = sp.C.clone().addScaledVector(sp.eixo, .042), pL = sp.C.clone().addScaledVector(sp.eixo, -.042);
-    const qR = maoNoCabo(A, 1, pR, sp.eixo, palma, AP.cVai, AP.cToca, A.cor.esc), qL = maoNoCabo(A, -1, pL, sp.eixo, palma, AP.cVai, AP.cToca, A.cor.esc);
+    const pR = sp.C.clone().addScaledVector(sp.eixo, MD), pL = sp.C.clone().addScaledVector(sp.eixo, -ME);
+    const qR = maoNoCabo(A, 1, pR, sp.eixo, palmaLado(A, palma, 1), AP.cVai, AP.cToca, A.cor.esc), qL = maoNoCabo(A, -1, pL, sp.eixo, palmaLado(A, palma, -1), AP.cVai, AP.cToca, A.cor.esc);
     w = sm((t - AP.cVai) / (AP.cToca - AP.cVai)) * (1 - sm((t - AP.cSolta) / (AP.cSoltaF - AP.cSolta)));
     if (t >= AP.cSolta) { E.armR = [[AP.cSolta, punhoPara(pR, qR, A.cor.esc)], [AP.cSoltaF, 'rest']]; E.armL = [[AP.cSolta, punhoPara(pL, qL, A.cor.esc)], [AP.cSoltaF, 'rest']]; }
     E.apertoCurl = L(.45, 1.15, w); E.poloR = V(1, -.7, -.2); E.poloL = V(-1, -.7, -.2); q = [qR, qL]; }
@@ -187,7 +193,7 @@ function atuaCav0(A, t, sp) { const E = A.E; // o cavaleiro grande: tenta e falh
   // decepção: balança a cabeça (não)
   if (t >= AP.cNao) { const u = (t - AP.cNao) / (AP.cNaoF - AP.cNao); E.faceX = Math.sin(u * Math.PI * 3) * .22 * (1 - sm(u * 1.2 - .2)); E.browSad = .5 * sm(u * 3); E.mCurve = -.2; }
   A.g.position.y = -.22 * A.cor.esc * E.agacha;
-  A.P.anima(t); if (q) { giraMao(A.P.maos.dir, q[0], w); giraMao(A.P.maos.esq, q[1], w); }
+  A.P.anima(t); if (q) { giraMao(A.P.maos.dir, q[0], w, quatRelax(A.g, 1)); giraMao(A.P.maos.esq, q[1], w, quatRelax(A.g, -1)); } /* partida estável (mão E 58 m/s² em 20,3) */
 }
 // ===================== CÂMERAS =====================
 const add = (a, x, y, z) => a.clone().add(V(x, y, z));
@@ -237,10 +243,10 @@ window.__cena = { THREE, cena, camera: cam, renderer: r, personagens: { arthurVe
   cortes: CORTES, soCortes: true,
   ignorar: [ESP, EXC, VAS, CAJ, LAGO.userData.agua], // objetos segurados (contato medido abaixo) e a água
   contatos: [
-    { nome: 'arthur-cabo-D', mao: AJ.P.maos.dir, alvo: t => { const e = espPose(t); return e.C.clone().addScaledVector(e.eixo, .042); }, t0: AP.aToca, t1: AP.aBaixa, max: .07 },
-    { nome: 'arthur-cabo-E', mao: AJ.P.maos.esq, alvo: t => { const e = espPose(t); return e.C.clone().addScaledVector(e.eixo, -.042); }, t0: AP.aToca, t1: AP.aBaixa, max: .07 },
-    { nome: 'cav-cabo-D', mao: CAV[0].P.maos.dir, alvo: t => { const e = espPose(t); return e.C.clone().addScaledVector(e.eixo, .042); }, t0: AP.cToca, t1: AP.cSolta, max: .07 },
-    { nome: 'cav-cabo-E', mao: CAV[0].P.maos.esq, alvo: t => { const e = espPose(t); return e.C.clone().addScaledVector(e.eixo, -.042); }, t0: AP.cToca, t1: AP.cSolta, max: .07 },
+    { nome: 'arthur-cabo-D', mao: AJ.P.maos.dir, alvo: t => { const e = espPose(t); return e.C.clone().addScaledVector(e.eixo, mdArthur(t)); }, t0: AP.aToca, t1: FIM - .05, max: .07 },
+    { nome: 'arthur-cabo-E', mao: AJ.P.maos.esq, alvo: t => { const e = espPose(t); return e.C.clone().addScaledVector(e.eixo, -ME); }, t0: AP.aToca, t1: AP.aBaixa, max: .07 },
+    { nome: 'cav-cabo-D', mao: CAV[0].P.maos.dir, alvo: t => { const e = espPose(t); return e.C.clone().addScaledVector(e.eixo, MD); }, t0: AP.cToca, t1: AP.cSolta, max: .07 },
+    { nome: 'cav-cabo-E', mao: CAV[0].P.maos.esq, alvo: t => { const e = espPose(t); return e.C.clone().addScaledVector(e.eixo, -ME); }, t0: AP.cToca, t1: AP.cSolta, max: .07 },
     { nome: 'vassoura-D', mao: AJ.P.maos.dir, alvo: () => ALV.vasR, t0: bt('b2', 0) + .05, t1: bt('b3', 0) - .05, max: .07 },
     { nome: 'vassoura-E', mao: AJ.P.maos.esq, alvo: () => ALV.vasL, t0: bt('b2', 0) + .05, t1: bt('b3', 0) - .05, max: .07 },
     { nome: 'velho-excalibur', mao: AV.P.maos.dir, alvo: EXC, t0: 0, t1: bt('b2', 0) - .05, max: .09 },
