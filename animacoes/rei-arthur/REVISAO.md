@@ -91,3 +91,10 @@ Método novo: medidor palma→eixo do cabo (distância do centro da palma à lin
 - **P1 b1 (0–8 s, global 12–20): Arthur velho NÃO segurava a Excalibur** — palma a 14 cm do cabo, a mão sumia dentro da manga. Causa: alvo do cabo baixo demais (y .09 do chão, sentado), o IK parava no limite em silêncio (o contato com max .09 deixava passar). Cabo subido e trazido para perto (local .25, .86, .32): palma a 3,9 cm, dedos fechados no cabo; de quebra a espada aparece mais no gancho.
 - Resto conferido e explicado: P1 cavaleiro e Arthur jovem com mão longe do cabo só no alcance/soltura (intencional); P2 mão esquerda da Dama fica sob a LÂMINA (espada deitada nas duas mãos, contato `dama-lamina-E` medido); P4 velho/cavaleiro longe só depois de soltar na entrega.
 Detectores finais: P1 0/0 · P2 0/0 · P3 0/0 · P4 0/0 (colisão/velocidade).
+
+## Revisão geral — corpo, movimento, olhos, revisor (regra de economia de tokens: só quadros apontados)
+- **Corpo:** checa-colisao 0 nas 4 partes depois das mudanças (cabo do velho mais alto não encosta no joelho; exércitos ao longe em z ≤ −3,6, fora da luta). Nada a corrigir.
+- **Movimento:** checa-velocidade 0 nas 4 partes; bandeiras/fileiras de Camlann só ondulam (sem salto). Nada a corrigir.
+- **Olhos:** varredura numérica a cada 0,5 s nas 4 partes: nenhuma matriz NaN (pupila sumida = 0). Closes não re-renderizados (nenhum detector apontou).
+- **Revisor (curto):** quadros novos conferidos: P1 b1 (mão no cabo, espada visível), P4 b3/b4 (Arthur e Mordred inteiros + exércitos). Em aberto: b4 de frente da P3 (rosto da Guinevere quase de perfil, já anotado); exércitos ao longe são formas simples (lêem bem no plano aberto; no b4 aparecem maiores ao fundo); revisão a 1 fps completa e voz × boca não feitas nesta passada.
+- Detectores finais: P1 0/0 · P2 0/0 · P3 0/0 · P4 0/0.
