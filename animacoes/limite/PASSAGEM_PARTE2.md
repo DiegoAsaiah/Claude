@@ -26,3 +26,20 @@ Rascunho: `animacoes/limite/rascunho/parte2.mp4` (540x960, 10 fps).
 - **Teletransporte em cortes**: ele "deita" por corte (78,45) e a Iara muda de lado da mesa no mesmo corte.
 - **Partes fracas**: o plano 68–70 mostra pouco da mão cromada (fica no rodapé). Em 95–96,5 o fundo atrás do Kauã é escuro e vazio. O plano 99–103 da Nina é quase parado.
 - **Drone congelado**: o drone 0 fica em `POS_GELO` ≈ (.70, 5.17, -6.45). A parte 3 (palma batendo no drone, 111–115) deve partir dessa posição, com o drone ainda congelado.
+
+## Correções da revisão do rascunho (itens 16–29)
+- **16 (ALTA) franja/olhos 76–79:** câmera mais baixa (+0,12 m) mirando os rostos; o olho do Kauã aparece olhando a pulseira e depois a Iara. Feito.
+- **17 (ALTA) holograma das pulseiras:** sprite entre a câmera e as pulseiras, ~2x maior (valor ~80 px, legenda ~50 px em 1080x1920), segura até 79,0. O corte para o elevador (e `deitado`) passou de 78,45 para 79,0. Feito.
+- **18 (ALTA) "GRAVE ▮▮▮▮ / COFRE: ABRE":** holograma grande acima da palma (`holoF`), entra em 107,6 e fica até 109,55. Feito.
+- **19 (ALTA) drone atrás da cabeça da Nina:** os 3 drones ficam `livre` no F e são posicionados por `droneAt(t)` (mesma órbita do cenário). Em 98,2–103,75 sobem e recuam (`desvio`), e o drone 0 volta exatamente a `POS_GELO` antes de 103,8 (a parte 3 não muda). Feito.
+- **20 (MÉDIA) olhos vesgos no close:** o olhar mira um ponto 6x mais longe na direção da mão; câmera do close um pouco mais afastada. Feito.
+- **21 (MÉDIA) fala do Kauã 68,2–70,4:** novo plano de frente: rosto (boca) em cima e a mão cromada estendida grande no terço inferior. Feito.
+- **22 (MÉDIA) "E vai ficar no caderno":** a fala fica quase toda no plano das pulseiras (até 79,0), com os dois rostos; o plano de cima (79,0) enquadra o rosto da Iara. Feito.
+- **23 (MÉDIA) braço parecendo copo:** garra metálica (corpo, anel, duas pinças que apertam, cabo até a Iara) da mão hidráulica ao pulso; câmeras do conector trocadas para não mostrar o antebraço como copo; faíscas curtas e radiais em branco/amarelo/verde, luz verde mais fraca. Feito (a garra é simples, mas lê como pinça).
+- **24 (MÉDIA) dedos:** a mão da Iara sai do quadro em 83,9; dedos abrem um por um a cada 0,42 s (84,3–85,9; 0,6 s não cabia sem mexer nas falas); a palma acende em 85,95 com luz local forte e flash de tela curto (0,15 s, 30%). O close do rosto passou para 86,3. Feito.
+- **25 (MÉDIA) "Bom dia" fora de quadro:** corte rápido para o rosto da Nina em 103,15 (boca no "Bom"), plano aberto do grave em 103,5, drone congela em 103,8. Tempos de fala iguais. Feito.
+- **26 (MÉDIA) fundo vazio 95–96,5:** multidão em silhueta pulando no ritmo, fundo roxo em gradiente e lasers atrás da entrada. Feito.
+- **27 (MÉDIA) nuca cortada 89–93:** ele vira antes (88,3–88,85) e os planos 88,75 e 90,6 o mostram inteiro, 3/4 de costas, no terço inferior, seguindo a trilha (câmera acompanha). Feito.
+- **28 (BAIXA) pistões soltos:** haste metálica ligando ombro e antebraço (`pistaoIara`). Parcial: em 64–68 (braço erguido para a câmera) os pistões da peça comum ainda ficam um pouco afastados; corrigir de vez exige mexer em `limite-pecas.js` (arquivo comum).
+- **29 (BAIXA) Nina parada:** balança e encolhe os ombros no ritmo (128 bpm) e a cabeça acompanha o drone em 99–102,6. Feito.
+- **Determinismo:** faíscas com semente fixa (sem `Math.random`); pneus e drones posicionados antes dos atores. Testado: mesmo quadro em ordens diferentes dá imagem idêntica.
