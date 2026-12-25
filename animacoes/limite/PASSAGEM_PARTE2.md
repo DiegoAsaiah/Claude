@@ -43,3 +43,13 @@ Rascunho: `animacoes/limite/rascunho/parte2.mp4` (540x960, 10 fps).
 - **28 (BAIXA) pistões soltos:** haste metálica ligando ombro e antebraço (`pistaoIara`). Parcial: em 64–68 (braço erguido para a câmera) os pistões da peça comum ainda ficam um pouco afastados; corrigir de vez exige mexer em `limite-pecas.js` (arquivo comum).
 - **29 (BAIXA) Nina parada:** balança e encolhe os ombros no ritmo (128 bpm) e a cabeça acompanha o drone em 99–102,6. Feito.
 - **Determinismo:** faíscas com semente fixa (sem `Math.random`); pneus e drones posicionados antes dos atores. Testado: mesmo quadro em ordens diferentes dá imagem idêntica.
+
+## Correções da REVISAO_DETALHADA (parte 2) → feito/como
+- **FALAS** atualizadas para os tempos atuais (vozes por personagem, `narracao_tempos.json`): Iara 64,15–67,8 / 72,15–75,22 / 76,15–79,16; Kauã 68,21–70,37; Nina 103,15–104,29. Boca só mexe nesses trechos.
+- **ALTA 103–105 "Bom dia, Áurea":** os planos 103,5 (geral) e 103,8 (drone) saíram. Agora um só plano 103,15–104,35 com a Nina em 3/4 falando (boca visível) e o drone atrás dela: dá para ver as ondas do grave e o drone congelando (103,8) no mesmo quadro. Depois vem o zoom no drone (104,35) e o sorriso dela (104,95). Ajuste fino: `?qn=`.
+- **ALTA 64–79 boca:** conferido em quadros. Iara aparece com a boca visível em 64–67,8, 72–75,2 (plano novo de 73,4) e 76–79,16. Kauã aparece de frente em 68,2–70,4. O plano 62,7 foi recentrado (a Iara estava cortada na borda).
+- **MÉDIA 73–74 mão sem contexto / LZ-00 na legenda:** o plano 73,4 agora é de lado e por cima: a Iara inteira (rosto no terço de cima) e a palma embaixo, abaixo da faixa da legenda. A etiqueta "LZ-00 / PROP. ÁUREA" fica fixa no topo da tela. Ajuste fino: `?q7=`.
+- **MÉDIA 93–94 planos vazios:** o plano geral 93,28–95 agora enquadra a Nina no paredão com os drones circulando.
+- **MÉDIA 86–88 rosto laranja chapado:** palma acesa mais fraca no close do rosto (1,2 contra 3,5). No beco, luz da onda (0,7), luz principal (1,4) e recorte (1,6, creme) mais fracos. A luz da mão também caiu no plano 109,55.
+- **BAIXA 61–63 personagem pequeno no canto:** a câmera de abertura ficou mais perto e acompanha o Kauã (centro do quadro), depois abre para os dois.
+- Determinismo conferido (mesmos quadros em ordens diferentes dão md5 iguais). Rascunho re-renderizado.

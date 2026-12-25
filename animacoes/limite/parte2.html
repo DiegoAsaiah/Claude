@@ -35,7 +35,7 @@ const telas = new Map(); const tela = (p, fn, txt, cor) => { const k = p.grupo.i
 // ---------- utilidades ----------
 const loc = (p, x, y, z) => { p.grupo.updateMatrixWorld(true); return p.grupo.localToWorld(V(x, y, z)); };
 const cabeca = p => p.cabeca.getWorldPosition(V(0, 0, 0));
-const FALAS = { iara: [[64.15, 68.21], [72.15, 75.63], [76.15, 79.25]], kaua: [[68.21, 70.37]], nina: [[103.15, 104.71]] };
+const FALAS = { iara: [[64.15, 67.8], [72.15, 75.22], [76.15, 79.16]], kaua: [[68.21, 70.37]], nina: [[103.15, 104.29]] }; // = narracao_tempos.json (18,20,21,19,28)
 const boca = (t, lista, k = 1) => { for (const [a, b] of lista) if (t > a && t < b - .04) { const u = t - a; return (.12 + .3 * Math.abs(Math.sin(u * 13)) * (.6 + .4 * Math.sin(u * 5.3))) * k * sm((b - t) / .08); } return 0; };
 function fase(d, pa) { const L = .26 * pa, x = Math.max(0, d) / L, n = Math.floor(x), f = x - n; return n % 2 === 0 ? Math.PI * n + Math.PI - Math.asin(1 - 2 * f) : Math.PI * (n + 1) + Math.asin(2 * f - 1); }
 function anda(keys, t, pa = .7) { let d = 0, i = 0; for (; i < keys.length - 1 && t > keys[i + 1][0]; i++) d += keys[i][1].distanceTo(keys[i + 1][1]);
@@ -68,7 +68,7 @@ function faiscas(cena, n = 40, cor = '#6aff8a') { const g = new THREE.Group(); c
 // luz de rosto (key) + recorte (rim) que seguem o rosto principal do plano
 const luzes = sc => { const k = new THREE.PointLight('#fff2e0', 2.2, 2.6, 1.4), rim = new THREE.PointLight('#8ad8ff', 3.2, 2.4, 1.4); sc.c.add(k, rim); return { k, rim }; };
 const LZ = { B: luzes(B), C: luzes(C), F: luzes(F) };
-const keyI = { B: 1.3, C: 2.0, F: 2.2 };
+const keyI = { B: 1.3, C: 1.4, F: 2.2 };
 const iluminaRosto = (L, h, cor) => { const d = cam.position.clone().sub(h).setY(0).normalize(); L.k.position.copy(h).addScaledVector(d, .75).add(V(.25, .35, 0)); L.rim.position.copy(h).addScaledVector(d, -.6).add(V(-.2, .25, 0)); if (cor) L.rim.color.set(cor); };
 
 // ======================================================== B · BORRACHARIA (60–87)
@@ -189,7 +189,7 @@ function efeitosB(t) {
   // textos grandes
   lbl.visible = false;
   if (t >= 73.45 && t < 75.1) { lbl.visible = true; lbl.set([['LZ-00', '#ffcf6a', 150], ['PROP. ÁUREA', '#ffcf6a', 96]], '#ffcf6a', 'rgba(20,14,4,.7)');
-    const p = kB.maos.dir.getWorldPosition(V(0, 0, 0)); lbl.position.copy(p).add(V(.02, .2, .02)); const s = .24 * sm((t - 73.45) / .3); lbl.scale.set(s, s * .3, 1); }
+    cam.updateMatrixWorld(); lbl.position.copy(cam.localToWorld(V(0, .5 * Math.tan(cam.fov * Math.PI / 360) * .8, -.5))); const s = .5 * Math.tan(cam.fov * Math.PI / 360) * .9 * sm((t - 73.45) / .3); lbl.scale.set(s, s * .3, 1); }
   if (t >= 76.95 && t < 79.0) { lbl.visible = true; const zero = t > 77.3; lbl.set(zero ? [['R$ 9,00 → R$ 0,00', '#ffe21a', 120], ['ENTRADA DO SERVIÇO', '#ffffff', 84]] : [['R$ 9,00', '#39ff14', 150]], zero ? '#ffe21a' : '#39ff14');
     lbl.position.copy(cam.position).lerp(ponto76().add(V(0, .05, 0)), .55); const s = .42 * sm((t - 76.95) / .25); lbl.scale.set(s, s * .3, 1); }
   // faíscas no conector (80–84)
@@ -198,7 +198,7 @@ function efeitosB(t) {
   const kf = t >= 80.2 && t < 84.05 ? (t < 83.4 ? 1 : 1 - (t - 83.4) / .65) : 0;
   fB(pulso.clone().add(V(0, .045, 0)), t, kf); luzFa.position.copy(pulso).add(V(0, .15, .1)); luzFa.intensity = kf * (1.6 + 1.2 * Math.sin(t * 53));
   // palma acende (85.3+)
-  luzPalma.position.copy(pulso).add(V(0, .12, 0)); luzPalma.intensity = t > 85.95 ? (t < 86.25 ? 9 : 3.5) + Math.sin(t * 20) : 0;
+  luzPalma.position.copy(pulso).add(V(0, .12, 0)); luzPalma.intensity = t > 85.95 ? (t < 86.25 ? 9 : 1.2) + (t < 86.25 ? Math.sin(t * 20) : .3 * Math.sin(t * 20)) : 0;
 }
 
 // ======================================================== C · BECO: VISÃO DAS ONDAS (87–93.28)
@@ -230,7 +230,7 @@ function efeitosC(t) {
   const fT = sm((t - 88.2) / 1.6); // formação da trilha
   aneisTr.forEach((m, i) => { const u0 = (((i / NTR + (t - 88) * .09) % 1) + 1) % 1; m.visible = fT > 0 && u0 < fT; const p = trilha.getPointAt(u0), tg = trilha.getTangentAt(u0);
     m.position.copy(p); m.lookAt(p.clone().add(tg)); const s = .18 + .12 * Math.sin(t * 6 - i * .8); m.scale.setScalar(s); m.material.opacity = .85 * (1 - u0 * .6) * cl(fT * 1.5 - u0); });
-  const ph = kC.maos.dir.getWorldPosition(V(0, 0, 0)); luzOnda.position.copy(ph).add(V(0, .3, .3)); luzOnda.intensity = k * (2.2 + Math.sin(t * 6));
+  const ph = kC.maos.dir.getWorldPosition(V(0, 0, 0)); luzOnda.position.copy(ph).add(V(0, .3, .3)); luzOnda.intensity = k * (.7 + .3 * Math.sin(t * 6));
 }
 
 // ======================================================== F · BAILE DO BURACO (93.28–111)
@@ -305,7 +305,7 @@ function efeitosF(t) {
   // ondas entrando na palma (107–110,6)
   const ph = kF.maos.dir.getWorldPosition(V(0, 0, 0));
   ondaMao.forEach((m, i) => { const u = ((t - 107 + i * .19) % 1.0); const on = t > 107 && t < 109.55; m.visible = on; if (!on) return; const s = .6 * (1 - u) + .03; m.position.copy(ph).add(V(0, .03, 0)); m.lookAt(cam.position); m.scale.setScalar(s); m.material.opacity = .9 * sm(u / .3) * (1 - u * .3); });
-  luzMao.position.copy(ph).add(V(0, .15, .1)); luzMao.intensity = t > 106.9 && t < 111 ? 2.5 + 2 * SF.batida(t) : 0;
+  luzMao.position.copy(ph).add(V(0, .15, .1)); luzMao.intensity = t > 106.9 && t < 109.55 ? 2.5 + 2 * SF.batida(t) : t >= 109.55 && t < 111 ? .6 : 0;
   tela(kF, 'palma', t > 107 ? ['GRAVE ▮▮▮▮', 'GRAVE ▮▮▮▯', 'COFRE: ABRE'][Math.floor(t * 2) % 3] : '♪ 128 BPM', '#ffd21a');
   holoF.visible = t >= 107.6 && t < 109.55; if (holoF.visible) { holoF.set([['GRAVE ▮▮▮▮', '#ffd21a', 130], ['COFRE: ABRE', '#39ff7a', 120]], '#ffd21a');
     const s = .17 * sm((t - 107.6) / .25); holoF.position.copy(cam.position).lerp(ph.clone().add(V(0, .17, 0)), .92); holoF.scale.set(s, s * .3125, 1); }
@@ -316,13 +316,15 @@ function efeitosF(t) {
 const hK = () => cabeca(kB), hI = () => cabeca(iara);
 const upK = () => loc(kB, 0, 1, 0).sub(loc(kB, 0, 0, 0)).normalize(); // "para cima" na tela = direção da cabeça do Kauã deitado
 const frente = (p, d, dy = 0, lado = 0) => { const h = cabeca(p), r = p.grupo.rotation.y; return h.clone().add(V(Math.sin(r) * d + Math.cos(r) * lado, dy, Math.cos(r) * d - Math.sin(r) * lado)); };
+const QN = (q.get('qn') || '.9,-.1,1.6,.38,46').split(',').map(Number);
+const Q7 = (q.get('q7') || '.2,.4,-.6,.45,.6,52').split(',').map(Number);
 const PLANOS = [
-  [60.0, 'B', (t, k) => ({ p: V(-.9 + .25 * k, 1.55, 4.7 - .15 * k), a: V(lerp(3.0, .6, sm((t - 61.5) / 1.4)), .95, lerp(1.1, -.2, sm((t - 61.5) / 1.4))), f: 48 })],
-  [62.7, 'B', (t, k) => ({ p: frente(iara, 1.9, -.05, .5).add(V(0, 0, 0)), a: hI().lerp(hK(), .4).add(V(0, -.15, 0)), f: 40 - .6 * k })],
+  [60.0, 'B', (t, k) => { const g = kB.grupo.position, u = sm((t - 61.6) / 1.1); return { p: V(lerp(1.3, .9, u), 1.5, lerp(4.4, 3.9, u)), a: V(lerp(g.x, (g.x - .7) / 2, u), 1.0, lerp(g.z, (g.z - 1) / 2, u)), f: 46 }; }],
+  [62.7, 'B', (t, k) => ({ p: frente(iara, 1.9, -.05, .5).add(V(0, 0, 0)), a: hI().lerp(hK(), .12).add(V(0, -.15, 0)), f: 40 - .6 * k })],
   [64.05, 'B', (t, k) => ({ p: frente(iara, 1.7, -.5, -.35), a: hI().add(V(-.12, -.2 + .02 * k, 0)), f: 44 - 1.2 * k })],           // de baixo para cima
   [67.95, 'B', (t, k) => { const m = loc(kB, .17, .98, .42); return { p: frente(kB, 1.25 - .05 * k, -.28, .22), a: hK().lerp(m, .42).add(V(0, .02, 0)), f: 42 }; }], // rosto falando + mão estendida no terço inferior
   [70.45, 'B', (t, k) => ({ p: loc(kB, .4, 1.28, -.3), a: hI().add(V(0, -.18, 0)).lerp(kB.maos.dir.getWorldPosition(V(0, 0, 0)), .3), f: 34 - .8 * k })],
-  [73.4, 'B', (t, k) => { const m = kB.maos.dir.getWorldPosition(V(0, 0, 0)); return { p: m.clone().add(V(.1, .55 - .05 * k, .42)), a: m.clone().add(V(0, .14, 0)), f: 40 }; }], // close na gravação
+  [73.4, 'B', (t, k) => { const m = kB.maos.dir.getWorldPosition(V(0, 0, 0)), h = hI(), d = h.clone().sub(m).setY(0).normalize(); return { p: m.clone().add(V(d.z * Q7[0], Q7[1] - .02 * k, -d.x * Q7[0])).addScaledVector(d, Q7[2]), a: m.clone().lerp(h, Q7[3]).add(V(d.z * Q7[0] * Q7[4], 0, -d.x * Q7[0] * Q7[4])), f: Q7[5] }; }], // de lado e por cima: palma (baixo) + Iara falando (cima)
   [75.1, 'B', (t, k) => ({ p: frente(iara, .9, .02, .32), a: hI().add(V(0, -.04, 0)), f: 36 })],
   [76.0, 'B', (t, k) => { const M = ponto76(), d = V(.55 + .7, 0, .7 + 1).normalize(), n = V(d.z, 0, -d.x); return { p: M.clone().addScaledVector(n, -2.5).add(V(0, .12, 0)), a: M.clone().add(V(0, .3, 0)), f: 40 - .8 * k }; }],
   [79.0, 'B', (t, k) => ({ p: mesaW(1.1, 2.2 - .08 * k, 1.1), a: mesaW(-.25, 1.1, -.4), f: 46 })],                                 // de cima
@@ -336,14 +338,13 @@ const PLANOS = [
   [88.75, 'C', (t, k) => { const g = kC.grupo.position; return { p: g.clone().add(V(1.0 - .1 * k, 1.55, 3.4)), a: g.clone().add(V(-.15, 1.75, -3)), f: 56 }; }], // Kauã inteiro, 3/4 de costas, terço inferior
   [90.6, 'C', (t, k) => { const g = kC.grupo.position; return { p: g.clone().add(V(-.9, 1.5, 3.1)), a: g.clone().add(V(.1, 1.85, -3.5)), f: 54 }; }],
   // F: baile
-  [T_CORTE_F, 'F', (t, k) => ({ p: V(6.2 - .25 * k, 2.4, 4.2), a: V(.3, 2.3, -4.2), f: 44 - 2.5 * SF.batida(t) })],
+  [T_CORTE_F, 'F', (t, k) => ({ p: V(4.6 - .3 * k, 3.3, 1.9 - .2 * k), a: NINA_POS.clone().add(V(-.9, 1.3, 0)), f: 42 - 2.5 * SF.batida(t) })],
   [95.0, 'F', (t, k) => ({ p: V(.35, 1.45, -2.45), a: cabeca(kF).add(V(0, -.2, 0)), f: 42 })],
   [97.0, 'F', (t, k) => { const u = sm(k / 1.8), h = cabeca(kF); return { p: h.clone().add(V(-1.0, lerp(-.2, 0, u), lerp(1.8, 2.0, u))), a: h.clone().add(V(0, -.05, 0)).lerp(D0.grupo.position, u * .85), f: 46 }; }],
   [99.0, 'F', (t, k) => { const h = cabeca(nina), aa = -1.0 + .3 * k; return { p: h.clone().add(V(Math.sin(aa) * 2.2, -.35, Math.cos(aa) * 2.2)), a: h.clone().add(V(0, -.25, 0)), f: 44 }; }], // gira em volta, contraluz
-  [103.15, 'F', (t, k) => ({ p: frente(nina, 1.15, -.15, .1), a: cabeca(nina).add(V(0, -.08, 0)), f: 40 })],                     // "Bom..." começa no rosto
-  [103.5, 'F', (t, k) => ({ p: V(-1.6, 2.6, 2.4), a: V(1.8, 4.6, -5.4), f: 52 })],                                                       // grave sai do paredão → drone
-  [103.8, 'F', (t, k) => ({ p: POS_GELO.clone().add(V(.5, -.25, 1.4 - .35 * sm(k / .3))), a: POS_GELO, f: 40 })],                     // zoom de impacto: drone congelado
-  [104.45, 'F', (t, k) => ({ p: frente(nina, 1.0 - .05 * k, -.05, .15), a: cabeca(nina).add(V(0, -.06, 0)), f: 38 })],               // fala + sorriso
+  [103.15, 'F', (t, k) => { const h = cabeca(nina); return { p: h.clone().add(V(QN[0], QN[1], QN[2] - .1 * k)), a: h.clone().lerp(POS_GELO, QN[3]), f: QN[4] }; }], // "Bom dia, Áurea": Nina falando, drone congela atrás
+  [104.35, 'F', (t, k) => ({ p: POS_GELO.clone().add(V(.5, -.25, 1.4 - .35 * sm(k / .3))), a: POS_GELO, f: 40 })],                     // zoom: drone congelado
+  [104.95, 'F', (t, k) => ({ p: frente(nina, 1.0 - .05 * k, -.05, .15), a: cabeca(nina).add(V(0, -.06, 0)), f: 38 })],               // fala + sorriso
   [105.6, 'F', (t, k) => ({ p: frente(kF, 1.1, .0, .35), a: cabeca(kF).add(V(0, -.12, 0)), f: 40 })],                                  // Kauã reage
   [107.0, 'F', (t, k) => { const m = kF.maos.dir.getWorldPosition(V(0, 0, 0)); const r = kF.grupo.rotation.y; return { p: m.clone().add(V(Math.sin(r) * .5 + Math.cos(r) * .12, .34 - .04 * k, Math.cos(r) * .5 - Math.sin(r) * .12)), a: m.clone().add(V(0, .04, 0)), f: 40 }; }], // close na mão
   [109.55, 'F', (t, k) => { const h = cabeca(kF); return { p: frente(kF, 1.1, -.1, .35), a: h.clone().add(V(0, .06, 0)), f: 40 }; }],
@@ -372,8 +373,8 @@ window.renderAt = tt => {
     const up = sm((t - 85.95) / .3), ccp = t < 80.4 ? .5 : lerp(1.25, -.1, up); b.pol.rotation.x = -ccp * .4; b.pol.userData.segs[0].rotation.x = -ccp * .6; }
   if (id === 'B') efeitosB(t); else if (id === 'C') efeitosC(t); else efeitosF(t);
   // luz de rosto do personagem em foco
-  const foco = id === 'B' ? (pl[0] >= 62.7 && pl[0] < 67.9 || pl[0] === 70.45 || pl[0] === 75.1 || pl[0] === 79.0 ? iara : kB) : id === 'C' ? kC : (pl[0] >= 99 && pl[0] < 105.6 && pl[0] !== 103.8 && pl[0] !== 103.5 ? nina : kF);
-  LZ[id].k.intensity = keyI[id] * (id === 'B' && deitado(t) ? .45 : 1); iluminaRosto(LZ[id], cabeca(foco), id === 'F' ? '#c86aff' : id === 'C' ? '#ffd21a' : '#8ad8ff');
+  const foco = id === 'B' ? (pl[0] >= 62.7 && pl[0] < 67.9 || pl[0] === 70.45 || pl[0] === 75.1 || pl[0] === 79.0 ? iara : kB) : id === 'C' ? kC : (pl[0] >= 99 && pl[0] < 105.6 && pl[0] !== 104.35 ? nina : kF);
+  LZ[id].k.intensity = keyI[id] * (id === 'B' && deitado(t) ? .45 : 1); iluminaRosto(LZ[id], cabeca(foco), id === 'F' ? '#c86aff' : id === 'C' ? '#ffe9a0' : '#8ad8ff'); LZ[id].rim.intensity = id === 'C' ? 1.6 : 3.2;
   // flash: palma acende (85,25) e grave (103,15)
   const fla = t > 85.95 && t < 86.1 ? .3 * (1 - (t - 85.95) / .15) : t > T_GRAVE && t < T_GRAVE + .3 ? .6 * (1 - (t - T_GRAVE) / .3) : t > T_CONGELA && t < T_CONGELA + .2 ? .35 * (1 - (t - T_CONGELA) / .2) : 0;
   fl.style.opacity = (fla * .85).toFixed(3); fl.style.background = t > 100 ? '#fff6c8' : '#eaffef';
