@@ -167,7 +167,7 @@ export function criaLegenda() {
     const ws = f.palavras.map(w => w[0].toUpperCase()); const larg = W * .84; const linhas = [[]]; let lx = 0;
     ws.forEach((w, i) => { const ww = g.measureText(w + ' ').width; if (lx + ww > larg && linhas[linhas.length - 1].length) { linhas.push([]); lx = 0; } linhas[linhas.length - 1].push(i); lx += ww; });
     // janela: no máximo 2 linhas, as que contêm a palavra atual
-    const atual = Math.max(0, f.palavras.findIndex(w => t - f.t0 < w[2])); let li = linhas.findIndex(l => l.includes(atual)); if (li < 0) li = linhas.length - 1;
+    const ia = f.palavras.findIndex(w => t - f.t0 < w[2]), atual = ia < 0 ? f.palavras.length - 1 : ia; /* depois da última palavra fica na última página (antes voltava à 1ª por 0,35 s) */ let li = linhas.findIndex(l => l.includes(atual)); if (li < 0) li = linhas.length - 1;
     const ini = Math.max(0, Math.min(li, linhas.length - 2)) - (li % 2 === 1 && li > 0 ? 0 : 0); const vis = linhas.slice(Math.floor(li / 2) * 2, Math.floor(li / 2) * 2 + 2);
     const y0 = H * .70; const lh = 82 * k;
     vis.forEach((l, j) => { const tw = l.reduce((s, i) => s + g.measureText(ws[i] + ' ').width, 0); let x = (W - tw) / 2;
@@ -195,9 +195,13 @@ export function quatCabo(eixo, palma, s) {
 }
 // onde o punho tem que ficar para a mão segurar o ponto C do cabo com essa orientação
 export const punhoPara = (C, q, esc = 1) => C.clone().sub(OFS.clone().multiplyScalar(esc).applyQuaternion(q));
+// orientação da mão relaxada (braço caído, palma para dentro) presa ao corpo: partida estável para giraMao
+export function quatRelax(grupo, s) { const Y = V(0, 1, 0), Z = V(-s, 0, .25).normalize(); const X = new THREE.Vector3().crossVectors(Y, Z);
+  return grupo.getWorldQuaternion(new THREE.Quaternion()).multiply(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z))); }
 // depois do anima: gira a mão (peso w 0..1, mistura com a orientação do rig) — o punho já está no lugar
-export function giraMao(mao, q, w = 1) { if (w <= 0) return; mao.updateWorldMatrix(true, false); const pq = mao.parent.getWorldQuaternion(new THREE.Quaternion());
-  const atual = mao.getWorldQuaternion(new THREE.Quaternion()); const alvo = atual.clone().slerp(q, cl(w)); mao.quaternion.copy(pq.invert().multiply(alvo)); mao.updateWorldMatrix(false, true); }
+// q0 (opcional): orientação de partida estável (ex. quatRelax). Sem q0 parte da orientação do rig, que pode virar num quadro quando o antebraço fica paralelo à palma.
+export function giraMao(mao, q, w = 1, q0 = null) { if (w <= 0) return; mao.updateWorldMatrix(true, false); const pq = mao.parent.getWorldQuaternion(new THREE.Quaternion());
+  const atual = q0 ? q0.clone() : mao.getWorldQuaternion(new THREE.Quaternion()); const alvo = atual.clone().slerp(q, cl(w)); mao.quaternion.copy(pq.invert().multiply(alvo)); mao.updateWorldMatrix(false, true); }
 // posiciona o objeto (origem no centro do cabo, eixo +y) com o cabo no ponto C e eixo `eixo`
 export function poeObjeto(obj, C, eixo) { obj.position.copy(C); obj.quaternion.setFromUnitVectors(V(0, 1, 0), eixo.clone().normalize()); }
 // ---------- boca pela fala (palavras com tempo) ----------

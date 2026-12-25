@@ -1,7 +1,7 @@
 // CENA 01 · PARTE 1 · Gancho no lago + espada na pedra + Merlin. Plano: PLANO.md (Parte 1). t = tempo da página = tempo global (a parte 1 começa em 0).
 // Lugares: LAGO x=0 (pôr do sol) · ESTÁBULO x=100 · PRAÇA x=200.
 import { THREE, criaRender, ator, cavaleiro, V, L, cl, sm, kk, kv, pulso, coroa, barba, chapeuMago, tunica, capa, saia, armadura, cajado, espada, ceu, toon, peca, caixa, cil, brilho,
-  lago, estabulo, praca, pedra, PEDRA_TOPO, quatCabo, punhoPara, giraMao, poeObjeto, boca, criaLegenda, tempos, anda, W, H, QS } from './comum/mundo.js';
+  lago, estabulo, praca, pedra, PEDRA_TOPO, quatCabo, punhoPara, giraMao, quatRelax, poeObjeto, boca, criaLegenda, tempos, anda, W, H, QS } from './comum/mundo.js';
 import { T } from './comum/tempos.js';
 const r = criaRender(); const cena = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(32, W / H, .05, 900);
 const $ = id => document.getElementById(id);
@@ -18,7 +18,7 @@ const AP = {
   // b6/b7 Arthur: anda → olha a espada → alcança → segura → puxa → espada sai → gira e ergue
   aAnda: bt('b6', .3), aAndaF: bt('b6', 3.0), aOlha: bt('b6', 2.9), aVai: bt('b6', 3.4), aToca: bt('b6', 4.5), aPuxa: bt('b6', 4.95), aSai: bt('b7', 1.3), aErgue: bt('b7', 1.4), aErgueF: bt('b7', 2.6),
   // b9 Merlin entra (visível desde o início do plano) → Arthur olha → baixa a espada → Merlin fala
-  mAnda: bt('b9', 0), mPara: bt('b9', 2.2), aOlhaM: bt('b9', .35), aBaixa: bt('b9', .5), aBaixaF: bt('b9', 1.6),
+  mAnda: bt('b9', 0), mPara: bt('b9', 1.1), aOlhaM: bt('b9', .35), aBaixa: bt('b9', .5), aBaixaF: bt('b9', 1.6),
 };
 // ===================== MUNDO =====================
 const LAGO = lago(cena, 0, 'por'), EST = estabulo(cena, 100), PR = praca(cena, 200);
@@ -44,8 +44,8 @@ const brilhoEsp = brilho('#fff0b0', 1.2, cena, [0, 0, 0]); brilhoEsp.material.op
 // lugares
 const PRX = 200, PDR = V(PRX, 0, 0);
 const CAV_POS = [V(PRX - .75, 0, -1.2), V(PRX + 1.3, 0, -.35), V(PRX + 2.0, 0, -.6), V(PRX - 2.1, 0, -.9), V(PRX + .75, 0, -1.45), V(PRX - .35, 0, -1.7)]; // em meia-lua ATRÁS e dos lados da pedra (a câmera fica na frente, +z) // cav0 = o que tenta (vai até a pedra)
-const AJ_INI = V(PRX - 1.6, 0, -.42), AJ_PEDRA = V(PRX + .02, 0, -.42); // quem puxa fica atrás da pedra, de frente para a câmera
-const MER_INI = V(PRX + 2.5, 0, 1.3), MER_FIM = V(PRX + .8, 0, .15);
+const AJ_INI = V(PRX - 1.6, 0, -.36), AJ_PEDRA = V(PRX + .02, 0, -.36); /* -.42 → -.36: de -.42 o IK esticava até o limite e parava (cotovelos 42 m/s² em 29,2; folga da mão E no puxão) */ // quem puxa fica atrás da pedra, de frente para a câmera
+const MER_INI = V(PRX + 1.5, 0, .95), MER_FIM = V(PRX + .7, 0, -.2); /* já no quadro no início do b9, anda de perfil e para 3/4 antes de falar (antes falava de costas) */ /* ao lado do Arthur (mesmo z): os dois giram 3/4 para a câmera no b10; antes o Merlin ficava de costas */
 // ===================== AJUDAS =====================
 const ry = (A, a) => { A.g.rotation.y = a; };
 const olharPara = (A, from, to) => Math.atan2(to.x - from.x, to.z - from.z);
@@ -63,8 +63,8 @@ function espPose(t) { // centro do cabo e eixo (para onde a lâmina aponta)
   let C = V(PRX, H0, 0), eixo = V(0, -1, 0);
   if (t >= AP.aPuxa) { const u = sm((t - AP.aPuxa) / (AP.aSai - AP.aPuxa)); const tranco = t < AP.aPuxa + .5 ? 0 : u; C.y = H0 + SAIDA * Math.pow(tranco, 1.4); }
   if (t >= AP.aErgue) { const u = sm((t - AP.aErgue) / (AP.aErgueF - AP.aErgue)); const ang = u * Math.PI; // gira pela frente: lâmina para baixo → para a frente → para cima
-    eixo = V(Math.sin(ang) * .6, -Math.cos(ang), Math.sin(ang) * .2).normalize(); /* arco de lado: eixo nunca paralelo à palma (antes degenerava em ang=π/2) */ C = V(PRX, H0 + SAIDA, 0).lerp(V(PRX + .05, 1.42, -.28), u); }
-  if (t >= AP.aBaixa) { const u = sm((t - AP.aBaixa) / (AP.aBaixaF - AP.aBaixa)); C.lerp(V(PRX - .22, .85, -.15), u); eixo.lerp(V(-.2, .95, .2), u).normalize(); }
+    eixo = V(Math.sin(ang) * .6, -Math.cos(ang), Math.sin(ang) * .2).normalize(); /* arco de lado: eixo nunca paralelo à palma (antes degenerava em ang=π/2) */ { const S0 = V(PRX, H0 + SAIDA, 0), K = V(PRX - .02, 1.2, .12), E0 = V(PRX - .04, .98, .06); C = S0.multiplyScalar((1 - u) * (1 - u)).add(K.multiplyScalar(2 * u * (1 - u))).add(E0.multiplyScalar(u * u)); /* Bezier: termina na frente do peito (abaixo do queixo, ~30 cm à frente), lâmina para cima (mais perto do rosto o cotovelo subia ao lado do queixo; mais alto o braço não alcançava) */ } /* arco para a frente: longe do queixo */ /* cabo ao lado do rosto (lado oposto à câmera do close): na frente tapava o rosto; com 1,42/−.28 o antebraço passava na boca (32,3–33,1) */ }
+  if (t >= AP.aBaixa) { const r0 = cl((t - AP.aBaixa) / (AP.aBaixaF - AP.aBaixa)), u = sm(r0), uy = sm(cl((r0 - .3) / .7)); /* primeiro afasta do rosto, depois desce */ const y0 = C.y; C.lerp(V(PRX - .08, .9, -.1), u); C.y = L(y0, .9, uy); /* perto do centro: a mão E cruzando muito esticava o braço até o limite (cotovelo 50 m/s² em 42,1) */ C.z += .14 * Math.sin(Math.PI * u); C.x -= .04 * Math.sin(Math.PI * u); /* arco para a frente e para o lado: o antebraço não passa rente ao queixo */ /* baixa pela frente, longe da cabeça (antes a mão E entrava 12 cm na cabeça em 41,87) */ eixo.lerp(V(-.2, .95, .2), u).normalize(); }
   return { C, eixo };
 }
 // ===================== ATUAÇÃO POR QUADRO =====================
@@ -79,7 +79,7 @@ function prepara(t, k, b) {
     E.browSad = L(.35, .55, sm((b - 3) / 2)); E.mCurve = -.12; E.eyeOpen = .82; E.mOpen = boca(falaDe('a01'), t);
     // mão esquerda no joelho, mão direita no cabo da Excalibur fincada no chão ao lado
     E.armL = [[0, AV.g.localToWorld(V(-.12, .74, .42))]]; E.poloL = V(-1, -.4, .3);
-    const C = AV.g.localToWorld(V(.36, .64, .18)); const eixo = V(0, -1, 0); const palma = AV.g.localToWorld(V(0, .64, .18)).sub(C); palma.y = 0;
+    const C = AV.g.localToWorld(V(.26, .64, .46)); /* na frente do joelho direito: ao lado do quadril ficava atrás do corpo e não aparecia no gancho */ const eixo = V(0, -1, 0); const palma = AV.g.localToWorld(V(0, .64, .46)).sub(C); palma.y = 0;
     const q = quatCabo(eixo, palma, 1); E.armR = [[0, punhoPara(C, q, ESCV)]]; E.modeR = 'aperto'; E.apertoCurl = 1.15; E.poloR = V(1, -.6, -.2);
     AV.P.anima(t); giraMao(AV.P.maos.dir, q, 1); poeObjeto(EXC, C, eixo); }
   // ---- Arthur jovem ----
@@ -110,25 +110,27 @@ function praçaAtua(t, k, b) {
   const alvoOlhar = t < AP.aOlha ? (t < bt('b5', 0) ? PDR.clone().setY(.8) : cabeca(CAV[0])) : sp.C.clone();
   E.olhar = mixV(mixV(PDR.clone().setY(.8), cabeca(CAV[0]), t, bt('b5', 0)), sp.C.clone(), t, AP.aOlha - .2, .5);
   // pegada nas duas mãos (desde alcançar até baixar a espada)
-  let qR = null, qL = null, w = 0;
+  let qR = null, qL = null, w = 0, wL = 0;
   if (t >= AP.aVai) {
     const palma = AJ.g.localToWorld(V(0, 0, -1)).sub(AJ.g.position).setY(0); /* direção fixa do corpo: com a espada acima da cabeça (corpo−cabo) virava e as mãos giravam num quadro */
     const pR = sp.C.clone().addScaledVector(sp.eixo, .042), pL = sp.C.clone().addScaledVector(sp.eixo, -.042);
     qR = maoNoCabo(AJ, 1, pR, sp.eixo, palma, AP.aVai, AP.aToca, ESCJ); qL = maoNoCabo(AJ, -1, pL, sp.eixo, palma, AP.aVai, AP.aToca, ESCJ);
-    w = sm((t - AP.aVai) / (AP.aToca - AP.aVai)); E.apertoCurl = L(.45, 1.15, w); E.poloR = V(1, -.7, -.2); E.poloL = V(-1, -.7, -.2);
-    if (t > AP.aBaixaF) { /* depois de baixar: só a direita segura; a esquerda solta e volta ao descanso */ }
+    w = sm((t - AP.aVai) / (AP.aToca - AP.aVai)); wL = w; E.apertoCurl = L(.45, 1.15, w); const pz = sm((t - AP.aErgue) / .6) * (t >= AP.aErgue ? 1 : 0); E.poloR = V(1, -.7, -.2).lerp(V(.6, -1, -.5), pz); E.poloL = V(-1, -.7, -.2).lerp(V(-.6, -1, -.5), pz); /* espada no alto: cotovelos para baixo e para trás (com o polo antigo o IK virava o cotovelo E num quadro ao baixar) */
+    if (t >= AP.aBaixa) { /* ao baixar: só a direita segura; a esquerda solta (já parada no cabo) e volta ao descanso em 1,4 s. Descer com as duas fazia o cotovelo E dar tranco (42,1) */
+      const s0 = espPose(AP.aBaixa), pL0 = s0.C.clone().addScaledVector(s0.eixo, -.042); qL = quatCabo(s0.eixo, palma, -1);
+      E.armL = [[AP.aBaixa, punhoPara(pL0, qL, ESCJ)], [AP.aBaixa + 1.4, 'rest']]; wL = 1 - sm((t - AP.aBaixa) / 1.4); E.poloL = V(-1, -.7, -.2).lerp(V(-.6, -1, -.5), wL); }
   }
   // corpo durante o puxão: agacha um pouco, puxa para trás e para cima
   const puxa = t >= AP.aToca && t < AP.aErgue ? 1 : 0;
   const esforco = sm((t - AP.aPuxa) / .4) * (1 - sm((t - AP.aSai) / .3)) * (t >= AP.aPuxa ? 1 : 0);
-  E.agacha = .25 * sm((t - AP.aVai) / .6) * (1 - sm((t - AP.aPuxa - .5) / 1.2)); E.slouch = .3 * sm((t - AP.aVai) / .6) * (1 - sm((t - AP.aPuxa) / 1.0)) - .12 * esforco;
+  E.agacha = .34 * sm((t - AP.aVai) / .6) * (1 - sm((t - AP.aPuxa - .5) / 1.2)); E.slouch = .3 * sm((t - AP.aVai) / .6) * (1 - sm((t - AP.aPuxa) / 1.0)) - .12 * esforco;
   E.browDet = .6 * esforco; E.mCurve = -.15 * esforco; E.semPiscar = esforco > .2; E.shrug = .4 * esforco;
   // reação: surpresa → sorriso (duas batidas)
   if (t >= AP.aSai) { const s1 = sm((t - AP.aSai) / .4), s2 = sm((t - bt('b7', 3.6)) / .5); E.eyeOpen = 1 + .18 * s1 * (1 - s2); E.browUp = .1 + .7 * s1 - .3 * s2; E.mOpen = .25 * s1 * (1 - s2); E.mCurve = L(.05, .55, s2); }
   E.olhar = mixV(E.olhar, cabeca(MER), t, AP.aOlhaM, .5);
   if (k === 'b10') { const s2 = sm((b - 3.2) / .6); E.mCurve = L(.15, .6, s2); E.browUp = .3; }
   AJ.g.position.y = -.22 * ESCJ * E.agacha;
-  AJ.P.anima(t); if (qR) giraMao(AJ.P.maos.dir, qR, w); if (qL) giraMao(AJ.P.maos.esq, qL, w);
+  AJ.P.anima(t); if (qR) giraMao(AJ.P.maos.dir, qR, w, quatRelax(AJ.g, 1)); if (qL) giraMao(AJ.P.maos.esq, qL, wL, quatRelax(AJ.g, -1)); /* partida estável: a orientação do rig virava num quadro no meio do alcance (mão 3,4 m/s em 28,97) */
   // brilho da espada ao sair
   brilhoEsp.position.copy(sp.C).addScaledVector(sp.eixo, .5); brilhoEsp.material.opacity = .9 * pulso(t, AP.aPuxa + 1.2, 3.2); brilhoEsp.scale.setScalar(1.6);
   // ---- cavaleiros ----
@@ -147,7 +149,7 @@ function praçaAtua(t, k, b) {
   // ---- Merlin: entra pela direita andando (visível desde o início do b9) ----
   MER.g.visible = t >= AP.mAnda - .001; CAJ.visible = MER.g.visible;
   if (MER.g.visible) { const E3 = MER.E; E3.breathe = resp(t, 2); const cm = anda(MER, t, [[AP.mAnda, MER_INI], [AP.mPara, MER_FIM]], 1.04, .5);
-    ry(MER, cm.dir && t < AP.mPara - .1 ? Math.atan2(cm.dir.x, cm.dir.z) : L(olharPara(MER, MER_INI, MER_FIM), olharPara(MER, MER_FIM, AJ.g.position), sm((t - AP.mPara + .1) / .7)));
+    ry(MER, cm.dir && t < AP.mPara - .1 ? Math.atan2(cm.dir.x, cm.dir.z) : L(olharPara(MER, MER_INI, MER_FIM), olharPara(MER, MER_FIM, AJ.g.position) + .45, sm((t - AP.mPara + .1) / .7)));
     E3.olhar = cabeca(AJ); E3.mOpen = boca(falaDe('m01'), t); E3.mCurve = .25; E3.browUp = .25;
     if (k === 'b10') { E3.nod = .25 * pulso(b, 1.0, 1.0) + .2 * pulso(b, 4.2, 1.0); E3.mCurve = .4; }
     // cajado na mão esquerda (vertical, ponta de baixo perto do chão)
@@ -182,16 +184,16 @@ function atuaCav0(A, t, sp) { const E = A.E; // o cavaleiro grande: tenta e falh
 const add = (a, x, y, z) => a.clone().add(V(x, y, z));
 function camDe(t) { const [k, b] = batida(t); let cp, ca, fov = 32, lugar = 'praca';
   switch (k) {
-    case 'b1': { lugar = 'lago'; const f = cabeca(AV); const u = sm(b / 8); cp = add(f, L(2.5, 2.0, u), L(.15, .08, u), L(1.7, 1.35, u)); ca = add(f, -.15, -.32, -.25); fov = L(40, 36, u); /* afastado: mostra a espada fincada e o lago */ break; }
+    case 'b1': { lugar = 'lago'; const f = cabeca(AV); const u = sm(b / 8); cp = add(f, L(2.5, 2.0, u), L(.15, .08, u), L(1.7, 1.35, u)); ca = add(f, .02, -.36, -.42); fov = L(44, 40, u); /* afastado: mostra a espada fincada (à direita dele, mirada no meio entre rosto e espada) e o lago */ break; }
     case 'b2': lugar = 'est'; cp = V(100.9, 1.05, 2.3); ca = V(100.15, .75, -.2); fov = L(36, 33, sm(b / 4.4)); break;
     case 'b3': { const u = sm(b / 3.8); cp = V(PRX + L(.6, .3, u), L(4.6, 3.6, u), L(7.8, 6.8, u)); ca = V(PRX, L(1.6, 1.0, u), -1); fov = 40; break; }
     case 'b4': { const u = sm(b / 3.2); const C = V(PRX, H0, 0); cp = add(C, L(.75, .45, u), L(.05, .02, u), L(.6, .8, u)); ca = add(C, 0, -.1, 0); fov = 30; break; }
     case 'b5': cp = V(PRX + .9, 1.15, 2.4); ca = V(PRX, .85, -.4); fov = 36; break;
     case 'b6': { const u = sm(b / 6.4); cp = V(PRX + L(.6, .7, u), L(1.4, 1.15, u), L(3.6, 2.5, u)); ca = V(PRX - L(.7, 0, sm(b / 3)), .85, -.3); fov = 36; break; }
-    case 'b7': if (b < 2.6) { cp = V(PRX + .7, .95, 2.1); ca = V(PRX, 1.05, -.4); fov = 40; } else { const f = cabeca(AJ); cp = add(f, .75, -.25, 1.45); ca = add(f, 0, .12, 0); fov = 36; /* de baixo, espada acima da cabeça, rosto livre */ } break;
+    case 'b7': if (b < 2.6) { cp = V(PRX + .7, .95, 2.1); ca = V(PRX, 1.05, -.4); fov = 40; } else { const f = cabeca(AJ); cp = add(f, .6, .02, 1.5); ca = add(f, -.04, .22, 0); fov = 46; /* na altura do rosto (de baixo as mãos tapavam o rosto); mira acima para a lâmina caber */ } break;
     case 'b8': { const u = sm(b / 4.6); cp = V(PRX + L(.3, .6, u), .35, L(3.0, 2.6, u)); ca = V(PRX, 1.2, -.5); fov = 48; break; }
-    case 'b9': cp = V(PRX - .5, 1.25, 3.8); ca = V(PRX + .7, 1.0, 0); fov = 44; break;
-    case 'b10': { const u = sm(b / 6.9); const m = cabeca(AJ).lerp(cabeca(MER), .5); cp = add(m, L(.45, .35, u), -.05, L(3.1, 2.7, u)); ca = add(m, .12, -.15, 0); fov = 38; break; }
+    case 'b9': cp = V(PRX + .2, 1.25, 4.2); ca = V(PRX + .55, 1.0, 0); fov = 46; break; /* Arthur inteiro à esquerda, Merlin entra pela direita */
+    case 'b10': { const u = sm(b / 6.9); const m = cabeca(AJ).lerp(cabeca(MER), .5); cp = add(m, L(.3, .2, u), -.05, L(3.4, 3.0, u)); ca = add(m, -.02, -.12, 0); fov = 44; /* os dois inteiros do peito para cima, chapéu dentro */ break; }
   }
   return { cp, ca, fov, k, b, lugar };
 }
@@ -232,4 +234,4 @@ window.__cena = { THREE, cena, camera: cam, renderer: r, personagens: { arthurVe
     { nome: 'cav-cabo-E', mao: CAV[0].P.maos.esq, alvo: ESP, t0: AP.cToca, t1: AP.cSolta, max: .09 },
     { nome: 'velho-excalibur', mao: AV.P.maos.dir, alvo: EXC, t0: 0, t1: bt('b2', 0) - .05, max: .09 },
     { nome: 'merlin-cajado', mao: MER.P.maos.esq, alvo: CAJ, t0: AP.mAnda, t1: FIM - .05, max: .12 }] };
-window.pronto = true;
+window.__AP = AP; window.__cabAJ = () => cabeca(AJ); window.__esp = espPose; window.pronto = true;
