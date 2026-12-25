@@ -5,6 +5,8 @@ description: Regras obrigatórias do Asaiah (Diego) para QUALQUER conversa neste
 
 # Regras do Asaiah — obrigatórias em toda conversa
 
+Vale para TODAS as animações e vídeos, de qualquer tema. Regras de um projeto só ficam em animacoes/<projeto>/GOSTO-PROJETO.md e PASSAGEM.md. Prioridade: este skill + base/ (geral) > arquivos do projeto.
+
 ## Quem é
 - Diego Angelo, chamado **Asaiah**. Canal **Recorte em Cena** = canal dark PESSOAL (sem rosto, sem a voz dele).
 - Trabalha como gestor de tráfego na Um Sucesso Digital — **nenhuma ligação** com o canal. Nunca misturar.
@@ -33,7 +35,7 @@ description: Regras obrigatórias do Asaiah (Diego) para QUALQUER conversa neste
 
 ## Gosto de animação (resumo; detalhes em base/GOSTO-ASAIAH.md)
 - Olhos: os dois olham para a ação, nunca vesgo; piscar a cada 2,5–5 s (não no esforço nem na miniatura); pálpebra ≥50% aberta.
-- Cabelo: preto sem poder, azul com poder, mais azul com mais esforço.
+- Sinal visual de poder/estado: consistente e proporcional ao esforço (no Telecinese, cabelo azul — ver GOSTO-PROJETO do projeto).
 - Ritmo: CAUSA → OLHA → REAÇÃO (0,8–1,5 s) → CONSEQUÊNCIA; nada importante < 0,6 s.
 - Erros que ele mais pega: sobreposição/contato (mão atravessando, personagem dentro de objeto), velocidade/ordem/entrada do nada, anatomia de mão e braço. Rodar base/ferramentas/checa-colisao.mjs e checa-velocidade.mjs: zero achado sem explicação.
 - Fim de vídeo: ele prefere terminar na chamada por comentário; não prometer sequência que talvez não exista.
