@@ -2,6 +2,10 @@
 
 **PRIMEIRO DE TUDO, EM TODA CONVERSA NOVA E EM QUALQUER ANIMAÇÃO (de qualquer tema):** ler com prioridade .claude/skills/regras-asaiah/SKILL.md e base/GOSTO-ASAIAH.md — são GERAIS e valem para todas as animações futuras. Só depois, se houver, os arquivos do projeto (animacoes/<projeto>/PASSAGEM.md e GOSTO-PROJETO.md). Conhecimento geral vai em base/ e no skill; o que é só de um vídeo vai na pasta dele. É obrigação, não sugestão.
 
+**LEITURA INTEGRAL.** Ler cada um desses arquivos INTEIRO, página por página, palavra por palavra (não resumir, não pular), antes de responder ou começar qualquer trabalho — o objetivo é ter exatamente o mesmo resultado da conversa que os criou. Inclui base/LICOES-ANIMACAO.md §8 (estúdio ao vivo: como funciona e como criar — todo projeto usa esse mesmo estúdio).
+
+**ATUALIZAR, NÃO CRIAR.** Toda melhoria, preferência, erro ou técnica nova ATUALIZA o arquivo que já existe (skill regras-asaiah, base/GOSTO-ASAIAH.md, base/LICOES-ANIMACAO.md, base/FLUXO-EQUIPE.md, especialista da área, revisao/ modelo). Não criar arquivo novo para isso. Conhecimento geral vai também para o ramo main.
+
 **OBRIGATÓRIO ANTES DE CADA PROJETO OU PARTE.** Toda IA de vídeo ou animação (animador, especialista, revisor, som, edição) lê inteiros, ANTES de começar cada projeto ou cada parte:
 1. base/FLUXO-EQUIPE.md — o fluxo da equipe (seção "Fluxo de animação com especialistas") e segue esse fluxo à risca;
 2. .claude/skills/animar-cena/SKILL.md — o skill de animação (folha de tempos, durações mínimas, easing, detectores);

@@ -92,14 +92,29 @@ Por isso existem os detectores automáticos (base/ferramentas/checa-colisao.mjs 
 - Página nova montada por pedaços (monta.sh): o ÚLTIMO pedaço precisa terminar com `</script></body></html>`. Sem isso o módulo nunca roda, nenhum erro aparece e a captura só dá timeout em `window.pronto` (parte 8).
 - Em `printf` para criar monta.sh, não escape `&&` (vira `\&\&` e o cat não roda: página com 0 bytes).
 
-## 8. Ver o vídeo sem renderizar (estúdio ao vivo)
-- Cada cena é uma página HTML com `window.renderAt(t)` e `window.pronto`: toca no navegador em tempo real, sem exportar vídeo.
-- `revisao/index.html` encadeia as partes em iframes numa linha do tempo global; vozes (lista `FALAS`) e stems de SFX (`TRILHAS`) tocam como áudio e dirigem o relógio mestre.
-- `revisao/montar.sh` copia páginas, áudio e base para `revisao/`.
-- Publicado como artifact privado do claude.ai com banco: `notas` (cliente marca tempo na linha), `sons` (3 opções + escolha), `diario`. Agentes escrevem em `revisao/diario-pendente.txt`.
-- Parte nova no player: iframe novo; atualizar `VIDEOS`, `CEN`, `ARQ`, `NOME`, `FIM`, `existe`, loops (`k<8`, `i>7`, lista de HEAD), `TRILHAS`, `FALAS`; incluir a cena e dependências em `montar.sh`; smoke test com Playwright clicando no botão da parte e esperando `pronto`.
-- Exportação final HD só quando o cliente disser “pode exportar”.
-- Exportação final: `node base/ferramentas/exporta.mjs quadros|audio|monta` lê CEN/ARQ/FIM/FALAS/TRILHAS de revisao/index.html, renderiza JPG em blocos de 450 quadros com 4 processos (retoma se cair; ~4 h para 14,5 min em 4 núcleos), recria o REW 39,2–40,4 s, mixa e normaliza a −14 LUFS/−2 dBTP e limitador a −4 dBFS com sobreamostragem (o AAC sobe o pico ~3 dB; sem isso passava de 0 dBTP). `CORTE=853.81` corta o fim (sem tela final, fade de 0,3 s no áudio). MP4 > 100 MB fica fora do git (.gitignore).
+## 8. Estúdio ao vivo (OBRIGATÓRIO em todo projeto — é assim que o Asaiah revisa)
+Modelo pronto: revisao/index.html + revisao/montar.sh (copiar e trocar as tabelas). Nunca criar outro tipo de revisão.
+
+**Como funciona**
+- Cada cena é uma página HTML com `window.renderAt(t)` e `window.pronto` (t = tempo da página): toca no navegador em tempo real, sem exportar vídeo.
+- index.html encadeia as partes em iframes (1280×720 escalados por `ajusta()`) numa linha do tempo global. Tabelas no topo do script: `VIDEOS`, `CEN` (nome, início global), `ARQ` (arquivo), `NOME`, `FIM` (fim de cada parte; o último = fim do vídeo), `existe`, `FALAS` (voz, início global), `TRILHAS` (stem de SFX, início).
+- **Relógio mestre** (`tick/ancora/agoraT`): o tempo vem do AudioContext; vozes e stems são agendados em sincronia (`sincSom` corrige deriva > 0,15 s).
+- **Controles:** Tocar/pausar, ◀ quadro / quadro ▶ (1/30 s), −1 s / +1 s, velocidades 0,25× 0,5× 1× (áudio só em 1×), volume e mudo, botões das partes com tempo, barra arrastável (mouse, toque, caneta) com dica do tempo, teclado (espaço; ← → 5 s; Shift+← → ou , . um quadro). Efeito REW quando o roteiro pede.
+- **Tela cheia:** Fullscreen API + trava paisagem; no iPhone (sem Fullscreen API) gira 90° via CSS usando visualViewport (--W/--H); em tela cheia o vídeo ocupa tudo, controles por cima com degradê, partes e botões de quadro escondidos, toque no vídeo esconde/mostra, somem sozinhos 3,5 s tocando. Testar em iPhone emulado (Playwright devices['iPhone 13']) com e sem requestFullscreen.
+- **Otimização (obrigatória):** só a parte atual e as vizinhas ficam carregadas (`gerencia/carrega/descarrega` → `about:blank` nas outras; cada cena tem seu WebGL); carrega a próxima quando faltam 12 s; áudio baixa só o que está perto do ponto atual, até 3 por vez, e solta trilhas longas distantes (`precarrega`); texto/DOM só muda quando o valor muda.
+- **Anotações:** botão "Anotar aqui" grava no db `notas` {video,t,texto,feito:false,criado}. Lista por tempo; clicar no tempo pula; marcar feito. O Claude lê `notas` feito=false a CADA mensagem dele e relata no chat; ao corrigir, merge feito:true com ifVersion.
+- **Sons:** db `sons` {momento,t,opcoes[3],escolha}: cartão com play de cada opção, botão para pular ao momento, escolha 1-based. Arquivos em revisao/sfx/<id>_opN.mp3 (−18 LUFS, pico −1). Depois da escolha: ESC no stemN.py e remontar a trilha.
+- **Diário:** db `diario` {p0001…}: uma frase por evento (≤120 caracteres, sem detalhe técnico), poucas notificações. Agentes escrevem em revisao/diario-pendente.txt; só o Claude principal grava.
+- **Publicação do estúdio:** artifact privado do claude.ai com banco (capability db, leitura view / escrita owner). Antes de atualizar: `bash revisao/montar.sh` (copia cenas, áudio, base, three.js para revisao/, que é gitignored) → publish_files em modo patch, caminhos relativos a revisao/, com base_version. Dizer "atualizei", nunca "publiquei". Mandar o mesmo link sempre.
+
+**Como criar num projeto novo (passo a passo)**
+1. Copiar revisao/index.html e montar.sh; trocar caminhos `animacoes/<projeto>/` e as tabelas; `existe` = true só nas partes prontas.
+2. Parte nova: iframe novo; atualizar VIDEOS, CEN, ARQ, NOME, FIM, existe, os laços com nº de partes (`k<N`, `i>N-1`, lista de HEAD), TRILHAS, FALAS; incluir a cena e dependências no montar.sh.
+3. Smoke test com Playwright: clicar no botão da parte, esperar `pronto`, tocar 3 s, conferir som e sem erro no console; testar tela cheia no iPhone emulado.
+4. Criar o artifact com db (notas, sons, diario) na primeira vez; depois sempre patch no mesmo slug.
+5. Toda melhoria do estúdio volta para este modelo (revisao/ no main) e para esta seção.
+
+**Exportação final** (só com "pode exportar"): `node base/ferramentas/exporta.mjs quadros|audio|monta` lê CEN/ARQ/FIM/FALAS/TRILHAS do index.html, renderiza JPG em blocos de 450 quadros com 4 processos (retoma se cair; ~4 h para 14,5 min em 4 núcleos), recria o REW, mixa a −14 LUFS com limitador a −4 dBFS (o AAC sobe o pico ~3 dB). `CORTE=` corta o fim (fade 0,3 s). MP4 > 100 MB fica fora do git. Para ele assistir: cópia CRF 26 (<500 MB). Para o Buffer: cópia 2-pass ~740k (<100 MB).
 
 ## 9. Vozes
 - Gemini: sem instrução de estilo (faz inventar palavras via API); emoção vem da pontuação.
