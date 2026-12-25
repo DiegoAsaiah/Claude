@@ -1,5 +1,7 @@
 # Instruções para o Claude neste repositório
 
+**PRIMEIRO DE TUDO, EM TODA CONVERSA NOVA:** ler .claude/skills/regras-asaiah/SKILL.md (regras, proibições, gosto e erros do Asaiah) e o PASSAGEM.md do projeto atual. É obrigação, não sugestão.
+
 **OBRIGATÓRIO ANTES DE CADA PROJETO OU PARTE.** Toda IA de vídeo ou animação (animador, especialista, revisor, som, edição) lê inteiros, ANTES de começar cada projeto ou cada parte:
 1. base/FLUXO-EQUIPE.md — o fluxo da equipe (seção "Fluxo de animação com especialistas") e segue esse fluxo à risca;
 2. .claude/skills/animar-cena/SKILL.md — o skill de animação (folha de tempos, durações mínimas, easing, detectores);
