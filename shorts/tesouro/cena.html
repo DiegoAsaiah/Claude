@@ -569,20 +569,23 @@ function atuaRasgo(t) {
     P.faceY = t > 61.25 && t < 62.2 ? -.45 : t > 56.2 && t < 57.5 ? .35 : t > 59.4 && t < 60.4 ? .45 : 0; P.semPiscar = (t > 55.9 && t < 57.5) || (t > 60.8 && t < 62.2) || (t > 59.4 && t < 60.4);
     if (t > 63.2) { rot.y = tk(t, [[63.2, 0], [63.7, Math.PI * .9]]); } P.lux = lux; }
   // ---------------- G · fuga (64–74)
-  else { rot.y = 0; let z = -6.2; const run = t > 64.9 && t < 69.5;
-    if (t > 64.9) z = -6.2 + tk(t, [[64.9, 0], [69.45, 6.4]]);
-    if (t >= 69.45) z = -6.2 + 6.4 + tk(t, [[69.45, 0], [69.95, 1.45]]);
+  else { rot.y = 0; let z = -6.2; const run = t > 64.9 && t < 69.2;
+    if (t > 64.9) z = -6.2 + tk(t, [[64.9, 0], [69.2, 6.2]]);
+    if (t >= 69.2) z = tk(t, [[69.2, 0], [70.1, 1.65]]); // desliza ~0,8 s sob a grade
     if (t >= 70.35) z = 1.65 + tk(t, [[70.6, 0], [71.25, 1.1]]);
-    pos.set(0, 0, z); if (run && t < 69.45) { const ph = fase(z + 6.2, 1.1); P.passo = ph; P.passoAmp = 1.1; P.slouch = .35; pos.y += Math.abs(Math.sin(ph)) * .05; const sn = Math.sin(ph); // braços: cotovelo dobrado, balanço oposto às pernas
-      P.armL = [[0, rasgo.grupo.localToWorld(V(-.24, .82 + .14 * Math.max(0, sn), .27 * sn))]]; P.armR = [[0, rasgo.grupo.localToWorld(V(.24, .82 + .14 * Math.max(0, -sn), -.27 * sn))]]; P.modeL = P.modeR = 'aperta'; }
+    pos.set(0, 0, z); if (run) { const ph = fase(z + 6.2, 1.1); P.passo = ph; P.passoAmp = 1.1; P.slouch = .35; pos.y += Math.abs(Math.sin(ph)) * .05; const sn = Math.sin(ph); // braços: cotovelo dobrado, balanço oposto às pernas
+      const bc = (x, f) => { const q = (f + 1) / 2; return rasgo.grupo.localToWorld(V(x * (.31 - .08 * q), .86 + .2 * q, -.2 + .5 * q)); }; /* frente: peito; trás: atrás do quadril */ P.armL = [[0, bc(-1, sn)]]; P.armR = [[0, bc(1, -sn)]]; P.modeL = P.modeR = 'aperta'; }
     if (t < 64.9) { rot.y = tk(t, [[64, Math.PI], [64.5, Math.PI * .6], [64.75, 0]]); P.eyeOpen = 1.4; P.browUp = 1; P.mCurve = -.6; P.semPiscar = true; }
     // desliza sob a grade (69,55–70,35): tomba para trás, pés à frente
-    if (t >= 69.45 && t < 70.6) { const d = tk(t, [[69.4, 0], [69.52, 1], [69.92, 1], [70.15, 0]]); rot.x = -1.25 * d; pos.y += .12 * d; P.senta = .6 * d; P.armL = [[0, 'abre']]; P.armR = [[0, 'abre']]; }
+    if (t >= 69.15 && t < 70.6) { const d = tk(t, [[69.15, 0], [69.32, 1], [70.0, 1], [70.3, 0]]); rot.x = -1.25 * d; pos.y += .12 * d; P.senta = .6 * d; P.armL = [[0, 'abre']]; P.armR = [[0, 'abre']]; }
     if (t >= 70.6 && t < 71.25) { P.passo = (t - 70.6) * 13; P.passoAmp = 1.1; P.slouch = .3; }
     if (t >= 71.25) { const f = t - 71.25; pos.z = 2.75 + f * 1.6; pos.y = .55 * Math.sin(Math.min(1, f / .5) * Math.PI / 2) - (f > .5 ? 4.9 * (f - .5) ** 2 : 0); P.armL = [[0, 'abre']]; P.armR = [[0, 'abre']]; P.passo = 1.5; P.passoAmp = 1; if (f > 1.36) { const w = f - 1.36; pos.z = 4.93 + .25 * w; pos.y = tk(w, [[0, -3.2], [.4, -4.85], [.95, -3.82]]); // afunda inteiro e volta à tona
         if (w > .95) { pos.y = -3.82 + .05 * Math.sin(w * 4); const ph = (w - .9) * 8; P.armL = [[0, rasgo.grupo.localToWorld(V(-.3, 1.15 + .25 * Math.sin(ph), .35 * Math.cos(ph)))]]; P.armR = [[0, rasgo.grupo.localToWorld(V(.3, 1.15 - .25 * Math.sin(ph), -.35 * Math.cos(ph)))]]; P.passo = ph * 1.5; P.passoAmp = .5; P.mCurve = .7; } } }
     P.olhar = olharDe([[64, () => bola.position.clone()], [64.75, CAM], [66.6, () => bola.position.clone()], [67.2, () => grade.localToWorld(V(0, 1.2, 0))], [69.6, () => grade.localToWorld(V(0, .3, 0))], [70.6, () => V(0, -2, 6)], [71.6, CAM]], t);
     if (t > 66.6 && t < 67.2) P.faceX = .7; if (t > 64.9) { P.eyeOpen = 1.35; P.browUp = .9; P.mCurve = -.5; P.semPiscar = true; } if (t > 71.5) { P.mCurve = .6; P.eyeOpen = 1.3; } }
+  { const pa = P.passoAmp || 0; const rest = k => !k || k.every(e => e[1] === 'rest'); // andar/correr com braços soltos: balanço oposto às pernas, mãos longe da barriga
+    if (pa > .15) for (const [nm, sx] of [['armL', -1], ['armR', 1]]) if (rest(P[nm])) { const f = Math.sin((P.passo || 0) + (sx > 0 ? Math.PI : 0)) * Math.min(1, pa); const run = pa > .9;
+      P[nm] = [[0, rasgo.tronco.localToWorld(V(sx * (run ? .27 : .23), run ? .2 + .1 * Math.max(0, f) : .07 + .04 * Math.abs(f), (run ? .26 : .17) * f + .02))]]; } }
   G.r = P; st.pos.copy(pos); st.rot.copy(rot); return P; }
 
 // Tito na cama: cabeça em BZ0+.3, deitado de costas olhando para cima
