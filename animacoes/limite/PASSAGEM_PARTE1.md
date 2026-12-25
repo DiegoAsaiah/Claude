@@ -34,3 +34,13 @@
 15. 44–48 rosto cortado → feito: plano mais aberto, rosto inteiro com o olhar indo para a tela.
 - Determinismo: pulseira da Jussara e palma do Kauã são definidas em todo quadro; urubu/fio repostos todo quadro; nada acumula.
 - Sobrou: o vidro atrás do rodo continua textura (sem reflexo real); beco 44–52 segue amarelado.
+
+## Correções da REVISAO_DETALHADA → feito/como
+- ALTA 37–39 "+R$ 50/min" sob a legenda → feito: etiqueta projetada na altura local 1,08 m (antes 0,78): fica em ~50–62% do quadro, acima da faixa da legenda.
+- ALTA 44–48 holograma cortado → feito: painel da chamada menor (0,27) e mais perto da mão (+.13,.27), câmera com mira deslocada (+.24): painel inteiro dentro do quadro (x ≤ ~80%); boca do rosto 2D segue `fala(44,15–47,45)`.
+- MÉDIA 19–22 close cortando o rosto → feito: câmera recuada de 0,72 para 1,15 m; olhos e rosto inteiros.
+- MÉDIA 40–43 Jussara minúscula → feito: pullback menor (dist. 5→9 m em vez de 19): ~20% da altura no fim.
+- MÉDIA 13–18 corpo parado → feito: balanço leve determinístico (roll, bodyX, respiração por sin(t)).
+- BAIXA 44–51 pele oliva → parcial: luz frontal mais forte e quente (#ffe6dc, 2,8) no beco a partir de 44 s; o tom amarelado do cenário continua.
+- BAIXA 0–2 letreiro 1,5x → NÃO feito: mudaria o quadro 0 (referência do loop, travado).
+- Quadro 0 intacto (nenhuma mudança em t < 6,6). Tudo determinístico em t.

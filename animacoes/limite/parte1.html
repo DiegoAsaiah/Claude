@@ -148,7 +148,7 @@ function torre(t) {
     if (t > 35.4) { // drone chega
       const d = ST.drone; d.grupo.visible = true; const u = seg(t, 35.4, 37.2);
       d.grupo.position.lerpVectors(V(-.9, 2.0, .6), V(.6, 1.68, .8), u); d.grupo.rotation.y = -.6 + .1 * Math.sin(t); d.anima(t);
-      if (t > 37.4) d.projetar('+R$ 50/min', g.localToWorld(V(0, .78, .16)).add(cam.position.clone().sub(g.localToWorld(V(0, .78, 0))).setLength(.45)).sub(d.grupo.position).applyAxisAngle(V(0, 1, 0), -d.grupo.rotation.y), '#ff3a3a');
+      if (t > 37.4) d.projetar('+R$ 50/min', g.localToWorld(V(0, 1.08, .16)).add(cam.position.clone().sub(g.localToWorld(V(0, 1.08, 0))).setLength(.45)).sub(d.grupo.position).applyAxisAngle(V(0, 1, 0), -d.grupo.rotation.y), '#ff3a3a');
       d.luz.intensity = 2 + 3 * (fala(t, 36.15, 39.17) > .05 ? 1 : 0);
       holoJ.visible = t < 36.6;
       a.armR = [[36, V(.26, 1.08, .42)], [36.8, V(.1, .95, .3)]]; a.modeR = undefined;
@@ -167,12 +167,12 @@ function torre(t) {
 // ===================================================================== BECO (Kauã)
 function beco(t) {
   usa('C'); SC.anima(t); reset(KC); const a = KC.a, g = KC.p.grupo; g.visible = true; g.rotation.y = 0;
-  let olhar = null; recK.intensity = 4; frenteK.intensity = 1.2; KC.p.palma('R$ 9,00', '#6ab8ff'); SC.urubu.grupo.position.copy(URU0); SC.urubu.grupo.rotation.copy(URR0); fio.visible = false;
+  let olhar = null; recK.intensity = 4; frenteK.intensity = 1.2; frenteK.color.set('#f0f0ff'); if (t >= 44) { frenteK.intensity = 2.8; frenteK.color.set('#ffe6dc'); } KC.p.palma('R$ 9,00', '#6ab8ff'); SC.urubu.grupo.position.copy(URU0); SC.urubu.grupo.rotation.copy(URR0); fio.visible = false;
   if (t < 13) { // 9–13: plano geral; urubu vira a cabeça; Kauã entra lá no fundo
     g.position.set(0, 0, -7 + (t - 9) * .9); g.rotation.y = Math.PI * 0; a.passo = t * 7; a.passoAmp = 1; a.slouch = .3; a.faceY = .2; a.armR = [[0, 'bolso']];
     SC.urubu.cabeca.rotation.y = -.9 + 1.6 * seg(t, 10.6, 11.6); olhar = V(0, 1, 6);
   } else if (t < 17) { // anda, olha a mão, esconde no bolso
-    g.position.set(0, 0, -3.4 + (t - 13) * .55); a.passo = t * 6.4; a.passoAmp = .8; a.slouch = .2;
+    g.position.set(0, 0, -3.4 + (t - 13) * .55); a.passo = t * 6.4; a.passoAmp = .8; a.slouch = .2; a.roll = Math.sin(t * 3.2) * .04; a.breathe = .015 * Math.sin(t * 2.1); a.bodyX = 25 * Math.sin(t * 3.2);
     a.armR = [[13.6, 'rest'], [14.3, 'palma'], [15.7, 'palma'], [16.3, 'bolso']]; a.modeR = t < 16 ? 'palma' : undefined;
     const pm = KC.p.maos.dir.getWorldPosition(new THREE.Vector3());
     if (t > 14.2 && t < 16.1) { olhar = pm; a.faceY = .45; a.browSad = .5; a.mCurve = -.2; } else { olhar = g.localToWorld(V(0, 1.2, 3)); }
@@ -204,7 +204,7 @@ function beco(t) {
 // ===================================================================== VIADUTO
 function viaduto(t) {
   usa('V'); SV.anima(t); reset(KV); const a = KV.a, g = KV.p.grupo; g.position.copy(V(0, .15, 2)); g.rotation.y = 0;
-  recK.intensity = 4; frenteK.intensity = 2.2; let olhar;
+  recK.intensity = 4; frenteK.intensity = 2.2; frenteK.color.set('#f0f0ff'); let olhar;
   if (t < 56) { g.rotation.y = Math.PI - .5; a.faceX = -.35 * seg(t, 52.4, 53.2); a.faceY = -.5 * seg(t, 52.4, 53.2); a.browSad = .6; a.mCurve = -.4; olhar = V(0, 5.6, -7); a.slouch = .1; a.armL = [[0, 'rest'], [55.4, 'rest'], [56, Lw(KV, -.16, 1.12, .42)]]; }
   else { a.armL = [[57.9, Lw(KV, -.16, 1.12, .42)], [58.5, 'rest']];
     KV.p.pulseira('R$ 9,00', '#39ff14'); const pl = KV.p.maos.esq.getWorldPosition(new THREE.Vector3()); olhar = pl; a.faceY = .55; a.browSad = .8; a.mCurve = -.5;
@@ -229,7 +229,7 @@ window.renderAt = tt => {
     else if (t < 33) { look(V(.6, 1.35, 1.9), V(0, 1.05, 0)); treme(t, .004 + .012 * seg(t, 29, 33)); }
     else if (t < 36) { look(V(.1, 1.25, 2.3), V(-.02, 1.2, 0)); }
     else if (t < 40) { const ang = .6 + .5 * seg(t, 36, 40); look(V(Math.sin(ang) * 3.2, 1.4, Math.cos(ang) * 3.2), V(.25, 1.35, .3)); }
-    else { const u = seg(t, 40, 44); look(V(1.5 + 3 * u, 1.5 + 2 * u, 5 + 14 * u), V(0, 1.2 + 2 * u, 0)); const ti = $('tint'); ti.style.background = 'linear-gradient(#05070d 0%, rgba(5,7,13,.6) 35%, rgba(5,7,13,0) 70%)'; ti.style.opacity = sm((t - 40) / .6);
+    else { const u = seg(t, 40, 44); look(V(1.5 + 1.2 * u, 1.5 + .9 * u, 5 + 4 * u), V(0, 1.2 + .5 * u, 0)); const ti = $('tint'); ti.style.background = 'linear-gradient(#05070d 0%, rgba(5,7,13,.6) 35%, rgba(5,7,13,0) 70%)'; ti.style.opacity = sm((t - 40) / .6);
       if (t > 41.5 && t < 42.1) $('fl').style.opacity = (t < 41.62 ? .8 : t < 41.7 ? .1 : .6) * (1 - (t - 41.5) / .6); }
     if (t > 3.2 && t < 3.6) $('fl').style.opacity = .25 * (1 - (t - 3.2) / .4);
   } else if (t < 9) { // título LIMITE com glitch amarelo
@@ -250,16 +250,16 @@ window.renderAt = tt => {
     else if (t < 17) { const p = g.position; look(V(p.x + .75, .55, p.z + 1.7), V(p.x, 1.0, p.z - .2)); }
     else if (t < 21) { const pm = KC.p.maos.dir.getWorldPosition(new THREE.Vector3());
       if (t < 19.2) { const u = seg(t, 17, 18); look(pm.clone().add(V(.25 - .05 * u, .12, .6 - .2 * u)), pm); faiscas(t, pm.clone().add(V(0, .03, .02)), t > 17.6, 1); if (t > 17.6) treme(t, .006); }
-      else { look(h.clone().add(V(.15, -.02, .72)), h.clone().add(V(0, -.05, 0))); faiscas(t, pm, true, 1); }
+      else { look(h.clone().add(V(.22, .02, 1.15)), h.clone().add(V(0, .02, 0))); faiscas(t, pm, true, 1); }
       if (t > 17.7 && t < 17.85) $('fl').style.opacity = .3; }
     else { // olha para cima → câmera sobe até a Torre; cinza → dourado
       if (t < 22.8) look(h.clone().add(V(.2, -.35, .75)), h.clone().add(V(0, .05, 0)));
       else { const u = seg(t, 22.8, 25); const tor = V(1.6, 40 + 30 * u, -230); look(V(-.2, 1.4 + 1.5 * u, 2.5), V(0, 2, -3).lerp(tor, u)); const ti = $('tint'); ti.style.background = '#ffb020'; ti.style.opacity = .28 * u; }
     }
     if (t >= 44 && t < 48) { const pm = KC.p.maos.dir.getWorldPosition(new THREE.Vector3()); const u = seg(t, 44, 48);
-      call.visible = t > 44.5; call.position.copy(pm).add(V(.24, .2, .05)); const sc = .32 * sm((t - 44.5) / .3); call.scale.set(sc, sc * 1.25, 1);
+      call.visible = t > 44.5; call.position.copy(pm).add(V(.13, .27, .06)); const sc = .27 * sm((t - 44.5) / .3); call.scale.set(sc, sc * 1.25, 1);
       desenhaCall(t, fala(t, 44.15, 47.45), t > 47.2);
-      look(h.clone().add(V(.42 - .08 * u, -.1, 1.95 - .25 * u)), h.clone().add(V(.16, -.1, 0))); }
+      look(h.clone().add(V(.5 - .08 * u, -.1, 2.0 - .2 * u)), h.clone().add(V(.24, -.1, 0))); }
     if (t >= 48) { const p = g.position; const run = t > 49.9; look(V(p.x - .1, 1.15, p.z + (run ? 2.2 : 1.6)), V(p.x, 1.15, p.z)); if (run) treme(t, .01); }
   } else { // viaduto
     const h = viaduto(t);
