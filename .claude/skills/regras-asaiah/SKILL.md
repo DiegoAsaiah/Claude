@@ -62,3 +62,4 @@ Vale para TODAS as animações e vídeos, de qualquer tema. Regras de um projeto
 - **Fim do vídeo:** detectores zerados em todas as partes → "pode exportar" → export HD + cópia leve para ele assistir → aprovação → "pode publicar" → Buffer (≤100 MB: cópia 2-pass) ou Taisly.
 - **Revisão:** revisor-asaiah olha como ele (closes a 1280 px, contato quadro a quadro, entrada de personagem, olhar). Achado volta ao especialista da área. Nota dele corrigida → GOSTO-ASAIAH "Ele sempre pega" + arquivo do especialista, no mesmo commit, com "por que a revisão não viu".
 - **Erros nunca repetir:** ler a seção "Ele sempre pega" de base/GOSTO-ASAIAH.md e o ranking §0 de base/LICOES-ANIMACAO.md antes de animar; cada item vira checagem.
+- **Modelos no main:** revisao/ (player do último projeto, usar como modelo) e modelos/som/ (stem.py e exemplos sfx/stem). Projeto completo de referência: ramo animacao/telecinese.
