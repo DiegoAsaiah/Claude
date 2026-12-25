@@ -98,3 +98,13 @@
 - Monetização: "visualizações qualificadas" (1,9 mil) ≠ total (11 mil); só views intencionais, com atraso de dias. Meta YPP: 1.000 inscritos + 10 mi views qualificadas/90 dias.
 - Taisly não põe miniatura própria; opções: previewTime + ele troca no YouTube Studio.
 - Agendar "no próximo dia livre às 8h": olhar taisly_posts_list para não bater com post já agendado.
+
+## Lições do short Tesouro (25/12)
+- Personagem de jogo/filme famoso: não copiar visual (Nathan Drake etc.). Fazer original e usar o nome só como referência no título/hashtag ("estilo Uncharted").
+- Duração: ele prefere ~80 s com algo novo a cada 2–3 s, não 2–3 min.
+- Voz Gemini TTS: estilo entre colchetes faz o modelo LER a emoção. Funciona: uma requisição single-speaker com seção "NOTAS DE DIREÇÃO (não ler)" separada da "TRANSCRIÇÃO". gemini-2.5-flash-preview-tts (voz Achird) ok; 3.1-flash troca palavras; pro tem limite 0.
+- Banco do Estúdio: ids de documento só ASCII (sem acento: "Musica", não "Música"), senão não salva. Declarar db nas capacidades.
+- Seletor de som no Estúdio (botões ✓ por grupo) funcionou para ele escolher despertador/música/sons.
+- Revisão tem que ser EM MOVIMENTO (rascunho em vídeo), não só quadros soltos de 0,5 s: a primeira revisão deixou passar 25 problemas.
+- Personagem escalando: pés presos nas pedras, não cortar antes de terminar de subir, evitar costas viradas para a câmera.
+- Estúdios de vídeos prontos podem ser apagados (ele pediu); arquivos ficam no GitHub.
