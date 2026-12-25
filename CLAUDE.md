@@ -2,10 +2,12 @@
 
 **PRIMEIRO DE TUDO, EM TODA CONVERSA NOVA E EM QUALQUER ANIMAÇÃO (de qualquer tema):** ler com prioridade .claude/skills/regras-asaiah/SKILL.md e base/GOSTO-ASAIAH.md — são GERAIS e valem para todas as animações futuras. Só depois, se houver, os arquivos do projeto (animacoes/<projeto>/PASSAGEM.md e GOSTO-PROJETO.md). Conhecimento geral vai em base/ e no skill; o que é só de um vídeo vai na pasta dele. É obrigação, não sugestão.
 
+**REVISÃO É DO ASAIAH (decisão dele, 26/12/2026 — substitui especialistas e revisor).** Não usar mais especialistas de revisão (mãos, corpo, movimento, olhos) nem o revisor-asaiah. Quem revisa vídeo, som, voz e animação é o próprio Asaiah, anotando no estúdio; a IA lê as notas (feito=false) e corrige. Subagentes só para CRIAÇÃO (animação, som, efeitos, estúdio), quando melhorarem qualidade/velocidade sem atrapalhar um ao outro (arquivos separados). Os detectores automáticos (checa-colisao, checa-velocidade) continuam, pois são ferramenta de criação. Fluxo: criar → detectores zerados → estúdio → Asaiah anota → corrigir notas → republicar estúdio. Onde algum arquivo antigo falar de especialistas/revisor, esta regra vale por cima.
+
 **ECONOMIA DE TOKENS (autorizado pelo Asaiah, 26/12/2026 — vale acima das regras de leitura abaixo para subagentes).**
 1. Leitura integral, palavra por palavra, é só para o agente PRINCIPAL da conversa. Subagentes (animador, especialista, revisor, som) leem a seção "Resumo para agentes" da skill regras-asaiah + só os arquivos da sua tarefa (PASSAGEM/PLANO do projeto e o arquivo do próprio especialista), não a base inteira.
 2. Imagens: ver só os trechos que os detectores ou o revisor apontarem; folha de contato pequena; close 1280 px só no quadro com problema, nunca em todos.
-3. Especialistas: UM agente faz mãos → corpo → movimento → olhos em sequência (na ordem, um de cada vez dentro do mesmo agente), sem reabrir as regras a cada um. Revisor pode ser o mesmo agente ao final ou um agente curto.
+3. Especialistas e revisor: REMOVIDOS (ver "REVISÃO É DO ASAIAH").
 4. Uma parte por vez (sem animar várias partes em paralelo), para não estourar o limite de uso.
 
 **LEITURA INTEGRAL.** Ler cada um desses arquivos INTEIRO, página por página, palavra por palavra (não resumir, não pular), antes de responder ou começar qualquer trabalho — o objetivo é ter exatamente o mesmo resultado da conversa que os criou. Inclui base/LICOES-ANIMACAO.md §8 (estúdio ao vivo: como funciona e como criar — todo projeto usa esse mesmo estúdio).
