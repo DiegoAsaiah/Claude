@@ -293,5 +293,62 @@
     "arquivo": "sfx/celular-mesinha_op3.mp3"
    }
   ]
+ },
+ {
+  "id": "amb-osaka",
+  "momento": "vídeo de Osaka (abafado no celular) e fundo da tela final, bem baixo",
+  "t": 826.91,
+  "opcoes": [
+   {
+    "nome": "op1 · vento leve na cortina",
+    "arquivo": "sfx/amb-osaka_op1.mp3"
+   },
+   {
+    "nome": "op2 · cidade longe + trem passando longe",
+    "arquivo": "sfx/amb-osaka_op2.mp3"
+   },
+   {
+    "nome": "op3 · cigarras de verão lá fora",
+    "arquivo": "sfx/amb-osaka_op3.mp3"
+   }
+  ]
+ },
+ {
+  "id": "lapis-gira",
+  "momento": "lápis dá uma volta inteira e para com um toque; reusado na freada e na tela final",
+  "t": 834.31,
+  "opcoes": [
+   {
+    "nome": "op1 · lápis rolando na madeira",
+    "arquivo": "sfx/lapis-gira_op1.mp3"
+   },
+   {
+    "nome": "op2 · objeto rolando mais leve",
+    "arquivo": "sfx/lapis-gira_op2.mp3"
+   },
+   {
+    "nome": "op3 · tec-tec das 6 faces acelerando e freando",
+    "arquivo": "sfx/lapis-gira_op3.mp3"
+   }
+  ]
+ },
+ {
+  "id": "cartao-entra",
+  "momento": "\"E SE FOSSE VOCÊ?\" no preto",
+  "t": 844.41,
+  "opcoes": [
+   {
+    "nome": "op1 · batida grave curta",
+    "arquivo": "sfx/cartao-entra_op1.mp3"
+   },
+   {
+    "nome": "op2 · whoosh grave + impacto abafado",
+    "arquivo": "sfx/cartao-entra_op2.mp3"
+   },
+   {
+    "nome": "op3 · tom grave baixinho sob o preto + toque",
+    "arquivo": "sfx/cartao-entra_op3.mp3"
+   }
+  ]
  }
 ]
