@@ -99,6 +99,7 @@ Por isso existem os detectores automáticos (base/ferramentas/checa-colisao.mjs 
 - Publicado como artifact privado do claude.ai com banco: `notas` (cliente marca tempo na linha), `sons` (3 opções + escolha), `diario`. Agentes escrevem em `revisao/diario-pendente.txt`.
 - Parte nova no player: iframe novo; atualizar `VIDEOS`, `CEN`, `ARQ`, `NOME`, `FIM`, `existe`, loops (`k<8`, `i>7`, lista de HEAD), `TRILHAS`, `FALAS`; incluir a cena e dependências em `montar.sh`; smoke test com Playwright clicando no botão da parte e esperando `pronto`.
 - Exportação final HD só quando o cliente disser “pode exportar”.
+- Exportação final: `node base/ferramentas/exporta.mjs quadros|audio|monta` lê CEN/ARQ/FIM/FALAS/TRILHAS de revisao/index.html, renderiza JPG em blocos de 450 quadros com 4 processos (retoma se cair; ~4 h para 14,5 min em 4 núcleos), recria o REW 39,2–40,4 s, mixa e normaliza a −14 LUFS/−2 dBTP e limitador a −4 dBFS com sobreamostragem (o AAC sobe o pico ~3 dB; sem isso passava de 0 dBTP). `CORTE=853.81` corta o fim (sem tela final, fade de 0,3 s no áudio). MP4 > 100 MB fica fora do git (.gitignore).
 
 ## 9. Vozes
 - Gemini: sem instrução de estilo (faz inventar palavras via API); emoção vem da pontuação.

@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 quadros/
 q-*/
+animacoes/telecinese/EXPORT/*.mp4
