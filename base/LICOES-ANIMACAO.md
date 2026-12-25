@@ -2,6 +2,18 @@
 
 Tudo que já deu errado neste projeto e como evitar. Uma linha por item. Ao corrigir nota do cliente ou da revisão, **acrescente a lição aqui**.
 
+## 0. Ranking dos erros que mais voltam (contagem de 24/12, ~110 achados: notas do Asaiah em GOSTO-ASAIAH "Ele sempre pega", tabela da seção 11, REVISAO_PARTE7/8/9 e git log)
+Só as notas do PRÓPRIO Asaiah (~30 com tempo marcado):
+| # | Tipo | Notas | Exemplos |
+|---|---|---|---|
+| 1 | **Sobreposição / contato** (atravessa, mão não encosta) | ~11 | 432,2 braço do coronel · 484,6 mão na perna · 670,2/670,4 mão e braço no banco · 676,8 porta · 678,2 grade · 55,1 relógio no armário · 811,86 mãos sem contato · tecido no corpo |
+| 2 | **Velocidade / ordem / entrada** (rápido, duro, sem antecipação, surge do nada) | ~8 | 508,4 cadeira · 668,0 e 721,2 resgate duro · 811,86 levanta antes do contato · 817,57 Lara do nada · cabeça indo e voltando · celular entrando de repente |
+| 3 | Anatomia da mão/braço (lado, cotovelo, piloto, virar o corpo todo) | ~6 | 521,9 · 629,4 · 702,4 · 641,9 · caderno · copo |
+| 4 | Lógica/clareza (memória solta, plano sem história, saída sem porta) | ~4 | 23,6 · 654,7 · 716,8 |
+| 5 | Efeito/render falso (sangue bola, relógio piscando, janela pintada) | ~4 | 55,0 · 334,1 |
+Somando os achados da revisão: legibilidade/enquadramento (~24) e continuidade de roupa/lugar (~13) também são muito frequentes, mas quase sempre pegos pela revisão; **sobreposição (~20) e velocidade (~11) são os que escapam até o Asaiah**.
+Por isso existem os detectores automáticos (base/ferramentas/checa-colisao.mjs e checa-velocidade.mjs) e o skill obrigatório `.claude/skills/animar-cena/SKILL.md`.
+
 ## 1. Regras de ouro
 - Cadeia de toda ação: CAUSA → alguém PERCEBE (olha) → REAÇÃO no rosto (0,8–1,5 s) → CONSEQUÊNCIA.
 - Nada importante dura menos de ~0,6 s; na dúvida, mais longo. Feito para olho humano.
@@ -194,3 +206,8 @@ Tudo que já deu errado neste projeto e como evitar. Uma linha por item. Ao corr
 - Parâmetros de câmera/objeto na URL (`&pd=&py=&lx=&lz=`) para testar várias versões num render sem editar o fonte; depois fixar o valor bom como padrão.
 - Objeto da tela final: mover no mundo E conferir os planos em que ele aparece de novo (a luminária no centro da mesa ficou na frente da menina no vídeo). Conferir `?guias=1` no início e no fim do empurrão.
 - Figurante a partir do estilo de outro personagem: dá para mudar o visual só na cena (casca de cabelo `SphereGeometry` aberta na frente + toro nas pontas, `pup.scale`, cílios no pivô do olho, esconder a sobrancelha), sem tocar em base/personagem-3d.js (nenhum diff nas outras partes).
+
+## Detectores automáticos (24/12)
+- `node base/ferramentas/checa-colisao.mjs <cena>` e `checa-velocidade.mjs <cena>`: precisam do gancho `window.__cena` (skill animar-cena, exemplo em fonte-cena09/c09_f_cam.js). Sem ele há gancho automático pelos nomes padrão (sem contatos).
+- Pegaram de primeira: Lara atravessando a folha da porta (cena09 t 75,1–75,8), Lara surgindo no meio do plano (t 75,07) e pulo de pose (t 77,27) no trecho que o Asaiah anotou em 817,57; braço do Caio trocando de pose em 1 quadro (t 71,9 e 73,27, `P.armL=[[0,...]]`); nós do Vargas 8 cm dentro do batente (t 39,5). Na versão ANTIGA da cena08 acharam o braço do Vargas no banco (t 45,1, nota 670,2/46,2) e o Téo atravessando a porta (t 52,3–52,7, nota 676,8), que somem na versão corrigida.
+- O detector não troca o olho: roupa, cabelo, mão invertida e rosto ainda se conferem em quadros.

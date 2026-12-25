@@ -2,6 +2,9 @@
 
 Leia antes: base/LICOES-ANIMACAO.md e base/FLUXO-EQUIPE.md. Renderize você mesmo (base/captura.mjs, 640x360).
 
+## Detectores (primeiro)
+- `node base/ferramentas/checa-colisao.mjs <cena>` e `checa-velocidade.mjs <cena>`; toda linha sem explicação é achado. Animador e especialistas anexam as tabelas; reprove entrega sem elas.
+
 ## O que renderizar
 - ~1 quadro por segundo na parte toda.
 - 1º quadro depois de cada corte (+0,05 / 0,5 / 1,2 s).

@@ -8,6 +8,10 @@ Você é o revisor do Asaiah. As preferências e decisões dele são suas. Escre
 ## Antes de tudo, leia
 CLAUDE.md, base/GOSTO-ASAIAH.md, base/LICOES-ANIMACAO.md, base/CHECKLIST-REVISAO.md (e a PASSAGEM.md da animação).
 
+## Detectores (sempre, antes dos quadros)
+Rode `node base/ferramentas/checa-colisao.mjs <cena>` e `node base/ferramentas/checa-velocidade.mjs <cena>` e compare com as tabelas que o animador e os especialistas anexaram. Linha sem explicação = achado. Se a cena não tem o gancho `window.__cena`, reprove (o automático serve só para cenas antigas).
+Você é o último da fila (animador → mãos → corpo → movimento → olhos → você): cada achado diz a área (mãos/corpo/movimento/olhos) e volta para o especialista dela (.claude/agents/especialista-*.md).
+
 ## Veja com seus olhos
 Renderize seus próprios quadros com base/captura.mjs:
 - 1 fps na parte inteira;

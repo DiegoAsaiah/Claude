@@ -512,6 +512,18 @@ window.renderAt=t=>{
   r.render(cena,camK);
   $('EFEITO_escuro').style.opacity=c.esc;
 };
+// GANCHO DAS CHECAGENS (base/ferramentas/checa-colisao.mjs e checa-velocidade.mjs; ver .claude/skills/animar-cena/SKILL.md).
+// Só leitura: não muda nada no render. personagens = o que criaPersonagem3D devolveu; contatos = mãos que DEVEM encostar (medidor de folga)
+// e pares liberados durante o contato; ignorar = malhas que o boneco atravessa de propósito (com o porquê).
+{const lencol=[];qua.traverse(o=>{if(o.isMesh&&o.material&&o.material.color&&['c9dcec','dfeaf2'].includes(o.material.color.getHexString()))lencol.push(o);}); // lençol e colchão: as pernas do Téo ficam debaixo do lençol (b1–b10)
+ const t0=B.b13+AP.toca,t1=B.b14+1.0, /* o aperto continua de pé no começo do b14 */ braco=['antebracoD','maoD'],caioP=['antebracoD','maoD','tronco','braco'+'D'];
+ window.__cena={THREE,cena,camera:camK,renderer:r,personagens:{teo:PK,lara:PLa,vargas:PV,caio:PC},ignorar:lencol,
+  cortes:Object.values(B).filter(x=>x>0),
+  contatos:[{nome:'aperto',mao:PK.maos.dir,alvo:PC.maos.dir,alvoMao:true,t0:t0+.05,t1:B.b13+AP.sobe+AP.dur,max:.07,
+    livre:braco.flatMap(a=>caioP.map(b=>['teo.'+a,'caio.'+b]))},
+   {nome:'mãos chegando',t0:t0-.25,t1:t0+.05,livre:braco.flatMap(a=>caioP.map(b=>['teo.'+a,'caio.'+b]))}, /* as mãos se encontram de frente: antebraço de um encosta na mão do outro */
+   {nome:'batida na porta',quem:'vargas',partes:/^(mao|antebraco)D/,alvoCor:'a8b0b8',t0:B.b8,t1:BF.b8}, /* os nós dos dedos batem no batente */
+   {nome:'tapinha',t0:B.b13+AP.sobe+AP.dur,t1,livre:braco.flatMap(a=>caioP.map(b=>['teo.'+a,'caio.'+b]))}]};}
 window.__mao=()=>{const a=PK.maos.dir.getWorldPosition(V()),c=PC.maos.dir.getWorldPosition(V());const f=v=>cor.worldToLocal(v.clone()).toArray().map(x=>+x.toFixed(3));return {t:f(a),c:f(c),d:+a.distanceTo(c).toFixed(3)};};
 window.DUR=FIM;
 window.pronto=true;window.chamadas=()=>r.info.render.calls;
