@@ -5,7 +5,8 @@ set -e
 R=$(cd "$(dirname "$0")/../../.." && pwd); L=$R/animacoes/limite; Q=${QUADROS:-/tmp/limite-quadros}; FPS=30; P=${PROC:-4}
 cd "$R"
 declare -A TI=([1]=0 [2]=60 [3]=111) TF=([1]=60 [2]=111 [3]=165)
-for n in ${@:-1 2 3}; do
+PARTES="${*:-1 2 3}"; [ "$1" = som ] && PARTES=""  # "som": só refaz legendas + áudio sobre as partes já renderizadas
+for n in $PARTES; do
   dur=$(( ${TF[$n]} - ${TI[$n]} )); N=$(( dur*FPS )); rm -rf $Q/p$n; mkdir -p $Q/p$n
   for ((k=0;k<P;k++)); do a=$((N*k/P)); b=$((N*(k+1)/P))
     TELA=1 JPG=1 INI=$a FIM=$b EXTRA="&t0=${TI[$n]}" node base/captura.mjs animacoes/limite/parte$n.html 540 960 $dur $FPS $Q/p$n > $Q/p$n-$k.log 2>&1 &
