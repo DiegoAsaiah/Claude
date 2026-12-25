@@ -1,0 +1,326 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/base/node_modules/three/build/three.module.js"}}</script></head><body>
+<script type="module">
+// LIMITE · PARTE 3 (111–165 s globais). window.renderAt(t) com t GLOBAL. ?t0=111 soma um início (para a captura, que gera t a partir de 0).
+import * as THREE from 'three';
+import { criaPersonagem3D } from '/base/personagem-3d.js';
+import { montaTorre, montaBaseTorre, montaBeco, montaBorracharia, montaBaile, montaEscritorio } from '/animacoes/limite/cenarios.js';
+const q = new URLSearchParams(location.search), W = +q.get('w') || 540, H = +q.get('h') || 960, T0 = +q.get('t0') || 0;
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(W, H); r.setPixelRatio(1); r.outputColorSpace = THREE.SRGBColorSpace; document.body.appendChild(r.domElement);
+const rt = new THREE.WebGLRenderTarget(W, H, { samples: 4 });
+const cam = new THREE.PerspectiveCamera(40, W / H, .05, 500);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const cl = x => Math.max(0, Math.min(1, x)), sm = x => { x = cl(x); return x * x * (3 - 2 * x); }, lin = (t, a, b) => cl((t - a) / (b - a)), ss = (t, a, b) => sm((t - a) / (b - a));
+const mix = (a, b, k) => a + (b - a) * k, vmix = (a, b, k) => a.clone().lerp(b, k);
+const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const ruido = (t, f = 1) => Math.sin(t * 13.1 * f) * .5 + Math.sin(t * 29.7 * f + 1.3) * .3 + Math.sin(t * 51.3 * f + 2.1) * .2;
+
+// ---------- cenas ----------
+const pad = o => ({ bodyX: 0, slouch: 0, shrug: 0, roll: 0, breathe: 0, faceY: 0, faceX: 0, nod: 0, eyeOpen: .9, pupX: 0, pupY: 0, olhar: null, mCurve: .1, mOpen: .03, browUp: .3, browArco: 0, browDet: 0, browSad: 0,
+  armL: [[0, 'rest']], armR: [[0, 'rest']], hood: 0, agacha: 0, senta: 0, passo: 0, passoAmp: 0, poder: 0, vapor: -1, gota: -1, gotaCai: -1, ...o });
+function mkCena(S) { const sc = new THREE.Scene(); sc.add(S.grupo); sc.background = new THREE.Color(S.fundo); if (S.nevoa) sc.fog = new THREE.Fog(...S.nevoa);
+  const luz = new THREE.DirectionalLight('#fff4e8', 1.1); sc.add(luz); sc.add(luz.target); const rim = new THREE.PointLight('#9ad8ff', 3, 4, 1.5); sc.add(rim);
+  return { sc, S, luz, rim, P: {} }; }
+function poe(C, nome, estilo, pos, ry, atu) { const a = pad(atu); const p = criaPersonagem3D(() => a, { estilo, camPos: () => cam.position }); p.grupo.position.copy(pos); p.grupo.rotation.y = ry; C.sc.add(p.grupo); C.P[nome] = { p, a }; return C.P[nome]; }
+const F = mkCena(montaBaile(THREE, { bpm: 128 })), T = mkCena(montaTorre(THREE, { raios: [133.4] })), Pb = mkCena(montaBaseTorre(THREE)), Cb = mkCena(montaBeco(THREE)), B = mkCena(montaBorracharia(THREE)), E = mkCena(montaEscritorio(THREE));
+
+// ---------- texto em canvas ----------
+function texCanvas(w, h, desenha) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); desenha(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.userData = { c, g }; return t; }
+function holoTex(l1, cor, l2) { return texCanvas(1024, 300, (g, w, h) => { g.fillStyle = 'rgba(4,20,10,.72)'; g.fillRect(10, 10, w - 20, h - 20); g.strokeStyle = cor; g.lineWidth = 10; g.strokeRect(14, 14, w - 28, h - 28);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = cor; g.shadowBlur = 24; g.fillStyle = cor; g.font = '900 96px "Arial Black", Arial, sans-serif'; g.fillText(l1, w / 2, l2 ? 118 : h / 2);
+  if (l2) { g.font = '700 58px monospace'; g.fillStyle = '#e8fff0'; g.fillText(l2, w / 2, 222); }
+  g.globalAlpha = .18; g.fillStyle = '#fff'; for (let y = 20; y < h; y += 8) g.fillRect(16, y, w - 32, 2); }); }
+function sprite(tex, larg, extra = {}) { const m = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false, ...extra }); const s = new THREE.Sprite(m); const im = tex.image; s.scale.set(larg, larg * im.height / im.width, 1); s.renderOrder = 50; return s; }
+const brilhoT = (cor) => texCanvas(128, 128, g => { const rg = g.createRadialGradient(64, 64, 2, 64, 64, 64); rg.addColorStop(0, '#ffffff'); rg.addColorStop(.25, cor); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128); });
+const anelT = texCanvas(256, 256, g => { g.strokeStyle = '#bff4ff'; g.shadowColor = '#3ad8ff'; g.shadowBlur = 20; g.lineWidth = 16; g.beginPath(); g.arc(128, 128, 100, 0, 7); g.stroke(); });
+
+// sangue no nariz (cresce com k 0..1)
+function poeSangue(p) { const HR = p.cabeca.children[0].geometry.parameters.radius || .2; const g = new THREE.Group(); p.cabeca.add(g); const m = new THREE.MeshBasicMaterial({ color: '#b0101a' }); const fios = [];
+  for (const s of [-1, 1]) { const f = new THREE.Mesh(new THREE.CylinderGeometry(.007, .005, 1, 6), m); f.geometry.translate(0, -.5, 0); f.position.set(s * .013, -.05, HR * .985); g.add(f); fios.push(f); }
+  return k => { g.visible = k > .01; fios.forEach((f, i) => { const kk = cl(k * (i ? 1 : 1.25)); f.scale.set(1, .001 + .075 * kk, 1); }); }; }
+// faíscas (pontos)
+function faiscas(sc, n, cor) { const g = new THREE.BufferGeometry(); const p = new Float32Array(n * 3); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); const pts = new THREE.Points(g, new THREE.PointsMaterial({ color: cor, size: .05, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); pts.frustumCulled = false; sc.add(pts);
+  return (orig, k, seed = 0, raio = 1.2, grav = 2) => { pts.visible = k > 0 && k < 1; for (let i = 0; i < n; i++) { const a = hash(i + seed) * 6.28, b = hash(i * 3 + seed) * 3.14 - 1.57, v = raio * (.4 + hash(i * 7 + seed) * .8);
+    p[i * 3] = orig.x + Math.cos(a) * Math.cos(b) * v * k; p[i * 3 + 1] = orig.y + Math.sin(b) * v * k - grav * k * k; p[i * 3 + 2] = orig.z + Math.sin(a) * Math.cos(b) * v * k; } g.attributes.position.needsUpdate = true; pts.material.opacity = 1 - k; }; }
+
+// ---------- BAILE (F) ----------
+const SF = F.S; const caixa = new THREE.Group(); F.sc.add(caixa); caixa.position.set(-1.0, 0, -2.15);
+{ const cm = new THREE.MeshToonMaterial({ color: '#16171c' }); const b = new THREE.Mesh(new THREE.BoxGeometry(1, .9, .8), cm); b.position.y = .45; caixa.add(b);
+  const o = new THREE.Mesh(b.geometry, new THREE.MeshBasicMaterial({ color: '#000', side: THREE.BackSide })); o.scale.setScalar(1.02); b.add(o);
+  for (const x of [-.25, .25]) { const c = new THREE.Mesh(new THREE.CircleGeometry(.2, 24), new THREE.MeshToonMaterial({ color: '#2a2c34' })); c.position.set(x, .45, .41); caixa.add(c); const a = new THREE.Mesh(new THREE.RingGeometry(.2, .24, 24), new THREE.MeshBasicMaterial({ color: '#ff2a6a' })); a.position.set(x, .45, .412); caixa.add(a); } }
+const kF = poe(F, 'kaua', 'kaua', V(.5, 0, -2.1), -Math.PI / 2, { modeR: 'palma' }); kF.p.pulseira('R$ 0,00', '#ff2a3a'); kF.p.palma('SINAL', '#ffd21a');
+const nF = poe(F, 'nina', 'nina', SF.pos.nina.clone(), -.2, { mCurve: .5 });
+const sangueF = poeSangue(kF.p);
+const dr = SF.drones[0]; dr.livre = true; SF.drones[1].livre = SF.drones[2].livre = true;
+const DR0 = V(-1.0, 2.45, -1.8);
+const estouro = sprite(anelT, 1, { blending: THREE.AdditiveBlending }); F.sc.add(estouro); const flashS = sprite(brilhoT('#9af0ff'), 1.5, { blending: THREE.AdditiveBlending }); F.sc.add(flashS);
+const faiscaF = faiscas(F.sc, 90, '#bff4ff'), faiscaQ = faiscas(F.sc, 50, '#ffd21a');
+const brilhoPalma = sprite(brilhoT('#ffd21a'), .5, { blending: THREE.AdditiveBlending }); F.sc.add(brilhoPalma); const luzPalma = new THREE.PointLight('#ffd21a', 0, 3, 1.5); F.sc.add(luzPalma);
+const holoF = sprite(holoTex('R$ 31.870 → JUSSARA M.', '#39ff14', 'QUITAÇÃO APROVADA'), .62); F.sc.add(holoF);
+const numTex = ['31.870', '+870', '1.000', '31', '870', 'R$', '5.000', '25.000', '0', '+1'].map(s => texCanvas(256, 96, g => { g.font = '900 72px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = '#39ff14'; g.shadowBlur = 16; g.fillStyle = '#9aff7a'; g.fillText(s, 128, 50); }));
+const nums = Array.from({ length: 22 }, (_, i) => { const s = sprite(numTex[i % numTex.length], .16, { blending: THREE.AdditiveBlending }); F.sc.add(s); return s; });
+const lzTex = texCanvas(512, 200, g => { g.fillStyle = 'rgba(0,0,0,0)'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 120px monospace'; g.shadowColor = '#ff2a3a'; g.shadowBlur = 30; g.fillStyle = '#ff5a5a'; g.fillText('LZ-00', 256, 90); g.font = '700 36px monospace'; g.fillStyle = '#ffd0d0'; g.fillText('PROP. ÁUREA // LOTE ZERO', 256, 168); });
+const lzS = sprite(lzTex, .34); F.sc.add(lzS);
+
+// ---------- TORRE (T) e BASE (P) ----------
+const jT = poe(T, 'jussara', 'jussara', T.S.pos.jussara.clone(), 0, { browSad: .5, mCurve: -.2 }); jT.p.pulseira('LIMITE EXCEDIDO', '#ff2a3a');
+const ledT = new THREE.Mesh(new THREE.SphereGeometry(.022, 12, 10), new THREE.MeshBasicMaterial({ color: '#ff2a3a' })); ledT.position.set(-.12, .8, .17); jT.p.grupo.add(ledT);
+const ledBrilho = sprite(brilhoT('#39ff14'), .35, { blending: THREE.AdditiveBlending, depthTest: true }); ledBrilho.renderOrder = 5; ledBrilho.position.copy(ledT.position); jT.p.grupo.add(ledBrilho); const ledLuz = new THREE.PointLight('#39ff14', 0, 2, 1.5); ledLuz.position.copy(ledT.position).add(V(0, 0, .15)); jT.p.grupo.add(ledLuz);
+T.S.drone.grupo.visible = false;
+const jP = poe(Pb, 'jussara', 'jussara', V(0, 1.4, 0), 0, { browSad: .7, mCurve: .1 }); jP.p.pulseira('LIBERADA', '#39ff14');
+const ledP = new THREE.Mesh(new THREE.SphereGeometry(.022, 12, 10), new THREE.MeshBasicMaterial({ color: '#39ff14' })); ledP.position.set(-.12, .8, .17); jP.p.grupo.add(ledP);
+const holoP = sprite(holoTex('CHAMANDO: KAUÃ', '#39ff14'), .42); Pb.sc.add(holoP);
+
+// ---------- BECO (C) ----------
+const kC = poe(Cb, 'kaua', 'kaua', V(-1.2, 0, -.6), .5, { modeR: 'palma' }); kC.p.pulseira('R$ 0,00', '#ff2a3a'); kC.p.palma('JUSSARA', '#39ff14');
+const sangueC = poeSangue(kC.p);
+const holoC = sprite(holoTex('R$ 0,00', '#ff2a3a', 'PULSEIRA ZERADA'), .42); Cb.sc.add(holoC);
+
+// ---------- BORRACHARIA (B) ----------
+const iB = poe(B, 'iara', 'iara', V(.9, 0, -2.4), 0, { mCurve: .5 });
+const cadTex = texCanvas(512, 384, () => {}); const cad = new THREE.Mesh(new THREE.PlaneGeometry(.42, .3), new THREE.MeshBasicMaterial({ map: cadTex })); cad.rotation.x = -Math.PI / 2; cad.rotation.z = .08; cad.position.set(.78, .95, -1.78); B.sc.add(cad);
+function cadDesenha(k) { const { g } = cadTex.userData; g.fillStyle = '#d8cfa8'; g.fillRect(0, 0, 512, 384); g.strokeStyle = '#9ab0c8'; g.lineWidth = 2; for (let y = 40; y < 384; y += 44) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
+  g.fillStyle = 'rgba(80,60,30,.35)'; g.beginPath(); g.arc(420, 300, 40, 0, 7); g.fill(); g.font = 'italic 700 38px "Comic Sans MS", cursive'; g.fillStyle = '#3a3a48'; g.fillText('Zé: pneu  R$ 40', 30, 72); g.fillText('Dona Cida: R$ 15', 30, 116);
+  g.save(); g.beginPath(); g.rect(0, 140, 30 + 470 * k, 120); g.clip(); g.font = 'italic 900 62px "Comic Sans MS", cursive'; g.fillStyle = '#1a3aa8'; g.fillText('Kauã: R$ 31.870', 26, 214); g.restore(); cadTex.needsUpdate = true; }
+const caneta = new THREE.Mesh(new THREE.CylinderGeometry(.006, .004, .14, 6), new THREE.MeshToonMaterial({ color: '#1a3aa8' })); caneta.position.set(0, -.05, .03); caneta.rotation.x = .9; iB.p.maos.dir.add(caneta);
+
+// ---------- ESCRITÓRIO (E) ----------
+const anelE = E.S.tela.children.find(c => c.geometry && c.geometry.type === 'RingGeometry'); const PONTO0 = E.S.ponto.position.clone();
+
+// ---------- pós (aberração, glitch, flash, card) ----------
+const card = texCanvas(540, 960, () => {});
+const post = new THREE.ShaderMaterial({ uniforms: { tD: { value: rt.texture }, tC: { value: card }, ab: { value: 0 }, gl: { value: 0 }, flash: { value: 0 }, cmix: { value: 0 }, tm: { value: 0 }, vig: { value: .6 } },
+  vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader: `uniform sampler2D tD,tC;uniform float ab,gl,flash,cmix,tm,vig;varying vec2 vUv;float h(float n){return fract(sin(n*12.9898)*43758.5453);}
+  void main(){vec2 uv=vUv;float fr=floor(tm*24.);float row=floor(uv.y*48.);float g=gl*step(.55,h(row+fr*7.))*(h(row*3.1+fr)-.5)*.12;uv.x+=g;
+  vec2 d=(uv-.5)*ab;vec3 c=vec3(texture2D(tD,uv+d).r,texture2D(tD,uv).g,texture2D(tD,uv-d).b);
+  vec2 cu=vUv+vec2(g*1.6,0.);vec3 k=vec3(texture2D(tC,cu+vec2(gl*.012,0.)).r,texture2D(tC,cu).g,texture2D(tC,cu-vec2(gl*.012,0.)).b);
+  c=mix(c,k,cmix);c+=flash*vec3(.85,.95,1.);float v=smoothstep(1.,.3,length((vUv-.5)*vec2(1.,1.5)));c*=mix(1.,v,vig);
+  gl_FragColor=vec4(c,1.);
+  #include <colorspace_fragment>
+  }` });
+const postSc = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), post); quad.frustumCulled = false; postSc.add(quad);
+function desenhaCard(t, k) { const { g } = card.userData, w = 540, h = 960; g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; const j = hash(Math.floor(t * 18)) > .8 ? (hash(Math.floor(t * 18) + 3) - .5) * 14 : 0;
+  g.globalAlpha = k; g.font = '700 30px monospace'; g.fillStyle = '#ff2a3a'; g.fillText('EP.01', w / 2 + j, 380);
+  g.font = '900 104px "Arial Black", Arial, sans-serif'; g.fillStyle = '#ff2a3a'; g.fillText('LIMITE', w / 2 - 4 + j, 470); g.fillStyle = '#2af0ff'; g.fillText('LIMITE', w / 2 + 4 - j, 470); g.fillStyle = '#ffffff'; g.fillText('LIMITE', w / 2 + j * .5, 470);
+  g.fillStyle = '#ff2a3a'; g.fillRect(w / 2 - 150, 535, 300, 4); g.font = '700 40px monospace'; g.fillStyle = '#e8e8f0'; g.fillText('CONTINUA', w / 2 - j, 590);
+  g.globalAlpha = .12; g.fillStyle = '#fff'; for (let y = 0; y < h; y += 4) g.fillRect(0, y, w, 1); g.globalAlpha = 1; card.needsUpdate = true; }
+
+// ---------- utilidades de atuação ----------
+const PI = Math.PI;
+function fala(t, a, b) { if (t < a || t > b) return .03; const u = t - a; return .05 + .24 * Math.abs(Math.sin(u * 12.5)) * (.55 + .45 * Math.sin(u * 4.7 + 1)); }
+const cabW = new THREE.Vector3();
+function olha(ch, alvo, pesoCab = .8) { ch.a.olhar = alvo; ch.p.grupo.updateMatrixWorld(true); ch.p.cabeca.getWorldPosition(cabW); const g = ch.p.grupo; const l = g.worldToLocal(alvo.clone()), hc = g.worldToLocal(cabW.clone());
+  const dx = l.x - hc.x, dy = l.y - hc.y, dz = l.z - hc.z; const yaw = Math.atan2(dx, Math.max(.05, dz)), pit = Math.atan2(dy, Math.hypot(dx, dz));
+  ch.a.faceX = Math.max(-.75, Math.min(.75, yaw / .9 * pesoCab)); ch.a.faceY = Math.max(-.6, Math.min(.6, -pit / .55 * pesoCab)); }
+const hd0 = () => cabeca(kF);
+const cabeca = ch => { ch.p.grupo.updateMatrixWorld(true); return ch.p.cabeca.getWorldPosition(new THREE.Vector3()); };
+function camera(pos, alvo, fov = 40, tremor = 0, t = 0) { cam.position.copy(pos); if (tremor) cam.position.add(V(ruido(t, 1) * tremor, ruido(t + 7, 1.2) * tremor, ruido(t + 3, .9) * tremor * .5)); cam.fov = fov; cam.updateProjectionMatrix(); cam.lookAt(alvo); }
+function luzRosto(C, alvo, int = 1.1) { C.luz.position.copy(cam.position).add(V(.6, .8, 0)); C.luz.target.position.copy(alvo); C.luz.intensity = int; const d = alvo.clone().sub(cam.position).normalize(); C.rim.position.copy(alvo).addScaledVector(d, .9).add(V(0, .5, 0)); }
+function reset(C) { for (const k in C.P) { const a = C.P[k].a; Object.assign(a, { semPiscar: false, faceX: 0, faceY: 0, agacha: 0, senta: 0, passoAmp: 0, breathe: 0, roll: 0, shrug: 0, slouch: 0, gota: -1 }); } }
+
+// ---------- quadro ----------
+let C = F;
+function quadro(t) {
+  post.uniforms.ab.value = .0; post.uniforms.gl.value = 0; post.uniforms.flash.value = 0; post.uniforms.cmix.value = 0; post.uniforms.tm.value = t; post.uniforms.vig.value = .6;
+  if (t < 131) cenaBaile(t);
+  else if (t < 134.6) cenaTorre(t);
+  else if (t < 139) cenaBase(t);
+  else if (t < 143) cenaBeco1(t);
+  else if (t < 147) cenaBorracharia(t);
+  else if (t < 152) cenaNina(t);
+  else if (t < 157) cenaEscritorio(t);
+  else if (t < 162.8) cenaBeco2(t);
+  else cenaCard(t);
+}
+
+// ===== 111–131 baile =====
+function cenaBaile(t) { C = F; reset(F); SF.anima(t); const k = kF.a, n = nF.a, K = kF.p.grupo, N = nF.p.grupo;
+  SF.drones[1].grupo.position.set(Math.cos(t * .3) * 4.5, 6.2, -6 + Math.sin(t * .3) * 2); SF.drones[2].grupo.position.set(Math.cos(t * .3 + 3) * 4.5, 6.3, -6 + Math.sin(t * .3 + 3) * 2);
+  // Kauã: corre (111–111.7), pula na caixa (111.7–112.25), vira para a frente e mira o drone
+  const corre = lin(t, 111, 111.7), pulo = lin(t, 111.7, 112.25);
+  const p0 = V(.55, 0, -2.0), p1 = V(-.35, 0, -2.0), p2 = V(-1.0, .9, -2.2);
+  let pos = vmix(p0, p1, corre); if (t >= 111.7) { pos = vmix(p1, p2, sm(pulo)); pos.y = mix(0, .9, pulo) + Math.sin(pulo * PI) * .55; }
+  k.passoAmp = t < 111.7 ? 1 : 0; k.passo = t * 15; k.agacha = t < 111.7 ? cl((t - 111.5) / .2) * .5 : t < 112.25 ? 0 : .5 * (1 - lin(t, 112.25, 112.6));
+  // mini-salto do tapa (113.5–114)
+  const tapa = lin(t, 113.45, 113.8), volta = lin(t, 114.6, 115.4);
+  if (t > 112.25) pos.y = .9 + Math.sin(lin(t, 113.4, 114.0) * PI) * .16;
+  pos.y -= .22 * k.agacha; K.position.copy(pos); K.rotation.y = t < 112.25 ? -PI / 2 : mix(-PI / 2, .35, ss(t, 112.25, 112.7));
+  // drone congelado (vibra), cai em 127
+  const queda = lin(t, 126.9, 127.45); const prende = t >= 127.45;
+  let dpos = DR0.clone().add(V(Math.sin(t * 31) * .008, Math.sin(t * 2) * .02, 0));
+  if (t > 113.8 && t < 127) dpos.add(V(ruido(t, 2) * .02 * (t < 119 ? 1 : .5), 0, 0));
+  const pegar = () => N.localToWorld(V(0, .78, .26));
+  dr.grupo.scale.setScalar(t < 126.9 ? 1.5 : mix(1.5, 1.05, queda));
+  if (t >= 126.9) { const alvoQ = pegar(); dpos = vmix(DR0, alvoQ, queda * queda); dpos.y += Math.sin(queda * PI) * .25; dr.grupo.rotation.set(queda * 2.4, t * .5, queda * .6); }
+  else dr.grupo.rotation.set(0, .3, 0);
+  if (prende) { dpos = pegar(); dr.grupo.rotation.set(PI, N.rotation.y, .2); }
+  dr.grupo.position.copy(dpos); dr.olho.material && dr.olho.material.color && dr.olho.material.color.set(t > 113.8 ? (Math.sin(t * 20) > 0 && t < 124.5 ? '#ff2a2a' : '#300') : '#ff2a2a');
+  // braço do tapa
+  const sobDrone = DR0.clone().add(V(.02, -.2, 0));
+  if (t < 112.7) { k.armR = [[0, 'rest']]; k.armL = [[0, 'rest']]; }
+  else if (t < 113.45) { k.armR = [[0, K.localToWorld(V(.25, 1.0, .25))]]; }
+  else if (t < 127.0) { k.armR = [[0, tapa < 1 ? vmix(K.localToWorld(V(.25, 1.0, .25)), sobDrone, sm(tapa)) : sobDrone]]; }
+  else k.armR = [[0, vmix(sobDrone, K.localToWorld(V(.28, .7, .2)), ss(t, 127, 127.6))]];
+  k.armL = [[0, t > 119 && t < 127 ? K.localToWorld(V(-.22, .55, .25)) : 'rest']];
+  k.modeR = 'palma';
+  // expressão do Kauã
+  const dh = DR0.clone();
+  k.semPiscar = (t > 111.5 && t < 115) || (t > 119 && t < 124);
+  if (t < 112.4) { olha(kF, t < 111.7 ? p2.clone().add(V(0, .3, 0)) : DR0, .6); k.browDet = .7; k.mCurve = -.2; k.mOpen = .05; }
+  else if (t < 115) { olha(kF, dh, .8); k.browDet = 1; k.mCurve = -.3; k.mOpen = t > 113.8 && t < 114.4 ? .22 : .05; k.eyeOpen = t > 113.8 && t < 114.3 ? .7 : 1; }
+  else if (t < 119) { olha(kF, cabeca(nF), .7); k.browDet = .6; k.browUp = .5; k.mCurve = -.1; k.mOpen = .04; }
+  else if (t < 123) { olha(kF, dh, .35); k.browDet = 1; k.mCurve = -.6; k.mOpen = 0; k.eyeOpen = .75 + .1 * Math.sin(t * 9); k.roll = ruido(t, 1.5) * .04; k.shrug = .6; }
+  else if (t < 127) { const ah = holoF.position.clone(); olha(kF, t < 124.2 ? dh : ah, .35); k.browDet = .3; k.browUp = .6; k.mCurve = t > 124.8 ? .25 : 0; k.mOpen = .05; k.breathe = .04 * Math.sin(t * 3.2); }
+  else { olha(kF, t < 127.6 ? dr.grupo.position : cabeca(nF), .7); k.browDet = .2; k.mCurve = .1; k.mOpen = .05; k.breathe = .05 * Math.sin(t * 3.6); }
+  sangueF(lin(t, 119.6, 121.2));
+  kF.p.palma(t < 113.8 ? 'SINAL' : t < 124.5 ? 'BAIXANDO' : 'R$ 31.870', t < 113.8 ? '#ffd21a' : '#39ff14');
+  // Nina: no topo do paredão até 119; depois desce e pega o drone
+  const kh = cabeca(kF);
+  if (t < 119) { N.position.copy(SF.pos.nina); N.rotation.y = mix(-.2, -1.0, ss(t, 115.0, 115.45)); n.armL = [[0, t > 115.6 && t < 118.4 ? N.localToWorld(V(-.15, .95, .45)) : 'rest']]; n.modeL = t > 115.6 ? 'aponta' : null; n.armR = [[0, 'rest']];
+    olha(nF, t < 115.0 ? dr.grupo.position : kh, .8); n.browDet = t > 115.2 ? 1 : .3; n.browArco = t > 115.2 ? 0 : .3; n.mCurve = t > 115.2 ? -.7 : .4; n.mOpen = fala(t, 115.15, 117.21); n.eyeOpen = t > 115.2 ? .8 : .9; }
+  else { N.position.set(.35, 0, -1.55); N.rotation.y = -.75; const ag = t > 127.45 ? .35 * (1 - lin(t, 127.45, 127.9)) : 0; n.agacha = ag; N.position.y = -.22 * ag;
+    const pegaL = N.localToWorld(V(-.17, .78, .27)), pegaR = N.localToWorld(V(.17, .78, .27));
+    n.armL = [[0, t > 127.2 ? pegaL : 'rest']]; n.armR = [[0, t > 127.2 ? pegaR : 'rest']]; n.modeL = n.modeR = t > 127.4 ? 'grip' : null;
+    olha(nF, t < 127.85 ? dr.grupo.position : kh, .8); n.browDet = t < 127.85 ? .2 : .8; n.browArco = t > 128.9 ? .5 : 0; n.mCurve = t < 127.85 ? -.1 : (t > 128.9 ? .35 : -.3); n.mOpen = fala(t, 127.15, 128.87); }
+  nF.p.anima(t);
+  // efeitos: estouro 113.8
+  const ke = lin(t, 113.8, 114.55); const ep = DR0.clone().add(V(0, -.15, 0));
+  estouro.visible = ke > 0 && ke < 1; estouro.position.copy(ep); estouro.scale.setScalar(.2 + ke * 3.2); estouro.material.opacity = 1 - ke;
+  flashS.visible = ke > 0 && ke < 1; flashS.position.copy(ep); flashS.scale.setScalar(1.6 * (1 - ke) + .2); faiscaF(ep, ke, 1, 1.4, 1.2);
+  post.uniforms.flash.value = t > 113.8 ? Math.exp(-(t - 113.8) * 9) * .9 : 0;
+  // sobrecarga 119–124.5: palma amarela + números verdes do drone para a palma
+  kF.p.anima(t); const palma = kF.p.maos.dir.localToWorld(V(0, -.04, .04));
+  const sob = t > 119 && t < 124.8 ? ss(t, 119, 119.5) * (1 - lin(t, 124.3, 124.8)) : (t > 113.8 && t < 115 ? 1 - lin(t, 113.8, 115) : 0);
+  brilhoPalma.visible = sob > 0; brilhoPalma.position.copy(palma); brilhoPalma.scale.setScalar(.18 + .14 * sob + .06 * Math.sin(t * 30)); brilhoPalma.material.opacity = sob; luzPalma.position.copy(palma); luzPalma.intensity = 1.5 * sob;
+  faiscaQ(palma, t > 119 && t < 124 ? ((t - 119) * 2.5) % 1 : -1, Math.floor((t - 119) * 2.5) * 13, .5, .6);
+  nums.forEach((s, i) => { const f = (t - 119.8) * .9 - i / nums.length; const u = f - Math.floor(f); const on = t > 119.8 && t < 124.6 && f > 0; s.visible = on;
+    if (on) { const a = DR0.clone().add(V((hash(i) - .5) * .5, .15, (hash(i * 2) - .5) * .3)); const m = a.clone().lerp(palma, .5).add(V((hash(i * 3) - .5) * .5, .2, .15)); const p = a.clone().lerp(m, u).lerp(m.clone().lerp(palma, u), u); s.position.copy(p); s.material.opacity = Math.sin(u * PI); s.scale.set(.16 * (1 - u * .5), .06 * (1 - u * .5), 1); } });
+  // holograma 123.0–127
+  const kh2 = ss(t, 122.9, 123.3) * (1 - lin(t, 126.6, 126.9)); holoF.visible = kh2 > 0; holoF.material.opacity = kh2 * (hash(Math.floor(t * 20)) > .08 ? 1 : .4);
+  holoF.position.copy(hd0()).add(V(-.06, -.34, .3)); holoF.scale.set(.25 * (.8 + .2 * kh2), .25 * .293 * (.8 + .2 * kh2), 1);
+  // faíscas da queda
+  faiscaF(dr.grupo.position, t > 126.4 && t < 128.2 ? ((t - 126.4) * 3) % 1 : -1, Math.floor(t * 3) * 7, .5, 1.5);
+  // LZ-00 (147–152 usa este mesmo quadro: ver cenaNina)
+  lzS.visible = false;
+  // ---- câmeras
+  if (t < 113.2) { const u = ss(t, 111, 113.2); camera(vmix(V(.9, 1.3, 1.6), V(.2, 2.0, 1.2), u), vmix(V(0, 1.0, -2.1), V(-.9, 1.9, -2.1), u), 40, .01, t); }
+  else if (t < 115) { const u = ss(t, 113.2, 115); camera(vmix(V(-.15, 1.85, -.65), V(-.25, 1.95, -.85), u), V(-.95, 2.3, -1.95), 38, t > 113.8 ? .045 * Math.exp(-(t - 113.8) * 2.5) + .004 : .004, t); post.uniforms.ab.value = t > 113.8 ? .02 * Math.exp(-(t - 113.8) * 3) : 0; }
+  else if (t < 119) { const u = ss(t, 115, 115.9); const hd = cabeca(nF); const dir = V(-Math.sin(1.0) * -1, 0, 0); camera(vmix(V(.9, 4.6, -1.6), V(1.75, 4.85, -3.55), u), hd.clone().add(V(0, -.08, 0)), 40, .006, t); }
+  else if (t < 123) { const hd = cabeca(kF); const u = lin(t, 119, 123); camera(V(-1.5 + u * .05, 1.6, -.95 + u * .1), hd.clone().add(V(.02, .12, 0)), 40, .012 + .01 * Math.sin(t * 3) ** 2, t); post.uniforms.ab.value = .012 + .008 * Math.abs(Math.sin(t * 5)); post.uniforms.gl.value = hash(Math.floor(t * 8)) > .8 ? .25 : 0; }
+  else if (t < 127) { const hd = cabeca(kF); const u = ss(t, 123, 127); camera(vmix(V(-1.5, 1.6, -.95), V(-1.45, 1.65, -1.15), u), vmix(hd.clone().add(V(-.02, -.02, 0)), hd.clone().add(V(-.02, -.04, 0)), u), 40, .003, t); }
+  else { const u = ss(t, 127, 131); camera(vmix(V(.75, 1.35, 1.25), V(.55, 1.3, .95), u), vmix(V(-.15, 1.45, -1.8), V(-.05, 1.3, -1.7), u), 40, t < 127.7 ? .01 : .003, t); }
+  luzRosto(F, t >= 115 && t < 119 ? cabeca(nF) : t >= 127 ? cabeca(nF) : cabeca(kF), 1.2);
+}
+
+// ===== 131–134.6 torre: guincho destrava, ela desce =====
+function cenaTorre(t) { C = T; reset(T); T.S.anima(t); const j = jT.a, G = jT.p.grupo;
+  const ok = t > 131.7; ledT.material.color.set(ok ? '#39ff14' : (Math.sin(t * 12) > 0 ? '#ff2a3a' : '#500')); ledBrilho.visible = ok; ledBrilho.material.opacity = ok ? .6 + .4 * Math.exp(-(t - 131.7) * 4) : 0; ledLuz.intensity = ok ? .7 : 0;
+  jT.p.pulseira(ok ? 'LIBERADO' : 'LIMITE EXCEDIDO', ok ? '#39ff14' : '#ff2a3a');
+  const desce = ss(t, 133.0, 134.6); G.position.set(0, -desce * 2.2, 0);
+  const gw = G.localToWorld(V(-.12, .78, .12)); T.S.corda(gw);
+  j.armR = [[0, G.localToWorld(V(.1, .95, .3))]]; j.armL = [[0, G.localToWorld(V(-.15, 1.15, .02))]]; j.modeL = 'grip';
+  j.semPiscar = t > 131.6 && t < 132.4;
+  if (t < 131.8) { olha(jT, gw, .9); j.browSad = .6; j.mCurve = -.3; j.mOpen = .04; }
+  else if (t < 132.3) { olha(jT, gw, .9); j.browUp = .9; j.eyeOpen = 1; j.mOpen = .12; j.mCurve = 0; }
+  else { olha(jT, t < 133 ? T.S.ancora : gw.clone().add(V(0, -1, .4)), .6); j.browSad = .7; j.browUp = .5; j.mCurve = .45; j.mOpen = .05; j.breathe = .05 * Math.sin(t * 2.5); }
+  jT.p.anima(t);
+  const hd = cabeca(jT); const u = ss(t, 131, 133);
+  camera(vmix(V(.55, 1.05, 1.15), V(.6, 1.25, 1.6), u).add(V(0, -desce * 2.2, 0)), vmix(gw.clone().add(V(0, .15, 0)), hd.clone().add(V(0, -.15, 0)), u), 40, .004, t);
+  post.uniforms.flash.value = ok ? Math.exp(-(t - 131.7) * 8) * .25 : 0;
+  luzRosto(T, hd, 1.2);
+}
+// ===== 134.6–139 base da torre: pousa e liga =====
+function cenaBase(t) { C = Pb; reset(Pb); Pb.S.anima(t); const j = jP.a, G = jP.p.grupo;
+  const y = 1.4 * (1 - ss(t, 134.6, 135.05)); const ag = t > 135.05 ? .45 * (1 - lin(t, 135.05, 135.6)) : 0; j.agacha = ag; G.position.set(0, y - .22 * ag, 0);
+  Pb.S.corda.position.set(-.12, 10.8 + y, .12);
+  const liga = ss(t, 135.5, 136.0); j.armR = [[0, liga > 0 ? vmix(G.localToWorld(V(.2, .45, .15)), G.localToWorld(V(.1, .98, .34)), liga) : 'rest']];
+  j.armL = [[0, 'rest']]; j.gota = t > 135.4 ? ((t - 135.4) * .6) % 1 : -1;
+  const pulso = jP.p.maos.dir.getWorldPosition(new THREE.Vector3());
+  olha(jP, t < 135.4 ? V(0, 0, .3) : pulso, .7); j.browSad = 1; j.mCurve = t < 135.3 ? -.2 : .15; j.mOpen = fala(t, 135.15, 137.81); j.eyeOpen = .8;
+  jP.p.anima(t);
+  holoP.visible = t > 136.0; holoP.position.copy(pulso).add(V(-.05, -.32, .25)); holoP.material.opacity = ss(t, 136, 136.3) * (Math.sin(t * 6) > -.6 ? 1 : .6);
+  const hd = cabeca(jP); const u = ss(t, 134.6, 139);
+  camera(vmix(V(.9, 1.0, 3.2), V(.6, 1.25, 2.2), u), vmix(V(0, .9, 0), hd.clone().add(V(.08, -.3, 0)), u), 40, t > 135 && t < 135.4 ? .02 : .003, t);
+  luzRosto(Pb, hd, 1.3);
+}
+// ===== 139–143 beco: Kauã sentado, R$ 0,00 =====
+function cenaBeco1(t) { C = Cb; reset(Cb); Cb.S.anima(t); const k = kC.a, G = kC.p.grupo;
+  k.senta = 1; G.position.set(-1.2, -.47, -.6); G.rotation.y = .5;
+  const ergue = ss(t, 139.1, 139.6); k.armL = [[0, vmix(G.localToWorld(V(-.18, .55, .2)), G.localToWorld(V(-.05, .95, .38)), ergue)]];
+  k.armR = [[0, G.localToWorld(V(.25, .5, .3))]];
+  const pulso = kC.p.maos.esq.getWorldPosition(new THREE.Vector3());
+  olha(kC, t < 141.5 ? pulso : cam.position.clone(), .6); k.mCurve = .55; k.mOpen = fala(t, 139.15, 141.99); k.browSad = .5; k.eyeOpen = .7; k.slouch = .4; k.breathe = .05 * Math.sin(t * 3);
+  sangueC(1); kC.p.anima(t);
+  holoC.visible = t > 139.4; holoC.position.copy(pulso).add(V(-.38, .18, .1)); holoC.material.opacity = ss(t, 139.4, 139.7);
+  const hd = cabeca(kC); const u = ss(t, 139, 143);
+  camera(vmix(V(-.35, .85, .45), V(.3, 2.3, 2.6), u), vmix(vmix(hd, pulso, .5), hd.clone().add(V(.2, -.2, 0)), u), 40, .003, t);
+  luzRosto(Cb, hd, 1.3);
+}
+// ===== 143–147 borracharia: Iara anota =====
+function cenaBorracharia(t) { C = B; reset(B); B.S.anima(t); const i = iB.a, G = iB.p.grupo;
+  const esc = lin(t, 143.3, 144.7); cadDesenha(esc);
+  const pen = V(.62 + esc * .34, .965 + (t < 144.75 ? Math.abs(Math.sin(t * 22)) * .012 : .06), -1.78 + Math.sin(t * 17) * .01);
+  i.armR = [[0, pen.clone().add(V(0, .05, .02))]]; i.armL = [[0, G.localToWorld(V(-.22, .5, .3))]];
+  olha(iB, t < 144.9 ? pen : cam.position.clone(), .8); i.mCurve = t > 144.9 ? .9 : .4; i.browArco = t > 144.9 ? .5 : 0; i.mOpen = fala(t, 143.15, 145.99);
+  iB.p.anima(t);
+  const hd = cabeca(iB); const u = ss(t, 144.6, 145.6);
+  camera(vmix(V(.85, 1.55, -.95), V(.95, 1.5, -.6), u), vmix(V(.82, .95, -1.8), hd.clone().add(V(0, -.12, 0)), u), 40, .002, t);
+  luzRosto(B, hd, 1.2);
+}
+// ===== 147–152 baile: Nina vê LZ-00 =====
+function cenaNina(t) { C = F; reset(F); SF.anima(t); const n = nF.a, N = nF.p.grupo, k = kF.a;
+  kF.p.grupo.position.set(-2.4, 0, 1.5); kF.p.grupo.visible = false;
+  N.position.set(.35, -.22 * .7, -1.55); N.rotation.y = .15; n.agacha = .7;
+  const dpos = N.localToWorld(V(0, .62, .3)); dr.grupo.scale.setScalar(1.05); dr.grupo.position.copy(dpos); dr.grupo.rotation.set(PI * .5 + .3, 0, .2);
+  n.armL = [[0, N.localToWorld(V(-.15, .6, .3))]]; n.armR = [[0, N.localToWorld(V(.15, .6, .3))]]; n.modeL = n.modeR = 'grip';
+  const vira = t > 148.1; lzS.visible = vira; lzS.position.copy(dpos).add(V(0, -.06, .16)); lzS.material.opacity = ss(t, 148.1, 148.4) * (hash(Math.floor(t * 15)) > .1 ? 1 : .3);
+  olha(nF, dpos, .9); n.eyeOpen = vira ? mix(.9, .45, ss(t, 148.6, 149.4)) : .9; n.browDet = vira ? .9 : .2; n.mCurve = vira ? -.3 : .1; n.mOpen = fala(t, 147.15, 150.25); n.semPiscar = t > 148 && t < 149.5;
+  faiscaF(dpos, ((t - 147) * 1.2) % 1, Math.floor(t * 1.2) * 5, .3, .5);
+  dr.olho.material && dr.olho.material.color && dr.olho.material.color.set('#200');
+  nF.p.anima(t); estouro.visible = flashS.visible = brilhoPalma.visible = holoF.visible = false; nums.forEach(s => s.visible = false); luzPalma.intensity = 0; faiscaQ(V(), -1);
+  const hd = cabeca(nF); const u = ss(t, 147, 152);
+  camera(vmix(V(.7, 1.2, .5), V(.55, 1.1, -.25), u), vmix(dpos, hd, .55).add(V(0, .05, 0)), 40, .002, t);
+  post.uniforms.gl.value = t > 148.1 && t < 148.6 ? .6 : (hash(Math.floor(t * 6)) > .9 ? .2 : 0); post.uniforms.ab.value = t > 148.1 && t < 148.7 ? .015 : .003;
+  luzRosto(F, hd, 1.2); kF.p.grupo.visible = true;
+}
+// ===== 152–157 escritório =====
+function cenaEscritorio(t) { C = E; const toque = ss(t, 152.8, 153.7); E.S.anima(t, toque);
+  const z = 1 + 4 * ss(t, 153.9, 156.4); E.S.zoom(z, .543, .397); const kz = ss(t, 153.9, 156.4); E.S.ponto.position.lerpVectors(PONTO0, V(0, 0, .02), kz); if (anelE) anelE.position.copy(E.S.ponto.position);
+  const u = ss(t, 152, 157); camera(vmix(V(0, 1.8, 5.6), V(0, 2.5, 1.4), u), V(0, 2.7, -5.9), 40, .002, t);
+  post.uniforms.vig.value = .8; luzRosto(E, V(0, 1.5, -1.4), .4);
+}
+// ===== 157–162.8 beco: a mão aponta a Torre =====
+function cenaBeco2(t) { C = Cb; reset(Cb); Cb.S.anima(t); const k = kC.a, G = kC.p.grupo;
+  G.position.set(.1, 0, .3); G.rotation.y = PI - .55; k.senta = 0;
+  const torre = Cb.S.pos.torre.clone().add(V(0, -10, 0)); const ergue = ss(t, 157.4, 158.5);
+  const ombro = G.localToWorld(V(.2, 1.0, 0)); const apont = ombro.clone().add(torre.clone().sub(ombro).normalize().multiplyScalar(.5));
+  k.armR = [[0, vmix(G.localToWorld(V(.22, .5, .05)), apont, ergue)]]; k.modeR = ergue > .7 ? 'aponta' : null; k.armL = [[0, 'rest']];
+  const mao = kC.p.maos.dir.getWorldPosition(new THREE.Vector3());
+  k.semPiscar = t > 158.4 && t < 160;
+  if (t < 158.5) { olha(kC, torre, .5); k.browSad = .3; k.mCurve = .1; }
+  else if (t < 160.5) { olha(kC, mao, .9); k.eyeOpen = 1; k.browUp = 1; k.browSad = .4; k.mOpen = .1; k.mCurve = -.4; }
+  else { olha(kC, torre, .6); k.eyeOpen = .95; k.browUp = .7; k.mOpen = .05; k.mCurve = -.2; }
+  sangueC(1); kC.p.palma('LZ-00', '#ff2a3a'); kC.p.anima(t);
+  Cb.S.urubu.cabeca && (Cb.S.urubu.cabeca.rotation.y = Math.sin(t * .7) * .2 + .6);
+  const hd = cabeca(kC);
+  if (t < 160) { const u = ss(t, 157, 160); camera(vmix(V(1.2, 1.15, -.75), V(1.1, 1.3, -.95), u), vmix(hd, mao, .4), 40, .002, t); luzRosto(Cb, hd, 1.4); }
+  else { const u = ss(t, 160, 162.8); camera(vmix(V(-.5, 1.4, 2.4), V(-.7, 2.4, 4.2), u), vmix(V(.4, 1.6, -3), V(1.0, 3.6, -30), u), 40, .002, t); luzRosto(Cb, hd, 1.2); }
+}
+// ===== 162.8–165 card + volta ao quadro 0 =====
+function cenaCard(t) { const k = ss(t, 162.8, 163.2); desenhaCard(t, k);
+  if (t < 164.35) { cenaBeco2(Math.min(t, 162.79)); post.uniforms.cmix.value = 1; post.uniforms.gl.value = t < 163.05 ? .8 : (hash(Math.floor(t * 10)) > .75 ? .35 : .05); post.uniforms.ab.value = .006; return; }
+  // 164.35–165: o card se desfaz em glitch para o close da pulseira vermelha da Jussara (casa com o quadro 0)
+  C = T; reset(T); T.S.anima(t); const j = jT.a, G = jT.p.grupo; G.position.set(0, 0, 0); T.S.corda(G.localToWorld(V(-.12, .78, .12)));
+  ledT.material.color.set('#ff2a3a'); ledBrilho.visible = false; ledLuz.intensity = 0; jT.p.pulseira('LIMITE EXCEDIDO', '#ff2a3a');
+  j.armR = [[0, G.localToWorld(V(.12, .95, .3))]]; j.armL = [[0, G.localToWorld(V(-.15, 1.15, .02))]]; j.modeL = 'grip'; j.browSad = .5; j.mCurve = -.2;
+  jT.p.anima(t); const pulso = jT.p.maos.dir.getWorldPosition(new THREE.Vector3()); olha(jT, pulso, .6); jT.p.anima(t);
+  camera(pulso.clone().add(V(.12, .1, .42)), pulso, 40, .002, t); luzRosto(T, pulso, 1.2);
+  const u = lin(t, 164.35, 164.9); post.uniforms.cmix.value = 1 - u; post.uniforms.gl.value = .7 * (1 - u); post.uniforms.ab.value = .01 * (1 - u);
+}
+
+window.renderAt = tt => { const t = tt + T0; quadro(t); r.setRenderTarget(rt); r.render(C.sc, cam); r.setRenderTarget(null); r.render(postSc, postCam); };
+window.dbg = { F, T, Pb, Cb, B, E, cam };
+window.renderAt(+q.get('t') || (T0 ? 0 : 111)); window.pronto = true;
+</script></body></html>
