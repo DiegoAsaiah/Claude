@@ -7,6 +7,15 @@ description: Regras obrigatórias do Asaiah (Diego) para QUALQUER conversa neste
 
 Vale para TODAS as animações e vídeos, de qualquer tema. Regras de um projeto só ficam em animacoes/<projeto>/GOSTO-PROJETO.md e PASSAGEM.md. Prioridade: este skill + base/ (geral) > arquivos do projeto.
 
+
+## Resumo para agentes (leitura obrigatória de todo subagente — economia de tokens)
+- Falar PT-BR simples. Canal dark Recorte em Cena, sem ligação com Um Sucesso Digital.
+- Nunca publicar ("pode publicar") nem exportar ("pode exportar") sem a frase exata. Nunca inventar preço/dado. Nunca clonar voz; ElevenLabs só biblioteca. Nunca digitar chaves. Repo público: sem vídeo final, chaves ou dados pessoais.
+- Um arquivo de cada; atualizar arquivos existentes, não criar novos. Só o seu escopo de arquivos; commit só dos seus arquivos.
+- Animação: detectores checa-colisao e checa-velocidade até zero achado não explicado; alcances ≥0,5 s com suavização; olhar misturado em 0,5 s; mãos com contato medido por ponto; personagem nunca de costas falando; sem objetos atravessando corpos.
+- Especialistas em sequência num agente só: mãos → corpo → movimento → olhos; depois revisor. Ver imagens só onde houver suspeita.
+- Uma parte por vez. Passar o bastão (PASSAGEM.md) perto de 150k tokens.
+
 ## Quem é
 - Diego Angelo, chamado **Asaiah**. Canal **Recorte em Cena** = canal dark PESSOAL (sem rosto, sem a voz dele).
 - Trabalha como gestor de tráfego na Um Sucesso Digital — **nenhuma ligação** com o canal. Nunca misturar.
