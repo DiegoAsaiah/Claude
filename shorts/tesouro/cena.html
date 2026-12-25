@@ -505,9 +505,9 @@ function atuaRasgo(t) {
       P.modeL = 'grip'; if (t > a - .1 && t < b + .1) { PALMAS.push([rasgo.maos.esq, () => discos[d].piv.localToWorld(V(0, 0, -.3))]); const g = Math.sin(cl((t - a) / (b - a)) * Math.PI); P.roll = .12 * g; P.slouch = .1 * g; } }
     // dardos (clique errado 26,25 → dardos 26,85): abaixa e protege a cabeça
     const ab = tk(t, [[26.6, 0], [26.8, 1], [27.55, 1], [27.85, 0]]); P.agacha = ab * .8; pos.y -= .22 * P.agacha; P.shrug = ab; P.slouch = Math.max(P.slouch, .45 * ab);
-    if (t > 26.55 && t < 28.0) { P.armL = [[26.55, 'rest'], [26.8, 'topo'], [27.55, 'topo'], [27.9, 'rest']]; P.armR = P.armL; P.modeL = P.modeR = 'palma'; }
+    if (t > 26.55 && t < 28.0) { P.armL = [[26.55, 'rest'], [26.8, 'nuca'], [27.55, 'nuca'], [27.9, 'rest']]; P.armR = P.armL; P.modeL = P.modeR = 'palma'; }
     // vira para a câmera (alívio), olha a pista no pilar, aponta; volta para a porta e resolve
-    const vira = tk(t, [[27.6, 0], [28.0, 1], [31.3, 1], [31.65, 0]]); if (t > 27.6 && t < 31.7) { rot.y = RP + (.35 - RP) * vira; const pe = Math.sin(cl((t - 27.6) / .4) * Math.PI) + Math.sin(cl((t - 31.3) / .35) * Math.PI); P.passo = pe * 2; P.passoAmp = .3 * Math.min(1, pe); }
+    const vira = tk(t, [[26.5, 0], [26.82, 1], [31.3, 1], [31.65, 0]]); if (t > 26.5 && t < 31.7) { rot.y = RP + (.35 - RP) * vira; const pe = Math.sin(cl((t - 26.5) / .32) * Math.PI) + Math.sin(cl((t - 31.3) / .35) * Math.PI); P.passo = pe * 2; P.passoAmp = .3 * Math.min(1, pe); }
     if (t > 29.9 && t < 31.4) { P.armR = [[29.9, 'rest'], [30.25, V(MURX - .1, 1.0, MURZ + .08)], [31.0, V(MURX - .1, 1.0, MURZ + .08)], [31.35, 'rest']]; P.modeR = 'aponta'; }
     // depois de resolver: recua um passo e vê a porta afundar; entra no corredor
     if (t > 34.1 && t < 35.2) { pos.z += .12 * sm((t - 34.1) / .4); }
@@ -624,7 +624,7 @@ const PLANOS = [ // [t0, set, função câmera (t, k = t - t0)]
   [22.6, 'B', (t, k) => ({ p: rH().add(V(.15, .05, .9 - .05 * k)), a: rH().add(V(0, -.1, 0)), f: 36 })],
   [24.0, 'C', (t, k) => ({ p: V(.35, 1.45, 2.4 - .12 * k), a: V(.3, 1.05, -1.1), f: 46 })],
   [25.15, 'C', (t, k) => ({ p: V(.36, 1.3, -.1), a: V(-.02, 1.2, -1.12), f: 46 })],
-  [26.6, 'C', (t, k) => ({ p: V(1.12, 1.25, -.12), a: V(-.3, 1.3, -.72), f: 56 })],
+  [26.6, 'C', (t, k) => ({ p: V(1.0, 1.0, .2), a: V(-.3, 1.15, -.72), f: 54 })], // ele se encolhe virando para cá: rosto entre os braços // perfil baixo: rosto sob os braços, dardos passam por cima
   [27.95, 'C', (t, k) => ({ ...fc(.08, .85, .02), f: 40 })],
   [28.85, 'C', (t, k) => ({ p: V(MURX, 1.02, .05 - .04 * k), a: V(MURX, 1.02, MURZ), f: 52 })],
   [30.25, 'C', (t, k) => ({ p: V(.2, 1.02, .72), a: V(.2, .98, -1.12), f: 50 })],
