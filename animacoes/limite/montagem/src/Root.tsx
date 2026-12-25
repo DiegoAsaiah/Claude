@@ -10,6 +10,6 @@ export const Root = () => (
     width={1080}
     height={1920}
     // usarImagens=false mostra placeholders até as artes existirem em public/cenas/01.png ... 42.png
-    defaultProps={{ usarImagens: false, usarAudio: false }}
+    defaultProps={{ usarImagens: false, usarSfx: false, usarTrilha: false }}
   />
 );

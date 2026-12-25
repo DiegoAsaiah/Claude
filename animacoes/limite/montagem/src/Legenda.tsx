@@ -25,7 +25,7 @@ export const Legenda: React.FC<{ narracao: string }> = ({ narracao }) => {
   const fala = prepararFala(narracao);
   if (!fala || !fala.tokens.length) return null;
   const total = fala.tokens.reduce((s, t) => s + t.peso, 0);
-  const util = durationInFrames * 0.85;
+  const util = durationInFrames * 0.9;
   let acc = 0;
   const cor = fala.falante === 'VO' ? '#ffffff' : fala.falante === 'IA' || fala.falante === 'VOZ' ? '#ff1e3c' : '#39ff14';
 
