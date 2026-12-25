@@ -33,3 +33,5 @@ Não mexa em base/personagem-3d.js sem provar diferença zero nas partes antigas
 ## Aprendizado
 - Olhar que troca de alvo por `?:` num quadro dá tranco na cabeça (cena09, Téo t 67,1 e 67,9): misture os alvos com pesos sm de 0,4 s (`olharB13`).
 - Parte 7 (cena08): olhar do Téo no b2 trocava para o rosto da Lara num quadro; mistura de 0,5 s. Sem achados novos de olhos nos detectores (não medem olhar): conferido em quadros.
+
+- Olho todo branco = pupila NaN: imprima E.olhar e a posição da pupila antes de mexer em câmera.

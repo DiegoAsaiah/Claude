@@ -11,6 +11,7 @@ Antes de mexer em qualquer coisa, ler os arquivos obrigatórios do CLAUDE.md. De
 - Parte 1: fonte-cena01/c01.js. Montar com `sh fonte-cena01/monta.sh` (gera cena01-parte1.html). O arquivo carrega e renderiza sem erro. Duração ≈ 51,7 s.
 
 ## Parte 1: estado (produtor 2, 25/12)
+- ATUAL: detectores 0+0; especialistas mãos→corpo→movimento→olhos e revisor feitos (ver REVISAO.md). Pupilas estavam NaN desde 20 s (mixV sem duração): corrigido.
 - Bug real achado: no b2 o `const eixo` estava DENTRO de um comentário `//` (a cena quebrava no estábulo; por isso a captura "parecia igual"). Corrigido com `/* */`.
 - Câmeras refeitas: gancho afastado (lago e Arthur inteiros; a Excalibur fincada ainda aparece pouco: conferir), close do b7 por baixo com a espada acima da cabeça, b9/b10 mais abertos (Merlin inteiro).
 - Pedra da praça menor e deslocada para a frente (mundo.js), quem puxa em z −0,42/−0,45, caminho do Arthur reto em z −0,42; cav2 e cav3 fora do caminho do Merlin/Arthur; recuo do cav0 para (−0,75, −1,2).

@@ -241,3 +241,10 @@ Modelo pronto: revisao/index.html + revisao/montar.sh (copiar e trocar as tabela
 - Troca de alvo do olhar sempre por mistura (`mixV(a,b,t,t0,.5)`); polo de cotovelo nunca null→vetor num quadro (fixar no reset).
 - Pegada de cabo com `quatCabo(eixo,palma)`: a palma não pode ficar paralela ao eixo nem vir de (corpo−cabo) quando o cabo passa sobre a cabeça (vira num quadro); usar direção fixa do corpo e arco de lado.
 - Vozes Gemini: com 429 no modelo padrão, usar MODELO=gemini-2.5-flash-preview-tts; passar ao whisper um array float32, não o arquivo; cortar falas por alinhamento palavra a palavra com o roteiro.
+
+## Lições do Rei Arthur (parte 1)
+- Contato com `alvo` Object3D mede a caixa: cabo inclinado engole a mão e esconde a folga. Use alvo função `t=>ponto`.
+- Mão que vira num quadro: `giraMao(mao,q,w,quatRelax(grupo,±1))` (orientação inicial estável).
+- IK no limite do alcance trava em silêncio: cotovelo para seco ou pula. Aproxime o personagem ou solte a mão.
+- Pega levantada a ≥25–30 cm do rosto. Achado em "Tube#0d0d10" = tubo invisível da boca: antebraço raspando o queixo.
+- Pupila sumida (olho branco) = posição NaN. Conferir `E.olhar` com números; função de mistura sem a duração dá NaN.

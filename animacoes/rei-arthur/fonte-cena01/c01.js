@@ -44,29 +44,31 @@ const brilhoEsp = brilho('#fff0b0', 1.2, cena, [0, 0, 0]); brilhoEsp.material.op
 // lugares
 const PRX = 200, PDR = V(PRX, 0, 0);
 const CAV_POS = [V(PRX - .75, 0, -1.2), V(PRX + 1.3, 0, -.35), V(PRX + 2.0, 0, -.6), V(PRX - 2.1, 0, -.9), V(PRX + .75, 0, -1.45), V(PRX - .35, 0, -1.7)]; // em meia-lua ATRÁS e dos lados da pedra (a câmera fica na frente, +z) // cav0 = o que tenta (vai até a pedra)
-const AJ_INI = V(PRX - 1.6, 0, -.36), AJ_PEDRA = V(PRX + .02, 0, -.36); /* -.42 → -.36: de -.42 o IK esticava até o limite e parava (cotovelos 42 m/s² em 29,2; folga da mão E no puxão) */ // quem puxa fica atrás da pedra, de frente para a câmera
+const AJ_INI = V(PRX - 1.6, 0, -.3), AJ_PEDRA = V(PRX + .02, 0, -.3); /* -.42 → -.30: de -.42 o IK esticava até o limite e parava (cotovelos 42 m/s² em 29,2; folga da mão E no puxão) */ // quem puxa fica atrás da pedra, de frente para a câmera
 const MER_INI = V(PRX + 1.5, 0, .95), MER_FIM = V(PRX + .7, 0, -.2); /* já no quadro no início do b9, anda de perfil e para 3/4 antes de falar (antes falava de costas) */ /* ao lado do Arthur (mesmo z): os dois giram 3/4 para a câmera no b10; antes o Merlin ficava de costas */
 // ===================== AJUDAS =====================
 const ry = (A, a) => { A.g.rotation.y = a; };
 const olharPara = (A, from, to) => Math.atan2(to.x - from.x, to.z - from.z);
 const cabeca = A => { A.g.updateMatrixWorld(true); return A.cab.localToWorld(V(0, 0, 0)); };
 function reset(A) { const E = A.E; Object.assign(E, { olhar: null, armR: [[0, 'rest']], armL: [[0, 'rest']], modeR: 'relax', modeL: 'relax', passo: 0, passoAmp: 0, senta: 0, agacha: 0, slouch: 0, shrug: 0, faceX: 0, faceY: 0, nod: 0, mOpen: 0, mCurve: .05, browUp: .1, browDet: 0, browSad: 0, eyeOpen: 1, roll: 0, giro: 0, poloR: V(1, -.7, -.2), poloL: V(-1, -.7, -.2), /* polo fixo: trocar null→vetor num quadro dava tranco no cotovelo */ apertoCurl: .95, semPiscar: false }); E.breathe = 0; }
-const mixV = (a, b, t, t0, d) => a.clone().lerp(b, sm((t - t0) / d)); // troca de alvo sempre misturada (nunca num quadro)
+const mixV = (a, b, t, t0, d = .5) => a.clone().lerp(b, sm((t - t0) / d)); // troca de alvo sempre misturada (nunca num quadro)
 const resp = (t, s = 0) => Math.sin(t * 1.9 + s) * .012;
 // mãos num cabo: devolve as chaves para o braço e a orientação; w = peso (0 descanso → 1 no cabo)
 function maoNoCabo(A, s, C, eixo, palma, t0, t1, esc) { const q = quatCabo(eixo, palma, s); const Wr = punhoPara(C, q, esc); const k = s > 0 ? 'armR' : 'armL';
   A.E[k] = [[t0, A.E[k][0][1]], [t1, Wr]]; A.E[s > 0 ? 'modeR' : 'modeL'] = 'aperto'; return q; }
 // ===================== ESPADA DA PEDRA (uma função de posição para espada e mãos) =====================
 const H0 = PEDRA_TOPO + .4 + .114;                   // centro do cabo com a lâmina fincada (40 cm de lâmina à mostra)
-const SAIDA = .78 - .4 + .07 + .05;                  // quanto sobe até a ponta sair da bigorna
+const SAIDA = .78 - .4 + .02;                        // quanto sobe até a ponta sair da bigorna
 function espPose(t) { // centro do cabo e eixo (para onde a lâmina aponta)
   let C = V(PRX, H0, 0), eixo = V(0, -1, 0);
   if (t >= AP.aPuxa) { const u = sm((t - AP.aPuxa) / (AP.aSai - AP.aPuxa)); const tranco = t < AP.aPuxa + .5 ? 0 : u; C.y = H0 + SAIDA * Math.pow(tranco, 1.4); }
   if (t >= AP.aErgue) { const u = sm((t - AP.aErgue) / (AP.aErgueF - AP.aErgue)); const ang = u * Math.PI; // gira pela frente: lâmina para baixo → para a frente → para cima
-    eixo = V(Math.sin(ang) * .6, -Math.cos(ang), Math.sin(ang) * .2).normalize(); /* arco de lado: eixo nunca paralelo à palma (antes degenerava em ang=π/2) */ { const S0 = V(PRX, H0 + SAIDA, 0), K = V(PRX - .02, 1.2, .12), E0 = V(PRX - .04, .98, .06); C = S0.multiplyScalar((1 - u) * (1 - u)).add(K.multiplyScalar(2 * u * (1 - u))).add(E0.multiplyScalar(u * u)); /* Bezier: termina na frente do peito (abaixo do queixo, ~30 cm à frente), lâmina para cima (mais perto do rosto o cotovelo subia ao lado do queixo; mais alto o braço não alcançava) */ } /* arco para a frente: longe do queixo */ /* cabo ao lado do rosto (lado oposto à câmera do close): na frente tapava o rosto; com 1,42/−.28 o antebraço passava na boca (32,3–33,1) */ }
-  if (t >= AP.aBaixa) { const r0 = cl((t - AP.aBaixa) / (AP.aBaixaF - AP.aBaixa)), u = sm(r0), uy = sm(cl((r0 - .3) / .7)); /* primeiro afasta do rosto, depois desce */ const y0 = C.y; C.lerp(V(PRX - .08, .9, -.1), u); C.y = L(y0, .9, uy); /* perto do centro: a mão E cruzando muito esticava o braço até o limite (cotovelo 50 m/s² em 42,1) */ C.z += .14 * Math.sin(Math.PI * u); C.x -= .04 * Math.sin(Math.PI * u); /* arco para a frente e para o lado: o antebraço não passa rente ao queixo */ /* baixa pela frente, longe da cabeça (antes a mão E entrava 12 cm na cabeça em 41,87) */ eixo.lerp(V(-.2, .95, .2), u).normalize(); }
+    eixo = V(Math.sin(ang) * .6, -Math.cos(ang), Math.sin(ang) * .2).normalize(); /* arco de lado: eixo nunca paralelo à palma (antes degenerava em ang=π/2) */ { const S0 = V(PRX, H0 + SAIDA, 0), K = V(PRX - .02, 1.16, .02), E0 = V(PRX - .04, .98, .04); C = S0.multiplyScalar((1 - u) * (1 - u)).add(K.multiplyScalar(2 * u * (1 - u))).add(E0.multiplyScalar(u * u)); /* Bezier: termina na frente do peito (abaixo do queixo, ~30 cm à frente), lâmina para cima (mais perto do rosto o cotovelo subia ao lado do queixo; mais alto o braço não alcançava) */ } /* arco para a frente: longe do queixo */ /* cabo ao lado do rosto (lado oposto à câmera do close): na frente tapava o rosto; com 1,42/−.28 o antebraço passava na boca (32,3–33,1) */ }
+  if (t >= AP.aBaixa) { const r0 = cl((t - AP.aBaixa) / (AP.aBaixaF - AP.aBaixa)), u = sm(r0), uy = sm(cl((r0 - .3) / .7)); /* primeiro afasta do rosto, depois desce */ const y0 = C.y; C.lerp(V(PRX - .08, .9, -.1), u); C.y = L(y0, .9, uy); /* perto do centro: a mão E cruzando muito esticava o braço até o limite (cotovelo 50 m/s² em 42,1) */ /* baixa pela frente, longe da cabeça (antes a mão E entrava 12 cm na cabeça em 41,87) */ eixo.lerp(V(-.2, .95, .2), u).normalize(); }
   return { C, eixo };
 }
+// pontos de pegada do quadro (para o medidor de contato do detector: caixa de objeto inclinado engole a mão e não mede nada)
+const ALV = {};
 // ===================== ATUAÇÃO POR QUADRO =====================
 function prepara(t, k, b) {
   const all = [AV, AJ, MER, ...CAV]; all.forEach(reset);
@@ -86,8 +88,8 @@ function prepara(t, k, b) {
   AJ.g.visible = k === 'b2' || naPraca; ESP.visible = naPraca; VAS.visible = k === 'b2';
   if (k === 'b2') { const E = AJ.E; AJ.g.position.set(100, 0, -.3); ry(AJ, .15); E.breathe = resp(t);
     const varre = b < 2.6 ? 1 : 1 - sm((b - 2.6) / .5); const fase = Math.sin(b / 1.3 * Math.PI * 2) * varre;
-    const base = AJ.g.localToWorld(V(.3 + fase * .22, .02, .62)); const topo = AJ.g.localToWorld(V(-.32, 1.15, .38)); /* cabo na frente do corpo, sem cruzar o tronco */ const eixo = topo.clone().sub(base).normalize();
-    const pR = base.clone().addScaledVector(eixo, .62), pL = base.clone().addScaledVector(eixo, .92);
+    const base = AJ.g.localToWorld(V(.3 + fase * .2, .02, .42)); const topo = AJ.g.localToWorld(V(-.3, 1.2, .26)); /* cabo na frente do corpo, sem cruzar o tronco */ const eixo = topo.clone().sub(base).normalize();
+    const pR = base.clone().addScaledVector(eixo, .74), pL = base.clone().addScaledVector(eixo, 1.0); ALV.vasR = pR; ALV.vasL = pL;
     const corpoC = AJ.g.localToWorld(V(0, .9, 0));
     const qR = quatCabo(eixo, corpoC.clone().sub(pR).setY(0), 1), qL = quatCabo(eixo, corpoC.clone().sub(pL).setY(0), -1);
     E.armR = [[0, punhoPara(pR, qR, ESCJ)]]; E.armL = [[0, punhoPara(pL, qL, ESCJ)]]; E.modeR = E.modeL = 'aperto'; E.apertoCurl = 1.1; E.poloR = V(1, -.6, -.3); E.poloL = V(-1, -.6, -.3);
@@ -108,7 +110,7 @@ function praçaAtua(t, k, b) {
   const dAnda = L(olharPara(AJ, AJ_INI, PDR), olharPara(AJ, AJ_INI, AJ_PEDRA), sm((t - AP.aAnda) / .5)); ry(AJ, L(L(dAnda, 0, sm((t - AP.aAndaF + .3) / .7)), .75, giroM)); // giros contínuos (sem salto)
   const sp = espPose(t); poeObjeto(ESP, sp.C, sp.eixo);
   const alvoOlhar = t < AP.aOlha ? (t < bt('b5', 0) ? PDR.clone().setY(.8) : cabeca(CAV[0])) : sp.C.clone();
-  E.olhar = mixV(mixV(PDR.clone().setY(.8), cabeca(CAV[0]), t, bt('b5', 0)), sp.C.clone(), t, AP.aOlha - .2, .5);
+  E.olhar = mixV(mixV(PDR.clone().setY(.8), cabeca(CAV[0]), t, bt('b5', 0), .5), sp.C.clone().addScaledVector(sp.eixo, .3), t, AP.aOlha - .2, .5); /* olha a lâmina (30 cm do cabo): o cabo fica perto demais do rosto e as pupilas sumiam */
   // pegada nas duas mãos (desde alcançar até baixar a espada)
   let qR = null, qL = null, w = 0, wL = 0;
   if (t >= AP.aVai) {
@@ -124,6 +126,7 @@ function praçaAtua(t, k, b) {
   const puxa = t >= AP.aToca && t < AP.aErgue ? 1 : 0;
   const esforco = sm((t - AP.aPuxa) / .4) * (1 - sm((t - AP.aSai) / .3)) * (t >= AP.aPuxa ? 1 : 0);
   E.agacha = .34 * sm((t - AP.aVai) / .6) * (1 - sm((t - AP.aPuxa - .5) / 1.2)); E.slouch = .3 * sm((t - AP.aVai) / .6) * (1 - sm((t - AP.aPuxa) / 1.0)) - .12 * esforco;
+  { const ol = sm((t - AP.aSai + 1.2) / .8) * (1 - sm((t - AP.aErgueF) / .8)); E.nod -= .3 * ol; /* olha a espada subir: queixo para cima e para trás (o antebraço passava rente ao queixo) */ }
   E.browDet = .6 * esforco; E.mCurve = -.15 * esforco; E.semPiscar = esforco > .2; E.shrug = .4 * esforco;
   // reação: surpresa → sorriso (duas batidas)
   if (t >= AP.aSai) { const s1 = sm((t - AP.aSai) / .4), s2 = sm((t - bt('b7', 3.6)) / .5); E.eyeOpen = 1 + .18 * s1 * (1 - s2); E.browUp = .1 + .7 * s1 - .3 * s2; E.mOpen = .25 * s1 * (1 - s2); E.mCurve = L(.05, .55, s2); }
@@ -158,7 +161,7 @@ function praçaAtua(t, k, b) {
     MER.P.anima(t); giraMao(MER.P.maos.esq, q, 1); poeObjeto(CAJ, hand.clone().add(V(0, -.05, 0)), V(0, 1, 0)); CAJ.position.y = hand.y - .02; }
 }
 function atuaCav0(A, t, sp) { const E = A.E; // o cavaleiro grande: tenta e falha
-  const naPedra = V(PRX + .02, 0, -.45);
+  const naPedra = V(PRX + .02, 0, -.36); /* -.45 → -.36: a mão D não alcançava o cabo (folga ~10 cm, medida com alvo-função) */
   const caminho = [[0, naPedra], [AP.cRecua, naPedra], [AP.cRecuaF, V(PRX - .75, 0, -1.2)]];
   const c = anda(A, t, caminho, A.cor.esc, .6);
   const recuando = t > AP.cRecua && t < AP.cRecuaF;
@@ -190,7 +193,7 @@ function camDe(t) { const [k, b] = batida(t); let cp, ca, fov = 32, lugar = 'pra
     case 'b4': { const u = sm(b / 3.2); const C = V(PRX, H0, 0); cp = add(C, L(.75, .45, u), L(.05, .02, u), L(.6, .8, u)); ca = add(C, 0, -.1, 0); fov = 30; break; }
     case 'b5': cp = V(PRX + .9, 1.15, 2.4); ca = V(PRX, .85, -.4); fov = 36; break;
     case 'b6': { const u = sm(b / 6.4); cp = V(PRX + L(.6, .7, u), L(1.4, 1.15, u), L(3.6, 2.5, u)); ca = V(PRX - L(.7, 0, sm(b / 3)), .85, -.3); fov = 36; break; }
-    case 'b7': if (b < 2.6) { cp = V(PRX + .7, .95, 2.1); ca = V(PRX, 1.05, -.4); fov = 40; } else { const f = cabeca(AJ); cp = add(f, .6, .02, 1.5); ca = add(f, -.04, .22, 0); fov = 46; /* na altura do rosto (de baixo as mãos tapavam o rosto); mira acima para a lâmina caber */ } break;
+    case 'b7': if (b < 2.6) { cp = V(PRX + .7, .95, 2.1); ca = V(PRX, 1.05, -.4); fov = 40; } else { const f = cabeca(AJ); cp = add(f, .6, .02, 1.5); ca = add(f, -.04, .02, 0); fov = 50; /* na altura do rosto (de baixo as mãos tapavam o rosto); rosto acima da legenda, lâmina no quadro */ } break;
     case 'b8': { const u = sm(b / 4.6); cp = V(PRX + L(.3, .6, u), .35, L(3.0, 2.6, u)); ca = V(PRX, 1.2, -.5); fov = 48; break; }
     case 'b9': cp = V(PRX + .2, 1.25, 4.2); ca = V(PRX + .55, 1.0, 0); fov = 46; break; /* Arthur inteiro à esquerda, Merlin entra pela direita */
     case 'b10': { const u = sm(b / 6.9); const m = cabeca(AJ).lerp(cabeca(MER), .5); cp = add(m, L(.3, .2, u), -.05, L(3.4, 3.0, u)); ca = add(m, -.02, -.12, 0); fov = 44; /* os dois inteiros do peito para cima, chapéu dentro */ break; }
@@ -228,10 +231,12 @@ window.__cena = { THREE, cena, camera: cam, renderer: r, personagens: { arthurVe
   cortes: CORTES, soCortes: true,
   ignorar: [ESP, EXC, VAS, CAJ, LAGO.userData.agua], // objetos segurados (contato medido abaixo) e a água
   contatos: [
-    { nome: 'arthur-cabo-D', mao: AJ.P.maos.dir, alvo: ESP, t0: AP.aToca, t1: AP.aBaixa, max: .09 },
-    { nome: 'arthur-cabo-E', mao: AJ.P.maos.esq, alvo: ESP, t0: AP.aToca, t1: AP.aBaixa, max: .09 },
-    { nome: 'cav-cabo-D', mao: CAV[0].P.maos.dir, alvo: ESP, t0: AP.cToca, t1: AP.cSolta, max: .09 },
-    { nome: 'cav-cabo-E', mao: CAV[0].P.maos.esq, alvo: ESP, t0: AP.cToca, t1: AP.cSolta, max: .09 },
+    { nome: 'arthur-cabo-D', mao: AJ.P.maos.dir, alvo: t => { const e = espPose(t); return e.C.clone().addScaledVector(e.eixo, .042); }, t0: AP.aToca, t1: AP.aBaixa, max: .07 },
+    { nome: 'arthur-cabo-E', mao: AJ.P.maos.esq, alvo: t => { const e = espPose(t); return e.C.clone().addScaledVector(e.eixo, -.042); }, t0: AP.aToca, t1: AP.aBaixa, max: .07 },
+    { nome: 'cav-cabo-D', mao: CAV[0].P.maos.dir, alvo: t => { const e = espPose(t); return e.C.clone().addScaledVector(e.eixo, .042); }, t0: AP.cToca, t1: AP.cSolta, max: .07 },
+    { nome: 'cav-cabo-E', mao: CAV[0].P.maos.esq, alvo: t => { const e = espPose(t); return e.C.clone().addScaledVector(e.eixo, -.042); }, t0: AP.cToca, t1: AP.cSolta, max: .07 },
+    { nome: 'vassoura-D', mao: AJ.P.maos.dir, alvo: () => ALV.vasR, t0: bt('b2', 0) + .05, t1: bt('b3', 0) - .05, max: .07 },
+    { nome: 'vassoura-E', mao: AJ.P.maos.esq, alvo: () => ALV.vasL, t0: bt('b2', 0) + .05, t1: bt('b3', 0) - .05, max: .07 },
     { nome: 'velho-excalibur', mao: AV.P.maos.dir, alvo: EXC, t0: 0, t1: bt('b2', 0) - .05, max: .09 },
     { nome: 'merlin-cajado', mao: MER.P.maos.esq, alvo: CAJ, t0: AP.mAnda, t1: FIM - .05, max: .12 }] };
-window.__AP = AP; window.__cabAJ = () => cabeca(AJ); window.__esp = espPose; window.pronto = true;
+window.__AP = AP; window.__cabAJ = () => cabeca(AJ); window.__esp = espPose; window.__AJ = AJ; window.pronto = true;

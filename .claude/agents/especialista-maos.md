@@ -34,3 +34,5 @@ Não mexa em base/personagem-3d.js sem provar diferença zero nas partes antigas
 - Resgate com várias pessoas: média ponderada das mãos delas deriva para a próxima antes de soltar a atual (cena08, Caio t 96,5 e 97,3, folga 42 cm). Misture do mais novo para o mais antigo (lerp em sequência): quem está sendo segurado fica por cima; na volta, congele a mão da pessoa no instante da soltura (`saida(min(e,AJ.p))`).
 - Primeiro resgate começando por cima da mão na porta trocava a pose num quadro (cena08, Caio t 91,27): a base da mistura é onde a mão já está (pose da porta), não um neutro fixo.
 - Palma espalmada (`palmaL`) ligada no início do alcance gira a mão num quadro (cena08, Lara t 41,27, 77 m/s²): ligue só quando a mão chega ao vidro.
+
+- Contato por função (não caixa); giraMao com q0; IK no limite = solte a mão ou aproxime.
