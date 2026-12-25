@@ -36,9 +36,9 @@ function cartoesFinais(t){const [k,b]=batida(t);
     const p1='COMENTA: ',p2='SIM',p3=' ou ',p4='NÃO';const ws=[p1,p2,p3,p4].map(s=>ui.measureText(s).width);let x=W/2-ws.reduce((a,b)=>a+b,0)/2;ui.textAlign='left';
     [[p1,'#ffffff'],[p2,'#5ee06a'],[p3,'#ffffff'],[p4,'#ff5a4a']].forEach(([s,c],i)=>{textoContorno(s,x,y,tam,c);x+=ws[i];});ui.restore();}}
 function telaFinal(t){const x=t-FINAL0;ui.fillStyle='rgba(0,0,0,.4)';ui.fillRect(0,0,W,H);
-  const a=sm((x-.4)/.4);ui.save();ui.globalAlpha=a;ui.textAlign='left';ui.textBaseline='middle';textoContorno('A HISTÓRIA DELA',W*.07,H*.44,86*PX);
+  const a=sm((x-.4)/.4);ui.save();ui.globalAlpha=a;ui.textAlign='left';ui.textBaseline='middle';textoContorno('ASSISTA TAMBÉM',W*.07,H*.44,86*PX);
   // seta para o espaço do vídeo indicado (à direita)
-  const sx=W*.07+ui.measureText('A HISTÓRIA DELA').width+30*PX,sy=H*.44,ex=W*.555+8*PX*Math.sin(x*3.2);ui.lineCap='round';ui.lineJoin='round';
+  const sx=W*.07+ui.measureText('ASSISTA TAMBÉM').width+30*PX,sy=H*.44,ex=W*.555+8*PX*Math.sin(x*3.2);ui.lineCap='round';ui.lineJoin='round';
   for(const [lw,c] of [[26*PX,'#000'],[14*PX,'#f2c230']]){ui.strokeStyle=c;ui.lineWidth=lw;ui.beginPath();ui.moveTo(sx,sy);ui.lineTo(ex,sy);ui.moveTo(ex-34*PX,sy-30*PX);ui.lineTo(ex,sy);ui.lineTo(ex-34*PX,sy+30*PX);ui.stroke();}
   ui.restore();
   if(GUIAS){ui.save();ui.setLineDash([12*PX,10*PX]);ui.lineWidth=3*PX;ui.strokeStyle='rgba(255,255,255,.7)';ui.strokeRect(W*.58,H*.3,W*.34,H*.34);ui.beginPath();ui.arc(W*.26,H*.72,H*.1,0,7);ui.stroke();ui.restore();}}
