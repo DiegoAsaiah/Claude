@@ -141,7 +141,7 @@ racha.rotation.x = -Math.PI / 2; racha.position.set(0, .002, .31); plat.add(rach
 const lascas = [...Array(6)].map(() => { const m = obj(new THREE.DodecahedronGeometry(.04), '#9a7e5c', PAI, .004); m.visible = false; return m; });
 // borda de cima (onde ele se agarra), y = 3.5
 const BORDA = 3.5; caixa(1.4, .14, .22, toon('#ffffff', { map: texRocha('#a88a66', '#7a6248', '#5f8f3a') }), CLX, BORDA - .07, PZ + .1, .01);
-folhagem(CLX - .4, BORDA + .05, PZ + .1, .6); folhagem(CLX + .5, BORDA + .05, PZ + .05, .5);
+folhagem(CLX - .8, BORDA + .05, PZ + .1, .6); folhagem(CLX + .85, BORDA + .05, PZ + .05, .5);
 // pedra solta
 const pedra = obj(new THREE.DodecahedronGeometry(.16), '#8a7258', PAI, .01);
 const splashA = [...Array(10)].map(() => { const n = nuvem('#ffffff'); n.visible = false; return n; });
@@ -165,21 +165,28 @@ function cordaB(a, b, flecha) { const pts = []; for (let i = 0; i <= 24; i++) { 
 for (const z of [-.42, .42]) { const m = new THREE.Mesh(cordaB(V(PB0 - .15, 1.05, z), V(PB1 + .15, 1.05, z), .22), cordaMat); PAI.add(m); cordas.push(m); }
 const cordaSolta = new THREE.Group(); PAI.add(cordaSolta); // parte final que arrebenta (x > 1.8)
 
-// ---------- C: PORTA DOS DISCOS (ruína; parede z = -1.2) ----------
+// ---------- C: PORTA DOS DISCOS (ruína; parede z = -1.2 com VÃO atrás da porta; a porta afunda no chão e revela o corredor) ----------
 novoSet('C', '#6f8f6a');
 const texRu = rep(texBloco('#b8a67e', '#a8966e', '#6e6046'), 4, 3);
-{ const p = plano(8, 6, toon('#ffffff', { map: texRu }), 0, 3, -1.2); const ch = plano(8, 8, toon('#ffffff', { map: rep(texBloco('#9a8a66', '#8c7c5a', '#5e5038'), 6, 6) }), 0, 0, 1.5); ch.rotation.x = -Math.PI / 2;
+{ const tW = (w, h, rx, ry) => toon('#ffffff', { map: rep(texBloco('#b8a67e', '#a8966e', '#6e6046'), rx, ry) });
+  plano(3.2, 6, tW(3.2, 6, 1.6, 3), -2.4, 3, -1.2); plano(3.2, 6, tW(3.2, 6, 1.6, 3), 2.4, 3, -1.2); plano(1.6, 3.7, tW(1.6, 3.7, .8, 1.85), 0, 4.15, -1.2);
+  const ch = plano(8, 8, toon('#ffffff', { map: rep(texBloco('#9a8a66', '#8c7c5a', '#5e5038'), 6, 6) }), 0, 0, 1.5); ch.rotation.x = -Math.PI / 2;
+  // corredor escuro atrás da porta (com tochas lá dentro)
+  const tc = toon('#ffffff', { map: rep(texBloco('#6e6046', '#5e5038', '#2e2618'), 2, 1) });
+  const cf = plano(1.6, 4, toon('#ffffff', { map: rep(texBloco('#7a6a4e', '#6a5a40', '#2e2618'), 2, 5) }), 0, .002, -3.2); cf.rotation.x = -Math.PI / 2;
+  plano(4, 2.3, tc, -.8, 1.15, -3.2, Math.PI / 2); plano(4, 2.3, tc, .8, 1.15, -3.2, -Math.PI / 2); const ct = plano(1.6, 4, '#2e2618', 0, 2.3, -3.2); ct.rotation.x = Math.PI / 2;
+  plano(1.6, 2.3, new THREE.MeshBasicMaterial({ color: '#120d07' }), 0, 1.15, -5.1);
+  for (const [x, z] of [[-.75, -2.2], [.75, -3.3]]) { const fo = brilho('#ffa040'); fo.position.set(x * .95, 1.55, z); fo.scale.setScalar(.35); fo.userData.fogo = z; }
   for (const s of [-1, 1]) { const c = caixa(.4, 2.6, .4, toon('#ffffff', { map: rep(texBloco('#c2b088', '#ae9c74', '#6e6046'), 1, 3) }), s * 1.05, 1.3, -1.05, .01); }
   caixa(2.5, .35, .45, '#a8966e', 0, 2.55, -1.05, .01);
-  for (let i = 0; i < 5; i++) { const v = obj(new THREE.CylinderGeometry(.015, .015, 1.4 + i * .2, 6), '#4a8a2a', PAI, .004); v.position.set(-1.6 + i * .8, 2.4, -1.15); v.rotation.z = Math.sin(i) * .1; }
+  for (let i = 0; i < 5; i++) { const v = obj(new THREE.CylinderGeometry(.015, .015, 1.4 + i * .2, 6), '#4a8a2a', PAI, .004); v.position.set([-1.75, -1.4, 1.4, 1.75, 2.1][i], 2.4, -1.15); v.rotation.z = Math.sin(i) * .1; }
   for (let i = 0; i < 5; i++) folhagem(-2.6 + i * 1.3, 3.0 + (i % 2) * .4, -1.1, .8);
   folhagem(-1.9, .1, -.6, .7); folhagem(1.9, .1, -.5, .7);
-  // dardos: furos no pilar esquerdo
-  for (let i = 0; i < 3; i++) { const f = new THREE.Mesh(new THREE.CircleGeometry(.025, 12), new THREE.MeshBasicMaterial({ color: '#1a120a' })); f.position.set(-.849, 1.26 + i * .07, -.62 - i * .06); f.rotation.y = Math.PI / 2; PAI.add(f); }
 }
-// pilar esquerdo estende para a frente (para os furos); bloco lateral
-caixa(.1, .5, .5, '#b09e76', -.9, 1.3, -.65, .008);
-caixa(.1, .5, .5, '#b09e76', .9, 1.3, -.65, .008);
+// bloco à esquerda com os furos dos dardos (os dardos atravessam e cravam no pilar da direita)
+const DART_Y = i => 1.44 + i * .075, DART_Z0 = i => -.63 - i * .04, DART_X1 = .845, DART_Z1 = i => -.9 - i * .05;
+caixa(.1, .5, .5, '#b09e76', -.9, 1.45, -.65, .008);
+for (let i = 0; i < 3; i++) { const f = new THREE.Mesh(new THREE.CircleGeometry(.03, 12), new THREE.MeshBasicMaterial({ color: '#1a120a' })); f.position.set(-.849, DART_Y(i), DART_Z0(i)); f.rotation.y = Math.PI / 2; PAI.add(f); }
 const porta = new THREE.Group(); porta.position.set(0, 0, -1.17); PAI.add(porta);
 caixa(1.7, 2.35, .08, toon('#ffffff', { map: rep(texBloco('#8a7a5a', '#7c6c4e', '#4e4230'), 2, 3) }), 0, 1.17, 0, .01, porta);
 const SIMB = ['sol', 'lua', 'peixe'];
@@ -188,22 +195,27 @@ function desenhaSimb(g, tipo, x, y, s, cor) { g.save(); g.translate(x, y); g.sca
   if (tipo === 'lua') { g.beginPath(); g.arc(0, 0, 20, .5, 5.2, false); g.arc(9, -4, 15, 4.6, .9, true); g.closePath(); g.fill(); }
   if (tipo === 'peixe') { g.beginPath(); g.ellipse(-3, 0, 17, 10, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(12, 0); g.lineTo(24, -11); g.lineTo(24, 11); g.closePath(); g.fill(); g.fillStyle = '#2a2016'; g.beginPath(); g.arc(-12, -2, 3, 0, 7); g.fill(); }
   g.restore(); }
-const texDisco = canvasTex(256, 256, g => { g.fillStyle = '#c8b48a'; g.beginPath(); g.arc(128, 128, 128, 0, 7); g.fill(); g.strokeStyle = '#6e5a3a'; g.lineWidth = 8; g.beginPath(); g.arc(128, 128, 120, 0, 7); g.stroke(); g.beginPath(); g.arc(128, 128, 40, 0, 7); g.stroke();
-  for (let i = 0; i < 3; i++) { const a = -Math.PI / 2 + i * 2.094; desenhaSimb(g, SIMB[i], 128 + Math.cos(a) * 78, 128 + Math.sin(a) * 78, 1.35, '#5a4428'); g.save(); g.translate(128, 128); g.rotate(a + 1.047); g.fillStyle = '#6e5a3a'; g.fillRect(40, -3, 80, 6); g.restore(); } });
-const DY = [1.42, 1.02, .62], DR = .19;
+const SCOR = { sol: '#8a4a10', lua: '#2a3a6a', peixe: '#1a5a5a' };
+// disco: 3 símbolos a 120°; o de cima (sob a seta) é o que vale
+const DR = .19, STEP = 2 * Math.PI / 3;
+const texDisco = canvasTex(256, 256, g => { g.fillStyle = '#d2c098'; g.beginPath(); g.arc(128, 128, 128, 0, 7); g.fill(); g.strokeStyle = '#6e5a3a'; g.lineWidth = 8; g.beginPath(); g.arc(128, 128, 120, 0, 7); g.stroke(); g.beginPath(); g.arc(128, 128, 30, 0, 7); g.stroke();
+  for (let i = 0; i < 3; i++) { const a = Math.PI + i * STEP; desenhaSimb(g, SIMB[i], 128 + Math.cos(a) * 74, 128 + Math.sin(a) * 74, 1.75, SCOR[SIMB[i]]); g.save(); g.translate(128, 128); g.rotate(a + STEP / 2); g.fillStyle = '#6e5a3a'; g.fillRect(30, -3, 90, 6); g.restore(); } });
+const DY = [1.42, .98, .54];
 const discos = DY.map(y => { const piv = new THREE.Group(); piv.position.set(0, y, .05); porta.add(piv);
   const d = obj(new THREE.CylinderGeometry(DR, DR, .06, 40), [toon('#a8966e'), toon('#ffffff', { map: texDisco }), toon('#a8966e')], piv, .006); d.rotation.x = Math.PI / 2;
-  const sel = new THREE.Mesh(new THREE.RingGeometry(.05, .062, 24), luzMat('#ffd84a', 0)); sel.position.set(0, DR * .61, .035); piv.add(sel);
+  const pino = obj(new THREE.CylinderGeometry(.022, .026, .07, 12), '#7a6040', piv, .004); pino.rotation.x = Math.PI / 2; pino.position.set(0, 0, .06); // pino central (pega aqui para girar)
+  const sel = new THREE.Mesh(new THREE.RingGeometry(DR + .005, DR + .03, 40), luzMat('#7dff6a', 0)); sel.position.set(0, y, .09); porta.add(sel);
   return { piv, d, sel }; });
-// marcador fixo (moldura em cima de cada disco)
-for (const y of DY) { const m = obj(new THREE.ConeGeometry(.03, .05, 3), '#5a4428', porta, .004); m.position.set(0, y + DR + .03, .06); m.rotation.z = Math.PI; }
-// painel da pista (à direita): coluna sol / lua / peixe
-const pista = plano(.5, .9, toon('#ffffff', { map: canvasTex(128, 230, g => { g.fillStyle = '#d2c098'; g.fillRect(0, 0, 128, 230); g.strokeStyle = '#6e5a3a'; g.lineWidth = 6; g.strokeRect(4, 4, 120, 222);
-  desenhaSimb(g, 'sol', 64, 44, 1.5, '#8a5a1a'); desenhaSimb(g, 'lua', 64, 114, 1.5, '#3a4a6a'); desenhaSimb(g, 'peixe', 64, 186, 1.5, '#2a6a6a');
-  g.fillStyle = '#6e5a3a'; g.fillRect(16, 78, 96, 3); g.fillRect(16, 150, 96, 3); }) }), 1.55, 1.25, -1.19);
-const dardos = [0, 1, 2].map(i => { const g = new THREE.Group(); PAI.add(g); const c = obj(new THREE.CylinderGeometry(.006, .006, .2, 6), '#3a2a1a', g, .002); c.rotation.z = Math.PI / 2;
-  const p = obj(new THREE.ConeGeometry(.014, .04, 6), '#d8d0c0', g, .002); p.rotation.z = -Math.PI / 2; p.position.x = .12; const pe = obj(new THREE.ConeGeometry(.022, .05, 4), '#d2382e', g, .002); pe.rotation.z = -Math.PI / 2; pe.position.x = -.1; return g; });
-const portaLuz = plano(1.5, 2.2, luzMat('#ffcf6a', 0), 0, 1.15, -1.25);
+for (const y of DY) { const m = obj(new THREE.ConeGeometry(.032, .045, 3), '#c23a2a', porta, .004); m.position.set(0, y + DR + .028, .07); m.rotation.z = Math.PI; }
+// mural da pista no pilar da direita: mesma altura de cada disco, seta apontando para a porta
+const MURX = .52, MURZ = -1.125; // pintada na própria porta, ao lado dos discos (afunda junto)
+const pista = plano(.38, 1.12, toon('#ffffff', { map: canvasTex(136, 400, g => { g.fillStyle = '#e2d2a8'; g.fillRect(0, 0, 136, 400); g.strokeStyle = '#6e5a3a'; g.lineWidth = 6; g.strokeRect(4, 4, 128, 392);
+  ['sol', 'lua', 'peixe'].forEach((n, i) => { const y = 400 * (1 - (DY[i] - .46) / 1.12); desenhaSimb(g, n, 82, y, 1.45, SCOR[n]); g.fillStyle = '#9a3020'; g.beginPath(); g.moveTo(10, y); g.lineTo(30, y - 13); g.lineTo(30, y + 13); g.closePath(); g.fill(); g.fillRect(28, y - 4, 16, 8); }); }) }), MURX, 1.02, .045, 0, porta);
+const pistaLuz = DY.map(y => { const m = plano(.36, .3, luzMat('#ffe070', 0), MURX, y, .05, 0, porta); return m; });
+const dardos = [0, 1, 2].map(i => { const g = new THREE.Group(); PAI.add(g); const c = obj(new THREE.CylinderGeometry(.011, .011, .34, 8), '#3a2a1a', g, .003); c.rotation.z = Math.PI / 2;
+  const p = obj(new THREE.ConeGeometry(.022, .07, 8), '#e8e0d0', g, .003); p.rotation.z = -Math.PI / 2; p.position.x = .2; const pe = obj(new THREE.ConeGeometry(.045, .1, 4), '#e2302a', g, .003); pe.rotation.z = -Math.PI / 2; pe.position.x = -.16;
+  const ra = new THREE.Mesh(new THREE.PlaneGeometry(.5, .025), luzMat('#ffffff', 0)); ra.position.x = -.42; g.add(ra); g.userData.rastro = ra; return g; });
+const portaLuz = plano(1.5, 2.2, luzMat('#ffb050', 0), 0, 1.15, -5.0);
 
 // ---------- D: CORREDOR DAS PLACAS (ao longo de z, ele vem para a câmera) ----------
 novoSet('D', '#3a3226');
@@ -437,9 +449,14 @@ function atuaRasgo(t) {
       P.faceY = t > 12.5 && t < 13.2 ? .45 : .0; P.eyeOpen = t > 12.5 ? 1.35 : 1; P.browUp = t > 12.5 ? 1 : .2; P.mCurve = t > 12.5 ? -.4 : .1; P.semPiscar = t > 12.4;
       if (t > 13.1 && t < 13.7) { P.mCurve = -.6; P.browSad = .8; P.eyeOpen = 1.05; } }
     else { // pula e agarra a borda (14,35–14,9), pendura, sobe
-      const u = sm((t - 14.35) / .5); rot.y = Math.PI; const ini = V(CLX, PLY - .15, PZ + .5), fim = V(CLX, BORDA - 1.52, PZ + .32);
-      pos.copy(ini.lerp(fim, u)); pos.y += pulo(t, 14.35, 14.9, .35); if (t > 16.2) pos.y += .35 * sm((t - 16.2) / .8);
-      const hb = s => V(CLX + s * .17, BORDA + .01, PZ + .12);
+      const u = sm((t - 14.35) / .5); rot.y = Math.PI; const ini = V(CLX, PLY - .15, PZ + .5), fim = V(CLX, BORDA - 1.5, PZ + .42);
+      pos.copy(ini.lerp(fim, u)); pos.y += pulo(t, 14.35, 14.9, .35);
+      // balança ao agarrar, depois sobe: puxa (16,2–16,7) e apoia os braços em cima (16,7–17)
+      if (t > 14.9 && t < 16.2) rot.x = .12 * Math.exp(-(t - 14.9) * 2.5) * Math.sin((t - 14.9) * 9);
+      const sobe = tk(t, [[16.15, 0], [16.25, -.06], [16.7, .55], [17.0, .78]]); pos.y += sobe; if (t > 16.55) { rot.x = .2 * sm((t - 16.55) / .45); P.slouch = .4 * sm((t - 16.6) / .4); }
+      P.passo = t > 16.2 ? (t - 16.2) * 9 : 0; P.passoAmp = t > 16.2 ? .5 : .15; P.agacha = t > 16.2 ? .25 : 0;
+      const hb = s => V(CLX + s * .17, BORDA + .012, PZ + .12);
+      PALMAS.push([rasgo.maos.esq, () => hb(-1).add(V(0, -.3, -.05))], [rasgo.maos.dir, () => hb(1).add(V(0, -.3, -.05))]);
       P.armL = [[14.35, 'abre'], [14.8, hb(-1)]]; P.armR = [[14.35, 'abre'], [14.8, hb(1)]]; P.modeL = P.modeR = 'grip';
       P.olhar = olharDe([[14.35, () => V(CLX, BORDA, PZ)], [15.0, () => V(CLX, -8, PZ + 1)], [16.4, () => V(CLX, BORDA + .3, PZ)]], t);
       P.faceX = t > 15 && t < 16.4 ? .6 : 0; P.faceY = t > 15 && t < 16.4 ? .5 : -.2; P.eyeOpen = 1.35; P.browUp = 1; P.mCurve = -.6; P.mOpen = Math.max(P.mOpen, t < 15.9 ? .0 : 0); P.semPiscar = true; }
@@ -450,41 +467,47 @@ function atuaRasgo(t) {
     // tábua quebra em 18,35: ele pula para a frente; falhas pulando (19,6–20,1) (20,6–21,1); cipó arrebenta 21,6 → salto e cai sentado 22,3
     if (t >= 18.3) x = tk(t, [[18.3, -1.5], [18.75, -1.05], [19.55, -.55], [20.1, .6], [20.6, .9], [21.1, 1.8], [21.65, 2.05], [22.25, PB1 + .55]]);
     pos.set(x, 0, 0); const walk = t < 18.3 || (t > 18.75 && t < 19.5) || (t > 20.1 && t < 20.55) || (t > 21.1 && t < 21.6);
-    if (walk) { P.passo = x * 9; P.passoAmp = .8; pos.y += Math.abs(Math.sin(x * 9)) * .02; }
-    pos.y += pulo(t, 18.35, 18.75, .25) + pulo(t, 19.6, 20.1, .35) + pulo(t, 20.6, 21.1, .35) + pulo(t, 21.65, 22.25, .45);
-    P.agacha = Math.max(tk(t, [[19.3, 0], [19.55, .5], [19.65, 0]]) * (t < 19.7 ? 1 : 0), tk(t, [[20.35, 0], [20.55, .5], [20.65, 0]]) * (t > 20.3 && t < 20.7 ? 1 : 0), tk(t, [[21.4, 0], [21.6, .5], [21.7, 0]]) * (t > 21.35 && t < 21.75 ? 1 : 0));
-    pos.y -= .22 * P.agacha;
+    P.passo = fase(x - PB0 - .4, .8); P.passoAmp = walk ? .8 : 0;
+    const PU = [[18.35, 18.75, .25], [19.6, 20.1, .35], [20.6, 21.1, .35], [21.65, 22.25, .45]];
+    let ag = 0, tuck = 0, livre = 0;
+    for (const [a, b, h] of PU) { pos.y += pulo(t, a, b, h);
+      ag = Math.max(ag, tk(t, [[a - .3, 0], [a - .05, .55], [a + .08, 0]]) * (t < a + .1 ? 1 : 0), b < 22 ? tk(t, [[b - .02, 0], [b + .07, .5], [b + .35, 0]]) * (t > b - .05 ? 1 : 0) : 0);
+      if (t > a && t < b) tuck = Math.max(tuck, .45 * Math.sin((t - a) / (b - a) * Math.PI));
+      livre = Math.max(livre, b < 22 ? tk(t, [[a - .12, 0], [a + .05, 1], [b - .05, 1], [b + .15, 0]]) : tk(t, [[a - .12, 0], [a + .05, 1]])); }
+    P.agacha = ag; pos.y -= .22 * ag; P.senta = tuck; P.slouch = .35 * ag + .2 * tuck;
     const corda = s => V(x + .14, .86 - .1 * Math.sin(cl((x - PB0) / (PB1 - PB0)) * Math.PI), s * .38);
-    if (t < 21.6 && !(t > 19.6 && t < 20.1) && !(t > 20.6 && t < 21.1)) { P.armL = [[0, corda(1)]]; P.armR = [[0, corda(-1)]]; P.modeL = P.modeR = 'grip'; } else if (t < 22.25) { P.armL = [[0, 'abre']]; P.armR = [[0, 'abre']]; }
+    if (t < 22.25) { P.armL = [[t - livre, corda(1)], [t - livre + 1, 'abre']]; P.armR = [[t - livre, corda(-1)], [t - livre + 1, 'abre']]; P.modeL = P.modeR = livre > .5 ? 'palma' : 'grip';
+      if (livre < .5) PALMAS.push([rasgo.maos.esq, () => corda(1).add(V(0, -.2, -.1))], [rasgo.maos.dir, () => corda(-1).add(V(0, -.2, .1))]); }
     if (t >= 22.25) { const s = tk(t, [[22.25, 0], [22.4, 1]]); P.senta = s; pos.y -= .47 * s; rot.y = Math.PI / 2 - .9 * sm((t - 22.4) / .4); P.armL = [[22.25, 'abre'], [22.5, rasgo.grupo.localToWorld(V(-.32, .1, -.15))]]; P.armR = [[22.25, 'abre'], [22.5, rasgo.grupo.localToWorld(V(.32, .1, -.15))]]; P.modeL = P.modeR = 'palma';
       P.slouch = -.15; P.eyeOpen = tk(t, [[22.4, 1.3], [22.9, .75]]); P.mCurve = tk(t, [[22.6, -.4], [23.2, .5]]); P.browSad = .6; P.browUp = .4; }
     P.olhar = olharDe([[17, () => V(x + 1.2, .1, 0)], [18.35, () => V(-1.4, -.6, 0)], [18.8, () => V(x + 1.5, 0, 0)], [21.6, () => V(1.9, .6, -.42)], [21.9, () => V(PB1 + .8, .2, 0)], [22.6, CAM]], t);
     P.eyeOpen = t < 22.25 ? (t > 18.3 ? 1.3 : 1.1) : P.eyeOpen; P.browUp = t < 22.25 ? (t > 18.3 ? .9 : .4) : P.browUp; if (t < 22.25) P.mCurve = t > 18.3 ? -.4 : -.1; P.semPiscar = t > 18.3 && t < 22.6;
     P.faceX = t < 22.25 ? -.25 : 0; }
   // ---------------- C · porta dos discos (24–36)
-  else if (t < 36) { const ang = .45; pos.set(tk(t, [[24, -.6], [25.0, -.05]]), 0, -.62); rot.y = Math.PI - .6 * tk(t, [[24.6, 0], [25.0, 1], [27.6, 1], [27.75, 1]]) * (t < 27.9 ? 1 : 0) + (t >= 31.75 ? -.4 : 0);
-    if (t < 25) { P.passo = t * 7; P.passoAmp = .7; }
-    const disco = i => porta.localToWorld(V(DR * .7 * (i === 1 ? 1 : 1), DY[i], .1));
-    const mao = (i, a) => { const c = porta.localToWorld(V(0, DY[i], .11)); return c.add(V(Math.cos(a) * DR * .82, Math.sin(a) * DR * .82, 0)); };
-    // gira o disco i entre t0 e t1 (mão na borda acompanha o giro)
-    const gira = (i, t0, t1, a0) => [[t0 - .35, 'rest'], [t0, mao(i, a0)], [t1, mao(i, a0 + 2.094 * (i === 0 && t0 < 30 ? 1 : 1))], [t1 + .35, 'rest']];
-    P.armR = [[0, 'rest']]; P.modeR = 'grip';
-    if (t > 25.2 && t < 27.0) { const u = sm((t - 25.6) / .7); P.armR = [[0, t < 25.6 ? 'rest' : mao(0, .3 + 2.094 * u)]]; if (t < 25.6) P.armR = [[25.2, 'rest'], [25.6, mao(0, .3)]]; if (t > 26.4) P.armR = [[26.4, mao(0, .3 + 2.094)], [26.8, 'rest']]; }
-    const turns = [[0, 32.0, -1], [1, 32.75, 1], [2, 33.5, 1]];
-    for (const [i, t0, sg] of turns) if (t > t0 - .3 && t < t0 + .9) { const u = sm((t - t0) / .55); const a0 = .3; const a = a0 + sg * 2.094 * u * -1;
-      P.armR = t < t0 ? [[t0 - .3, i === 0 ? 'rest' : mao(i - 1, a0 - 2.094 * (turns[i - 1] ? -turns[i - 1][2] : 1))], [t0, mao(i, a0)]] : t < t0 + .55 ? [[0, mao(i, a)]] : [[t0 + .55, mao(i, a0 - sg * 2.094)], [t0 + .9, 'rest']]; }
-    // abaixa dos dardos (26,85–27,5)
-    if (t >= 26.7 && t < 27.9) rot.y += ROTD; // plano dos dardos: rosto para a câmera
-    const ab = tk(t, [[26.75, 0], [26.9, 1], [27.6, 1], [27.95, 0]]); P.agacha = ab * .75; pos.y -= .22 * P.agacha; P.shrug = ab; P.slouch = .3 * ab;
-    // aponta a pista (30,0–31,6)
-    if (t > 29.9 && t < 31.7) { P.armL = [[29.9, 'rest'], [30.25, V(1.15, 1.35, -.95)], [31.3, V(1.15, 1.35, -.95)], [31.7, 'rest']]; P.modeL = 'aponta'; }
-    P.olhar = olharDe([[24, () => porta.localToWorld(V(0, 1.0, .1))], [25.2, () => disco(0)], [26.75, () => V(-.85, 1.3, -.62)], [27.15, () => V(.9, 1.3, -.62)], [27.9, CAM], [28.6, () => V(1.55, 1.3, -1.19)],
-      [31.05, CAM], [31.7, () => disco(0)], [32.7, () => disco(1)], [33.45, () => disco(2)], [34.2, () => porta.localToWorld(V(0, 1.6, .1))], [35.2, CAM]], t);
-    P.faceX = t > 28.6 && t < 31.05 ? -.55 : t > 27.15 && t < 27.9 ? -.4 : t > 26.75 && t < 27.15 ? .4 : 0; if (t > 26.75 && t < 27.9) P.faceX = .45; if (t > 26.75 && t < 27.9) P.olhar = olharDe([[26.75, () => V(-.85, 1.3, -.62)], [27.35, CAM]], t); if (t > 27.9 && t < 28.6) P.faceX = .5; if (t > 35.2) P.faceX = .5; if (t > 31.05 && t < 31.7) P.faceX = .5;
-    P.eyeOpen = t > 26.8 && t < 28.6 ? 1.4 : t > 29.3 && t < 30 ? .8 : 1.05; P.browUp = t > 26.8 && t < 28.6 ? 1 : .3; P.mCurve = t > 26.8 && t < 28.6 ? -.5 : t > 30 && t < 32 ? .5 : t > 34.3 ? .8 : .1;
-    if (t > 29.0 && t < 30.0) { P.browDet = .6; P.mCurve = 0; } P.semPiscar = (t > 26.7 && t < 28.6) || (t > 32 && t < 34);
-    if (t > 27.75 && t < 31.75) rot.y = Math.PI - 2.3 * tk(t, [[27.75, 0], [28.05, 1], [31.45, 1], [31.75, 0]]);
-    if (t > 35.4) { P.passo = (t - 35.4) * 7; P.passoAmp = .7; pos.z -= (t - 35.4) * .6; } }
+  else if (t < 36) { const PP = V(-.32, 0, -.72); const RP = Math.PI - .25; // de frente para a porta, um pouco virado para os discos
+    if (t < 25.0) { const w = anda([[24.0, V(-.2, 0, .55)], [24.95, PP]], t, .7); pos.copy(w.pos); rot.y = w.ry; P.passo = w.ph; P.passoAmp = w.anda ? .7 : 0; }
+    else { pos.copy(PP); rot.y = RP; }
+    // pegar o pino de um disco: a mão vai ao pino ANTES do giro, gira junto (o disco é a mesma conta) e solta depois
+    const pino = i => discos[i].piv.localToWorld(V(0, 0, .1));
+    let pegando = null;
+    for (const [d, a, b] of GIROS) if (t > a - .4 && t < b + .35) pegando = [d, a, b];
+    if (pegando) { const [d, a, b] = pegando; const alvo = pino(d); P.armL = [[a - .4, 'rest'], [a - .05, alvo], [b + .05, alvo], [b + .35, 'rest']];
+      if (a > 32.1) P.armL = [[a - .4, pino(d - 1)], [a - .05, alvo], [b + .05, alvo], [b + .35, 'rest']];
+      P.modeL = 'grip'; if (t > a - .1 && t < b + .1) { PALMAS.push([rasgo.maos.esq, () => discos[d].piv.localToWorld(V(0, 0, -.3))]); const g = Math.sin(cl((t - a) / (b - a)) * Math.PI); P.roll = .12 * g; P.slouch = .1 * g; } }
+    // dardos (clique errado 26,25 → dardos 26,85): abaixa e protege a cabeça
+    const ab = tk(t, [[26.6, 0], [26.8, 1], [27.55, 1], [27.85, 0]]); P.agacha = ab * .8; pos.y -= .22 * P.agacha; P.shrug = ab; P.slouch = Math.max(P.slouch, .45 * ab);
+    if (t > 26.55 && t < 28.0) { P.armL = [[26.55, 'rest'], [26.8, 'topo'], [27.55, 'topo'], [27.9, 'rest']]; P.armR = P.armL; P.modeL = P.modeR = 'palma'; }
+    // vira para a câmera (alívio), olha a pista no pilar, aponta; volta para a porta e resolve
+    const vira = tk(t, [[27.6, 0], [28.0, 1], [31.3, 1], [31.65, 0]]); if (t > 27.6 && t < 31.7) { rot.y = RP + (.35 - RP) * vira; const pe = Math.sin(cl((t - 27.6) / .4) * Math.PI) + Math.sin(cl((t - 31.3) / .35) * Math.PI); P.passo = pe * 2; P.passoAmp = .3 * Math.min(1, pe); }
+    if (t > 29.9 && t < 31.4) { P.armR = [[29.9, 'rest'], [30.25, V(MURX - .1, 1.0, MURZ + .08)], [31.0, V(MURX - .1, 1.0, MURZ + .08)], [31.35, 'rest']]; P.modeR = 'aponta'; }
+    // depois de resolver: recua um passo e vê a porta afundar; entra no corredor
+    if (t > 34.1 && t < 35.2) { pos.z += .12 * sm((t - 34.1) / .4); }
+    if (t >= 35.2) { const w = anda([[35.2, V(-.32, 0, -.6)], [35.5, V(-.12, 0, -.98)], [36.0, V(0, 0, -1.75)]], t, .7); pos.copy(w.pos); rot.y = w.ry; P.passo = w.ph; P.passoAmp = .7; }
+    P.olhar = olharDe([[24, () => porta.localToWorld(V(0, 1.0, .1))], [25.2, () => pino(0)], [26.3, () => V(-.85, DART_Y(1), DART_Z0(1))], [26.9, CAM], [27.7, CAM], [28.5, () => V(MURX, 1.02, MURZ)],
+      [31.0, CAM], [31.5, () => pino(0)], [32.6, () => pino(1)], [33.35, () => pino(2)], [34.1, () => porta.localToWorld(V(0, 1.3, .1))], [35.2, () => V(0, 1.2, -3)]], t);
+    P.faceX = t > 28.5 && t < 31.0 ? .7 : 0; P.faceY = t > 32 && t < 34.1 ? .2 : 0;
+    P.eyeOpen = t > 26.3 && t < 28.4 ? 1.4 : t > 29.3 && t < 29.9 ? .8 : 1.05; P.browUp = t > 26.3 && t < 28.4 ? 1 : .3; P.mCurve = t > 26.3 && t < 28.4 ? -.5 : t > 30 && t < 32 ? .5 : t > 34.1 ? .8 : .1;
+    if (t > 29.0 && t < 29.95) { P.browDet = .6; P.mCurve = 0; } P.semPiscar = (t > 26.3 && t < 28.4) || (t > 32 && t < 34.1); }
   // ---------------- D · placas (36–44)
   else if (t < 44) { rot.y = 0;
     const path = [[36, placaPos(0, 0).add(V(0, 0, -.6))], [36.8, placaPos(1, 1)], [37.0, placaPos(1, 1)], [40.7, placaPos(1, 1)], [41.05, placaPos(2, 2)], [41.4, placaPos(3, 1)], [41.75, placaPos(4, 0)], [42.1, placaPos(5, 0)],
@@ -573,20 +596,19 @@ const PLANOS = [ // [t0, set, função câmera (t, k = t - t0)]
   [13.0, 'A', (t, k) => ({ p: rH().add(V(.1, -.02, .85)), a: rH().add(V(0, -.1, 0)), f: 36 })],
   [13.75, 'A', (t, k) => ({ p: V(CLX + 1.3, PLY + .6, 1.6), a: V(CLX, PLY + .8, PZ + .2), f: 46 })],
   [15.2, 'A', (t, k) => ({ p: V(CLX + .3, BORDA + 1.4, PZ + 1.0), a: V(CLX, -6, PZ + 1.2), f: 48 })],
-  [16.3, 'A', (t, k) => ({ p: rH().add(V(1.3, -.3, 1.5)), a: rH().add(V(0, -.2, 0)), f: 44 })],
+  [16.3, 'A', (t, k) => ({ p: V(CLX + 1.55, BORDA - .05, PZ + .75), a: V(CLX, BORDA - .1 + .25 * sm((t - 16.4) / .6), PZ + .3), f: 56 })],
   [17.0, 'B', (t, k) => { const x = st.pos.x; return { p: V(x + 1.9, 1.3, 1.5), a: V(x + .2, .8, 0), f: 44 }; }],
   [18.3, 'B', (t, k) => ({ p: V(-1.4 + .3, .9, 1.4), a: V(-1.4, -.6, 0), f: 46 })],
-  [18.9, 'B', (t, k) => { const x = st.pos.x; return { p: V(x + 1.0, 1.9, 2.8), a: V(x + .5, .3, 0), f: 46 }; }],
+  [18.9, 'B', (t, k) => { const h = rH(); return { p: V(h.x + .1, 1.6, 3.1), a: V(h.x + .02, .72, 0), f: 46 }; }],
   [21.4, 'B', (t, k) => ({ p: V(1.2, 2.2, 3.4), a: V(2.4, .3, 0), f: 46 })],
   [22.6, 'B', (t, k) => ({ p: rH().add(V(.15, .05, .9 - .05 * k)), a: rH().add(V(0, -.1, 0)), f: 36 })],
-  [24.0, 'C', (t, k) => ({ p: V(.25, 1.3, 2.0 - .1 * k), a: V(0, 1.1, -1.1), f: 46 })],
-  [25.15, 'C', (t, k) => ({ p: V(.7, 1.45, -.5), a: V(-.1, 1.2, -.85), f: 50 })],
-  [26.7, 'C', (t, k) => ({ p: V(.7, 1.2, -.9), a: V(-.3, 1.12, -.6), f: 74 })],
-  [27.75, 'C', (t, k) => ({ p: rH().add(V(.55, .02, .6)), a: rH().add(V(0, -.08, 0)), f: 40 })],
-  [29.0, 'C', (t, k) => ({ p: V(1.55, 1.25, -.25 + .04 * k), a: V(1.55, 1.25, -1.19), f: 44 })],
-  [30.6, 'C', (t, k) => ({ p: rH().add(V(.55, .02, .6)), a: rH().add(V(0, -.08, 0)), f: 40 })],
-  [31.7, 'C', (t, k) => ({ p: V(.55, 1.2, .1), a: V(0, 1.0, -1.15), f: 42 })],
-  [34.05, 'C', (t, k) => ({ p: V(1.0, 1.3, -.2), a: V(0, 1.1, -1.0), f: 48 })],
+  [24.0, 'C', (t, k) => ({ p: V(.35, 1.45, 2.4 - .12 * k), a: V(.3, 1.05, -1.1), f: 46 })],
+  [25.15, 'C', (t, k) => ({ p: V(.36, 1.3, -.1), a: V(-.02, 1.2, -1.12), f: 46 })],
+  [26.6, 'C', (t, k) => ({ p: V(1.12, 1.25, -.12), a: V(-.3, 1.3, -.72), f: 56 })],
+  [27.95, 'C', (t, k) => ({ ...fc(.08, .85, .02), f: 40 })],
+  [28.85, 'C', (t, k) => ({ p: V(MURX, 1.02, .05 - .04 * k), a: V(MURX, 1.02, MURZ), f: 52 })],
+  [30.25, 'C', (t, k) => ({ p: V(.2, 1.02, .72), a: V(.2, .98, -1.12), f: 50 })],
+  [34.1, 'C', (t, k) => ({ p: V(.6, 1.45, 1.9), a: V(0, 1.05, -1.6), f: 48 })],
   [36.0, 'D', (t, k) => ({ p: V(.35, 1.6, st.pos.z + 1.9), a: V(0, .6, st.pos.z - .3), f: 46 })],
   [37.0, 'D', (t, k) => ({ p: V(.15, .55, st.pos.z + .6), a: V(0, .0, st.pos.z), f: 46 })],
   [37.35, 'D', (t, k) => ({ p: V(.3, 1.5, st.pos.z + 2.4), a: V(0, 1.1, st.pos.z - 1.2), f: 50 })],
@@ -635,6 +657,11 @@ const tit = document.getElementById('tit'), com = document.getElementById('com')
 
 // ======================================================================= MUNDO (objetos que se mexem)
 let feixeFim = V(0, 1, -2);
+// puzzle dos discos: tempos (usados pela animação, pela mão e pelos eventos de som)
+const SGN = 1, DARDO_T = 26.85, DARDO_DUR = .62, PORTA_T = 34.3;
+const GIROS = [[0, 25.65, 26.25, 0, 1], [0, 32.0, 32.55, 1, 0], [1, 32.75, 33.3, 2, 1], [2, 33.5, 34.05, 1, 2]]; // [disco, início, fim, de, para]
+const DISC_OK = [32.55, 33.3, 34.05];
+function discoK(i, t) { let k = [0, 2, 1][i]; for (const [d, a, b, de, pa] of GIROS) if (d === i && t > a) k = de + (pa - de) * sm((t - a) / (b - a)); return k; }
 function mundo(t, set) {
   // água correndo, cachoeira, tochas
   texAgua.offset.set(t * .05, t * .12);
@@ -650,14 +677,13 @@ function mundo(t, set) {
     tabuas.forEach(tb => { if (tb.falta) return; let y = 0, rz = 0; if (Math.abs(tb.x - (-1.36)) < .1 && t > 18.4) { const f = t - 18.4; y = -4.9 * f * f; rz = f * 3; }
       if (tb.x > 1.8 && t > 21.6) { const f = Math.min(1.2, t - 21.6); rz = -1.4 * sm(f / .6); const piv = PB1 + .15; const dx = tb.x - piv; tb.g.position.set(piv + dx * Math.cos(rz), dx * Math.sin(-rz) * -1, 0); tb.g.rotation.z = rz; return; }
       tb.g.position.set(tb.x, y, 0); tb.g.rotation.z = rz; }); }
-  if (set === 'C') { // discos: estado (sol=0, lua=1, peixe=2 no topo); 1 volta = 120°
-    const rotD = i => { let n = [0, 2, 1][i]; let ex = 0; // começo: sol / peixe / lua
-      if (i === 0) { n += 2 * sm((t - 25.6) / .7) * 0; ex = -2.094 * sm((t - 25.6) / .7) + 2.094 * sm((t - 32.0) / .55); }
-      if (i === 1) ex = -2.094 * sm((t - 32.75) / .55); if (i === 2) ex = -2.094 * sm((t - 33.5) / .55);
-      return n * 2.094 * 1 + ex; };
-    discos.forEach((d, i) => { d.piv.rotation.z = rotD(i); d.sel.material.opacity = t > 34.0 ? .9 * sm((t - 34.0) / .3) : 0; d.sel.position.set(0, DR * .61, .035); d.sel.rotation.z = 0; d.sel.parent === d.piv && (d.sel.position.applyAxisAngle(V(0, 0, 1), -d.piv.rotation.z)); });
-    dardos.forEach((dd, i) => { const u = (t - 26.85 - i * .06) / .35; dd.visible = u > 0; const x = -.84 + 1.68 * cl(u); dd.position.set(x - .1, 1.34 + i * .07, -.62 - i * .06); });
-    const ab = sm((t - 34.3) / 1.5); porta.position.y = ab * 2.3; portaLuz.material.opacity = .45 * ab; }
+  if (set === 'C') { // discos: k = símbolo no topo (0 sol, 1 lua, 2 peixe); começo sol / peixe / lua; pista = sol / lua / peixe
+    discos.forEach((d, i) => { d.piv.rotation.z = discoK(i, t) * STEP * SGN; const ok = DISC_OK[i]; d.sel.material.opacity = t > ok ? .85 * sm((t - ok) / .2) * (.8 + .2 * Math.sin(t * 8)) : 0;
+      pistaLuz[i].material.opacity = t > ok ? .55 * sm((t - ok) / .2) : 0; });
+    dardos.forEach((dd, i) => { const t0 = DARDO_T + i * .09, u = cl((t - t0) / DARDO_DUR); dd.visible = t > t0;
+      const a = V(-.84, DART_Y(i), DART_Z0(i)), b = V(DART_X1 - .17, DART_Y(i) - .03, DART_Z1(i)); dd.position.copy(a.lerp(b, u)); dd.rotation.set(0, Math.atan2(-(DART_Z1(i) - DART_Z0(i)), DART_X1 - .17 + .84), 0);
+      dd.userData.rastro.material.opacity = u < 1 ? .55 : 0; if (u >= 1) dd.rotation.z = .03 * Math.sin((t - t0 - DARDO_DUR) * 60) * Math.exp(-(t - t0 - DARDO_DUR) * 8); });
+    const ab = sm((t - PORTA_T) / 1.1); porta.position.y = -2.42 * ab; portaLuz.material.opacity = .35 * ab; }
   if (set === 'D') { const amp = sm((t - 37.35) / .6); pendulos.forEach((p, i) => { p.rotation.z = amp * .95 * Math.sin((t - 37.35) * 2.6 + i * 2.1); });
     placas.forEach(pl => { pl.g.position.y = (pl.lin === 1 && pl.col === 1 && t > 37.0) ? -.035 * sm((t - 37) / .12) : 0; }); }
   if (set === 'E') { // ângulos do feixe
