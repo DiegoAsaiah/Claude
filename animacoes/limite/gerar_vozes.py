@@ -69,6 +69,9 @@ if "--so-montar" not in sys.argv:
 
 cenas = json.loads((AQUI / "storyboard.json").read_text())
 tempos = json.loads((AQUI / "narracao_tempos.json").read_text())
+# tempos ORIGINAIS da fala do Kauã (nunca sobrescritos): é deles que se apaga a fala antiga.
+# Bug anterior: a 2a montagem lia os tempos já trocados pelos da voz nova (mais curtos) e deixava sobra do Kauã.
+kaua = json.loads((AQUI / "narracao_tempos_kaua.json").read_text())
 arq = AQUI / "montagem/public/audio/narracao_alinhada.wav"
 orig = AQUI / "montagem/public/audio/narracao_alinhada_kaua.wav"   # cópia intocada só com a voz do Kauã
 if not orig.exists(): orig.write_bytes(arq.read_bytes())
@@ -76,8 +79,10 @@ sr, faixa = wavfile.read(orig); faixa = faixa.astype(np.float32) / 32768
 novos = {}
 for nome, d in ELENCO.items():
     for (cena, _), p in zip(d["falas"].items(), cortar(nome, len(d["falas"]))):
-        a, b = tempos[str(cena)]; lim = cenas[cena - 1]["fim"] - 0.08
-        faixa[int(a * sr):int(b * sr)] = 0                         # tira a fala antiga (voz do Kauã)
+        a, b = kaua[str(cena)]; lim = cenas[cena - 1]["fim"] - 0.08
+        prox = min([v[0] for k, v in kaua.items() if v[0] >= b - 0.01 and k != str(cena)] + [len(faixa) / sr])
+        faixa[int(a * sr):int(min(prox, b + 0.6) * sr)] = 0        # tira a fala antiga (voz do Kauã) + cauda até a próxima fala
+        lim = min(lim, prox - 0.12)                                # a voz nova nunca invade a próxima fala
         fator = min(1.3, max(1.0, len(p) / sr / (lim - a)))
         p = acelera(p, fator); p = p[:int((lim - a) * sr)]
         p *= 0.9 / max(1e-6, np.abs(p).max()) * 0.85
