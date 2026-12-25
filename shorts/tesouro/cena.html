@@ -90,8 +90,8 @@ caixa(BX1 - BX0 + .08, .85, .08, '#8a5a36', 0, .42, BZ0 - .02, .012);
 // coberta: casca arredondada sobre o corpo (do peito aos pés), com barra dobrada
 const cobTex = rep(canvasTex(64, 64, g => { g.fillStyle = '#2f6fd0'; g.fillRect(0, 0, 64, 64); g.fillStyle = '#4b88e6'; g.fillRect(0, 0, 16, 64); g.fillRect(0, 0, 64, 16); }), 4, 6);
 const cob = new THREE.Group(); PAI.add(cob);
-{ const c = obj(new THREE.CylinderGeometry(.5, .5, 1.6, 32, 1, false, -Math.PI / 2, Math.PI), toon('#ffffff', { map: cobTex }), cob, .01); c.rotation.x = Math.PI / 2; c.scale.set(1.08, 1, .42); c.position.set(0, TOP - .02, -.38);
-  const b = obj(new THREE.CylinderGeometry(.05, .05, 1.1, 14), '#f4f1ea', cob, .006); b.rotation.z = Math.PI / 2; b.position.set(0, TOP + .19, -1.15); b.scale.set(1, 1, 1); }
+{ const c = obj(new THREE.CylinderGeometry(.5, .5, 1.6, 32, 1, false, -Math.PI / 2, Math.PI), toon('#ffffff', { map: cobTex }), cob, .01); c.rotation.x = Math.PI / 2; c.scale.set(1.08, .62, .42); c.position.set(0, TOP - .02, -.2); // só da cintura aos pés
+  const b = obj(new THREE.CylinderGeometry(.05, .05, 1.1, 14), '#f4f1ea', cob, .006); b.rotation.z = Math.PI / 2; b.position.set(0, TOP + .19, -.69); b.scale.set(1, 1, 1); }
 // criado-mudo + despertador + moeda (fim)
 const NX = -.95, NZ = -1.55, NT = .58;
 caixa(.5, NT, .45, '#c98d5a', NX, NT / 2, NZ, .012);
@@ -260,8 +260,8 @@ const laje = caixa(1.0, 1.9, .1, toon('#ffffff', { map: rep(texBloco('#a08e66', 
 const vao = plano(1.0, 1.9, '#1a140c', SIMBOLO.x, .95, RZB + .005);
 const vaoLuz = brilho('#ffcc55'); vaoLuz.position.set(SIMBOLO.x, 1.0, RZB + .2); vaoLuz.scale.setScalar(0);
 for (let i = 0; i < 5; i++) { const d = caixa(.9, .12, .3, '#8a7a5a', SIMBOLO.x, .06 + i * .12, RZB - .15 - i * .3, .006); }
-const feixe = [0, 1, 2].map(() => { const g = new THREE.Group(); PAI.add(g); const c = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, 1, 10, 1, true), luzMat('#fff2a0', .85)); c.rotation.x = Math.PI / 2; g.add(c);
-  const c2 = new THREE.Mesh(new THREE.CylinderGeometry(.08, .08, 1, 10, 1, true), luzMat('#ffd860', .25)); c2.rotation.x = Math.PI / 2; g.add(c2); return g; });
+const feixe = [0, 1, 2].map(() => { const g = new THREE.Group(); PAI.add(g); const c = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 1, 10, 1, true), luzMat('#fff2a0', .9)); c.rotation.x = Math.PI / 2; g.add(c);
+  const c2 = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, 1, 10, 1, true), luzMat('#ffd860', .3)); c2.rotation.x = Math.PI / 2; g.add(c2); return g; });
 const mancha = brilho('#fff0a0'); mancha.scale.setScalar(.35);
 function poeFeixe(f, a, b) { if (!a) { f.visible = false; return; } f.visible = true; f.position.copy(a).lerp(b, .5); f.lookAt(b); f.scale.set(1, 1, a.distanceTo(b)); }
 function raioParede(o, d) { let best = 99; const tz = d.z < 0 ? (RZB - o.z) / d.z : 99, tx = d.x > 0 ? (RX - o.x) / d.x : d.x < 0 ? (-RX - o.x) / d.x : 99; best = Math.min(tz, tx); return o.clone().addScaledVector(d, best - .02); }
@@ -285,6 +285,7 @@ const tampa = new THREE.Group(); tampa.position.set(0, .3, .17); bau.add(tampa);
 const pilha = new THREE.Group(); pilha.position.set(0, .27, 0); bau.add(pilha);
 for (let i = 0; i < 46; i++) { const m = new THREE.Mesh(moedaGeo, matMoeda); m.position.set((rnd() - .5) * .46, rnd() * .05, (rnd() - .5) * .26); m.rotation.set((rnd() - .5) * .8, rnd() * 3, (rnd() - .5) * .8); pilha.add(m); }
 for (let i = 0; i < 3; i++) { const j = obj(new THREE.OctahedronGeometry(.03), ['#e23a4a', '#3ac06a', '#4a8ae8'][i], pilha, .003); j.position.set(-.12 + i * .12, .06, (i - 1) * .05); }
+pilha.children[0].position.set(.12, .06, -.08); pilha.children[0].rotation.set(.1, 0, .05); // a moeda que ele pega fica perto dele
 const brilhoBau = [...Array(6)].map(() => brilho('#ffe070', bau));
 const moedaMao = new THREE.Group(); cena.add(moedaMao); { const m = new THREE.Mesh(moedaGeo, matMoeda); moedaMao.add(m); const o = new THREE.Mesh(moedaGeo, preto); o.scale.setScalar(1.06); m.add(o); } moedaMao.visible = false;
 const poeira = [...Array(14)].map(() => { const n = nuvem('#d8c8a8', SETS.F); n.visible = false; return n; });
@@ -298,7 +299,7 @@ novoSet('G', '#2e271e');
   const te = plano(2.2, 18, '#3e3426', 0, 3.4, -7); te.rotation.x = Math.PI / 2;
   for (let i = 0; i < 6; i++) for (const s of [-1, 1]) { const fo = brilho('#ffa040'); fo.position.set(s * 1.0, 1.9, -14 + i * 2.6); fo.scale.setScalar(.35); fo.userData.fogo = i + s; }
   // saída: borda e rio lá embaixo, selva
-  const rio = plano(30, 30, matAgua, 0, -3.2, 14); rio.rotation.x = -Math.PI / 2; rio.userData.rio = true;
+  const rio = plano(30, 30, toon('#ffffff', { map: texAgua, transparent: true, opacity: .62 }), 0, -3.2, 14); rio.rotation.x = -Math.PI / 2; rio.userData.rio = true;
   for (const s of [-1, 1]) { const c = caixa(3, 7, 3, toon('#ffffff', { map: rep(texRocha('#a08060', '#6e5840', '#5f8f3a'), 2, 3) }), s * 2.6, -.2, 3.5, .01); }
   const borda = caixa(2.2, 3.2, 1.2, toon('#ffffff', { map: rep(texRocha('#a08060', '#6e5840', '#5f8f3a'), 1, 2) }), 0, -1.6, 2.4, .01);
   plano(40, 20, toon('#ffffff', { map: rep(texRocha('#9a7e5c', '#6e5840', '#5f8f3a'), 6, 3) }), 0, 2, 22, Math.PI);
@@ -309,10 +310,12 @@ const bola = new THREE.Group(); PAI.add(bola);
 { const b = obj(new THREE.SphereGeometry(.85, 28, 20), toon('#ffffff', { map: rep(texRocha('#8a7a5e', '#5e5040', null), 2, 1) }), bola, .012);
   for (let i = 0; i < 6; i++) { const f = obj(new THREE.TorusGeometry(.86, .025, 6, 30), '#5e5040', bola, 0); f.rotation.set(i * .5, i * 1.1, 0); } }
 const GRZ = 1.0; // grade
+{ const bur = new THREE.Mesh(new THREE.CircleGeometry(.95, 24), new THREE.MeshBasicMaterial({ color: '#0e0a06' })); bur.rotation.x = Math.PI / 2; bur.position.set(0, 3.39, -11); PAI.add(bur); } // buraco no teto de onde a bola cai
 const grade = new THREE.Group(); grade.position.set(0, 0, GRZ); PAI.add(grade);
 for (let i = 0; i < 8; i++) { const b = obj(new THREE.CylinderGeometry(.025, .025, 2.6, 8), '#5a5550', grade, .005); b.position.set(-.95 + i * .27, 1.3, 0); const p = obj(new THREE.ConeGeometry(.04, .1, 8), '#5a5550', grade, .004); p.position.set(-.95 + i * .27, -.02, 0); p.rotation.x = Math.PI; }
 for (const y of [.6, 1.6, 2.4]) caixa(2.1, .05, .05, '#5a5550', 0, y, 0, .004, grade);
 const splashG = [...Array(14)].map(() => { const n = nuvem('#ffffff', SETS.G); n.visible = false; return n; });
+const bolhas = [...Array(10)].map(() => { const b = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshBasicMaterial({ color: '#e8fbff', transparent: true, opacity: .8 })); b.visible = false; SETS.G.add(b); return b; });
 const anelG = new THREE.Mesh(new THREE.RingGeometry(.3, .4, 32), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, depthWrite: false })); anelG.rotation.x = -Math.PI / 2; SETS.G.add(anelG); anelG.visible = false;
 
 // ======================================================================= PERSONAGENS
@@ -352,7 +355,7 @@ limpaMoletom(rasgo);
     const la = mR(new THREE.ExtrudeGeometry(sh, { depth: .008, bevelEnabled: false }), '#e0a422', P.tronco, .004); la.position.set(0, .455, .088); la.rotation.x = -.42; }
   for (let i = 0; i < 3; i++) { const b = mR(new THREE.SphereGeometry(.01, 8, 6), '#6a4a22', P.tronco, .002); b.scale.z = .5; b.position.set(0, .36 - i * .1, .132); }
   // cicatriz no queixo
-  const ca = new THREE.Mesh(new THREE.BoxGeometry(.006, .04, .004), new THREE.MeshBasicMaterial({ color: '#4a2214' })); ca.position.set(.045, -.155, HR * .62); ca.rotation.z = .4; P.cabeca.add(ca);
+  const ca = new THREE.Mesh(new THREE.BoxGeometry(.006, .04, .004), new THREE.MeshBasicMaterial({ color: '#4a2214' })); ca.position.set(.045, -.155, HR * .62); ca.rotation.z = .4; // cicatriz removida (nota 57,18)
   // luvas sem dedos (punho de couro)
   for (const m of [P.maos.dir, P.maos.esq]) { const lu = mR(new THREE.CylinderGeometry(.034, .03, .04, 12), '#6a4a2a', m, .003); lu.position.y = .01; }
 }
@@ -528,16 +531,19 @@ function atuaRasgo(t) {
   // ---------------- E · espelhos (44–55)
   else if (t < 55) { rot.y = t < 50.4 ? Math.PI - .75 : Math.PI + .6;
     const p1 = V(M1.x + .05, 0, M1.z + .42), p2 = V(M2.x - .05, 0, M2.z + .42);
-    pos.copy(tk(t, [[44, 0], [44.9, 1]]) < 1 ? V(-.2, 0, .5).lerp(p1, sm((t - 44) / .9)) : p1);
-    if (t > 50.0) pos.copy(p1.clone().lerp(p2, sm((t - 50.0) / .75)));
-    if (t < 44.9 || (t > 50 && t < 50.75)) { P.passo = t * 7; P.passoAmp = .7; }
+    pos.copy(p1);
+    if (t < 45.1) { const w = anda([[44, V(-.2, 0, .5)], [44.9, p1]], t, .7); pos.copy(w.pos); P.passo = w.ph; P.passoAmp = w.anda ? .7 : 0; const v = sm((t - 44.75) / .35); rot.y = w.ry + (Math.PI - .75 - w.ry) * v; P.passo = w.ph + (t > 44.9 ? Math.sin((t - 44.9) / .2 * Math.PI) * .6 : 0); }
+    if (t > 49.9 && t < 50.95) { const w = anda([[50.0, p1], [50.75, p2]], t, .7); pos.copy(w.pos); P.passo = w.ph; P.passoAmp = .7; const v = sm((t - 49.9) / .2) * (1 - sm((t - 50.6) / .3)); rot.y = (Math.PI - .75) + (w.ry - (Math.PI - .75)) * v; if (t > 50.6) rot.y = w.ry + (Math.PI + .6 - w.ry) * sm((t - 50.6) / .3); }
     const aro = (e, s) => e.cab.localToWorld(V(s * .19, 0, 0));
     if (t > 45.1 && t < 46.7) { P.armL = [[45.1, 'rest'], [45.4, aro(esp1, -1)], [46.4, aro(esp1, -1)], [46.7, 'rest']]; P.armR = [[45.1, 'rest'], [45.4, aro(esp1, 1)], [46.4, aro(esp1, 1)], [46.7, 'rest']]; P.modeL = P.modeR = 'grip'; }
     if (t > 46.9 && t < 49.1) { P.armR = [[46.9, 'rest'], [47.3, rCab.localToWorld(V(.03, -.2, .14))], [48.8, rCab.localToWorld(V(.03, -.2, .14))], [49.1, 'rest']]; P.modeR = 'aponta'; P.faceY = .1; P.browDet = .6; P.mCurve = -.05; P.eyeOpen = .85; }
     if (t > 49.0 && t < 50.1) { P.armL = [[49.0, 'rest'], [49.25, aro(esp1, -1)], [49.85, aro(esp1, -1)], [50.1, 'rest']]; P.armR = [[49.0, 'rest'], [49.25, aro(esp1, 1)], [49.85, aro(esp1, 1)], [50.1, 'rest']]; P.modeL = P.modeR = 'grip'; }
     if (t > 50.7 && t < 51.8) { P.armL = [[50.7, 'rest'], [50.95, aro(esp2, -1)], [51.55, aro(esp2, -1)], [51.8, 'rest']]; P.armR = [[50.7, 'rest'], [50.95, aro(esp2, 1)], [51.55, aro(esp2, 1)], [51.8, 'rest']]; P.modeL = P.modeR = 'grip'; }
+    // pegada: mãos fechadas no aro, palma voltada ao centro do espelho, o corpo acompanha o giro
+    for (const [e, a, b] of [[esp1, 45.4, 46.4], [esp1, 49.25, 49.85], [esp2, 50.95, 51.55]]) if (t > a - .05 && t < b + .05) { const c = () => e.cab.getWorldPosition(V(0, 0, 0)); PALMAS.push([rasgo.maos.esq, c], [rasgo.maos.dir, c]);
+      const g = Math.sin(cl((t - a) / (b - a)) * Math.PI); P.slouch = .2 + .1 * g; P.roll = .14 * Math.sin(cl((t - a) / (b - a)) * Math.PI * 2); P.agacha = .25; pos.y -= .22 * .25; P.shrug = .3; P.browDet = .5; P.mCurve = -.1; }
     if (t > 51.9 && t < 53.5) { P.armR = [[51.9, 'rest'], [52.15, 'abre'], [53.2, 'abre'], [53.5, 'rest']]; P.mCurve = .9; P.eyeOpen = 1.2; P.browUp = 1; }
-    if (t > 54.3) { P.passo = t * 7; P.passoAmp = .7; pos.add(V(.3, 0, -.8).multiplyScalar(sm((t - 54.3) / .7))); }
+    if (t > 54.2) { const w = anda([[54.2, p2], [54.45, V(1.62, 0, -.42)], [54.75, V(1.55, 0, -1.25)], [55.0, V(1.25, 0, -1.85)]], t, .8); pos.copy(w.pos); rot.y = w.ry; P.passo = w.ph; P.passoAmp = .8; } // contorna o espelho 2
     P.olhar = olharDe([[44, () => V(M1.x, 2.5, M1.z)], [44.8, () => M1.clone()], [46.4, () => feixeFim.clone()], [47.2, () => V(.6, 1.5, -.4)], [48.9, () => M1.clone()], [49.9, () => M2.clone()], [51.6, () => SIMBOLO.clone()], [52.6, CAM], [53.4, () => SIMBOLO.clone()]], t);
     if (t > 52.6 && t < 53.4) P.faceX = .6; if (t > 46.4 && t < 46.9) { P.eyeOpen = 1.2; P.browUp = .6; P.mCurve = -.2; } P.semPiscar = (t > 45.2 && t < 46.5) || (t > 49 && t < 52.2); }
   // ---------------- F · tesouro (55–64)
@@ -548,9 +554,9 @@ function atuaRasgo(t) {
     const tampaPonta = s => tampa.localToWorld(V(s * .13, .05, -.34));
     if (t > 55.2 && t < 56.4) { P.armL = [[55.2, 'rest'], [55.6, borda(-1)], [55.75, tampaPonta(-1)]]; P.armR = [[55.2, 'rest'], [55.6, borda(1)], [55.75, tampaPonta(1)]]; if (t > 55.75) { P.armL = [[0, tampaPonta(-1)]]; P.armR = [[0, tampaPonta(1)]]; } if (t > 56.05) { P.armL = [[56.05, tampaPonta(-1)], [56.4, 'rest']]; P.armR = [[56.05, tampaPonta(1)], [56.4, 'rest']]; } P.modeL = P.modeR = 'grip'; }
     if (t > 57.5 && t < 59.5) { P.armL = [[57.5, 'rest'], [57.8, 'abre'], [59.2, 'abre'], [59.5, 'rest']]; P.armR = P.armL; pos.y += Math.abs(Math.sin((t - 57.8) * 6)) * .06 * (t > 57.8 && t < 59.2 ? 1 : 0); }
-    const pegaP = bau.localToWorld(V(.06, .33, .02));
-    if (t > 59.5) { P.armR = [[59.5, 'rest'], [59.95, pegaP], [60.15, pegaP], [60.55, rCab.localToWorld(V(.05, -.08, .32))]]; P.modeR = 'grip'; if (t > 61.0) P.armR = [[61.0, rCab.localToWorld(V(.05, -.08, .32))], [61.4, rasgo.grupo.localToWorld(V(.2, .85, .2))]]; }
-    if (t > 59.7 && t < 60.2) { P.slouch = .5 * Math.sin((t - 59.7) / .5 * Math.PI); }
+    const pegaP = pilha.children[0].getWorldPosition(V(0, 0, 0)).add(V(0, .04, 0)); const cima = pegaP.clone().add(V(0, .22, -.05)); // por cima da borda
+    if (t > 59.5) { P.armR = [[59.5, 'rest'], [59.8, cima], [59.98, pegaP], [60.15, pegaP], [60.32, cima], [60.6, rCab.localToWorld(V(.05, -.08, .32))]]; P.modeR = 'grip'; if (t > 61.0) P.armR = [[61.0, rCab.localToWorld(V(.05, -.08, .32))], [61.4, rasgo.grupo.localToWorld(V(.2, .85, .2))]]; }
+    { const inc = tk(t, [[59.5, 0], [59.85, 1], [60.2, 1], [60.55, 0]]); if (inc > 0) { P.slouch = .55 * inc; pos.z += .14 * inc; P.agacha = .3 * inc; pos.y -= .22 * .3 * inc; } }
     P.olhar = olharDe([[55, () => bau.localToWorld(V(0, .2, 0))], [56.2, () => bau.localToWorld(V(0, .35, 0))], [57.5, CAM], [59.4, () => pegaP], [60.4, () => moedaMao.position.clone()], [60.85, () => pedestal.position.clone()], [61.25, () => V(0, 3.2, -.3)], [62.2, CAM], [63.2, () => V(0, 1.2, -1.5)]], t);
     const lux = cl((t - 56.0) / .3);
     P.eyeOpen = t > 56.0 && t < 57.5 ? 1.45 : t > 57.5 && t < 59.5 ? 1.15 : t > 60.9 && t < 62.2 ? 1.4 : t > 62.2 && t < 63.2 ? .62 : 1.05; P.browUp = t > 56 && t < 59.5 ? 1 : t > 60.9 && t < 62.2 ? 1 : 0;
@@ -559,15 +565,17 @@ function atuaRasgo(t) {
     if (t > 63.2) { rot.y = tk(t, [[63.2, 0], [63.7, Math.PI * .9]]); } P.lux = lux; }
   // ---------------- G · fuga (64–74)
   else { rot.y = 0; let z = -6.2; const run = t > 64.9 && t < 69.5;
-    if (t > 64.9) z = -6.2 + tk(t, [[64.9, 0], [69.55, 6.4]]);
-    if (t >= 69.55) z = -6.2 + 6.4 + tk(t, [[69.55, 0], [70.35, 1.45]]);
+    if (t > 64.9) z = -6.2 + tk(t, [[64.9, 0], [69.45, 6.4]]);
+    if (t >= 69.45) z = -6.2 + 6.4 + tk(t, [[69.45, 0], [69.95, 1.45]]);
     if (t >= 70.35) z = 1.65 + tk(t, [[70.6, 0], [71.25, 1.1]]);
-    pos.set(0, 0, z); if (run) { P.passo = (t - 64.9) * 13; P.passoAmp = 1.1; P.slouch = .35; pos.y += Math.abs(Math.sin((t - 64.9) * 13)) * .05; P.armL = [[0, rasgo.grupo.localToWorld(V(-.25, .95 + .15 * Math.sin((t - 64.9) * 13), .15 * Math.sin((t - 64.9) * 13)))]]; P.armR = [[0, rasgo.grupo.localToWorld(V(.25, .95 - .15 * Math.sin((t - 64.9) * 13), -.15 * Math.sin((t - 64.9) * 13)))]]; }
+    pos.set(0, 0, z); if (run && t < 69.45) { const ph = fase(z + 6.2, 1.1); P.passo = ph; P.passoAmp = 1.1; P.slouch = .35; pos.y += Math.abs(Math.sin(ph)) * .05; const sn = Math.sin(ph); // braços: cotovelo dobrado, balanço oposto às pernas
+      P.armL = [[0, rasgo.grupo.localToWorld(V(-.24, .82 + .14 * Math.max(0, sn), .27 * sn))]]; P.armR = [[0, rasgo.grupo.localToWorld(V(.24, .82 + .14 * Math.max(0, -sn), -.27 * sn))]]; P.modeL = P.modeR = 'aperta'; }
     if (t < 64.9) { rot.y = tk(t, [[64, Math.PI], [64.5, Math.PI * .6], [64.75, 0]]); P.eyeOpen = 1.4; P.browUp = 1; P.mCurve = -.6; P.semPiscar = true; }
     // desliza sob a grade (69,55–70,35): tomba para trás, pés à frente
-    if (t >= 69.55 && t < 70.6) { const d = tk(t, [[69.55, 0], [69.7, 1], [70.2, 1], [70.45, 0]]); rot.x = -1.25 * d; pos.y += .12 * d; P.senta = .6 * d; P.armL = [[0, 'abre']]; P.armR = [[0, 'abre']]; }
+    if (t >= 69.45 && t < 70.6) { const d = tk(t, [[69.4, 0], [69.52, 1], [69.92, 1], [70.15, 0]]); rot.x = -1.25 * d; pos.y += .12 * d; P.senta = .6 * d; P.armL = [[0, 'abre']]; P.armR = [[0, 'abre']]; }
     if (t >= 70.6 && t < 71.25) { P.passo = (t - 70.6) * 13; P.passoAmp = 1.1; P.slouch = .3; }
-    if (t >= 71.25) { const f = t - 71.25; pos.z = 2.75 + f * 1.6; pos.y = .55 * Math.sin(Math.min(1, f / .5) * Math.PI / 2) - (f > .5 ? 4.9 * (f - .5) ** 2 : 0); P.armL = [[0, 'abre']]; P.armR = [[0, 'abre']]; P.passo = 1.5; P.passoAmp = 1; pos.y = Math.max(pos.y, -3.6); }
+    if (t >= 71.25) { const f = t - 71.25; pos.z = 2.75 + f * 1.6; pos.y = .55 * Math.sin(Math.min(1, f / .5) * Math.PI / 2) - (f > .5 ? 4.9 * (f - .5) ** 2 : 0); P.armL = [[0, 'abre']]; P.armR = [[0, 'abre']]; P.passo = 1.5; P.passoAmp = 1; if (f > 1.36) { const w = f - 1.36; pos.z = 4.93 + .25 * w; pos.y = tk(w, [[0, -3.2], [.4, -4.85], [.95, -3.82]]); // afunda inteiro e volta à tona
+        if (w > .95) { pos.y = -3.82 + .05 * Math.sin(w * 4); const ph = (w - .9) * 8; P.armL = [[0, rasgo.grupo.localToWorld(V(-.3, 1.15 + .25 * Math.sin(ph), .35 * Math.cos(ph)))]]; P.armR = [[0, rasgo.grupo.localToWorld(V(.3, 1.15 - .25 * Math.sin(ph), -.35 * Math.cos(ph)))]]; P.passo = ph * 1.5; P.passoAmp = .5; P.mCurve = .7; } } }
     P.olhar = olharDe([[64, () => bola.position.clone()], [64.75, CAM], [66.6, () => bola.position.clone()], [67.2, () => grade.localToWorld(V(0, 1.2, 0))], [69.6, () => grade.localToWorld(V(0, .3, 0))], [70.6, () => V(0, -2, 6)], [71.6, CAM]], t);
     if (t > 66.6 && t < 67.2) P.faceX = .7; if (t > 64.9) { P.eyeOpen = 1.35; P.browUp = .9; P.mCurve = -.5; P.semPiscar = true; } if (t > 71.5) { P.mCurve = .6; P.eyeOpen = 1.3; } }
   G.r = P; st.pos.copy(pos); st.rot.copy(rot); return P; }
@@ -579,7 +587,8 @@ function atuaTito(t) { const P = { ...BASE, breathe: .01 * Math.sin(t * 1.6) }; 
     P.eyeOpen = tk(t, [[.0, 0], [.35, 0], [.55, 1.3]]); P.browUp = tk(t, [[.35, 0], [.55, 1]]); P.mCurve = .4; P.faceY = 0; P.semPiscar = true;
     P.olhar = olharDe([[0, () => V(0, 2.5, -1.2)], [.6, CAM]], t); P.faceX = tk(t, [[.4, 0], [.8, .35]]); }
   else { // 74–80: acorda assustado, vê a moeda, sorri, volta a dormir (fecha olhos ~79,3 → quadro 0)
-    P.armL = [[0, 'abre'], [1.2, 'abre'], [1.7, 'rest']]; P.armR = P.armL; P.mOpen = Math.max(P.mOpen, u < .9 ? .45 * sm(u / .15) : 0); P.eyeOpen = tk(u, [[0, 1.55], [1.2, 1.4], [1.6, 1.0], [4.6, 1.0], [5.2, 0]]); P.browUp = tk(u, [[0, 1], [1.4, .3]]); P.mCurve = tk(u, [[0, -.4], [1.6, -.2], [2.3, .7], [4.6, .6], [5.4, .4]]);
+    const apoio = s => V(s * .3, TOP + .03, -.62); P.armL = [[0, 'rest'], [.12, apoio(-1)], [.4, apoio(-1)], [.7, 'abre'], [1.2, 'abre'], [1.7, 'rest']]; P.armR = [[0, 'rest'], [.12, apoio(1)], [.4, apoio(1)], [.7, 'abre'], [1.2, 'abre'], [1.7, 'rest']]; if (u < .6) P.modeL = P.modeR = 'palma';
+    P.slouch = tk(u, [[0, .35], [.3, .25], [.55, -.12], [.8, 0], [4.25, 0], [4.6, .2], [5.2, 0]]); P.shrug = tk(u, [[0, .8], [.5, .5], [1.2, 0]]); P.mOpen = Math.max(P.mOpen, u < .9 ? .45 * sm(u / .15) : 0); P.eyeOpen = tk(u, [[0, 1.55], [1.2, 1.4], [1.6, 1.0], [4.6, 1.0], [5.2, 0]]); P.browUp = tk(u, [[0, 1], [1.4, .3]]); P.mCurve = tk(u, [[0, -.4], [1.6, -.2], [2.3, .7], [4.6, .6], [5.4, .4]]);
     P.olhar = olharDe([[0, () => V(0, 2.5, -1)], [1.1, () => moedaQ.position.clone()], [3.2, CAM], [4.3, () => V(0, 2.5, -1.2)]], u); P.faceX = tk(u, [[1.0, 0], [1.4, .6], [3.0, .6], [3.4, .35], [4.5, .2], [5.6, 0]]);
     P.semPiscar = u < 1.4 || u > 4.3; }
   G.t = P; return P; }
@@ -618,27 +627,27 @@ const PLANOS = [ // [t0, set, função câmera (t, k = t - t0)]
   [38.6, 'D', (t, k) => ({ p: rH().add(V(.15, .05, .8)), a: rH().add(V(0, -.1, 0)), f: 38 })],
   [39.6, 'D', (t, k) => ({ p: V(.2, 2.3, st.pos.z + 1.3), a: V(0, 0, st.pos.z - 1.0), f: 50 })],
   [40.6, 'D', (t, k) => ({ p: V(.25 + .6 * st.pos.x, 1.7, st.pos.z + 2.3), a: V(.85 * st.pos.x, .62, st.pos.z - .3), f: 48 })],
-  [44.0, 'E', (t, k) => ({ ...fc(.25, 1.5, .15), f: 48 })],
+  [44.0, 'E', (t, k) => ({ p: V(.95, .8, 1.6), a: V(-.4, 1.75, -.7), f: 60 })], // abertura no teto → raio → espelho 1
   [45.1, 'E', (t, k) => ({ p: V(.75, 1.3, .35), a: V(-.45, 1.1, -.45), f: 46 })],
   [46.4, 'E', (t, k) => ({ ...fc(.45, 1.4, .1), f: 50 })],
   [47.1, 'E', (t, k) => fc(.15, 1.0)],
   [49.0, 'E', (t, k) => ({ p: V(.35, 1.9, 2.0), a: V(.35, .9, -.8), f: 50 })],
   [50.55, 'E', (t, k) => ({ p: V(.1, 1.35, .35), a: V(1.15, 1.05, -.45), f: 46 })],
-  [51.6, 'E', (t, k) => ({ p: V(.9, 1.2, -.3), a: V(1.2, 1.0, RZB), f: 46 })],
-  [52.0, 'E', (t, k) => fc(-.3, 1.05)],
+  [51.6, 'E', (t, k) => ({ p: V(-.25, 1.45, 2.5), a: V(.45, 1.7, -1.2), f: 74 })], // caminho inteiro: teto → espelho 1 → espelho 2 → símbolo
+  [52.35, 'E', (t, k) => fc(-.3, 1.05)],
   [52.7, 'E', (t, k) => ({ p: V(.6, 1.4, 1.7), a: V(1.1, 1.0, -1.6), f: 48 })],
   [55.0, 'F', (t, k) => ({ p: V(.2, 1.5, 2.0 - .15 * k), a: V(0, .8, -.3), f: 44 })],
   [56.15, 'F', (t, k) => ({ p: rH().add(V(.1, -.05, .75)), a: rH().add(V(0, -.08, 0)), f: 38 })],
   [57.5, 'F', (t, k) => ({ p: V(.4, 1.5, 1.6), a: V(0, 1.0, -.3), f: 44 })],
-  [59.4, 'F', (t, k) => ({ p: V(.45, 1.35, .5), a: V(0, .85, -.2), f: 44 })],
+  [59.4, 'F', (t, k) => ({ p: V(.85, 1.25, .3), a: V(0, .78, -.15), f: 44 })],
   [60.4, 'F', (t, k) => ({ p: rH().add(V(.2, -.05, .7)), a: rH().add(V(0, -.1, 0)), f: 38 })],
   [60.8, 'F', (t, k) => ({ p: V(.5, 1.0, 1.2), a: V(0, .4, 0), f: 46 })],
   [61.3, 'F', (t, k) => ({ p: V(.3, 1.4, 1.9), a: V(0, 1.3, -.4), f: 50 })],
   [62.2, 'F', (t, k) => ({ p: rH().add(V(0, -.02, .7)), a: rH().add(V(0, -.08, 0)), f: 36 })],
   [63.2, 'F', (t, k) => ({ p: V(.3, 1.4, 1.9), a: V(0, 1.0, -.4), f: 48 })],
-  [64.0, 'G', (t, k) => ({ p: V(.5, 1.3, -4.6), a: V(0, 1.0, -9), f: 48 })],
-  [64.9, 'G', (t, k) => ({ p: V(.3, 1.35, st.pos.z + 2.2), a: V(0, 1.0, st.pos.z - 1.5), f: 48 })],
-  [67.2, 'G', (t, k) => ({ p: V(.4, 1.0, st.pos.z + 1.3), a: rH().add(V(0, -.1, 0)), f: 42 })],
+  [64.0, 'G', (t, k) => ({ p: V(.6, 1.2, -4.4), a: V(0, 1.6, -10), f: 56 })],
+  [64.9, 'G', (t, k) => { const cz = -3.6 + .55 * (st.pos.z + 6.2); return { p: V(.3, 1.35, cz), a: V(0, 1.0, st.pos.z - 1.5), f: 50 }; }], // câmera mais lenta: ele avança no quadro
+  [67.2, 'G', (t, k) => ({ p: V(.45, 1.05, st.pos.z + 2.0 + .25 * k), a: rH().add(V(0, -.4, 0)), f: 46 })],
   [68.6, 'G', (t, k) => ({ p: V(.7, .7, GRZ + 1.8), a: V(0, .6, GRZ - .8), f: 52 })],
   [70.55, 'G', (t, k) => ({ p: V(-.5, 1.6, 4.6), a: V(0, -.6, 3.4), f: 50 })],
   [71.4, 'G', (t, k) => ({ p: V(1.2, 1.1, 6.8), a: V(0, -2.2, 4.4), f: 52 })],
@@ -707,10 +716,12 @@ function mundo(t, set) {
     pedrinhas.forEach((m, i) => { const u = ((t - 61.1) * .8 + i * .19) % 1; m.visible = t > 61.1 && t < 64; m.position.set(-.8 + (i * .29) % 1.6, 3.1 - u * u * 3.1, -.6 + (i % 3) * .25); }); }
   else ouroL.intensity = 0;
   if (set === 'G') { // bola atrás, grade desce, splash
-    const bz = t < 64.3 ? -14 : -14 + tk(t, [[64.3, 0], [64.9, 2.2]]) + Math.max(0, t - 64.9) * 1.45; const bzz = Math.min(bz, GRZ - .9); bola.position.set(0, .85, bzz); bola.rotation.x = bzz / .85;
-    const gr = tk(t, [[68.8, 0], [70.4, 1]]); grade.position.y = 2.6 * (1 - gr) + .02;
-    const u = (t - 72.2) / 1.2; splashG.forEach((n, i) => { n.visible = u > 0 && u < 1; const a = i / 14 * 6.283; n.position.set(Math.cos(a) * .9 * u, -3.1 + Math.sin(u * Math.PI) * 1.2 * (1 + (i % 3) * .4), 4.15 + Math.sin(a) * .9 * u); n.scale.setScalar(.4 + 1.0 * u); n.material.opacity = 1 - u; });
-    anelG.visible = u > 0 && u < 1.5; anelG.position.set(0, -3.18, 4.15); anelG.scale.setScalar(1 + 3 * u); anelG.material.opacity = cl(1 - u / 1.5); }
+    const ub = t - 64.45; const bz = ub < 0 ? -11 : -11 + (ub < .5 ? 1.45 * ub * ub : 1.45 * (ub - .25)); const bzz = Math.min(bz, GRZ - .9); const by = t < 64.0 ? 9 : t < 64.45 ? 3.4 + .85 - 2.6 * ((t - 64.0) / .45) ** 2 * 1.31 : .85 + .12 * Math.abs(Math.sin(Math.min(ub, .6) * 10)) * (1 - Math.min(ub, .6) / .6);
+    bola.position.set(0, Math.max(.85, by), bzz); bola.rotation.x = bzz / .85; // solta do teto, quica e rola
+    const gr = tk(t, [[68.6, 0], [69.9, .75], [70.25, 1]]); grade.position.y = 2.6 * (1 - gr) + .02;
+    const u = (t - 72.61) / 1.2; const zs = 4.93; splashG.forEach((n, i) => { n.visible = u > 0 && u < 1; const a = i / 14 * 6.283; n.position.set(Math.cos(a) * .9 * u, -3.1 + Math.sin(u * Math.PI) * 1.2 * (1 + (i % 3) * .4), zs + Math.sin(a) * .9 * u); n.scale.setScalar(.4 + 1.0 * u); n.material.opacity = 1 - u; });
+    anelG.visible = u > 0 && u < 1.5; anelG.position.set(0, -3.18, zs);
+    bolhas.forEach((b, i) => { const w = t - 72.75 - i * .07; b.visible = w > 0 && w < .9; b.position.set(.25 * Math.sin(i * 2.4), -4.5 + w * 1.4, zs + .3 + .2 * Math.cos(i * 1.7)); b.scale.setScalar(.04 + .03 * (i % 3)); }); anelG.scale.setScalar(1 + 3 * u); anelG.material.opacity = cl(1 - u / 1.5); }
 }
 
 // ======================================================================= RENDER
@@ -724,7 +735,8 @@ window.renderAt = t => {
   mundo(t, set);
   for (let it = 0; it < 3; it++) {
     let c = pl[2](t, t - pl[0]); if (DBG) { const h = rOlhos(); c = { p: h.clone().add(V(DBG[0], DBG[1], DBG[2])), a: h.clone().add(V(0, -.5, 0)), f: 50 }; } const sh = tremor(t); cam.position.copy(c.p).add(V(Math.sin(t * 61) * sh, Math.sin(t * 47) * sh, 0)); cam.fov = c.f; cam.updateProjectionMatrix(); cam.lookAt(c.a); cam.updateMatrixWorld(true);
-    if (set === 'Q') { atuaTito(t); tito.grupo.position.set(0, TOP + .1, BZ0 + .3 + 1.32); tito.grupo.rotation.set(-Math.PI / 2 + (t >= 74 ? 1.05 * tk(t, [[74, 0], [74.25, 1], [78.4, 1], [79.2, 0]]) : 0), 0, 0); tito.anima(t); }
+    if (set === 'Q') { atuaTito(t); const phi = t >= 74 ? 1.05 * tk(t, [[74, 0], [74.38, 1.08], [74.55, 1], [78.3, 1], [78.75, .55], [79.25, 0]]) : 0; const a = -Math.PI / 2 + phi, H = .5; // gira no QUADRIL, não nos pés
+      tito.grupo.rotation.set(a, 0, 0); tito.grupo.position.set(0, TOP + .1 - H * Math.cos(a), BZ0 + .3 + 1.32 - H - H * Math.sin(a)); G.t.senta = Math.max(G.t.senta || 0, phi / (Math.PI / 2)); tito.anima(t); }
     else { atuaRasgo(t); rasgo.grupo.position.copy(st.pos); rasgo.grupo.rotation.copy(st.rot); rasgo.grupo.updateMatrixWorld(true); rasgo.anima(t); for (const [m, a] of PALMAS) palmaPara(m, typeof a === 'function' ? a() : a); }
   }
   // moeda na mão (60,1–63,6)
