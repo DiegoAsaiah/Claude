@@ -31,6 +31,8 @@ const $ = id => document.getElementById(id);
 const SETS = { T: montaTorre(THREE, { raios: [3.2, 41.5] }), C: montaBeco(THREE), V: montaViaduto(THREE) };
 for (const k in SETS) { cena.add(SETS[k].grupo); SETS[k].grupo.visible = false; }
 const ST = SETS.T, SC = SETS.C, SV = SETS.V;
+const projSpr = ST.drone.grupo.children.find(o => o.isSprite); if (projSpr) { projSpr.material.depthTest = false; projSpr.renderOrder = 15; }
+const URU0 = SC.urubu.grupo.position.clone(), URR0 = SC.urubu.grupo.rotation.clone();
 
 // ---------- personagens ----------
 const pad = o => ({ bodyX: 0, slouch: 0, shrug: 0, roll: 0, breathe: 0, faceY: 0, faceX: 0, nod: 0, eyeOpen: .9, pupX: 0, pupY: 0, olhar: null, mCurve: 0, mOpen: .02, browUp: .3, browArco: 0, browDet: 0, browSad: 0,
@@ -49,7 +51,7 @@ const luzJ = new THREE.PointLight('#ffe6c8', 3.2, 3.5, 1.4); ST.grupo.add(luzJ);
 const recK = new THREE.PointLight('#7af0ff', 0, 3, 1.4); cena.add(recK);   // luz de recorte do Kauã
 const frenteK = new THREE.PointLight('#f0f0ff', 0, 3, 1.5); cena.add(frenteK);
 const winchL = new THREE.PointLight('#ff2a2a', 0, 1.2, 1.5); ST.grupo.add(winchL);
-const winchB = new THREE.Mesh(new THREE.SphereGeometry(.018, 10, 8), new THREE.MeshBasicMaterial({ color: '#ff2a2a' })); ST.grupo.add(winchB);
+const winchB = new THREE.Mesh(new THREE.SphereGeometry(.032, 12, 10), new THREE.MeshBasicMaterial({ color: '#ff2a2a' })); ST.grupo.add(winchB);
 
 // ---------- efeitos próprios ----------
 const texC = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); f && f(g); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.userData = { g, c }; return tx; };
@@ -87,7 +89,17 @@ const letT = texC(1024, 256, g => { g.fillStyle = 'rgba(10,8,0,.85)'; g.fillRect
 const letV = new THREE.Group(); { const pl = new THREE.Mesh(new THREE.PlaneGeometry(4, 1), new THREE.MeshBasicMaterial({ map: letT, transparent: true, fog: false })); letV.add(pl);
   const poste = new THREE.Mesh(new THREE.BoxGeometry(.12, 4, .12), new THREE.MeshToonMaterial({ color: '#2a2e36' })); poste.position.y = -2.4; letV.add(poste);
   const l = new THREE.PointLight('#ffe21a', 6, 8, 1.4); l.position.z = .8; letV.add(l); }
-letV.position.set(9, 3.2, -4); letV.rotation.y = -.9; SV.grupo.add(letV);
+letV.position.set(.9, 3.0, -5); letV.rotation.y = -.1; letV.scale.setScalar(.7); SV.grupo.add(letV);
+const holoT = texC(1024, 560, g => { g.fillStyle = 'rgba(40,0,6,.88)'; g.fillRect(0, 0, 1024, 560); g.strokeStyle = '#ff2a3a'; g.lineWidth = 14; g.strokeRect(10, 10, 1004, 540);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ff3a4a'; g.font = '900 70px "Arial Black",Arial'; g.fillText('⚠', 512, 90);
+  g.fillStyle = '#fff'; g.font = '900 96px "Arial Black",Arial'; g.fillText('EQUIPAMENTO', 512, 200); g.fillText('SUSPENSO', 512, 305);
+  g.fillStyle = '#ffd21a'; g.shadowColor = '#ffd21a'; g.shadowBlur = 20; g.font = '900 120px "Arial Black",Arial'; g.fillText('R$ 31.870,00', 512, 450); });
+const holoJ = new THREE.Sprite(new THREE.SpriteMaterial({ map: holoT, transparent: true, depthWrite: false, depthTest: false, fog: false })); holoJ.renderOrder = 20; holoJ.visible = false; cena.add(holoJ);
+// faixa de nuvem que corta as torres (beco, 23–25) + brilho na Torre principal
+const nuvT = texC(256, 128, g => { const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, 'rgba(70,74,90,0)'); gr.addColorStop(.45, 'rgba(70,74,90,.95)'); gr.addColorStop(.6, 'rgba(60,64,80,.95)'); gr.addColorStop(1, 'rgba(60,64,80,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 128); });
+const nuv = new THREE.Mesh(new THREE.PlaneGeometry(900, 60), new THREE.MeshBasicMaterial({ map: nuvT, transparent: true, depthWrite: false, fog: false })); nuv.position.set(0, 48, -190); SC.grupo.add(nuv);
+const brilhoT = new THREE.Sprite(new THREE.SpriteMaterial({ map: brT, color: '#ffd060', transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending })); brilhoT.scale.set(60, 160, 1); brilhoT.position.set(1.6, 70, -228); SC.grupo.add(brilhoT);
+const fio = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, 8, 6), new THREE.MeshBasicMaterial({ color: '#0a0c10' })); fio.rotation.z = Math.PI / 2; fio.visible = false; SC.grupo.add(fio);
 // tecla do guincho: ponto local na cintura da Jussara (guincho)
 const WINCH = V(-.12, .78, .12);
 
@@ -96,6 +108,7 @@ const look = (p, a) => { cam.position.copy(p); cam.lookAt(a); };
 const treme = (t, k) => { cam.position.x += Math.sin(t * 37) * k * .5 + Math.sin(t * 23) * k * .5; cam.position.y += Math.sin(t * 29 + 1) * k * .6; };
 const wp = (c, obj) => { c.p.grupo.updateMatrixWorld(true); return obj.getWorldPosition(new THREE.Vector3()); };
 const cabW = c => wp(c, c.p.cabeca).add(V(0, .02, 0));
+const Lw = (c, x, y, z) => { c.p.grupo.updateMatrixWorld(true); return c.p.grupo.localToWorld(V(x, y, z)); }; // alvo de mão no espaço do personagem
 
 function usa(k) { for (const s in SETS) SETS[s].grupo.visible = s === k; if (k) { const S = SETS[k]; cena.background = new THREE.Color(S.fundo); cena.fog = new THREE.Fog(...S.nevoa); } else { cena.background = new THREE.Color('#000'); cena.fog = null; } }
 
@@ -105,23 +118,23 @@ function torre(t) {
   // pendurada: balanço leve; tranco do guincho em 4.2
   const tr = t > 4.2 && t < 7 ? Math.exp(-(t - 4.2) * 2.2) * Math.sin((t - 4.2) * 9) : 0;
   const caiu = t > 4.2 ? -.06 * sm((t - 4.2) / .15) : 0;
-  g.position.set(0, caiu + tr * .03 + Math.sin(t * 1.1) * .006, 0); g.rotation.set(0, 0, Math.sin(t * .9) * .015 + tr * .06);
+  g.position.set(0, caiu + tr * .03 + Math.sin(t * 1.1) * .006, 0); g.rotation.set(0, 0, Math.sin(t * .9) * .015 + tr * .14);
   a.roll = tr * .3 + Math.sin(t * .9) * .05;
   winchB.visible = true; winchL.intensity = 0; winchB.material.color.set('#552222');
   const dur = J.p.maos.dir; let alvoOlhar = null;
   // luz de rosto
   luzJ.position.set(.25, 1.55, .9); luzJ.intensity = 3.2;
-  rodo.visible = false; rastro.visible = t > 24 && t < 45; ST.drone.grupo.visible = false; ST.drone.projetar(null); J.p.holo(null);
+  J.p.pulseira('LIMITE EXCEDIDO', '#ff2a3a'); holoJ.visible = false; rodo.visible = false; rastro.visible = t > 24 && t < 45; ST.drone.grupo.visible = false; ST.drone.projetar(null); J.p.holo(null);
   if (t < 6.6) { // 0–6.6: pulseira LIMITE EXCEDIDO, guincho trava
     a.armR = [[0, V(.2, 1.0, .34)]]; a.modeR = undefined; a.faceY = .32; a.faceX = .12; a.browSad = .5; a.mCurve = -.3;
     J.p.pulseira('LIMITE EXCEDIDO', Math.floor(t * 3) % 2 ? '#ff2a3a' : '#ff8a8a');
-    if (t > 4.2) { winchB.material.color.set('#ff2a2a'); winchL.intensity = 2 + Math.sin(t * 20); a.armR = [[4.2, V(.24, 1.0, .36)], [4.7, V(.14, .9, .3)]]; a.modeR = undefined; }
+    if (t > 4.2) { winchB.material.color.set('#ff2a2a'); winchL.intensity = 5 + 2 * Math.sin(t * 20); a.armR = [[4.2, V(.24, 1.0, .36)], [4.7, V(.14, .9, .3)]]; a.modeR = undefined; }
     if (t > 4.5) { a.faceY = -.55 * seg(t, 4.5, 5.1); a.faceX = 0; a.browUp = .8; a.mOpen = .12; a.semPiscar = true; alvoOlhar = ST.ancora; }
   } else if (t < 29) { // 25–29 rodo no vidro, vê o reflexo
-    rodo.visible = true; const sw = Math.sin((t - 25) * 1.9);
-    const mp = V(-.2 + sw * .22, 1.42 + Math.cos((t - 25) * 1.9) * .05, -.3);
-    a.armL = [[0, mp]]; a.modeL = 'grip'; a.armR = [[0, 'rest']]; a.faceY = .05; a.faceX = sw * .15; a.browSad = .35; a.mCurve = -.1;
-    alvoOlhar = mp.clone().add(V(0, 0, -.2)); if (t > 27.4) { alvoOlhar = V(0, 1.4, -.45); a.faceX = 0; a.browSad = .6; }
+    rodo.visible = true; const sw = Math.sin((t - 25) * 1.9); g.rotation.y = 1.9;
+    const mp = Lw(J, .36, 1.36 + sw * .14, .12 + Math.cos((t - 25) * 1.9) * .05);
+    a.armR = [[0, mp]]; a.modeR = 'grip'; a.armL = [[0, 'rest']]; a.faceY = .05; a.faceX = sw * .15; a.browSad = .35; a.mCurve = -.1;
+    alvoOlhar = mp.clone(); if (t > 27.4) { alvoOlhar = Lw(J, 0, 1.4, .6); a.faceX = 0; a.browSad = .6; }
   } else if (t < 40) { // 29–33 aperta botão; 33–36 holograma; 36–40 drone
     const p = Math.sin((t - 29) * 9);
     a.armR = [[0, V(-.05, .86 + Math.max(0, p) * .03, .3)]]; a.modeR = 'aperta';
@@ -129,31 +142,32 @@ function torre(t) {
     alvoOlhar = (t % 2) < 1.1 ? g.localToWorld(WINCH.clone()) : ST.ancora; if (t > 32) alvoOlhar = ST.ancora;
     a.faceY = alvoOlhar === ST.ancora ? -.45 : .45;
     winchB.material.color.set(Math.floor(t * 4) % 2 ? '#ff2a2a' : '#661010'); winchL.intensity = 1.5;
-    if (t > 33) { a.armR = [[33, V(-.05, .86, .3)], [33.5, V(.26, 1.08, .42)]]; a.modeR = 'palma'; J.p.holo('EQUIPAMENTO SUSPENSO', '#ff2a3a', 'R$ 31.870,00');
-      a.faceY = .2; a.faceX = .1; alvoOlhar = J.p.maos.dir.getWorldPosition(new THREE.Vector3()).add(V(0, .15, 0)); a.mOpen = .05 + .2 * seg(t, 33.8, 34.4); a.browUp = .9; a.browSad = .2; a.semPiscar = true; }
-    if (t > 35.2) { a.faceX = .55 * seg(t, 35.2, 35.7); a.faceY = 0; alvoOlhar = V(2.5, 1.9, 1.5); }  // ouve a hélice e vira ANTES do drone entrar
-    if (t > 36) { // drone chega
-      const d = ST.drone; d.grupo.visible = true; const u = seg(t, 36, 37.2);
-      d.grupo.position.lerpVectors(V(2.6, 2.2, 1.6), V(.55, 1.85, .75), u); d.grupo.rotation.y = -.6 + .1 * Math.sin(t); d.anima(t);
-      if (t > 37.4) d.projetar('+R$ 50/min', g.localToWorld(V(0, .72, .16)).sub(d.grupo.position).applyAxisAngle(V(0, 1, 0), -d.grupo.rotation.y), '#ff3a3a');
+    if (t > 33) { a.armR = [[33, V(-.05, .86, .3)], [33.5, V(.26, 1.08, .42)]]; a.modeR = 'palma'; holoJ.visible = true;
+      a.faceY = .2; a.faceX = .1; alvoOlhar = V(-.32, 1.62, .45); a.mOpen = .05 + .2 * seg(t, 33.8, 34.4); a.browUp = .9; a.browSad = .2; a.semPiscar = true; }
+    if (t > 35.2) { a.faceX = -.55 * seg(t, 35.2, 35.7); a.faceY = 0; alvoOlhar = V(-1.5, 2.1, 0); }  // ouve a hélice e vira ANTES do drone entrar
+    if (t > 35.4) { // drone chega
+      const d = ST.drone; d.grupo.visible = true; const u = seg(t, 35.4, 37.2);
+      d.grupo.position.lerpVectors(V(-.9, 2.0, .6), V(.6, 1.68, .8), u); d.grupo.rotation.y = -.6 + .1 * Math.sin(t); d.anima(t);
+      if (t > 37.4) d.projetar('+R$ 50/min', g.localToWorld(V(0, .78, .16)).add(cam.position.clone().sub(g.localToWorld(V(0, .78, 0))).setLength(.45)).sub(d.grupo.position).applyAxisAngle(V(0, 1, 0), -d.grupo.rotation.y), '#ff3a3a');
       d.luz.intensity = 2 + 3 * (fala(t, 36.15, 39.17) > .05 ? 1 : 0);
-      J.p.holo(t < 36.6 ? 'EQUIPAMENTO SUSPENSO' : null, '#ff2a3a', 'R$ 31.870,00');
+      holoJ.visible = t < 36.6;
       a.armR = [[36, V(.26, 1.08, .42)], [36.8, V(.1, .95, .3)]]; a.modeR = undefined;
-      alvoOlhar = d.grupo.position.clone(); a.faceX = .35; a.faceY = -.12; a.browSad = .7; a.mOpen = .08; a.mCurve = -.5;
+      alvoOlhar = d.grupo.position.clone(); a.faceX = -.4 + .75 * u; a.faceY = -.12; a.browSad = .7; a.mOpen = .08; a.mCurve = -.5;
       if (t > 38) { alvoOlhar = g.localToWorld(V(0, 1.0, .3)); a.faceY = .4; a.faceX = .1; }
     }
   } else { // 40–44 plano aberto, tempestade
     a.faceY = -.3; a.browSad = .8; a.mCurve = -.5; alvoOlhar = ST.ancora; ST.drone.grupo.visible = true; ST.drone.anima(t); ST.drone.grupo.position.set(.55, 1.85, .75); ST.drone.projetar('+R$ 50/min', V(-.5, -.8, -.5));
   }
   a.olhar = alvoOlhar; J.p.anima(t);
-  if (rodo.visible) { const m = J.p.maos.esq; m.getWorldPosition(rodo.position); rodo.position.add(V(0, -.08, 0)); rodo.rotation.set(-.3, 0, 0); }
+  if (holoJ.visible) { const hh = cabW(J); holoJ.position.copy(hh).add(V(-.1, .26, .3)); const k = .58 * sm((t - 33.2) / .35) * (1 - sm((t - 36.3) / .3)); holoJ.scale.set(k, k * .547, 1); holoJ.visible = k > .01; }
+  if (rodo.visible) { const m = J.p.maos.dir; m.getWorldPosition(rodo.position); rodo.position.add(V(0, -.08, 0)); rodo.position.add(V(0, .06, 0)); rodo.rotation.set(0, g.rotation.y, 0); }
   const w = g.localToWorld(WINCH.clone()); ST.corda(w); winchB.position.copy(w).add(V(.04, .02, .06)); winchL.position.copy(winchB.position);
   return a;
 }
 // ===================================================================== BECO (Kauã)
 function beco(t) {
   usa('C'); SC.anima(t); reset(KC); const a = KC.a, g = KC.p.grupo; g.visible = true; g.rotation.y = 0;
-  let olhar = null; recK.intensity = 4; frenteK.intensity = 1.2;
+  let olhar = null; recK.intensity = 4; frenteK.intensity = 1.2; KC.p.palma('R$ 9,00', '#6ab8ff'); SC.urubu.grupo.position.copy(URU0); SC.urubu.grupo.rotation.copy(URR0); fio.visible = false;
   if (t < 13) { // 9–13: plano geral; urubu vira a cabeça; Kauã entra lá no fundo
     g.position.set(0, 0, -7 + (t - 9) * .9); g.rotation.y = Math.PI * 0; a.passo = t * 7; a.passoAmp = 1; a.slouch = .3; a.faceY = .2; a.armR = [[0, 'bolso']];
     SC.urubu.cabeca.rotation.y = -.9 + 1.6 * seg(t, 10.6, 11.6); olhar = V(0, 1, 6);
@@ -166,19 +180,22 @@ function beco(t) {
   } else if (t < 21) { // tira do bolso: treme, faísca; reação
     g.position.set(0, 0, -1.2);
     const tremor = t > 17.6 ? .012 * Math.sin(t * 60) : 0;
-    a.armR = [[17, 'bolso'], [17.6, V(.2, 1.12 + tremor, .45 + tremor)]]; a.modeR = 'palma';
+    a.armR = [[17, 'bolso'], [17.6, Lw(KC, .2, 1.12 + tremor, .45 + tremor)], [20.3, Lw(KC, .2, 1.12, .45)], [20.95, Lw(KC, .4, .78, .22)]]; a.modeR = 'palma';
     const pm = KC.p.maos.dir.getWorldPosition(new THREE.Vector3()); olhar = pm; a.faceY = .5;
     if (t > 18) { a.browDet = .3 + .6 * seg(t, 18.3, 18.9); a.browSad = .2; a.mCurve = -.4; a.semPiscar = true; KC.p.palma('ERRO', '#ff3a3a'); } else KC.p.palma('R$ 9,00', '#6ab8ff');
   } else if (t < 25) { // olha para cima: a Torre
-    g.position.set(0, 0, -1.2); a.armR = [[21, V(.2, 1.12, .45)], [21.8, 'rest']];
+    g.position.set(0, 0, -1.2); a.armR = [[21, Lw(KC, .4, .78, .22)], [21.7, 'rest']];
     olhar = SC.torre ? V(1.6, 40, -230) : V(0, 30, -100); a.faceY = -.6 * seg(t, 21.2, 22); a.browSad = .4; a.mCurve = -.1; a.slouch = -.1;
   } else if (t < 48) { // 44–48: chamada de vídeo
-    g.position.set(0, 0, -1.2); a.armR = [[44, 'rest'], [44.6, V(.16, 1.25, .42)]]; a.modeR = 'palma';
+    g.position.set(0, 0, -1.2); a.armR = [[44, 'rest'], [44.6, Lw(KC, .2, 1.05, .42)]]; a.modeR = 'palma';
     const pm = KC.p.maos.dir.getWorldPosition(new THREE.Vector3()); olhar = pm.clone().add(V(0, .22, 0)); a.faceY = .2; a.browSad = .7; a.browUp = .5; a.mCurve = -.3;
   } else { // 48–52: fecha a mão e corre
-    const run = t > 49.9 ? t - 49.9 : 0; g.position.set(0, 0, -3 + run * 2.6); a.passo = t * 12; a.passoAmp = run > 0 ? 1.4 : 0; a.slouch = run > 0 ? .5 : 0;
-    a.armR = [[48, V(.16, 1.25, .42)], [48.5, V(.18, 1.0, .3)], [49.9, V(.18, 1.0, .3)], [50.3, V(.25, .9, .2)]]; a.armL = [[49.9, 'rest'], [50.3, V(-.25, .95, .25)]];
-    a.browDet = .9; a.mCurve = -.4; a.mOpen = fala(t, 48.15, 49.77); olhar = g.localToWorld(V(0, 1.2, 4)); a.faceY = 0; a.semPiscar = run > 0;
+    const run = t > 49.8 ? t - 49.8 : 0; g.position.set(0, 0, -3 + run * 2.6); const ph = t * 12; a.passo = ph; const k = sm(run / .3); a.passoAmp = 1.3 * k; a.slouch = .35 * k;
+    const sw = Math.sin(ph) * k; // braços balançam ao lado do corpo, em oposição às pernas
+    a.armR = [[0, Lw(KC, .21, .92 + .12 * Math.max(0, sw) * 1 + .1 * (1 - k), .2 + .16 * sw * 1)]]; a.modeR = 'grip';
+    a.armL = [[0, Lw(KC, -.21, .92 + .12 * Math.max(0, -sw) + .1 * (1 - k), .2 - .16 * sw)]]; a.modeL = 'grip';
+    if (t < 49.8) { const u = seg(t, 48, 48.6); a.armR = [[0, Lw(KC, .2, 1.05, .42).lerp(Lw(KC, .24, 1.08, .32), u)]]; a.armL = [[0, 'rest']]; a.modeL = undefined; a.modeR = u > .4 ? 'grip' : 'palma'; }
+    a.browDet = .9; a.mCurve = -.4; a.mOpen = fala(t, 48.15, 49.77); olhar = t < 49.8 ? KC.p.maos.dir.getWorldPosition(new THREE.Vector3()) : g.localToWorld(V(0, 1.2, 4)); if (t < 49.8) a.faceY = .35; a.faceY = 0; a.semPiscar = run > 0;
   }
   a.olhar = olhar; KC.p.anima(t);
   const h = cabW(KC); recK.position.copy(h).add(V(-.6, .5, -.5)); frenteK.position.copy(h).add(V(.3, .1, .9));
@@ -188,12 +205,12 @@ function beco(t) {
 function viaduto(t) {
   usa('V'); SV.anima(t); reset(KV); const a = KV.a, g = KV.p.grupo; g.position.copy(V(0, .15, 2)); g.rotation.y = 0;
   recK.intensity = 4; frenteK.intensity = 2.2; let olhar;
-  if (t < 56) { a.faceY = -.5 * seg(t, 52.6, 53.4); a.browSad = .6; a.mCurve = -.4; olhar = V(0, 5.6, -7); a.slouch = .1; }
-  else { a.armL = [[56, 'rest'], [56.4, V(-.18, 1.1, .42)], [58.2, V(-.18, 1.1, .42)], [58.8, 'rest']];
+  if (t < 56) { g.rotation.y = Math.PI - .5; a.faceX = -.35 * seg(t, 52.4, 53.2); a.faceY = -.5 * seg(t, 52.4, 53.2); a.browSad = .6; a.mCurve = -.4; olhar = V(0, 5.6, -7); a.slouch = .1; a.armL = [[0, 'rest'], [55.4, 'rest'], [56, Lw(KV, -.16, 1.12, .42)]]; }
+  else { a.armL = [[57.9, Lw(KV, -.16, 1.12, .42)], [58.5, 'rest']];
     KV.p.pulseira('R$ 9,00', '#39ff14'); const pl = KV.p.maos.esq.getWorldPosition(new THREE.Vector3()); olhar = pl; a.faceY = .55; a.browSad = .8; a.mCurve = -.5;
     if (t > 57.4) { a.shrug = -.5 * seg(t, 57.4, 58); a.slouch = .45 * seg(t, 57.4, 58); }           // ombros caem
-    if (t > 58.3) { olhar = letV.position.clone(); a.faceY = -.05; a.faceX = .7 * seg(t, 58.3, 58.8); a.browSad = .2; a.browUp = .7; a.mCurve = 0; a.shrug = -.5 * (1 - seg(t, 58.6, 59.3)); a.slouch = .45 * (1 - seg(t, 58.6, 59.3)); }
-    if (t > 59) { g.rotation.y = 1.0 * seg(t, 59, 59.8); a.faceX = .7 - .5 * seg(t, 59, 59.8); a.passo = t * 6; a.passoAmp = .5 * seg(t, 59.2, 59.6); }
+    if (t > 58.3) { olhar = letV.localToWorld(V(0, 0, 0)); a.faceY = -.05; a.faceX = .7 * seg(t, 58.3, 58.8); a.browSad = .2; a.browUp = .7; a.mCurve = 0; a.shrug = -.5 * (1 - seg(t, 58.6, 59.3)); a.slouch = .45 * (1 - seg(t, 58.6, 59.3)); }
+    if (t > 58.9) { g.rotation.y = Math.PI - .35; a.faceX = .2; a.faceY = -.25; a.passo = t * 6; a.passoAmp = .6 * seg(t, 59.5, 59.8); g.position.z = 2 - .5 * seg(t, 59.5, 60.4); }
   }
   a.olhar = olhar; KV.p.anima(t);
   const h = cabW(KV); recK.position.copy(h).add(V(-.7, .6, -.6)); frenteK.position.copy(h).add(V(.3, 0, .9));
@@ -208,11 +225,12 @@ window.renderAt = tt => {
     torre(t); const g = J.p.grupo; const h = cabW(J); const pw = J.p.maos.dir.getWorldPosition(new THREE.Vector3());
     if (t < 3) { const u = sm(t / 3); look(pw.clone().add(V(.3 + .2 * u, .08 + .15 * u, .12 + .8 * u)), pw.clone().lerp(h, u * .5)); treme(t, .004); }
     else if (t < 6.6) { const u = seg(t, 3, 6.4); look(V(.5 - .2 * u, 2.9 - .4 * u, 1.6 + .4 * u), V(0, 1.0 - .4 * u, 0)); if (t > 4.2) treme(t, .03 * Math.exp(-(t - 4.2) * 1.5)); }
-    else if (t < 29) { const u = seg(t, 25, 29); look(V(0, 1.35, 2.6 - .5 * u), V(0, 1.2, 0)); }
+    else if (t < 29) { const u = seg(t, 25, 29); look(V(1.9 - .2 * u, 1.45, .5 + .2 * u), V(-.05, 1.3, -.15)); }
     else if (t < 33) { look(V(.6, 1.35, 1.9), V(0, 1.05, 0)); treme(t, .004 + .012 * seg(t, 29, 33)); }
-    else if (t < 36) { look(V(.3, 1.2, 2.2), V(.12, 1.12, 0)); }
+    else if (t < 36) { look(V(.1, 1.25, 2.3), V(-.02, 1.2, 0)); }
     else if (t < 40) { const ang = .6 + .5 * seg(t, 36, 40); look(V(Math.sin(ang) * 3.2, 1.4, Math.cos(ang) * 3.2), V(.25, 1.35, .3)); }
-    else { const u = seg(t, 40, 44); look(V(1.5 + 3 * u, 1.5 + 2 * u, 5 + 14 * u), V(0, 1.2 + 2 * u, 0)); if (t > 41.5 && t < 42) $('fl').style.opacity = .35 * (1 - (t - 41.5) / .5); }
+    else { const u = seg(t, 40, 44); look(V(1.5 + 3 * u, 1.5 + 2 * u, 5 + 14 * u), V(0, 1.2 + 2 * u, 0)); const ti = $('tint'); ti.style.background = 'linear-gradient(#05070d 0%, rgba(5,7,13,.6) 35%, rgba(5,7,13,0) 70%)'; ti.style.opacity = sm((t - 40) / .6);
+      if (t > 41.5 && t < 42.1) $('fl').style.opacity = (t < 41.62 ? .8 : t < 41.7 ? .1 : .6) * (1 - (t - 41.5) / .6); }
     if (t > 3.2 && t < 3.6) $('fl').style.opacity = .25 * (1 - (t - 3.2) / .4);
   } else if (t < 9) { // título LIMITE com glitch amarelo
     usa(null); const ti = $('tit'); ti.style.display = 'flex'; const u = t - 6.6;
@@ -226,7 +244,9 @@ window.renderAt = tt => {
     r.setClearColor('#000'); r.render(cena, cam); return;
   } else if (t < 25 || (t >= 44 && t < 52)) {
     const h = beco(t); const g = KC.p.grupo;
-    if (t < 13) { const u = seg(t, 9, 13); look(V(-.4, 5.5 - 3.6 * u, 5.5 - 1 * u), V(.3, 3.4 - 1.8 * u, -4)); SC.urubu.grupo.visible = true; }
+    if (t < 13) { const u = seg(t, 9, 13); look(V(-.4, 5.5 - 3.6 * u, 5.5 - 1 * u), V(.3, 3.4 - 1.8 * u, -4)); SC.urubu.grupo.visible = true;
+      const fw = V(0, 0, -1).applyQuaternion(cam.quaternion), rt = V(1, 0, 0).applyQuaternion(cam.quaternion), up = V(0, 1, 0).applyQuaternion(cam.quaternion);
+      SC.urubu.grupo.position.copy(cam.position).addScaledVector(fw, 3.0).addScaledVector(rt, .4).addScaledVector(up, .38); SC.urubu.grupo.rotation.set(0, Math.atan2(cam.position.x - SC.urubu.grupo.position.x, cam.position.z - SC.urubu.grupo.position.z) - Math.PI / 2, 0); fio.visible = true; fio.position.copy(SC.urubu.grupo.position); fio.rotation.set(0, SC.urubu.grupo.rotation.y + Math.PI / 2, Math.PI / 2); }
     else if (t < 17) { const p = g.position; look(V(p.x + .75, .55, p.z + 1.7), V(p.x, 1.0, p.z - .2)); }
     else if (t < 21) { const pm = KC.p.maos.dir.getWorldPosition(new THREE.Vector3());
       if (t < 19.2) { const u = seg(t, 17, 18); look(pm.clone().add(V(.25 - .05 * u, .12, .6 - .2 * u)), pm); faiscas(t, pm.clone().add(V(0, .03, .02)), t > 17.6, 1); if (t > 17.6) treme(t, .006); }
@@ -239,14 +259,15 @@ window.renderAt = tt => {
     if (t >= 44 && t < 48) { const pm = KC.p.maos.dir.getWorldPosition(new THREE.Vector3()); const u = seg(t, 44, 48);
       call.visible = t > 44.5; call.position.copy(pm).add(V(.24, .2, .05)); const sc = .32 * sm((t - 44.5) / .3); call.scale.set(sc, sc * 1.25, 1);
       desenhaCall(t, fala(t, 44.15, 47.45), t > 47.2);
-      look(h.clone().add(V(.5 - .1 * u, -.12, 1.6 - .3 * u)), h.clone().add(V(.3, -.1, 0))); }
+      look(h.clone().add(V(.42 - .08 * u, -.1, 1.95 - .25 * u)), h.clone().add(V(.16, -.1, 0))); }
     if (t >= 48) { const p = g.position; const run = t > 49.9; look(V(p.x - .1, 1.15, p.z + (run ? 2.2 : 1.6)), V(p.x, 1.15, p.z)); if (run) treme(t, .01); }
   } else { // viaduto
     const h = viaduto(t);
     if (t < 56) { const u = seg(t, 52, 56); look(V(.5, .7 + 1.2 * u, 6.8 + .6 * u), V(0, 1.1 + 3.6 * u, -1 - 4 * u)); }
-    else if (t < 57.4) { const pl = KV.p.maos.esq.getWorldPosition(new THREE.Vector3()); look(pl.clone().add(V(-.32, .1, .16)), pl); }
+    else if (t < 57.4) { const pl = KV.p.maos.esq.getWorldPosition(new THREE.Vector3()); look(pl.clone().add(V(-.32, .1, .16)), pl); cam.rotateZ(Math.PI); }
     else if (t < 58.3) look(h.clone().add(V(-.1, -.05, .8)), h);
-    else { const u = seg(t, 58.3, 60); look(V(-1.4 + .3 * u, 1.5, 4.2), V(2.5 * u, 1.4 + .4 * u, -1)); }
+    else if (t < 58.9) look(h.clone().add(V(-.12, -.05, .8)), h);
+    else { const u = seg(t, 58.9, 60); look(V(-.5, 1.35, 4.7 + .1 * u), V(.6, 2.55, -5)); }
   }
   r.render(cena, cam);
 };
