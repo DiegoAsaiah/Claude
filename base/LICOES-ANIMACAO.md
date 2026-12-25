@@ -94,6 +94,8 @@ Por isso existem os detectores automáticos (base/ferramentas/checa-colisao.mjs 
 
 ## 8. Estúdio ao vivo (OBRIGATÓRIO em todo projeto — é assim que o Asaiah revisa)
 Modelo pronto: revisao/index.html + revisao/montar.sh (copiar e trocar as tabelas). Nunca criar outro tipo de revisão.
+- Vale para QUALQUER vídeo, mesmo fora deste repo e mesmo quando o pedido diz "render": mostrar primeiro no estúdio (artifact ao vivo com som). Exportar MP4 só com "pode exportar" (nota 25/12, Contrato de 10 Segundos).
+- Olho de boneco: embutido na cabeça, nunca colado por fora (ele pegou o olho saltando da cabeça).
 
 **Como funciona**
 - Cada cena é uma página HTML com `window.renderAt(t)` e `window.pronto` (t = tempo da página): toca no navegador em tempo real, sem exportar vídeo.
