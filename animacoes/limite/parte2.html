@@ -1,0 +1,342 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+#fl{position:fixed;inset:0;background:#eaffef;opacity:0;pointer-events:none}#vin{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}</style>
+<script type="importmap">{"imports":{"three":"/base/node_modules/three/build/three.module.js"}}</script></head><body><div id="vin"></div><div id="fl"></div>
+<script type="module">
+// LIMITE · PARTE 2 (60–111 s, tempo GLOBAL). Borracharia (B) → visão das ondas no beco (C) → Baile do Buraco (F).
+// window.renderAt(t) com t global. ?t0=60 soma um deslocamento (para a captura, que começa em 0).
+import * as THREE from 'three';
+import { criaPersonagem3D, tk } from '/base/personagem-3d.js';
+import { montaBorracharia, montaBeco, montaBaile } from '/animacoes/limite/cenarios.js';
+const q = new URLSearchParams(location.search), W = +q.get('w') || 1080, H = +q.get('h') || 1920, T0 = +q.get('t0') || 0;
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(W, H); r.outputColorSpace = THREE.SRGBColorSpace; document.body.appendChild(r.domElement);
+const cam = new THREE.PerspectiveCamera(40, W / H, .03, 400);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), sm = x => { x = cl(x); return x * x * (3 - 2 * x); };
+const lerp = (a, b, u) => a + (b - a) * u;
+const fl = document.getElementById('fl');
+
+// ---------- cenários (cada um na sua cena, com suas luzes) ----------
+const mk = (fn, o = {}) => { const S = fn(THREE, o), c = new THREE.Scene(); c.add(S.grupo); c.background = new THREE.Color(S.fundo); if (S.nevoa) c.fog = new THREE.Fog(...S.nevoa); return { S, c }; };
+const B = mk(montaBorracharia), C = mk(montaBeco), F = mk(montaBaile, { bpm: 128 });
+
+// ---------- personagens ----------
+const pad = o => ({ bodyX: 0, slouch: 0, shrug: 0, roll: 0, breathe: 0, faceY: 0, faceX: 0, nod: 0, eyeOpen: .9, pupX: 0, pupY: 0, olhar: null, mCurve: .1, mOpen: .03, browUp: .3, browArco: 0, browDet: 0, browSad: 0,
+  armL: [[0, 'rest']], armR: [[0, 'rest']], modeR: undefined, modeL: undefined, hood: 0, agacha: 0, senta: 0, passo: 0, passoAmp: 0, poder: 0, vapor: -1, gota: -1, gotaCai: -1, ...o });
+const camPos = () => cam.position;
+const poe = (cena, estilo) => { const st = { a: pad({}) }; const p = criaPersonagem3D(() => st.a, { estilo, camPos }); cena.c.add(p.grupo); p.st = st; return p; };
+const kB = poe(B, 'kaua'), iara = poe(B, 'iara'), kC = poe(C, 'kaua'), kF = poe(F, 'kaua'), nina = poe(F, 'nina');
+const KAUAS = [kB, kC, kF];
+// pulseira da Iara (no pulso de pele = maos.dir, s>0): faixa simples
+{ const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.CylinderGeometry(.043, .043, .035, 20, 1, true), new THREE.MeshToonMaterial({ color: '#2a2a30', side: THREE.DoubleSide }));
+  const led = new THREE.Mesh(new THREE.BoxGeometry(.03, .022, .006), new THREE.MeshBasicMaterial({ color: '#ffd21a' })); led.position.set(0, 0, .044); g.add(m, led); g.position.y = .05; iara.maos.dir.add(g); iara.led = led; }
+// estado das telas (só redesenha quando muda)
+const telas = new Map(); const tela = (p, fn, txt, cor) => { const k = p.grupo.id + fn, v = txt + '|' + cor; if (telas.get(k) !== v) { telas.set(k, v); p[fn](txt, cor); } };
+
+// ---------- utilidades ----------
+const loc = (p, x, y, z) => { p.grupo.updateMatrixWorld(true); return p.grupo.localToWorld(V(x, y, z)); };
+const cabeca = p => p.cabeca.getWorldPosition(V(0, 0, 0));
+const FALAS = { iara: [[64.15, 68.21], [72.15, 75.63], [76.15, 79.25]], kaua: [[68.21, 70.37]], nina: [[103.15, 104.71]] };
+const boca = (t, lista, k = 1) => { for (const [a, b] of lista) if (t > a && t < b - .04) { const u = t - a; return (.12 + .3 * Math.abs(Math.sin(u * 13)) * (.6 + .4 * Math.sin(u * 5.3))) * k * sm((b - t) / .08); } return 0; };
+function fase(d, pa) { const L = .26 * pa, x = Math.max(0, d) / L, n = Math.floor(x), f = x - n; return n % 2 === 0 ? Math.PI * n + Math.PI - Math.asin(1 - 2 * f) : Math.PI * (n + 1) + Math.asin(2 * f - 1); }
+function anda(keys, t, pa = .7) { let d = 0, i = 0; for (; i < keys.length - 1 && t > keys[i + 1][0]; i++) d += keys[i][1].distanceTo(keys[i + 1][1]);
+  if (t <= keys[0][0]) { const a = keys[0][1], b = keys[1][1]; return { pos: a.clone(), ry: Math.atan2(b.x - a.x, b.z - a.z), ph: fase(0, pa), anda: false }; }
+  if (i >= keys.length - 1) { const a = keys[keys.length - 2][1], b = keys[keys.length - 1][1]; return { pos: b.clone(), ry: Math.atan2(b.x - a.x, b.z - a.z), ph: fase(d, pa), anda: false }; }
+  const [ta, a] = keys[i], [tb, b] = keys[i + 1]; const u = cl((t - ta) / (tb - ta)), L = a.distanceTo(b); const pri = i === 0, ult = i === keys.length - 2, A = .3; let e;
+  if (pri && ult) e = (u < A ? u * u / (2 * A) : u < 1 - A ? u - A / 2 : 1 - A - (1 - u) ** 2 / (2 * A)) / (1 - A);
+  else if (pri) e = (u < A ? u * u / (2 * A) : u - A / 2) / (1 - A / 2); else if (ult) e = 1 - (1 - u < A ? (1 - u) ** 2 / (2 * A) : 1 - u - A / 2) / (1 - A / 2); else e = u;
+  const ee = cl(e); return { pos: a.clone().lerp(b, ee), ry: Math.atan2(b.x - a.x, b.z - a.z), ph: fase(d + L * ee, pa), anda: true }; }
+const angLerp = (a, b, u) => { let d = ((b - a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; return a + d * u; };
+const ryK = (t, keys) => { if (t <= keys[0][0]) return keys[0][1]; for (let i = 0; i < keys.length - 1; i++) if (t <= keys[i + 1][0]) return angLerp(keys[i][1], keys[i + 1][1], sm((t - keys[i][0]) / (keys[i + 1][0] - keys[i][0]))); return keys[keys.length - 1][1]; };
+// texto grande em sprite (sempre de frente, por cima de tudo)
+function txt(w = 1024, h = 256) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true, depthTest: false, depthWrite: false })); s.renderOrder = 50; s.visible = false; let last = '';
+  s.set = (linhas, cor = '#ffe21a', fundo = 'rgba(8,10,14,.72)') => { const k = JSON.stringify(linhas) + cor; if (k === last) return; last = k; const g = cv.getContext('2d'); g.clearRect(0, 0, w, h);
+    g.fillStyle = fundo; g.beginPath(); g.roundRect(8, 8, w - 16, h - 16, 28); g.fill(); g.lineWidth = 8; g.strokeStyle = cor; g.stroke(); g.textAlign = 'center'; g.textBaseline = 'middle';
+    linhas.forEach(([t, c, f], i) => { let fs = f || 110; do { g.font = `900 ${fs}px "Arial Black", Arial, sans-serif`; fs -= 4; } while (g.measureText(t).width > w - 70);
+      g.shadowColor = c || cor; g.shadowBlur = 18; g.lineWidth = 10; g.strokeStyle = '#000'; const y = h / 2 + (i - (linhas.length - 1) / 2) * (h / linhas.length) * .92; g.strokeText(t, w / 2, y); g.fillStyle = c || cor; g.fillText(t, w / 2, y); g.shadowBlur = 0; });
+    tx.needsUpdate = true; };
+  return s; }
+// anel de onda (amarelo, aditivo)
+const ondaM = c => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+const anel = (cena, cor = '#ffd21a', esp = .035) => { const m = new THREE.Mesh(new THREE.TorusGeometry(1, esp, 6, 56), ondaM(cor)); m.visible = false; cena.add(m); return m; };
+// faíscas verdes
+function faiscas(cena, n = 40, cor = '#6aff8a') { const g = new THREE.Group(); cena.add(g); const L = [];
+  for (let i = 0; i < n; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(.006, .006, .05), new THREE.MeshBasicMaterial({ color: i % 4 ? cor : '#eaffea' })); g.add(m); L.push({ m, s: Math.random() * 10, v: V(Math.random() - .5, Math.random() * .9 + .3, Math.random() - .5).normalize() }); }
+  return (pos, t, k) => { g.visible = k > 0; if (!k) return; L.forEach((p, i) => { const per = .35 + (i % 5) * .05, u = ((t + p.s) % per) / per, dir = p.v; const d = u * .35 * (.6 + .4 * Math.sin(i));
+    p.m.visible = Math.sin(i * 7.1 + Math.floor((t + p.s) / per) * 3.3) < k * 2 - 1 + .4; p.m.position.copy(pos).addScaledVector(dir, d).add(V(0, -1.4 * (u * .35) ** 2 * 2, 0)); p.m.lookAt(pos.clone().addScaledVector(dir, d * 2)); p.m.scale.setScalar(1 - u * .8); }); }; }
+// luz de rosto (key) + recorte (rim) que seguem o rosto principal do plano
+const luzes = sc => { const k = new THREE.PointLight('#fff2e0', 2.2, 2.6, 1.4), rim = new THREE.PointLight('#8ad8ff', 3.2, 2.4, 1.4); sc.c.add(k, rim); return { k, rim }; };
+const LZ = { B: luzes(B), C: luzes(C), F: luzes(F) };
+const keyI = { B: 1.3, C: 2.0, F: 2.2 };
+const iluminaRosto = (L, h, cor) => { const d = cam.position.clone().sub(h).setY(0).normalize(); L.k.position.copy(h).addScaledVector(d, .75).add(V(.25, .35, 0)); L.rim.position.copy(h).addScaledVector(d, -.6).add(V(-.2, .25, 0)); if (cor) L.rim.color.set(cor); };
+
+// ======================================================== B · BORRACHARIA (60–87)
+const SB = B.S;
+// pilha de pneus perto da entrada (3.2, .9): o Kauã esbarra e ela desmonta
+const pneus = []; SB.grupo.traverse(o => { if (o.isMesh && o.geometry.type === 'TorusGeometry' && Math.abs(o.position.x - 3.2) < .1 && Math.abs(o.position.z - .9) < .1) pneus.push(o); });
+pneus.sort((a, b) => a.position.y - b.position.y); pneus.forEach(p => p.userData.p0 = p.position.clone());
+const CAI = [V(3.5, 0, .25), V(2.75, 0, .2), V(3.55, 0, -.45), V(2.6, 0, -.55)];
+const T_ESBARRA = 61.0;
+function pneusAt(t) { pneus.forEach((p, i) => { const p0 = p.userData.p0, u = sm((t - T_ESBARRA - .05 - i * .12) / (.55 + i * .06));
+  if (i === 0) { p.position.copy(p0); p.rotation.set(Math.PI / 2, 0, 0); return; } // o de baixo fica
+  const alvo = CAI[i - 1].clone().setY(.13 + (i === 3 ? .26 : 0)); p.position.lerpVectors(p0, alvo, u); p.position.y = lerp(p0.y, alvo.y, u * u) + Math.sin(u * Math.PI) * .15;
+  p.rotation.set(Math.PI / 2 + Math.sin(u * Math.PI) * 1.1 * (i % 2 ? 1 : -1), 0, u * 2.2 * (i % 2 ? -1 : 1)); }); }
+const KB_ANDA = [[60.15, V(3.9, 0, 2.15)], [61.0, V(3.0, 0, 1.58)], [62.6, V(.55, 0, .7)]];
+const P2 = V(-.7 + .592 * .8, 0, -1 + .806 * .8); const KB_ANDA2 = [[75.95, V(.55, 0, .7)], [76.6, P2]]; // 76: chega perto para encostar as pulseiras
+const RY_K_IARA = Math.atan2(-.7 - .55, -1 - .7); // Kauã olhando a Iara
+const RY_I_KAUA = Math.atan2(.55 + .7, .7 + 1);   // Iara olhando o Kauã
+// elevador (mesa): centro (.9,0,-1.6), rot y -.15, tampo .93
+const mesaW = (x, y, z) => { const c = Math.cos(-.15), s = Math.sin(-.15); return V(.9 + x * c + z * s, y, -1.6 - x * s + z * c); };
+const fB = faiscas(B.c, 46);
+const luzFa = new THREE.PointLight('#5aff7a', 0, 2.2, 1.3); B.c.add(luzFa);
+const luzPalma = new THREE.PointLight('#5aff8a', 0, 1.6, 1.3); B.c.add(luzPalma);
+const lbl = txt(1024, 300); B.c.add(lbl);          // "LZ-00 // PROP. ÁUREA" e "R$ 9,00 → R$ 0,00"
+const CODIGO = ['0110 1001 LZ', 'SYNC 1011 00', '0x4C5A·00 ▮▮', '1101 ESCUTA', '0011 0110 ▮'];
+const deitado = t => t >= 78.45;
+
+function atuaB(t) {
+  const a = pad({}), b = pad({}); // a = Kauã, b = Iara
+  const kfal = boca(t, FALAS.kaua), ifal = boca(t, FALAS.iara);
+  // ---- Kauã
+  if (!deitado(t)) {
+    const w = t > 75.9 ? anda(KB_ANDA2, t, .55) : anda(KB_ANDA, t); kB.grupo.position.copy(w.pos); kB.grupo.rotation.set(0, t > 75.9 ? RY_K_IARA : t < 62.6 ? w.ry : ryK(t, [[62.6, w.ry], [63.1, RY_K_IARA]]), 0);
+    a.passo = w.ph; a.passoAmp = w.anda ? .7 : 0; a.breathe = .01 * Math.sin(t * 2.2);
+    const hI = cabeca(iara);
+    a.olhar = t < 61.1 ? loc(kB, 0, 1.15, 2) : t < 61.6 ? pneus[2] ? pneus[2].position.clone() : hI : hI;
+    a.faceX = t > 61.05 && t < 61.7 ? -.35 : 0; a.browSad = t < 64 ? .35 : .15; a.mCurve = -.25; a.browDet = .2;
+    if (t > T_ESBARRA - .05 && t < T_ESBARRA + .5) { a.roll = .25 * Math.sin((t - T_ESBARRA) * 6); a.shrug = .5; }
+    // 67.4: já estende a mão cromada (palma para cima) para a Iara
+    const mao = loc(kB, .17, .98, .42);
+    if (t > 67.2 && t < 76.0) { a.armR = [[0, mao.clone().lerp(loc(kB, .21, .05, .02), 1 - sm((t - 67.2) / .7))]]; a.modeR = 'palma'; }
+    if (t > 68.2 && t < 70.4) { a.nod = .1 * Math.sin(t * 5); a.browDet = .5; a.browSad = 0; }
+    if (t >= 72 && t < 76) a.olhar = t < 75.1 ? loc(kB, .17, .98, .42) : hI;
+    if (t >= 75.1 && t < 76) { a.browUp = .7; a.mCurve = -.4; }
+    // 76–78.4: encosta a pulseira (pulso esquerdo da tela = armL) na da Iara
+    if (t >= 75.9) { const M = ponto76(); const u = sm((t - 76.45) / .6); a.armL = [[0, loc(kB, -.21, .05, .02).lerp(M.clone().add(V(.035, 0, .045)), u)]]; a.modeR = undefined;
+      a.olhar = t < 77.9 ? M.clone() : hI; a.faceY = t < 77.9 ? .25 : 0; if (t > 77.35) { a.browSad = .7; a.mCurve = -.5; } }
+    a.mOpen = .03 + kfal;
+  } else {
+    // deitado no elevador: pés em x=+.72 (local da mesa), cabeça para -x, rosto para cima
+    kB.grupo.position.copy(mesaW(.72, 1.06, 0)); kB.grupo.rotation.set(-Math.PI / 2, Math.PI / 2 - .15, 0, 'YXZ');
+    const pulso = loc(kB, .25, .58, -.02);
+    a.armR = [[0, pulso]]; a.modeR = 'palma'; a.armL = [[0, loc(kB, -.22, .52, -.03)]];
+    a.olhar = loc(kB, .1, 1.3, .7); a.breathe = .015 * Math.sin(t * 3);
+    if (t < 80) { a.olhar = cabeca(iara); a.browSad = .5; a.mCurve = -.4; a.eyeOpen = .8; }
+    if (t >= 80 && t < 84) { // conector: dor
+      const u = sm((t - 80.35) / .4); a.eyeOpenL = a.eyeOpenR = lerp(1, .1, u); a.semPiscar = true; a.browDet = .9 * u; a.browSad = .3; a.mCurve = -.9 * u; a.shrug = .6 * u; a.roll = .06 * Math.sin(t * 31) * u;
+      a.mOpen = t > 81.55 && t < 83.3 ? .45 + .12 * Math.sin(t * 23) : .06 * u; a.faceX = .15 * Math.sin(t * 17) * u; }
+    if (t >= 84) { // a mão sobe sozinha e os dedos abrem; ele arregala os olhos
+      const u = sm((t - 84.0) / .9); a.armR = [[0, pulso.lerp(loc(kB, .2, .8, .34), u)]]; a.modeR = 'palma';
+      const ar = sm((t - 85.55) / .3); a.eyeOpen = lerp(.7, 1.0, ar); a.browUp = lerp(.2, 1, ar); a.mOpen = lerp(.05, .2, ar); a.mCurve = -.2; a.semPiscar = true;
+      a.olhar = kB.maos.dir.getWorldPosition(V(0, 0, 0)); a.faceY = .15; }
+  }
+  // ---- Iara
+  if (!deitado(t)) {
+    iara.grupo.position.set(-.7, 0, -1.0);
+    iara.grupo.rotation.set(0, ryK(t, [[61.25, Math.PI + .2], [62.0, RY_I_KAUA]]), 0);
+    b.olhar = t < 61.25 ? V(-.8, .95, -2.6) : cabeca(kB); b.faceY = t < 61.25 ? .35 : 0; b.slouch = t < 61.25 ? .3 : 0; b.browUp = t > 61.3 && t < 62.4 ? .8 : .3;
+    b.armR = t < 61.25 ? [[0, loc(iara, .18, .85, .38)]] : [[0, 'rest']]; b.armL = t < 61.25 ? [[0, loc(iara, -.18, .85, .4)]] : [[0, 'rest']];
+    // 64.2: levanta o braço hidráulico (armL) e sorri de lado
+    if (t > 64.0 && t < 68.4) { const u = sm((t - 64.2) / .7), d = 1 - sm((t - 67.8) / .6); b.armL = [[0, loc(iara, -.21, .05, .02).lerp(loc(iara, -.3, 1.12, .2), u * d)]]; b.vapor = t > 64.9 && t < 66.0 ? (t - 64.9) / 1.1 : -1; }
+    b.mCurve = t > 64 ? (t > 65.6 ? .85 : .35) : .1; b.browArco = t > 65.6 && t < 68.4 ? .7 : 0; b.faceX = t > 65.6 && t < 68.2 ? .12 : 0; b.roll = t > 65.6 && t < 68.2 ? .12 : 0;
+    // 68–72: olha a mão estendida; 70.5: se inclina com a lupa
+    const palmaK = kB.maos.dir.getWorldPosition(V(0, 0, 0));
+    if (t >= 68.4 && t < 75.1) { b.olhar = t < 69.4 ? palmaK : t < 70.4 ? cabeca(kB) : palmaK; b.mCurve = t < 70.4 ? .4 : .05; b.slouch = t > 70.4 ? .55 * sm((t - 70.4) / .8) : 0; b.faceY = t > 70.4 ? .35 * sm((t - 70.4) / .8) : 0;
+      b.armR = t > 70.8 ? [[0, palmaK.clone().add(V(0, -.07, 0)).lerp(loc(iara, .21, .05, .02), .25)]] : [[0, 'rest']]; }
+    if (t >= 73.4 && t < 75.1) { b.browDet = .6; b.browSad = .2; b.mCurve = -.15; }
+    if (t >= 75.1 && t < 76.2) { b.olhar = cabeca(kB); b.slouch = .55 * (1 - sm((t - 75.1) / .6)); b.browDet = .8; b.mCurve = -.3; b.faceX = .1; }
+    if (t >= 76.0) { const M = ponto76(); const u = sm((t - 76.45) / .6); b.armR = [[0, loc(iara, .21, .05, .02).lerp(M.clone().add(V(-.035, 0, -.045)), u)]]; b.olhar = t < 77.6 ? M.clone() : cabeca(kB); b.mCurve = t > 77.6 ? .55 : .2; b.browArco = t > 77.6 ? .5 : 0; }
+  } else {
+    // do outro lado do elevador (longe da câmera), olhando o pulso dele
+    iara.grupo.position.copy(mesaW(-.05, 0, -.72)); iara.grupo.rotation.set(0, -.15, 0);
+    const pulso = kB.maos.dir.getWorldPosition(V(0, 0, 0));
+    b.slouch = .75; b.faceY = .45; b.olhar = t < 79.3 ? cabeca(kB) : pulso; b.mCurve = t < 79.3 ? .35 : -.05; b.browDet = t > 79.3 ? .5 : 0;
+    // garra hidráulica (armL) chega por cima do conector, sem encostar no braço (6 cm acima)
+    const u = sm((t - 79.2) / .7), d = t > 84.0 ? 1 - sm((t - 84.0) / .6) : 1;
+    b.armL = [[0, loc(iara, -.21, .05, .02).lerp(pulso.clone().add(V(-.02, .11, .02)), u * d)]]; b.modeL = 'grip';
+    b.armR = [[0, loc(kB, .27, .78, .02)]];
+    if (t > 84.0) { b.olhar = kB.maos.dir.getWorldPosition(V(0, 0, 0)); b.browUp = .9; b.mOpen = .12; b.slouch = .75 - .6 * sm((t - 84.0) / .6); b.faceY = .45 - .3 * sm((t - 84.0) / .6); }
+  }
+  b.mOpen = Math.max(b.mOpen, .03 + ifal);
+  kB.st.a = a; iara.st.a = b;
+}
+// ponto de encontro das pulseiras, entre os dois
+const ponto76 = () => V(-.7, 0, -1).lerp(P2, .5).add(V(0, .98, 0));
+function efeitosB(t) {
+  pneusAt(t);
+  // pulseiras e palma
+  tela(kB, 'pulseira', t < 77.3 ? 'R$ 9,00' : 'R$ 0,00', t < 77.3 ? '#39ff14' : '#ff2a3a');
+  iara.led.material.color.set(t > 76.9 && t < 77.4 ? '#ffffff' : '#ffd21a');
+  if (t < 72.6) tela(kB, 'palma', 'R$ 9,00', '#6ab8ff'); else if (t < 85.3) tela(kB, 'palma', 'LZ-00 // PROP. ÁUREA', '#ffcf6a');
+  else tela(kB, 'palma', CODIGO[Math.floor(t * 7) % CODIGO.length], '#5aff8a');
+  // textos grandes
+  lbl.visible = false;
+  if (t >= 73.45 && t < 75.1) { lbl.visible = true; lbl.set([['LZ-00', '#ffcf6a', 150], ['PROP. ÁUREA', '#ffcf6a', 96]], '#ffcf6a', 'rgba(20,14,4,.7)');
+    const p = kB.maos.dir.getWorldPosition(V(0, 0, 0)); lbl.position.copy(p).add(V(.02, .2, .02)); const s = .24 * sm((t - 73.45) / .3); lbl.scale.set(s, s * .3, 1); }
+  if (t >= 76.95 && t < 78.45) { lbl.visible = true; const zero = t > 77.3; lbl.set(zero ? [['R$ 9,00 → R$ 0,00', '#ffe21a', 110], ['ENTRADA DO SERVIÇO', '#ffffff', 60]] : [['R$ 9,00', '#39ff14', 130]], zero ? '#ffe21a' : '#39ff14');
+    lbl.position.copy(ponto76()).add(V(-.1, -.2, -.1)); const s = .5 * sm((t - 76.95) / .25); lbl.scale.set(s, s * .3, 1); }
+  // faíscas no conector (80–84)
+  const pulso = kB.maos.dir.getWorldPosition(V(0, 0, 0));
+  const kf = t >= 80.2 && t < 84.05 ? (t < 83.4 ? 1 : 1 - (t - 83.4) / .65) : 0;
+  fB(pulso.clone().add(V(0, .045, 0)), t, kf); luzFa.position.copy(pulso).add(V(0, .15, .1)); luzFa.intensity = kf * (4 + 3 * Math.sin(t * 53));
+  // palma acende (85.3+)
+  luzPalma.position.copy(pulso).add(V(0, .12, 0)); luzPalma.intensity = t > 85.25 ? 3.5 + Math.sin(t * 20) : 0;
+}
+
+// ======================================================== C · BECO: VISÃO DAS ONDAS (87–93.28)
+const SC = C.S;
+const radios = [V(-1.82, 2.25, -1.2), V(1.82, 1.7, -3.4), V(-1.84, 2.9, -6.0), V(1.84, 2.4, -8.4)];
+for (const p of radios) { const g = new THREE.Group(); const cx = new THREE.Mesh(new THREE.BoxGeometry(.32, .18, .12), new THREE.MeshToonMaterial({ color: '#4a3a2a' }));
+  const al = new THREE.Mesh(new THREE.CircleGeometry(.055, 16), new THREE.MeshBasicMaterial({ color: '#16161a' })); al.position.set(-.07, 0, .061); const al2 = al.clone(); al2.position.x = .07;
+  const an = new THREE.Mesh(new THREE.CylinderGeometry(.005, .005, .3), new THREE.MeshBasicMaterial({ color: '#222' })); an.position.set(.12, .2, 0); an.rotation.z = -.4; g.add(cx, al, al2, an);
+  g.position.copy(p); g.rotation.y = p.x < 0 ? Math.PI / 2 : -Math.PI / 2; C.c.add(g); }
+const ondasR = radios.map(() => [0, 1, 2].map(() => anel(C.c, '#ffd21a', .03)));
+const trilhaPts = [radios[0].clone(), V(-.4, 1.9, -1.0), V(.2, 1.75, -2.4), V(0, 1.8, -4.5), V(-.2, 2.0, -8), V(.1, 2.3, -12), V(0, 2.6, -17)];
+const trilha = new THREE.CatmullRomCurve3(trilhaPts); const NTR = 26; const aneisTr = [...Array(NTR)].map(() => anel(C.c, '#ffe21a', .025));
+const luzOnda = new THREE.PointLight('#ffd21a', 0, 3, 1.4); C.c.add(luzOnda);
+const KC_ANDA = [[90.9, V(0, 0, 0)], [93.4, V(0, 0, -2.6)]];
+function atuaC(t) {
+  const a = pad({}); const w = anda(KC_ANDA, t, .65);
+  kC.grupo.position.copy(w.pos); kC.grupo.rotation.set(0, ryK(t, [[87.0, .15], [89.0, .15], [89.6, Math.PI - .1], [90.9, Math.PI]]), 0); a.passo = w.ph; a.passoAmp = w.anda ? .65 : 0;
+  const cabeca0 = trilha.getPoint(cl((t - 87.6) / 3.2) * .5);
+  a.olhar = t < 87.5 ? kC.maos.dir.getWorldPosition(V(0, 0, 0)) : t < 88.3 ? radios[0].clone() : t < 89.0 ? radios[1].clone() : cabeca0; a.faceX = t < 88.3 && t > 87.5 ? .45 : t < 89.0 && t > 88.3 ? -.3 : 0;
+  a.armR = t < 90.9 ? [[0, loc(kC, .18, .95, .34)]] : [[0, loc(kC, .2, .8, .2)]]; a.modeR = 'palma';
+  a.eyeOpen = t > 87.4 ? 1.05 : .85; a.browUp = t > 87.4 ? .75 : .3; a.mOpen = t > 87.5 && t < 89.5 ? .12 : .04; a.mCurve = t > 89.8 ? .25 : 0; a.semPiscar = t > 87.4 && t < 88.6;
+  a.breathe = .012 * Math.sin(t * 2.5);
+  kC.st.a = a;
+}
+function efeitosC(t) {
+  tela(kC, 'palma', '♪ ESCUTANDO', '#ffd21a');
+  const k = sm((t - 87.35) / .5);
+  ondasR.forEach((L, i) => L.forEach((m, j) => { const u = ((t - 87.35 + j * .4 + i * .17) % 1.2) / 1.2; m.visible = k > 0 && t > 87.35; const s = .08 + u * .9; m.scale.setScalar(s); m.position.copy(radios[i]); m.lookAt(cam.position); m.material.opacity = k * .9 * (1 - u); }));
+  const fT = sm((t - 88.2) / 1.6); // formação da trilha
+  aneisTr.forEach((m, i) => { const u0 = (((i / NTR + (t - 88) * .09) % 1) + 1) % 1; m.visible = fT > 0 && u0 < fT; const p = trilha.getPointAt(u0), tg = trilha.getTangentAt(u0);
+    m.position.copy(p); m.lookAt(p.clone().add(tg)); const s = .18 + .12 * Math.sin(t * 6 - i * .8); m.scale.setScalar(s); m.material.opacity = .85 * (1 - u0 * .6) * cl(fT * 1.5 - u0); });
+  const ph = kC.maos.dir.getWorldPosition(V(0, 0, 0)); luzOnda.position.copy(ph).add(V(0, .3, .3)); luzOnda.intensity = k * (2.2 + Math.sin(t * 6));
+}
+
+// ======================================================== F · BAILE DO BURACO (93.28–111)
+const SF = F.S, BPM = 128, TB = 60 / BPM;
+const T_CORTE_F = 93.28, T_GRAVE = 103.15, T_CONGELA = 103.8;
+const D0 = SF.drones[0];
+const dronePos = t => { const a = t * .35; return V(Math.cos(a) * 3.5, 5.2 + Math.sin(t) * .2, -4 + Math.sin(a) * 2.5); };
+const POS_GELO = dronePos(T_CONGELA);
+const gelo = new THREE.Mesh(new THREE.IcosahedronGeometry(.42, 1), new THREE.MeshBasicMaterial({ color: '#9adfff', wireframe: true, transparent: true, opacity: 0, depthWrite: false })); F.c.add(gelo);
+const ondaG = [0, 1, 2, 3].map(() => anel(F.c, '#ffd21a', .05));
+const ondaMao = [...Array(8)].map(() => anel(F.c, '#ffd21a', .02));
+const luzNina = new THREE.PointLight('#ff3aa8', 6, 5, 1.3); F.c.add(luzNina);
+const luzMao = new THREE.PointLight('#ffd21a', 0, 1.4, 1.3); F.c.add(luzMao);
+const NINA_POS = SF.pos.nina.clone(); const RY_NINA = -.55;
+const KF_ANDA = [[95.0, V(.1, 0, 1.6)], [96.7, V(0, 0, -1.2)]];
+const RY_K_NINA = Math.atan2(2.9, -4.6 + 1.2);
+const peitoNina = () => nina.grupo.localToWorld(V(0, 1.15, .2));
+function atuaF(t) {
+  const a = pad({}), n = pad({});
+  // ---- Kauã: entra 95–96.7, olha os drones, depois a Nina e a mão
+  const w = anda(KF_ANDA, t, .7); kF.grupo.position.copy(w.pos);
+  const ryW = ryK(t, [[96.7, Math.PI], [97.4, Math.PI - .15], [100, Math.PI - .15], [100.8, RY_K_NINA + .2]]);
+  kF.grupo.rotation.set(0, t < 96.7 ? Math.PI : ryW, 0); a.passo = w.ph; a.passoAmp = w.anda ? .7 : 0;
+  const hN = cabeca(nina), dP = D0.grupo.position.clone();
+  a.olhar = t < 96.6 ? loc(kF, 0, 1.3, 3) : t < 100.8 ? dP : t < 106.4 ? (t > T_CONGELA && t < 105.6 ? dP : hN) : t < 109.6 ? kF.maos.dir.getWorldPosition(V(0, 0, 0)) : dP;
+  a.faceY = t > 96.6 && t < 100.8 ? -.45 : t > 109.6 ? -.4 : t > 106.4 && t < 109.6 ? .35 : -.25;
+  a.browUp = t > 96.8 && t < 98 ? .7 : .35; a.browDet = t > 109.8 ? .7 : 0; a.mCurve = t > 109.8 ? .1 : -.1;
+  if (t > T_CONGELA - .05 && t < 106.4) { a.eyeOpen = 1.1; a.browUp = .95; a.mOpen = .16; a.semPiscar = true; }
+  if (t > 106.4 && t < 109.6) { a.eyeOpen = 1.0; a.semPiscar = true; a.browUp = .7; }
+  // mão cromada levantada a partir de 106.3 (vibra captando as ondas)
+  if (t > 106.2) { const u = sm((t - 106.2) / .6), vib = t > 107.0 && t < 110.6 ? .006 * Math.sin(t * 90) * (1 + SF.batida(t)) : 0;
+    a.armR = [[0, loc(kF, .21, .05, .02).lerp(loc(kF, .17 + vib, .98 + vib, .36), u)]]; a.modeR = 'palma'; }
+  a.breathe = .012 * Math.sin(t * 2.5) + .01 * SF.batida(t) * (t < 103 ? 1 : 0);
+  // ---- Nina no topo do paredão
+  nina.grupo.position.copy(NINA_POS); nina.grupo.rotation.set(0, ryK(t, [[99, RY_NINA], [102.6, RY_NINA], [103.1, RY_NINA + .5]]), 0);
+  n.olhar = t < 102.6 ? V(0, 1.4, 2) : t < 104.4 ? POS_GELO.clone() : t < 105.6 ? cam.position.clone() : POS_GELO.clone();
+  n.breathe = .02 * SF.batida(t); n.nod = .25 * SF.batida(t) * (t < 102.6 ? 1 : 0); n.bodyX = 0;
+  n.armR = t > 102.3 && t < 103.5 ? [[0, nina.grupo.localToWorld(V(.22, .92, .44))]] : t >= 103.5 ? [[0, nina.grupo.localToWorld(V(.25, .55, .2))]] : [[0, 'rest']];
+  n.modeR = t > 102.3 && t < 103.5 ? 'empurra' : undefined;
+  n.mOpen = .03 + boca(t, FALAS.nina); n.mCurve = t > 104.55 ? 1 : t > 102.4 ? .35 : .5; n.browArco = t > 104.55 ? .6 : .2; n.browDet = t > 102.4 && t < 104.5 ? .5 : 0;
+  n.faceX = t > 104.6 ? .1 : 0; n.semPiscar = t > 102.4 && t < 104.0;
+  kF.st.a = a; nina.st.a = n;
+}
+function efeitosF(t) {
+  // drone 0 congela em 103,8
+  if (t >= T_CONGELA) { D0.livre = true; D0.grupo.position.copy(POS_GELO).add(V(0, t < T_CONGELA + .25 ? .015 * Math.sin(t * 80) : 0, 0)); D0.anima(T_CONGELA); D0.luz.intensity = 0; D0.olho.material.color.set('#7ad8ff'); }
+  else { D0.livre = false; D0.luz.intensity = 2.5; D0.olho.material.color.set('#ff1a2a'); }
+  gelo.visible = t >= T_CONGELA; gelo.position.copy(POS_GELO); gelo.rotation.set(.3, t * .0 + .5, .2); gelo.material.opacity = t >= T_CONGELA ? .55 * sm((t - T_CONGELA) / .2) * (Math.sin(t * 37) > -.85 ? 1 : .3) : 0; gelo.scale.setScalar(t >= T_CONGELA ? 1 + .3 * (1 - sm((t - T_CONGELA) / .3)) : 1);
+  // onda do grave: sai do paredão da Nina em 103,15 e chega no drone em ~103,75
+  const orig = SF.pos.paredaoNina.clone().add(V(-.2, 2.3, .6)), dir = POS_GELO.clone().sub(orig);
+  ondaG.forEach((m, i) => { const u = (t - T_GRAVE - i * .09) / .65; m.visible = u > 0 && u < 1.35; if (!m.visible) return; m.position.copy(orig).addScaledVector(dir, Math.min(1, u)); m.lookAt(POS_GELO.clone().addScaledVector(dir, 2));
+    m.scale.setScalar(.3 + 1.4 * Math.min(u, 1) + (u > 1 ? (u - 1) * 2 : 0)); m.material.opacity = .95 * (u < 1 ? 1 : 1 - (u - 1) / .35); });
+  // ondas entrando na palma (107–110,6)
+  const ph = kF.maos.dir.getWorldPosition(V(0, 0, 0));
+  ondaMao.forEach((m, i) => { const u = ((t - 107 + i * .19) % 1.0); const on = t > 107 && t < 109.55; m.visible = on; if (!on) return; const s = .6 * (1 - u) + .03; m.position.copy(ph).add(V(0, .03, 0)); m.lookAt(cam.position); m.scale.setScalar(s); m.material.opacity = .9 * sm(u / .3) * (1 - u * .3); });
+  luzMao.position.copy(ph).add(V(0, .15, .1)); luzMao.intensity = t > 106.9 && t < 111 ? 2.5 + 2 * SF.batida(t) : 0;
+  tela(kF, 'palma', t > 107 ? ['GRAVE ▮▮▮▮', 'GRAVE ▮▮▮▯', 'COFRE: ABRE'][Math.floor(t * 2) % 3] : '♪ 128 BPM', '#ffd21a');
+  luzNina.position.copy(NINA_POS).add(V(-.6, 1.8, 1.2));
+}
+
+// ======================================================== PLANOS DE CÂMERA [t0, cena, fn(t,k)]
+const hK = () => cabeca(kB), hI = () => cabeca(iara);
+const upK = () => loc(kB, 0, 1, 0).sub(loc(kB, 0, 0, 0)).normalize(); // "para cima" na tela = direção da cabeça do Kauã deitado
+const frente = (p, d, dy = 0, lado = 0) => { const h = cabeca(p), r = p.grupo.rotation.y; return h.clone().add(V(Math.sin(r) * d + Math.cos(r) * lado, dy, Math.cos(r) * d - Math.sin(r) * lado)); };
+const PLANOS = [
+  [60.0, 'B', (t, k) => ({ p: V(-.9 + .25 * k, 1.55, 4.7 - .15 * k), a: V(lerp(3.0, .6, sm((t - 61.5) / 1.4)), .95, lerp(1.1, -.2, sm((t - 61.5) / 1.4))), f: 48 })],
+  [62.7, 'B', (t, k) => ({ p: frente(iara, 1.9, -.05, .5).add(V(0, 0, 0)), a: hI().lerp(hK(), .4).add(V(0, -.15, 0)), f: 40 - .6 * k })],
+  [64.05, 'B', (t, k) => ({ p: frente(iara, 1.7, -.5, -.35), a: hI().add(V(-.12, -.2 + .02 * k, 0)), f: 44 - 1.2 * k })],           // de baixo para cima
+  [67.95, 'B', (t, k) => { const m = loc(kB, .17, .98, .42), r = kB.grupo.rotation.y; return { p: m.clone().add(V(-Math.sin(r) * .55 + Math.cos(r) * .2, .34, -Math.cos(r) * .55 - Math.sin(r) * .1)), a: m.clone().lerp(hI().add(V(0, -.1, 0)), .6), f: 44 }; }], // atrás da mão estendida
+  [70.45, 'B', (t, k) => ({ p: loc(kB, .4, 1.28, -.3), a: hI().add(V(0, -.18, 0)).lerp(kB.maos.dir.getWorldPosition(V(0, 0, 0)), .3), f: 34 - .8 * k })],
+  [73.4, 'B', (t, k) => { const m = kB.maos.dir.getWorldPosition(V(0, 0, 0)); return { p: m.clone().add(V(.1, .55 - .05 * k, .42)), a: m.clone().add(V(0, .14, 0)), f: 40 }; }], // close na gravação
+  [75.1, 'B', (t, k) => ({ p: frente(iara, .9, .02, .32), a: hI().add(V(0, -.04, 0)), f: 36 })],
+  [76.0, 'B', (t, k) => { const M = ponto76(), d = V(.55 + .7, 0, .7 + 1).normalize(), n = V(d.z, 0, -d.x); return { p: M.clone().addScaledVector(n, -2.7).add(V(0, .4, 0)), a: M.clone().add(V(0, .22, 0)), f: 40 - .8 * k }; }],
+  [78.45, 'B', (t, k) => ({ p: mesaW(1.0, 2.3 - .08 * k, 1.0), a: mesaW(-.35, 1.0, -.2), f: 46 })],                                 // de cima
+  [80.0, 'B', (t, k) => { const m = kB.maos.dir.getWorldPosition(V(0, 0, 0)); return { p: m.clone().add(V(.28, .3, .34)), a: m.clone().add(V(0, .04, 0)), f: 38 }; }], // close no conector
+  [81.5, 'B', (t, k) => { const h = hK(); return { p: h.clone().add(V(.1, .72 - .04 * k, .32)), a: h, f: 40, up: upK() }; }],                    // rosto (grito)
+  [83.3, 'B', (t, k) => { const m = kB.maos.dir.getWorldPosition(V(0, 0, 0)); return { p: m.clone().add(V(-.22, .34, .38)), a: m.clone().add(V(0, .04, 0)), f: 40 }; }],
+  [84.05, 'B', (t, k) => { const m = kB.maos.dir.getWorldPosition(V(0, 0, 0)); return { p: m.clone().add(V(.05, .55 - .2 * sm(k / 1.5), .5 - .14 * sm(k / 1.5))), a: m.clone().add(V(0, .02, 0)), f: 40 }; }], // aproxima da palma
+  [85.95, 'B', (t, k) => { const h = hK(); return { p: h.clone().add(V(.05, .85 - .05 * k, .3)), a: h.clone().add(V(0, 0, .02)), f: 40, up: upK() }; }],
+  // C: visão das ondas
+  [87.0, 'C', (t, k) => ({ p: frente(kC, 1.6 - .15 * k, .05, -.15), a: cabeca(kC).add(V(0, -.18, -.2)), f: 44 })],
+  [88.75, 'C', (t, k) => ({ p: V(.9 - .1 * k, 2.3, 2.2), a: V(-.2, 1.9, -3.5), f: 50 })],
+  [89.9, 'C', (t, k) => ({ p: frente(kC, -1.25, .15, .35), a: V(0, 1.9, -7), f: 46 })],
+  [91.4, 'C', (t, k) => { const h = cabeca(kC); return { p: h.clone().add(V(.9, .1, 1.6)), a: h.clone().add(V(-.2, -.1, -2.2)), f: 44 }; }],
+  // F: baile
+  [T_CORTE_F, 'F', (t, k) => ({ p: V(6.2 - .25 * k, 2.4, 4.2), a: V(.3, 2.3, -4.2), f: 44 - 2.5 * SF.batida(t) })],
+  [95.0, 'F', (t, k) => ({ p: V(.35, 1.45, -2.45), a: cabeca(kF).add(V(0, -.2, 0)), f: 42 })],
+  [97.0, 'F', (t, k) => { const u = sm(k / 1.8), h = cabeca(kF); return { p: h.clone().add(V(-1.0, lerp(-.2, 0, u), lerp(1.8, 2.0, u))), a: h.clone().add(V(0, -.05, 0)).lerp(D0.grupo.position, u * .85), f: 46 }; }],
+  [99.0, 'F', (t, k) => { const h = cabeca(nina), aa = -1.0 + .3 * k; return { p: h.clone().add(V(Math.sin(aa) * 2.2, -.35, Math.cos(aa) * 2.2)), a: h.clone().add(V(0, -.25, 0)), f: 44 }; }], // gira em volta, contraluz
+  [103.0, 'F', (t, k) => ({ p: V(-1.6, 2.6, 2.4), a: V(1.8, 4.6, -5.4), f: 52 })],                                                       // grave sai do paredão → drone
+  [103.8, 'F', (t, k) => ({ p: POS_GELO.clone().add(V(.5, -.25, 1.4 - .35 * sm(k / .3))), a: POS_GELO, f: 40 })],                     // zoom de impacto: drone congelado
+  [104.45, 'F', (t, k) => ({ p: frente(nina, 1.0 - .05 * k, -.05, .15), a: cabeca(nina).add(V(0, -.06, 0)), f: 38 })],               // fala + sorriso
+  [105.6, 'F', (t, k) => ({ p: frente(kF, 1.1, .0, .35), a: cabeca(kF).add(V(0, -.12, 0)), f: 40 })],                                  // Kauã reage
+  [107.0, 'F', (t, k) => { const m = kF.maos.dir.getWorldPosition(V(0, 0, 0)); const r = kF.grupo.rotation.y; return { p: m.clone().add(V(Math.sin(r) * .5 + Math.cos(r) * .12, .34 - .04 * k, Math.cos(r) * .5 - Math.sin(r) * .12)), a: m.clone().add(V(0, .04, 0)), f: 40 }; }], // close na mão
+  [109.55, 'F', (t, k) => { const h = cabeca(kF); return { p: frente(kF, 1.1, -.1, .35), a: h.clone().add(V(0, .06, 0)), f: 40 }; }],
+];
+const CENAS = { B, C, F };
+const tremor = t => { let a = .002; if (t > 60.95 && t < 61.4) a = .012; if (t > 80.2 && t < 84) a = .009; if (t > 85.2 && t < 85.6) a = .012; if (t > T_GRAVE && t < 104.2) a = .02 * (1 - (t - T_GRAVE) / 1.05);
+  if (t > T_CORTE_F && t < 103) a = .003 + .006 * SF.batida(t); return a; };
+
+window.renderAt = tt => {
+  const t = tt + T0;
+  let pl = PLANOS[0]; for (const p of PLANOS) if (t >= p[0]) pl = p; const id = pl[1], X = CENAS[id];
+  X.S.anima(t);
+  const atores = id === 'B' ? [kB, iara] : id === 'C' ? [kC] : [kF, nina];
+  for (let it = 0; it < 2; it++) {
+    if (id === 'B') atuaB(t); else if (id === 'C') atuaC(t); else atuaF(t);
+    const c = pl[2](t, t - pl[0]), sh = tremor(t);
+    cam.position.copy(c.p).add(V(Math.sin(t * 61) * sh, Math.sin(t * 47) * sh, Math.sin(t * 13) * sh * .5)); cam.fov = c.f; cam.updateProjectionMatrix(); cam.up.copy(c.up || V(0, 1, 0)); cam.lookAt(c.a);
+    for (const p of atores) p.anima(t);
+  }
+  // dedos da mão cromada: em 84,9–85,6 abrem sozinhos, um de cada vez (antes: punho fechado de dor)
+  if (id === 'B' && deitado(t)) { const b = kB.bracos.find(b => b.s > 0);
+    b.dedos.forEach((d, i) => { const u = sm((t - 84.9 - i * .14) / .35), cc = t < 80.4 ? .5 : lerp(1.25, -.1, u) + (u > .99 ? .02 * Math.sin(t * 40 + i) : 0); d.userData.segs.forEach((j, k) => j.rotation.x = -cc * (k ? 1.1 : 1.3)); d.rotation.x = -cc * .55; });
+    const up = sm((t - 85.4) / .3), ccp = t < 80.4 ? .5 : lerp(1.25, -.1, up); b.pol.rotation.x = -ccp * .4; b.pol.userData.segs[0].rotation.x = -ccp * .6; }
+  if (id === 'B') efeitosB(t); else if (id === 'C') efeitosC(t); else efeitosF(t);
+  // luz de rosto do personagem em foco
+  const foco = id === 'B' ? (pl[0] >= 62.7 && pl[0] < 67.9 || pl[0] === 70.45 || pl[0] === 75.1 ? iara : kB) : id === 'C' ? kC : (pl[0] >= 99 && pl[0] < 105.6 && pl[0] !== 103.8 ? nina : kF);
+  LZ[id].k.intensity = keyI[id] * (id === 'B' && deitado(t) ? .45 : 1); iluminaRosto(LZ[id], cabeca(foco), id === 'F' ? '#c86aff' : id === 'C' ? '#ffd21a' : '#8ad8ff');
+  // flash: palma acende (85,25) e grave (103,15)
+  const fla = t > 85.25 && t < 85.75 ? 1 - (t - 85.25) / .5 : t > T_GRAVE && t < T_GRAVE + .3 ? .6 * (1 - (t - T_GRAVE) / .3) : t > T_CONGELA && t < T_CONGELA + .2 ? .35 * (1 - (t - T_CONGELA) / .2) : 0;
+  fl.style.opacity = (fla * .85).toFixed(3); fl.style.background = t > 100 ? '#fff6c8' : '#eaffef';
+  r.render(X.c, cam);
+};
+window.dbg = { B, C, F, kB, iara, kC, kF, nina, cam };
+window.renderAt(0); window.pronto = true;
+</script></body></html>
