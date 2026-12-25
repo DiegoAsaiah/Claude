@@ -43,3 +43,14 @@ Pós-processo próprio (render target + quad): aberração de cor, glitch por li
 - 44: névoa abre na direção da Torre a partir de 160; urubu num fio em primeiro plano (aparece pouco, pequeno).
 - 45: câmera da corrida lateral/frontal.
 - 46: zoom mostra o contorno dos Cubos e o rótulo "CUBOS / BECO".
+
+## Correções da REVISAO_DETALHADA (parte 3)
+- Bocas nos tempos novos (narracao_tempos.json): Nina 115,15–116,78 / 127,15–128,41 / 147,15–149,43; Jussara 135,15–137,56; Kauã 139,15–141,99; Iara 143,15–145,38. 32 e 41 são VO (sem boca); 40 é a IA (silhueta).
+- ALTA 127–128,4 Nina cortada: feito. Câmera reapontada para ela (centro do quadro, rosto e boca visíveis); Kauã fica na borda esquerda.
+- ALTA 136 close do olho: feito. Agora é plano médio (rosto inteiro, boca e lágrima visíveis) de 135,5 a 136,9.
+- Iara (143–145,4): a câmera sobe do caderno ao rosto em 143,3–144,1 (antes só em 144,6–145,6, e a boca ficava fora do quadro durante a fala).
+- MÉDIA 131–132 olho fora da cabeça: feito. Giro da cabeça para o guincho reduzido (peso .9 → .5).
+- MÉDIA 155–157 silhueta: feito. Escala .6 (-40%).
+- MÉDIA 147–150 LZ-00 sobre a legenda: feito. Painel no meio do quadro (~50%), acima da faixa da legenda.
+- BAIXA 141–142 "R$ 0,00": feito. 1,3x (largura .6 → .78 do quadro).
+- BAIXA 164,35 glitch: feito. A saída do card usa curva suave e glitch mais fraco (sem o salto de 1 quadro). 164,97 continua idêntico ao de antes (PSNR inf) = quadro 0 da parte 1. renderAt fora de ordem dá o mesmo quadro (130 → 164,97 → 164,97: PSNR inf).

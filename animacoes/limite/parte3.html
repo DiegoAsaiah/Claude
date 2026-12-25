@@ -212,11 +212,11 @@ function cenaBaile(t) { C = F; reset(F); SF.anima(t); const k = kF.a, n = nF.a, 
   // Nina: no topo do paredão até 119; depois desce e pega o drone
   const kh = cabeca(kF);
   if (t < 119) { N.position.copy(SF.pos.nina); N.rotation.y = mix(-.2, -1.0, ss(t, 115.0, 115.45)); n.armL = [[0, t > 115.6 && t < 118.4 ? N.localToWorld(V(-.15, .95, .45)) : 'rest']]; n.modeL = t > 115.6 ? 'aponta' : null; n.armR = [[0, 'rest']];
-    olha(nF, t < 115.0 ? dr.grupo.position : kh, .8); n.browDet = t > 115.2 ? 1 : .3; n.browArco = t > 115.2 ? 0 : .3; n.mCurve = t > 115.2 ? -.7 : .4; n.mOpen = fala(t, 115.15, 117.21); n.eyeOpen = t > 115.2 ? .8 : .9; }
+    olha(nF, t < 115.0 ? dr.grupo.position : kh, .8); n.browDet = t > 115.2 ? 1 : .3; n.browArco = t > 115.2 ? 0 : .3; n.mCurve = t > 115.2 ? -.7 : .4; n.mOpen = fala(t, 115.15, 116.78); n.eyeOpen = t > 115.2 ? .8 : .9; }
   else { N.position.set(.35, 0, -1.55); N.rotation.y = mix(-.75, -.2, ss(t, 127.6, 128.0)); const ag = t > 127.45 ? .35 * (1 - lin(t, 127.45, 127.9)) : 0; n.agacha = ag; N.position.y = -.22 * ag;
     const pegaL = N.localToWorld(V(-.17, .78, .27)), pegaR = N.localToWorld(V(.17, .78, .27));
     n.armL = [[0, t > 127.2 ? pegaL : 'rest']]; n.armR = [[0, t > 127.2 ? pegaR : 'rest']]; n.modeL = n.modeR = t > 127.4 ? 'grip' : null;
-    olha(nF, t < 127.85 ? dr.grupo.position : kh, t < 127.85 ? .8 : .25); n.browDet = t < 127.85 ? .2 : .8; n.browArco = t > 128.9 ? .5 : 0; n.mCurve = t < 127.85 ? -.1 : (t > 128.9 ? .35 : -.3); n.mOpen = fala(t, 127.15, 128.87); }
+    olha(nF, t < 127.85 ? dr.grupo.position : kh, t < 127.85 ? .8 : .25); n.browDet = t < 127.85 ? .2 : .8; n.browArco = t > 128.5 ? .5 : 0; n.mCurve = t < 127.85 ? -.1 : (t > 128.5 ? .35 : -.3); n.mOpen = fala(t, 127.15, 128.41); }
   nF.p.anima(t);
   // efeitos: estouro 113.8
   const ke = lin(t, 113.8, 114.55); const ep = DR0.clone().add(V(0, -.15, 0));
@@ -243,7 +243,7 @@ function cenaBaile(t) { C = F; reset(F); SF.anima(t); const k = kF.a, n = nF.a, 
   else if (t < 119) { const u = ss(t, 115, 115.9); const hd = cabeca(nF); const dir = V(-Math.sin(1.0) * -1, 0, 0); camera(vmix(V(.9, 4.6, -1.6), V(1.75, 4.85, -3.55), u), hd.clone().add(V(0, -.08, 0)), 40, .006, t); }
   else if (t < 123) { const hd = cabeca(kF); const u = lin(t, 119, 123); camera(hd.clone().add(V(-.35 + u * .05, -.05, 1.45 - u * .1)), hd.clone().add(V(-.05, -.05, 0)), 40, .012 + .01 * Math.sin(t * 3) ** 2, t); post.uniforms.ab.value = .012 + .008 * Math.abs(Math.sin(t * 5)); post.uniforms.gl.value = hash(Math.floor(t * 8)) > .8 ? .25 : 0; }
   else if (t < 127) { const hd = cabeca(kF); const u = ss(t, 123, 127); camera(vmix(hd.clone().add(V(-.25, -.1, 1.5)), hd.clone().add(V(-.2, -.1, 1.3)), u), hd.clone().add(V(0, -.2, 0)), 40, .003, t); naTela(holoF, hd, .5, .82, 0, -.55); }
-  else { const u = ss(t, 127, 131); camera(vmix(V(.75, 1.75, 2.05), V(.6, 1.7, 1.75), u), vmix(V(-.3, 1.65, -1.85), V(-.2, 1.6, -1.8), u), 40, t < 127.7 ? .01 : .003, t); }
+  else { const u = ss(t, 127, 131); camera(vmix(V(.85, 1.45, 1.75), V(.75, 1.4, 1.5), u), vmix(V(.28, 1.4, -1.7), V(.3, 1.35, -1.65), u), 40, t < 127.7 ? .01 : .003, t); }
   luzRosto(F, t >= 115 && t < 119 ? cabeca(nF) : t >= 127 ? cabeca(nF) : cabeca(kF), 1.2);
   luzNina.position.copy(N.position).add(V(-.6, 1.8, 1.2)); luzNina.intensity = 6;
 }
@@ -256,8 +256,8 @@ function cenaTorre(t) { C = T; reset(T); T.S.anima(t); ledT.visible = true; luzJ
   const gw = G.localToWorld(V(-.12, .78, .12)); T.S.corda(gw);
   j.armR = [[0, G.localToWorld(V(.1, .95, .3))]]; j.armL = [[0, G.localToWorld(V(-.15, 1.15, .02))]]; j.modeL = 'grip';
   j.semPiscar = t > 131.6 && t < 132.4;
-  if (t < 131.8) { olha(jT, gw, .9); j.browSad = .6; j.mCurve = -.3; j.mOpen = .04; }
-  else if (t < 132.3) { olha(jT, gw, .9); j.browUp = .9; j.eyeOpen = 1; j.mOpen = .12; j.mCurve = 0; }
+  if (t < 131.8) { olha(jT, gw, .5); j.browSad = .6; j.mCurve = -.3; j.mOpen = .04; }
+  else if (t < 132.3) { olha(jT, gw, .5); j.browUp = .9; j.eyeOpen = 1; j.mOpen = .12; j.mCurve = 0; }
   else { olha(jT, t < 133 ? T.S.ancora : gw.clone().add(V(0, -1, .4)), .6); j.browSad = .7; j.browUp = .5; j.mCurve = .45; j.mOpen = .05; j.breathe = .05 * Math.sin(t * 2.5); }
   jT.p.anima(t);
   const hd = cabeca(jT); const u = ss(t, 131, 133);
@@ -273,12 +273,12 @@ function cenaBase(t) { C = Pb; reset(Pb); Pb.S.anima(t); const j = jP.a, G = jP.
   const liga = ss(t, 136.4, 136.9); j.armR = [[0, liga > 0 ? vmix(G.localToWorld(V(.2, .45, .15)), G.localToWorld(V(.1, .98, .34)), liga) : 'rest']];
   j.armL = [[0, 'rest']]; lagrima(t > 135.6 ? cl((t - 135.6) / 1.4) : -1);
   const pulso = jP.p.maos.dir.getWorldPosition(new THREE.Vector3());
-  olha(jP, t < 136.4 ? V(0, .3, 1.5) : pulso, .7); j.browSad = 1; j.mCurve = t < 135.3 ? -.2 : .15; j.mOpen = fala(t, 135.15, 137.81); j.eyeOpen = .8;
+  olha(jP, t < 136.4 ? V(0, .3, 1.5) : pulso, .7); j.browSad = 1; j.mCurve = t < 135.3 ? -.2 : .15; j.mOpen = fala(t, 135.15, 137.56); j.eyeOpen = .8;
   jP.p.anima(t);
   const hd = cabeca(jP);
   // 134,6–135,5: corpo inteiro no pouso; 135,5–136,9: close do rosto (lágrima); 136,9–139: plano médio com a ligação
   if (t < 135.5) camera(V(.9, 1.0, 3.4), V(0, .9, 0), 40, t > 135 && t < 135.4 ? .02 : .003, t);
-  else if (t < 136.9) { const u = ss(t, 135.5, 136.9); camera(hd.clone().add(V(.1, .02, .75 - .1 * u)), hd.clone().add(V(-.02, -.02, 0)), 40, .003, t); }
+  else if (t < 136.9) { const u = ss(t, 135.5, 136.9); camera(hd.clone().add(V(.15, -.1, 1.45 - .15 * u)), hd.clone().add(V(-.02, -.22, 0)), 40, .003, t); }
   else { const u = ss(t, 136.9, 139); camera(vmix(V(.55, .95, 1.9), V(.5, 1.0, 1.7), u), vmix(hd, pulso, .5), 40, .003, t); }
   holoP.visible = t > 137.0; holoP.material.opacity = ss(t, 137, 137.3) * (Math.sin(t * 6) > -.6 ? 1 : .6); naTela(holoP, pulso, .5, .7, 0, .22);
   luzRosto(Pb, hd, 1.3);
@@ -293,7 +293,7 @@ function cenaBeco1(t) { C = Cb; reset(Cb); Cb.S.anima(t); const k = kC.a, G = kC
   sangueC(1); kC.p.anima(t);
   const hd = cabeca(kC); const u = ss(t, 139, 143);
   camera(vmix(hd.clone().add(V(.15, -.05, 1.1)), V(.3, 2.1, 2.6), u), vmix(vmix(hd, pulso, .45), hd.clone().add(V(.2, -.25, 0)), u), 40, .003, t);
-  holoC.visible = t > 139.4; holoC.material.opacity = ss(t, 139.4, 139.7); naTela(holoC, pulso, .5, .6, 0, .16);
+  holoC.visible = t > 139.4; holoC.material.opacity = ss(t, 139.4, 139.7); naTela(holoC, pulso, .5, .78, 0, .16);
   luzRosto(Cb, hd, .55); neonC1.intensity = 5; neonC2.intensity = 4;
 }
 // ===== 143–147 borracharia: Iara anota =====
@@ -301,10 +301,10 @@ function cenaBorracharia(t) { C = B; reset(B); B.S.anima(t); const i = iB.a, G =
   const esc = lin(t, 143.3, 144.7); cadDesenha(esc);
   const pen = V(.62 + esc * .34, .965 + (t < 144.75 ? Math.abs(Math.sin(t * 22)) * .012 : .06), -1.78 + Math.sin(t * 17) * .01);
   i.armR = [[0, pen.clone().add(V(0, .05, .02))]]; i.armL = [[0, G.localToWorld(V(-.22, .5, .3))]];
-  olha(iB, t < 144.9 ? pen : cam.position.clone(), .8); i.mCurve = t > 144.9 ? .9 : .4; i.browArco = t > 144.9 ? .5 : 0; i.mOpen = fala(t, 143.15, 145.99);
+  olha(iB, t < 144.9 ? pen : cam.position.clone(), .8); i.mCurve = t > 144.9 ? .9 : .4; i.browArco = t > 144.9 ? .5 : 0; i.mOpen = fala(t, 143.15, 145.38);
   iB.p.anima(t);
-  const hd = cabeca(iB); const u = ss(t, 144.6, 145.6);
-  camera(vmix(V(.85, 1.55, -.95), V(.95, 1.5, -.6), u), vmix(V(.82, .95, -1.8), hd.clone().add(V(0, -.12, 0)), u), 40, .002, t);
+  const hd = cabeca(iB); const u = ss(t, 143.3, 144.1);
+  camera(vmix(V(.85, 1.55, -.95), V(.95, 1.5, -.6), u), vmix(V(.82, .95, -1.8), vmix(V(.82, .95, -1.8), hd, .72), u), 40, .002, t);
   luzRosto(B, hd, 1.2);
 }
 // ===== 147–152 baile: Nina vê LZ-00 =====
@@ -314,12 +314,12 @@ function cenaNina(t) { C = F; reset(F); SF.anima(t); const n = nF.a, N = nF.p.gr
   const dpos = N.localToWorld(V(0, .62, .3)); dr.grupo.scale.setScalar(1.05); dr.grupo.position.copy(dpos); dr.grupo.rotation.set(PI * .5 + .3, 0, .2);
   n.armL = [[0, N.localToWorld(V(-.15, .6, .3))]]; n.armR = [[0, N.localToWorld(V(.15, .6, .3))]]; n.modeL = n.modeR = 'grip';
   const vira = t > 148.1; lzS.visible = vira;  lzS.material.opacity = ss(t, 148.1, 148.4) * (hash(Math.floor(t * 15)) > .1 ? 1 : .3);
-  olha(nF, dpos, .9); n.eyeOpen = vira ? mix(.9, .45, ss(t, 148.6, 149.4)) : .9; n.browDet = vira ? .9 : .2; n.mCurve = vira ? -.3 : .1; n.mOpen = fala(t, 147.15, 150.25); n.semPiscar = t > 148 && t < 149.5;
+  olha(nF, dpos, .9); n.eyeOpen = vira ? mix(.9, .45, ss(t, 148.6, 149.4)) : .9; n.browDet = vira ? .9 : .2; n.mCurve = vira ? -.3 : .1; n.mOpen = fala(t, 147.15, 149.43); n.semPiscar = t > 148 && t < 149.5;
   faiscaF(dpos, ((t - 147) * 1.2) % 1, Math.floor(t * 1.2) * 5, .3, .5);
   dr.olho.material && dr.olho.material.color && dr.olho.material.color.set('#200');
   nF.p.anima(t); estouro.visible = flashS.visible = brilhoPalma.visible = holoF.visible = false; nums.forEach(s => s.visible = false); luzPalma.intensity = 0; faiscaQ(V(), -1);
   const hd = cabeca(nF); const u = ss(t, 147, 152);
-  camera(vmix(V(.7, 1.2, .5), V(.55, 1.1, -.25), u), vmix(dpos, hd, .55).add(V(0, .05, 0)), 40, .002, t); naTela(lzS, dpos, .4, .62, 0, .0); lzS.position.y += 0; { _v.set(0, -.3, .5).unproject(cam); const d = _v.sub(cam.position).normalize(); lzS.position.copy(cam.position).addScaledVector(d, .4); }
+  camera(vmix(V(.7, 1.2, .5), V(.55, 1.1, -.25), u), vmix(dpos, hd, .55).add(V(0, .05, 0)), 40, .002, t); naTela(lzS, dpos, .4, .62, 0, .0); lzS.position.y += 0; { _v.set(0, -.02, .5).unproject(cam); const d = _v.sub(cam.position).normalize(); lzS.position.copy(cam.position).addScaledVector(d, .4); }
   post.uniforms.gl.value = t > 148.1 && t < 148.6 ? .6 : (hash(Math.floor(t * 6)) > .9 ? .2 : 0); post.uniforms.ab.value = t > 148.1 && t < 148.7 ? .015 : .003;
   luzRosto(F, hd, 1.2); luzNina.position.copy(N.position).add(V(-.6, 1.8, 1.2)); luzNina.intensity = 6;
 }
@@ -327,7 +327,7 @@ function cenaNina(t) { C = F; reset(F); SF.anima(t); const n = nF.a, N = nF.p.gr
 function cenaEscritorio(t) { C = E; const toque = ss(t, 152.8, 153.7); E.S.anima(t, toque);
   const z = 1 + 4 * ss(t, 153.9, 156.4); E.S.zoom(z, .543, .397); const kz = ss(t, 153.9, 156.4); E.S.ponto.position.lerpVectors(PONTO0, V(0, 0, .02), kz); if (anelE) anelE.position.copy(E.S.ponto.position);
   E.S.grupo.updateMatrixWorld(true); const pw = E.S.ponto.getWorldPosition(new THREE.Vector3()); cubosS.visible = kz > .55; cubosS.material.opacity = ss(kz, .55, .85); cubosS.position.copy(pw).add(V(.0, .05, .3));
-  const u = ss(t, 152, 157); camera(vmix(V(0, 1.8, 5.6), V(0, 2.5, 1.4), u), V(0, 2.7, -5.9), 40, .002, t);
+  E.S.silhueta.scale.setScalar(.6); const u = ss(t, 152, 157); camera(vmix(V(0, 1.8, 5.6), V(0, 2.5, 1.4), u), V(0, 2.7, -5.9), 40, .002, t);
   post.uniforms.vig.value = .8; luzRosto(E, V(0, 1.5, -1.4), .4);
 }
 // ===== 157–162.8 beco: a mão aponta a Torre =====
@@ -358,9 +358,9 @@ function cenaCard(t) { const k = ss(t, 162.8, 163.2); desenhaCard(t, k);
   ledT.visible = false; ledBrilho.visible = false; ledLuz.intensity = 0; jT.p.pulseira('LIMITE EXCEDIDO', '#ff8a8a');
   Object.assign(j, { armR: [[0, V(.2, 1.0, .34)]], armL: [[0, 'rest']], modeR: undefined, modeL: undefined, faceY: .32, faceX: .12, browSad: .5, browUp: .3, mCurve: -.3, mOpen: .02, eyeOpen: .9, roll: Math.sin(t0 * .9) * .05, olhar: null });
   jT.p.anima(t0); const pulso = jT.p.maos.dir.getWorldPosition(new THREE.Vector3());
-  const ki = 1 - lin(t, 164.35, 164.9); cam.position.copy(pulso).add(V(.3, .08, .12)); cam.fov = 40; cam.updateProjectionMatrix(); cam.lookAt(pulso);
+  const ki = 1 - ss(t, 164.35, 164.9); cam.position.copy(pulso).add(V(.3, .08, .12)); cam.fov = 40; cam.updateProjectionMatrix(); cam.lookAt(pulso);
   T.luz.intensity = 0; T.rim.intensity = 0; luzJT.visible = true;
-  post.uniforms.cmix.value = ki; post.uniforms.gl.value = .7 * ki; post.uniforms.ab.value = .01 * ki; post.uniforms.vig.value = .6 * ki;
+  post.uniforms.cmix.value = ki; post.uniforms.gl.value = .45 * ki * ki; post.uniforms.ab.value = .01 * ki; post.uniforms.vig.value = .6 * ki;
 }
 
 let tAnima = null;
