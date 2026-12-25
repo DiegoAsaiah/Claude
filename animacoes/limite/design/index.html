@@ -30,9 +30,9 @@ const camC=new THREE.PerspectiveCamera(26,W/(H*.6),.1,50);const camR=new THREE.P
 const Ps=[],X=[-.78,0,.78];
 [1,2,3].forEach((o,i)=>{const alvo=new THREE.Vector3(X[i],1.25,6);
  const atu=()=>({bodyX:0,slouch:0,shrug:0,roll:0,breathe:0,faceY:0,faceX:0,nod:0,eyeOpen:.95,pupX:0,pupY:0,olhar:alvo,semPiscar:true,mCurve:1,mOpen:.04,browUp:.4,browArco:.3,browDet:0,browSad:0,armL:[[0,"rest"]],armR:[[0,"rest"]],hood:0,agacha:0,senta:0,passo:0,passoAmp:0,poder:0,vapor:-1,gota:-1,gotaCai:-1,...ROSTO,...(ROSTO.maoTela?{armL:[[0,new THREE.Vector3(X[i]-.2,.92,.32)]]}:{})});
- const P=criaPersonagem3D(atu,{estilo:pers+o,semente:i+5,camPos:()=>camC.position});P.grupo.position.x=X[i];cena.add(P.grupo);Ps.push(P);});
+ const F=q.get('f');const P=criaPersonagem3D(atu,{estilo:F?pers:pers+o,semente:i+5,camPos:()=>camC.position});P.grupo.position.x=X[i];if(F&&i)P.grupo.rotation.y=i==1?.7:-.7;cena.add(P.grupo);Ps.push(P);});
 const lab=(txt,x,y,w,fs)=>{const d=document.createElement('div');d.className='r';d.style.left=x+'px';d.style.top=y+'px';d.style.width=w+'px';d.style.fontSize=fs+'px';d.textContent=txt;document.body.appendChild(d);};
-[1,2,3].forEach((o,i)=>{lab(NOMES[pers]+' op'+o,i*W/3,H*.6-50,W/3,32);});
+[1,2,3].forEach((o,i)=>{lab(NOMES[pers]+(q.get('f')?' final':' op'+o),i*W/3,H*.6-50,W/3,32);});
 window.renderAt=t=>{Ps.forEach(P=>P.anima(t));r.clear();
  r.setScissorTest(true);
  const hT=H*.6;r.setViewport(0,H-hT,W,hT);r.setScissor(0,H-hT,W,hT);camC.position.set(0,.8,4.5);camC.lookAt(0,.72,0);r.render(cena,camC);

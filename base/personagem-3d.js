@@ -486,7 +486,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     const pm = malha(new THREE.CapsuleGeometry(.0085, .014 * DED, 4, 8), M.pele, pol, { ol: .0035 }); pm.position.y = -.009;
     const pol2 = new THREE.Group(); pol2.position.y = -.017 - .014 * (DED - 1); pol.add(pol2); pol.userData.segs = [pol2];
     const pm2 = malha(new THREE.CapsuleGeometry(.0078, .011 * DED, 4, 8), M.pele, pol2, { ol: .0035 }); pm2.position.y = -.007;
-    return { s, sup, ant, cot, punho, mao, dedos, pol };
+    return { s, sup, ant, cot, punho, mao, dedos, pol, ombro };
   });
 
   // vapor e gota
@@ -497,7 +497,9 @@ export function criaPersonagem3D(atuacao, opts = {}) {
   const respingos = [...Array(6)].map(() => { const m = new THREE.Mesh(esf(.005, 8, 6), gotaM); grupo.add(m); return m; });
 
   // C.extra(kit): peças extras do estilo (capacete, prótese, fones...). Pode devolver uma função (t, P) chamada a cada quadro.
-  const extraAnima = C.extra ? C.extra({ THREE, malha, toon, esf, cabeca, tronco, bracos, pernas, M, HR, osso, grupo, matContorno, torso, barra, bolso, bolsoFundo, gola, olhos }) : null;
+  const extraRet = C.extra ? C.extra({ THREE, malha, toon, esf, cabeca, tronco, bracos, pernas, M, HR, osso, grupo, matContorno, torso, barra, bolso, bolsoFundo, gola, olhos, cordoes }) : null;
+  // extra pode devolver uma função (anima) ou { anima, api } (api entra no objeto do personagem: ex. P.pulseira('R$ 9,00'))
+  const extraAnima = typeof extraRet === 'function' ? extraRet : (extraRet && extraRet.anima) || null;
   grupo.traverse(o => { if (o.isMesh && o.material && o.material.isMeshToonMaterial) o.receiveShadow = true; });
 
   // ---------- alvos das mãos (no espaço do tronco) ----------
@@ -553,7 +555,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     gx = Math.max(-1, Math.min(1, gx)); gy = Math.max(-1, Math.min(1, gy));
     // piscar: automático e irregular; extra em P.piscar (lista de tempos); nunca quando P.semPiscar
     const fe = P.semPiscar ? 0 : Math.max(fechamento(t, PISC), P.piscar ? fechamento(t, P.piscar) : 0);
-    const ab0 = P.eyeOpen * (1 - .93 * fe);
+    const ab0 = Math.max(C.olhoMin || 0, P.eyeOpen) * (1 - .93 * fe); // C.olhoMin: abertura mínima fora da piscada
     for (const o of olhos) {
       // P.eyeOpenL / P.eyeOpenR (opcionais) multiplicam um olho só (abrir um olho de cada vez)
       const lado = o.s < 0 ? P.eyeOpenL : P.eyeOpenR;
@@ -679,5 +681,5 @@ export function criaPersonagem3D(atuacao, opts = {}) {
     if (extraAnima) extraAnima(t, P);
   }
   // mãos para segurar objetos: maos.dir (s>0) / maos.esq (s<0) são os grupos das mãos
-  return { grupo, anima, bracos, cabeca, tronco, maos: { dir: bracos.find(b => b.s > 0).mao, esq: bracos.find(b => b.s < 0).mao } };
+  return { grupo, anima, bracos, cabeca, tronco, maos: { dir: bracos.find(b => b.s > 0).mao, esq: bracos.find(b => b.s < 0).mao }, ...((extraRet && extraRet.api) || {}) };
 }

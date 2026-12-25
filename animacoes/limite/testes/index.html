@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/base/node_modules/three/build/three.module.js"}}</script></head><body>
+<script type="module">
+// Teste dos cenários do LIMITE: ?c=T|P|C|V|B|F|E  (&t=segundos para o quadro inicial). Cada cenário com o(s) personagem(ns) dele.
+import * as THREE from 'three';
+import { criaPersonagem3D } from '/base/personagem-3d.js';
+import { MONTADORES } from '/animacoes/limite/cenarios.js';
+const q = new URLSearchParams(location.search), W = +q.get('w') || 540, H = +q.get('h') || 960, C = q.get('c') || 'C';
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(W, H); r.outputColorSpace = THREE.SRGBColorSpace; document.body.appendChild(r.domElement);
+const cena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, W / H, .05, 400);
+const S = MONTADORES[C](THREE, {}); cena.add(S.grupo); cena.background = new THREE.Color(S.fundo); if (S.nevoa) cena.fog = new THREE.Fog(...S.nevoa);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const pad = o => ({ bodyX: 0, slouch: 0, shrug: 0, roll: 0, breathe: 0, faceY: 0, faceX: 0, nod: 0, eyeOpen: .9, pupX: 0, pupY: 0, olhar: null, mCurve: .2, mOpen: .04, browUp: .3, browArco: 0, browDet: 0, browSad: 0,
+  armL: [[0, 'rest']], armR: [[0, 'rest']], hood: 0, agacha: 0, senta: 0, passo: 0, passoAmp: 0, poder: 0, vapor: -1, gota: -1, gotaCai: -1, ...o });
+const P = {};
+const poe = (nome, estilo, pos, ry, atu) => { const a = pad(atu); const p = criaPersonagem3D(() => a, { estilo, camPos: () => cam.position }); p.grupo.position.copy(pos); p.grupo.rotation.y = ry; cena.add(p.grupo); P[nome] = { p, a }; return p; };
+const olhaCam = () => cam.position.clone();
+if (C === 'T') { const j = poe('jussara', 'jussara', S.pos.jussara, 0, { browSad: .4, mCurve: -.2, armR: [[0, V(.12, .95, .3)]] }); j.pulseira('LIMITE', '#ff2a3a'); S.drone.grupo.position.set(.45, 1.92, .7); S.drone.grupo.rotation.y = 0;
+  P.jussara.a.olhar = S.drone.grupo.position; S.drone.projetar('+R$ 50/min', V(-.45, -.82, -.5)); }
+if (C === 'P') poe('jussara', 'jussara', S.pos.pouso, 0, { mCurve: .5, browSad: .5 });
+if (C === 'C') { const k = poe('kaua', 'kaua', S.pos.kaua, .25, { mCurve: -.3, browDet: .4, armR: [[0, V(.2, .95, .3)]], modeR: 'palma' }); k.pulseira('R$ 9,00', '#39ff14'); k.palma('R$ 9,00'); P.kaua.a.olhar = S.urubu.grupo.position; }
+if (C === 'V') { const k = poe('kaua', 'kaua', S.pos.kaua, .1, { mCurve: -.5, browSad: .6, faceY: -.2 }); k.pulseira('R$ 9,00', '#39ff14'); P.kaua.a.olhar = S.pos.outdoor; }
+if (C === 'B') { const i = poe('iara', 'iara', S.pos.iara, .45, { mCurve: .7 }); const k = poe('kaua', 'kaua', S.pos.kaua, -.6, { mCurve: -.1, armR: [[0, V(.15, 1.0, .35)]] }); k.pulseira('R$ 9,00', '#39ff14');
+  P.iara.a.olhar = V(1.2, 1.2, .4); P.kaua.a.olhar = V(-.9, 1.2, -1.9); }
+if (C === 'F') { const n = poe('nina', 'nina', S.pos.nina, -.5, { mCurve: 1, browArco: .4 }); const k = poe('kaua', 'kaua', S.pos.kaua, .3, { mCurve: 0, browUp: .6, armR: [[0, V(.2, 1.0, .3)]] }); k.holo('R$ 31.870 → JUSSARA M.', '#39ff14');
+  P.nina.a.olhar = V(0, 1.2, -1.2); P.kaua.a.olhar = S.pos.nina.clone().add(V(0, 1.2, 0)); }
+cam.position.copy(S.cam.pos); cam.lookAt(S.cam.alvo);
+window.renderAt = t => { S.anima(t); for (const k in P) P[k].p.anima(t); if (C === 'T') S.corda(P.jussara.p.grupo.localToWorld(V(-.12, .78, .12))); r.render(cena, cam); };
+window.dbg = { S, P, cam, cena }; window.renderAt(+q.get('t') || 1.2); window.pronto = true;
+</script></body></html>

@@ -59,7 +59,7 @@ function maoCromada(k, b, op) {
 // capacete de limpador de vidros (casco + aba + jugular + lanterna/abafador opcionais)
 function capacete(k, cor, op = {}) {
   const u = kitUtil(k), { THREE } = u, HR = k.HR;
-  const g = new THREE.Group(); g.position.set(0, .075, -.014); g.rotation.x = -.1; k.cabeca.add(g);
+  const g = new THREE.Group(); g.position.set(0, op.y ?? .075, -.014); g.rotation.x = -.1; k.cabeca.add(g);
   u.mk(new THREE.SphereGeometry(HR * 1.1, 40, 20, 0, Math.PI * 2, 0, Math.PI * .5), cor, g, .007);
   const borda = u.mk(new THREE.TorusGeometry(HR * 1.1, .012, 8, 48), cor, g, .004); borda.rotation.x = Math.PI / 2;
   const aba = u.mk(new THREE.CylinderGeometry(HR * 1.16, HR * 1.16, .012, 40, 1, false, -Math.PI * .32, Math.PI * .64), cor, g, .004); aba.position.y = -.004;
@@ -126,25 +126,25 @@ function lupa(k, op) {
 
 // braço direito hidráulico tipo macaco de carro: metal, pistões nos dois ossos, mangueira e vapor
 function bracoHidraulico(k, op) {
-  const u = kitUtil(k), { THREE } = u, b = u.braco(1);
+  const u = kitUtil(k), { THREE } = u, S = op.lado || 1, b = u.braco(S); // op.lado: 1 = s>0 (padrão antigo), -1 = lado direito do corpo
   u.recolore(b, op.metal || '#6f7782', ['sup', 'ant', 'cot']); b.punho.material = u.mat('#2a2a2e');
   u.maoMat(b, op.mao || '#8d949e');
-  const ombreira = u.mk(new THREE.SphereGeometry(.068, 18, 12, 0, Math.PI * 2, 0, Math.PI * .55), op.metal2 || '#c8a23a', k.tronco, .004); ombreira.position.set(.152, .462, 0);
+  const ombreira = u.mk(new THREE.SphereGeometry(.068, 18, 12, 0, Math.PI * 2, 0, Math.PI * .55), op.metal2 || '#c8a23a', k.tronco, .004); ombreira.position.set(S * .152, .462, 0);
   const pist = [b.sup, b.ant].map((osso, i) => { const g = new THREE.Group(); k.tronco.add(g);
-    const lista = [[.07, .015], [0, .07]].map(([x, z]) => {
+    const lista = [[.07 * S, .015], [0, .07]].map(([x, z]) => {
       const cil = u.mk(new THREE.CylinderGeometry(.022, .022, 1, 14), op.pistao || '#d23a2a', g, .003);
       const haste = u.mk(new THREE.CylinderGeometry(.011, .011, 1, 10), '#e6e8ea', g, .002);
       const ft = [0, 1].map(() => u.mk(new THREE.SphereGeometry(.014, 10, 8), '#33363c', g, .002));
       return { x, z, cil, haste, ft }; });
     return { osso, g, lista }; });
-  const mang = u.tubo([[.12, .44, -.08], [.22, .38, -.1], [.24, .25, -.06]], .009, '#1d1d20', k.tronco);
+  const mang = u.tubo([[S * .12, .44, -.08], [S * .22, .38, -.1], [S * .24, .25, -.06]], .009, '#1d1d20', k.tronco);
   const puffs = [0, 1, 2].map(i => { const s = new THREE.Mesh(new THREE.SphereGeometry(.02, 10, 8), new THREE.MeshBasicMaterial({ color: '#e8eef4', transparent: true, opacity: .5, depthWrite: false })); k.tronco.add(s); return s; });
   return (t) => {
     for (const p of pist) { p.g.position.copy(p.osso.position); p.g.quaternion.copy(p.osso.quaternion); const L = p.osso.scale.y;
       for (const q of p.lista) { const z0 = -L / 2 + .02, z1 = L / 2 - .02, mid = z0 + (z1 - z0) * .55;
         q.cil.position.set(q.x, (z0 + mid) / 2, q.z); q.cil.scale.y = mid - z0; q.haste.position.set(q.x, (mid + z1) / 2, q.z); q.haste.scale.y = z1 - mid;
         q.ft[0].position.set(q.x, z0, q.z); q.ft[1].position.set(q.x, z1, q.z); } }
-    const E = b.cot.position; puffs.forEach((s, i) => { const f = ((t * .7 + i / 3) % 1); s.position.set(E.x + .07 + f * .05, E.y + .02 + f * .12, E.z - .02); s.scale.setScalar(.6 + f * 1.6); s.material.opacity = .28 * Math.sin(f * Math.PI); });
+    const E = b.cot.position; puffs.forEach((s, i) => { const f = ((t * .7 + i / 3) % 1); s.position.set(E.x + S * (.07 + f * .05), E.y + .02 + f * .12, E.z - .02); s.scale.setScalar(.6 + f * 1.6); s.material.opacity = .28 * Math.sin(f * Math.PI); });
   };
 }
 
@@ -272,3 +272,106 @@ export const ESTILOS_LIMITE = {
     extra(k) { const u = kitUtil(k); for (const s of [-1, 1]) for (let d = 0; d < 3; d++) u.listra([[s * (.36 + d * .08), -.12], [s * (.44 + d * .08), -.3]], .007, '#ffe21a');
       cropped(k, '#ffe21a', '#3affea'); fones(k, { arco: '#c8ccd4', concha: '#9aa0aa', luz: '#3affea', antena: .13 }); argolas(k, '#ffe21a', .018); return drone(k, { corpo: '#3affea', lata: '#ffe21a', luz: '#ff3aa8' }); } }
 };
+
+
+// =====================================================================
+// ESTILOS FINAIS (escolha: Kauã=kaua2, Jussara=jussara1, Iara=iara2, Nina=nina2) — 'kaua','jussara','iara','nina'
+// LADOS: o personagem olha para +z. s>0 (maos.dir no sistema) fica em x>0 = lado ESQUERDO DO CORPO (aparece à DIREITA de quem olha de frente).
+// API extra no objeto do personagem (P = criaPersonagem3D(...)):
+//   kaua:    P.pulseira(texto, cor)  P.palma(texto, cor)  P.holo(texto|null, cor, sub)
+//   jussara: P.pulseira(texto, cor)  P.holo(texto|null, cor, sub)   (holograma sobre o pulso)
+// =====================================================================
+function textura(THREE, w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4;
+  return { tx, set: (...a) => { g.clearRect(0, 0, w, h); fn(g, w, h, ...a); tx.needsUpdate = true; } }; }
+// texto que cabe na largura
+function cabe(g, txt, w, px, peso = 900, fam = 'Arial Black, Arial, sans-serif') { let f = px; do { g.font = `${peso} ${f}px ${fam}`; f -= 2; } while (g.measureText(txt).width > w && f > 8); }
+// holograma (sprite sempre de frente para a câmera); devolve set(texto|null, cor, sub)
+function holograma(k, pai, pos, larg, alt) {
+  const { THREE } = k; const T = textura(THREE, 512, 256, (g, w, h, txt, cor, sub) => {
+    g.fillStyle = 'rgba(4,12,20,.55)'; g.fillRect(8, 8, w - 16, h - 16); g.strokeStyle = cor; g.lineWidth = 6; g.strokeRect(10, 10, w - 20, h - 20);
+    g.fillStyle = cor; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = cor; g.shadowBlur = 18;
+    cabe(g, txt, w - 50, sub ? 92 : 110); g.fillText(txt, w / 2, sub ? h * .42 : h / 2);
+    if (sub) { cabe(g, sub, w - 60, 46, 700); g.fillStyle = '#ffffff'; g.fillText(sub, w / 2, h * .76); }
+    g.globalAlpha = .18; g.fillStyle = '#fff'; for (let y = 14; y < h; y += 8) g.fillRect(12, y, w - 24, 2); g.globalAlpha = 1; });
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.tx, transparent: true, depthWrite: false, opacity: .95 })); sp.scale.set(larg, alt, 1); sp.position.copy(pos); sp.visible = false; sp.renderOrder = 5; pai.add(sp);
+  return (txt, cor = '#39ff14', sub = '') => { if (!txt) { sp.visible = false; return; } T.set(txt, cor, sub); sp.visible = true; };
+}
+// pulseira LED com visor de texto configurável (lado de fora do punho)
+function pulseiraTexto(k, b, cor, texto, larga = true) {
+  const u = kitUtil(k), { THREE } = u;
+  const g = new THREE.Group(); g.position.y = .02; b.mao.add(g);
+  u.mk(new THREE.CylinderGeometry(.053, .053, larga ? .034 : .024, 24, 1, true), '#15161c', g, .003).material.side = THREE.DoubleSide;
+  const fm = u.luz(cor); for (const y of [-1, 1]) { const f = new THREE.Mesh(new THREE.CylinderGeometry(.0545, .0545, .004, 24, 1, true), fm); f.position.y = y * (larga ? .015 : .01); g.add(f); }
+  const base = u.mk(new THREE.BoxGeometry(.062, .03, .01), '#0c0d11', g, .002); base.position.z = -.056;
+  const T = textura(THREE, 256, 128, (g2, w, h, txt, c) => { g2.fillStyle = '#050608'; g2.fillRect(0, 0, w, h); g2.fillStyle = c; g2.shadowColor = c; g2.shadowBlur = 10; g2.textAlign = 'center'; g2.textBaseline = 'middle'; cabe(g2, txt, w - 16, 84, 900, 'monospace'); g2.fillText(txt, w / 2, h / 2 + 4); });
+  const vis = new THREE.Mesh(new THREE.PlaneGeometry(.056, .026), new THREE.MeshBasicMaterial({ map: T.tx })); vis.position.z = -.0615; vis.rotation.set(0, Math.PI, Math.PI / 2); g.add(vis);
+  const set = (txt, c = cor) => { fm.color.set(c); T.set(txt, c); }; set(texto, cor); return set;
+}
+// mão cromada v2: riscos fortes, tela da palma legível com texto configurável
+function maoCromada2(k, b, op) {
+  const u = kitUtil(k), { THREE } = u;
+  u.maoMat(b, new THREE.MeshToonMaterial({ color: op.cromo || '#c7c2a8', gradientMap: k.M.pele.gradientMap, emissive: '#22221a' }));
+  u.mk(new THREE.CylinderGeometry(.047, .044, .024, 20), op.junta || '#3a3a30', b.mao, .003).position.y = .004;
+  b.dedos.forEach(d => { const j = u.mk(new THREE.SphereGeometry(.0088, 10, 8), op.junta || '#3a3a30', d, .002); j.position.y = -.001; });
+  const rm = u.luz('#2a2a26');
+  const riscos = [[-.02, -.012, .7, .03], [-.004, -.02, .45, .034], [.012, -.03, .9, .026], [-.016, -.04, .3, .024], [.018, -.015, 1.2, .018], [0, -.05, .6, .02]];
+  for (const [x, y, r, L] of riscos) { const m = new THREE.Mesh(new THREE.BoxGeometry(L, .0026, .002), rm); m.position.set(x, y, -.0255); m.rotation.z = r; b.mao.add(m); }
+  b.dedos.forEach((d, i) => { if (i % 2) return; const m = new THREE.Mesh(new THREE.BoxGeometry(.0022, .012, .002), rm); m.position.set(.001, -.012, -.0082); m.rotation.z = .4; d.add(m); });
+  const T = textura(THREE, 256, 256, (g, w, h, txt, c) => { const gr = g.createRadialGradient(128, 128, 10, 128, 128, 140); gr.addColorStop(0, c); gr.addColorStop(1, '#06204a'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = '#000'; g.shadowBlur = 6; cabe(g, txt, w - 40, 96, 900, 'monospace'); g.fillText(txt, 128, 132);
+    g.shadowBlur = 0; g.strokeStyle = 'rgba(235,250,255,.9)'; g.lineWidth = 4; g.beginPath(); g.moveTo(190, 0); g.lineTo(160, 70); g.lineTo(186, 112); g.lineTo(150, 256); g.moveTo(160, 70); g.lineTo(60, 40); g.moveTo(186, 112); g.lineTo(256, 150); g.stroke(); });
+  const tela = new THREE.Mesh(new THREE.CircleGeometry(.024, 28), new THREE.MeshBasicMaterial({ map: T.tx })); tela.scale.set(1.1, 1.2, 1); tela.position.set(0, -.03, .0252); b.mao.add(tela);
+  const set = (txt, c = op.tela || '#6ab8ff') => T.set(txt, c); set(op.texto || '-R$', op.tela || '#6ab8ff'); return set;
+}
+// esconde peças do moletom-base (cordões, bolso canguru)
+function semMoletom(k, bolso = true) { (k.cordoes || []).forEach(c => c.visible = false); if (bolso) k.bolso.visible = k.bolsoFundo.visible = false; }
+// sobrancelhas: cor, espessura e deslocamento vertical (no grupo da sobrancelha)
+function sobrancelhas(k, cor, esp = 1.25, dy = 0) { const m = k.toon(cor); for (const o of k.olhos) { const so = o.sob.children[0]; so.material = m; so.scale.set(esp, 1.06, esp); so.position.y += dy; } }
+// gola alta (corta-vento / impermeável): anel em volta do pescoço, aberto na frente
+function golaAlta(k, cor, alt = .075, r = .078) { const u = kitUtil(k), { THREE } = u;
+  const g = u.mk(new THREE.CylinderGeometry(r, r * 1.12, alt, 28, 1, true, Math.PI * .1, Math.PI * 1.8), cor, k.tronco, .004); g.material.side = THREE.DoubleSide; g.position.set(0, .5, -.004); g.rotation.y = 0;
+  k.gola.scale.set(1.15, 1, .6); return g; }
+
+const FINAIS = {
+  // KAUÃ final (base kaua2): corta-vento verde-musgo com gola alta e zíper, mão cromada na mão ESQUERDA do corpo (s>0), pulseira no pulso DIREITO (s<0)
+  kaua: { ...ESTILOS_LIMITE.kaua2, olhoMin: .66,
+    extra(k) { const u = kitUtil(k); olheiras(k, '#2a1a20', .28); k.cabeca.scale.set(.95, 1.04, .98); semMoletom(k); sobrancelhas(k, '#120c0a', 1.4, -.024); for (const o of k.olhos) o.sob.children[0].position.z += .008;
+      const palma = maoCromada2(k, u.braco(1), { texto: 'R$ 9,00' });
+      const pulseira = pulseiraTexto(k, u.braco(-1), '#ffae2a', 'R$ 9,00');
+      golaAlta(k, '#3e4a36'); const z = u.mk(new THREE_.BoxGeometry(.008, .56, .006), '#c8c2a8', k.tronco, 0); z.position.set(0, .26, .114);
+      const pux = u.mk(new THREE_.BoxGeometry(.014, .022, .008), '#c8c2a8', k.tronco, .002); pux.position.set(0, .5, .085);
+      // recortes do corta-vento: faixa escura no peito e bolso diagonal com zíper
+      const pf = [[.155, -.02], [.164, .02]].map(p => new THREE_.Vector2(p[0], p[1])); const y = u.mk(new THREE_.LatheGeometry(pf, 40), '#262e20', k.tronco, 0); y.scale.z = .74; y.position.y = .36;
+      for (const s of [-1, 1]) { const b = u.mk(new THREE_.BoxGeometry(.06, .005, .006), '#c8c2a8', k.tronco, 0); b.position.set(s * .07, .12, .118); b.rotation.z = s * .5; }
+      const holo = holograma(k, u.braco(1).mao, new u.THREE.Vector3(0, -.1, .24), .72, .36);
+      return { anima: null, api: { pulseira, palma, holo } }; } },
+  // JUSSARA final (base jussara1): capacete mais alto (sobrancelha à mostra), uniforme impermeável com gola alta e carcela de pressão
+  jussara: { ...ESTILOS_LIMITE.jussara1,
+    extra(k) { const u = kitUtil(k); olheiras(k, '#2a1410', .22); k.cabeca.scale.set(1.03, 1.0, 1); semMoletom(k); sobrancelhas(k, '#140c08', 1.35, -.006);
+      capacete(k, '#f2c418', { y: .11 }); trancas(k, '#140c08', '#e8742a', 2); faixas(k, '#e8ecd8'); arnes(k, '#1d1d22', '#b8bcc4', '#f2c418');
+      golaAlta(k, '#e8742a', .08); const car = u.mk(new THREE_.BoxGeometry(.03, .5, .008), '#a84a14', k.tronco, .002); car.position.set(0, .24, .116);
+      for (let i = 0; i < 5; i++) { const b = u.mk(new THREE_.CylinderGeometry(.006, .006, .006, 10), '#d8d8d0', k.tronco, .001); b.rotation.x = Math.PI / 2; b.position.set(0, .1 + i * .085, .122); }
+      k.barra.position.y = -.1; k.barra.scale.set(1.08, .76, 1.05);
+      const pulseira = pulseiraTexto(k, u.braco(1), '#ff2a3a', 'LIMITE');
+      const holo = holograma(k, u.braco(1).mao, new u.THREE.Vector3(0, .1, -.16), .5, .25);
+      return { anima: null, api: { pulseira, holo } }; } },
+  // IARA final (base iara2): braço hidráulico no braço DIREITO do corpo (s<0), regata sem gola/ombro de moletom, braço esquerdo de pele
+  iara: { ...ESTILOS_LIMITE.iara2,
+    extra(k) { const u = kitUtil(k); k.cabeca.scale.set(1.0, 1.02, 1); semMoletom(k); const esq = u.braco(1);
+      u.recolore(esq, k.M.pele); esq.ombro.material = k.M.pele; esq.ombro.scale.setScalar(1.08);
+      k.gola.scale.set(1.05, 1, .25); sobrancelhas(k, '#34302e', 1.15, -.014);
+      // alças da regata
+      for (const s of [-1, 1]) u.tubo([[s * .075, .5, .03], [s * .085, .47, .1], [s * .07, .4, .13]], .009, '#3a3a40', k.tronco, .002);
+      macacaoCintura(k, '#b0542a', '#2a1a10'); lupa(k, { vidro: '#5aff8a', anel: '#8a8f98' }); argolas(k, '#e0b040', .022);
+      return bracoHidraulico(k, { lado: -1, pistao: '#f0c020', metal: '#5a6068', metal2: '#3a3d44' }); } },
+  // NINA final (base nina2): sobrancelhas escuras, bomber cropped com gola e punhos de ribana
+  nina: { ...ESTILOS_LIMITE.nina2,
+    extra(k) { const u = kitUtil(k); u.listra([[-.62, -.25], [-.2, -.27], [0, -.28], [.2, -.27], [.62, -.25]], .009, '#ffe21a'); semMoletom(k); sobrancelhas(k, '#2a2420', 1.35);
+      cropped(k, '#1d1d24', '#1d1d24'); k.torso.scale.x = 1.06; k.gola.material = u.mat('#1d1d24'); k.gola.scale.set(1.2, 1.15, 1.1);
+      for (const b of k.bracos) b.punho.material = u.mat('#1d1d24');
+      const pt = u.mk(new THREE_.BoxGeometry(.05, .035, .006), '#1d1d24', k.tronco, .002); pt.position.set(-.075, .34, .118);
+      fones(k, { arco: '#1d1d24', concha: '#2a2a30', luz: '#ffe21a', antena: .22 }); return drone(k, { corpo: '#1d1d24', lata: '#9ad82a', luz: '#ffe21a' }); } }
+};
+let THREE_ = null; // preenchido na 1ª montagem (o módulo não importa three diretamente)
+for (const [n, st] of Object.entries(FINAIS)) { const ex = st.extra; st.extra = k => { THREE_ = k.THREE; return ex(k); }; }
+Object.assign(ESTILOS_LIMITE, FINAIS);
