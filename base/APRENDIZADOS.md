@@ -108,3 +108,7 @@
 - Revisão tem que ser EM MOVIMENTO (rascunho em vídeo), não só quadros soltos de 0,5 s: a primeira revisão deixou passar 25 problemas.
 - Personagem escalando: pés presos nas pedras, não cortar antes de terminar de subir, evitar costas viradas para a câmera.
 - Estúdios de vídeos prontos podem ser apagados (ele pediu); arquivos ficam no GitHub.
+
+## Decisão do dono no episódio LIMITE (25/12)
+- "Não quero mais me envolver na criação": decidir tudo (designs, sons, ritmo) sem pedir permissão nem escolha; só entregar no Estúdio ao vivo para a revisão final dele e esperar "pode exportar".
+- Designs escolhidos pelo Claude: Kauã op2, Jussara op1, Iara op2, Nina op2.
