@@ -31,3 +31,6 @@ Não mexa em base/personagem-3d.js sem provar diferença zero nas partes antigas
 - Batida na porta com os nós 8 cm dentro do batente (cena09, Vargas t 39,5, checa-colisao): o alvo da batida fica 1 cm à frente da superfície, não nela.
 - Pegar os óculos em 0,3 s com o antebraço cruzando a haste (cena09, Vargas t 42,4): comece o alcance na batida anterior (≥ 0,5 s) e pegue pela frente do rosto.
 - Depois de tirar o atravessamento, aproxime o alvo até encostar e confira a 1280 px (BATE_Z 3,19 → 3,165).
+- Resgate com várias pessoas: média ponderada das mãos delas deriva para a próxima antes de soltar a atual (cena08, Caio t 96,5 e 97,3, folga 42 cm). Misture do mais novo para o mais antigo (lerp em sequência): quem está sendo segurado fica por cima; na volta, congele a mão da pessoa no instante da soltura (`saida(min(e,AJ.p))`).
+- Primeiro resgate começando por cima da mão na porta trocava a pose num quadro (cena08, Caio t 91,27): a base da mistura é onde a mão já está (pose da porta), não um neutro fixo.
+- Palma espalmada (`palmaL`) ligada no início do alcance gira a mão num quadro (cena08, Lara t 41,27, 77 m/s²): ligue só quando a mão chega ao vidro.

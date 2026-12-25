@@ -43,3 +43,31 @@ Quadros novos em todos os pontos corrigidos e no 1º quadro depois de cada corte
 - Regressão base/personagem-3d.js (P.cadeira, P.palma): partes 4 (t 20, 50), 5 (15, 40), 6 (20, 60) renderizadas antes/depois de e011a2f: 0 pixels diferentes.
 - R2.1 **corrigido**: poder do Téo sobe até ~.65 no fim do b12 (antes .55 só no b13); cabelo já azul no plano aberto da corrida (54.5–57.8).
 - R2.2 **corrigido**: no b10 os dois olhos do Vargas com o mesmo desvio para a esquerda da tela (onde está o Téo), sem convergir (45.6).
+
+## Correção com detectores (25/12) — página t = global − 624,19
+Gancho `window.__cena` em fonte-cena08/c08_f_cam.js: personagens, 82 cortes declarados + `soCortes:true`, ignorar (fundo distante, moto, cabos que somem de propósito, entulho, spray, passageiros), contatos (resgate de cada passageiro, aperto Caio↔Lara, pares livres, palma no rosto).
+
+| detector | antes (gancho automático) | só com o gancho | depois |
+|---|---|---|---|
+| checa-colisao | 66 | 33 | 11 (todos explicados) |
+| checa-velocidade | 222 cortes falsos · 141 | 41 cortes · 48 | 82 cortes declarados · 36 (todos explicados) |
+
+**Mãos**
+- t 96,5 / 97,3 (gl. 720,7 / 721,5): resgate derivava para o próximo passageiro (folga 42/34 cm) → mistura em sequência, mão congelada na soltura.
+- t 91,27 (715,46): salto de pose no 1º resgate por cima da porta → base da mistura = pose da porta.
+- t 97,8–98,6 (722,0–722,8): Lara trocava o braço num quadro e o braço esquerdo entrava na folha da porta → mão no Caio por peso; braço esquerdo à frente do corpo.
+- t 41,3 (665,5): palma da Lara virava num quadro → palma só ao tocar o vidro; alcance por cima do banco (0,65 s + 0,6 s); mãos no colo mais perto do corpo (não entram no banco da frente).
+- t 85,0 (709,2): Caio soltava o guidão passando a mão pelo tronco → chave ao lado da moto.
+**Corpo**
+- t 50,4–52,0 (674,6–676,2): Téo dentro da carroceria maciça → carro do Téo oco (assoalho, laterais com vão da porta, estufa, teto +12 cm), porta abre 1,25 rad e fecha em 0,75 s, Téo sai por fora do giro da folha.
+- t 44,8–46,3 (669,0–670,5): Vargas girando: cabeça no teto e canela no motorista → escorrega 3 cm e vai 16 cm para dentro.
+- t 96,3–96,8: passageira entrava no tronco do Caio → ele recua para o lado.
+- t 81,2 (705,4): joelhos do Caio nas rodas das viaturas → viaturas ±1,55 m, moto pelo meio.
+**Movimento**
+- t 84,9 (709,1): capacete pulava para o chão / atravessava a canela → arco de 0,55 s para fora.
+- t 60,5, 73,3, 103,9 (gl. 684,7, 697,5, 728,1): braços do Téo no empurrão/soltura em 0,35 s → 0,55–0,9 s.
+- t 44,9: chaves do apontar do Vargas espaçadas (0,35/0,85/1,25/1,65).
+**Olhos**: t 2,5 olhar do Téo para a Lara misturado em 0,5 s.
+
+**Restos explicados (colisão)**: 10,4–11,7 pernas da Lara sentada no banco (oculto); 16,7–22,6 pernas do Téo no encosto da frente, fora do quadro (conferido em 16,8/18,5/20,5/22,4); 45,3–46,3 braço do Vargas sobe por trás do encosto/apoio de cabeça e roça o forro (gesto aprovado nas notas 46,0/46,2; visto por trás do apoio); 84,93 capacete no 1º quadro saindo da cabeça (é o mesmo capacete); 95,7–97,6 Lara esperando dentro do ônibus e saindo pelo vão escuro (casca do ônibus é oca de verdade, o detector a vê maciça); 96,33–96,40 mão do Caio roça a frente do tronco (2 quadros, 6 cm, passando à frente); 98,27 aperto Lara 4 cm no último quadro (limite de alcance).
+**Restos explicados (velocidade)**: 35,17 trecho da ponte inclinando (troca de visibilidade proposital); 42,0–42,2 palma espalma no vidro; 44,8–45,0 Vargas aponta (gesto aprovado, 40–48 m/s²); 60,3–60,7 e 73,3 empurrão do poder (impulso); 61,23 flash do anel de choque; 81,8–82,0 moto a ~60 km/h; 85,1–85,3 Caio pulando da moto; 87,8 e 91,9–98,9 mãos do Caio/Lara presas na mão de quem pula do ônibus (velocidade herdada do contato); 104,1–104,6 Téo solta o ônibus; 104,70 ônibus em queda livre; 106,13 poste some no corte da grua; 108,37 Lara leva a mão ao rosto.

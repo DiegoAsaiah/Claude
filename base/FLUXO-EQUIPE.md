@@ -23,7 +23,7 @@
 - **Regra permanente:** toda técnica, ferramenta, script ou melhoria nova (animação, voz, som, player, fluxo) é documentada nestes arquivos de base/ no mesmo commit que a introduz. Ferramentas reutilizáveis ficam em base/, não dentro de um projeto.
 
 ## Ferramentas
-- base/ferramentas/checa-colisao.mjs — atravessamento (corpo x cenário, x outro personagem, x próprio corpo) e medidor de contato das mãos; base/ferramentas/checa-velocidade.mjs — juntas rápidas, salto de pose, arranque/parada sem easing, objeto/personagem que surge ou some no plano. Precisam do gancho `window.__cena` (skill animar-cena). Base comum: comum.mjs + sonda.js.
+- base/ferramentas/checa-colisao.mjs — atravessamento (corpo x cenário, x outro personagem, x próprio corpo) e medidor de contato das mãos; base/ferramentas/checa-velocidade.mjs — juntas rápidas, salto de pose, arranque/parada sem easing, objeto/personagem que surge ou some no plano. Precisam do gancho `window.__cena` (skill animar-cena). Base comum: comum.mjs + sonda.js. Gancho com `cortes` + `soCortes:true` para câmera em movimento (só os cortes declarados contam; 1 quadro de folga após o corte; aparece/some só se o `visible` do objeto trocar).
 - base/captura.mjs — render de quadros/vídeo final via Playwright (`renderAt(t)`, `pronto`).
 - base/personagem-3d.js — personagens 3D; opções: `P.cadeira` (sentado), `P.palma`/`P.palmaL` (palma em superfície), gaze/pupilas, poder do cabelo, estilo soldado. base/pegada.js — pegar objetos.
 - base/voz-gemini.py — geração de vozes (sem instrução de estilo); corte por pausas com DP por frase.

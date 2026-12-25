@@ -103,7 +103,7 @@ const MUNDO=(()=>{const v3=(x,y,z)=>V(x,y,z);let sd=11;const rr=()=>(sd=(sd*1680
  // respingo grande (ponta do trecho no b8, ônibus no b20)
  const resp=[...Array(2)].map(()=>{const g=new THREE.Group();fundo.add(g);const m=new THREE.Mesh(new THREE.CylinderGeometry(1,1.6,1,24,1,true),new THREE.MeshBasicMaterial({color:'#9fb6e0',transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));m.geometry.translate(0,.5,0);g.add(m);
    const an=new THREE.Mesh(new THREE.RingGeometry(.8,1,40),new THREE.MeshBasicMaterial({color:'#cfe0ff',transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));an.rotation.x=-Math.PI/2;an.position.y=.1;g.add(an);return {g,m,an};});
- return {NA,
+ return {NA,fundo,
   campo(x,z,k){azulAgua.position.x=x;azulAgua.position.z=z;azulAgua.material.opacity=.85*k;azulFaixa.position.x=x;azulFaixa.position.z=z;azulFaixa.material.opacity=.75*k;},
   respingo(i,x,z,e,esc){const R=resp[i];R.g.position.set(x,NA,z);const v=e>0&&e<3;R.g.visible=v;if(!v)return;R.m.scale.set(esc*(1+e*1.2),esc*4*Math.sin(Math.min(1,e/1.4)*Math.PI),esc*(1+e*1.2));R.m.material.opacity=.55*(1-e/3);R.an.scale.setScalar(esc*(1.5+e*6));R.an.material.opacity=.6*(1-e/3);},
   update(t,cam){ceu.position.copy(cam.position);nT.offset.set(t*.021,t*.034);
@@ -118,15 +118,23 @@ const COMBOIO=(()=>{const luz=(cor,w,h,pai,p)=>{const m=new THREE.Mesh(new THREE
  const vidroM=new THREE.MeshStandardMaterial({color:'#243552',metalness:.85,roughness:.06,envMap:cubeRT.texture,envMapIntensity:1.6});
  const rodaM=toon('#15171c');const rodas=(g,larg,eixos)=>{for(const z of eixos)for(const s of[-1,1]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.22,16),rodaM);w.rotation.z=Math.PI/2;w.position.set(s*larg/2,.3,z);g.add(w);}};
  const freios=[],giros=[];
- function carro(cor,larg,comp){const g=new THREE.Group();g.scale.setScalar(ESC_CAR);cena.add(g);
-   caixa(larg,.5,comp,cor,[0,.52,0],g,.03);caixa(larg*.9,.42,comp*.5,vidroM,[0,.98,comp*.05],g,.03);caixa(larg*.86,.06,comp*.46,cor,[0,1.2,comp*.05],g,.02);
+ function carro(cor,larg,comp,oco){const g=new THREE.Group();g.scale.setScalar(ESC_CAR);cena.add(g);
+   if(!oco){caixa(larg,.5,comp,cor,[0,.52,0],g,.03);caixa(larg*.9,.42,comp*.5,vidroM,[0,.98,comp*.05],g,.03);}
+   else{ // carro do Téo OCO (cabine z −0,9…0,9 vazia, vão da porta de trás da direita z −0,25…0,7): ele sai pela porta aberta, não de dentro da lataria (checa-colisao t 50,4–52,0)
+     const hx=larg/2,gx=larg*.45,gz=comp*.05,gl=comp*.25;
+     caixa(larg,.5,comp/2-.9,cor,[0,.52,-(comp/2+.9)/2],g,.03);caixa(larg,.5,comp/2-.9,cor,[0,.52,(comp/2+.9)/2],g,.03);   // capô e porta-malas
+     caixa(larg,.06,1.8,'#14161c',[0,.17,0],g,.01);                                                                      // assoalho
+     caixa(.06,.5,1.8,cor,[-hx+.03,.52,0],g,.02);caixa(.06,.5,.65,cor,[hx-.03,.52,-.575],g,.02);caixa(.06,.5,.2,cor,[hx-.03,.52,.8],g,.02); // laterais (vão da porta)
+     caixa(.04,.54,2*gl,vidroM,[-gx+.02,1.04,gz],g,.02);caixa(.04,.54,-.25-(gz-gl),vidroM,[gx-.02,1.04,(gz-gl-.25)/2],g,.02);caixa(.04,.54,gz+gl-.7,vidroM,[gx-.02,1.04,(gz+gl+.7)/2],g,.02);
+     caixa(2*gx,.54,.04,vidroM,[0,1.04,gz-gl+.02],g,.02);caixa(2*gx,.54,.04,vidroM,[0,1.04,gz+gl-.02],g,.02);}             // para-brisa e vidro de trás
+   caixa(larg*.86,.06,comp*.46,cor,[0,oco?1.32:1.2,comp*.05],g,.02); // carro do Téo: teto 12 cm mais alto (a cabeça dele sentado cabe; antes atravessava o teto em 50,4–51,1)
    rodas(g,larg,[-comp*.32,comp*.32]);
    [-1,1].forEach(s=>{luz('#fff6dc',.28,.14,g,[s*larg*.33,.6,-comp/2-.01]).rotation.y=Math.PI;brilho('#fff2cf',.8,g,[s*larg*.33,.6,-comp/2-.1]);});
    const tr=[-1,1].map(s=>({m:luz('#ff3b2a',.3,.12,g,[s*larg*.36,.66,comp/2+.01]),b:brilho('#ff2a1a',.7,g,[s*larg*.36,.66,comp/2+.08])}));freios.push(...tr);
    return {g,tr};}
- const preto=carro('#3a4252',1.6,3.6);preto.g.scale.y=ESC_CAR*.9;
+ const preto=carro('#3a4252',1.6,3.6,true);preto.g.scale.y=ESC_CAR*.9;
  // porta de trás da direita (+x): o Téo sai por ela (no gancho ela já estava aberta)
- const porta=new THREE.Group();porta.position.set(.8,0,-.25);preto.g.add(porta);caixa(.06,.48,.95,'#3a4252',[0,.55,.47],porta,.02);caixa(.04,.36,.8,vidroM,[0,.98,.45],porta,.015);
+ const porta=new THREE.Group();porta.position.set(.8,0,-.25);preto.g.add(porta);caixa(.06,.48,.95,'#3a4252',[0,.55,.47],porta,.02);caixa(.04,.5,.8,vidroM,[0,1.04,.45],porta,.015);
  {const pint=new THREE.MeshStandardMaterial({color:'#12151d',metalness:.7,roughness:.22,envMap:cubeRT.texture,envMapIntensity:1.1});
   const vidI=new THREE.MeshStandardMaterial({color:'#101318',emissive:'#5a3812',emissiveIntensity:.32,metalness:.6,roughness:.08,envMap:cubeRT.texture,envMapIntensity:1.4});
   preto.g.traverse(o=>{if(!o.isMesh||!o.material)return;if(o.material===vidroM)o.material=vidI;else if(o.material.isMeshToonMaterial&&o.material.color.getHexString()===new THREE.Color('#3a4252').getHexString())o.material=pint;});}

@@ -33,3 +33,6 @@ Não mexa em base/personagem-3d.js sem provar diferença zero nas partes antigas
 - Téo dentro da lataria ao sair do carro (cena08, t 50,4–52,0): a lataria externa é uma caixa sem vão de porta; abrir o vão ou esconder o corpo até ele passar a porta.
 - Rodapé contínuo passando pelo vão da porta (cena09, canelas da Lara em t 76,1–77,0): cortar o rodapé no vão.
 - Caminho de saída começa do lado aberto da folha (cena09, LARA_CAM): confira de onde o personagem parte, não só por onde passa.
+- Personagem sentado dentro de carro "caixa": casca maciça engole quem entra/sai (cena08, Téo dentro do carro t 50,4–52,0). Casca oca: assoalho, laterais com vão da porta, estufa de vidro e teto 12 cm acima da cabeça sentada.
+- Vargas girando no banco subia 5 cm e ia para o meio (cena08, t 44,8–46,3: cabeça no teto, canela na coxa do motorista): no giro ele escorrega (−3 cm) e vai só 16 cm para dentro.
+- Caio recuava para trás bem no caminho de quem desce (cena08, mão da passageira dentro do tronco dele, t 96,3–96,8): recue para o lado, fora da trajetória.

@@ -33,7 +33,7 @@ let ultCubo=-99,VGIRO=0;
 function prepara(t){const [k,b]=batida(t);const lg=lugar(t);const dentro=lg==='adj'||lg==='adjB';
   EXT.forEach(o=>o.visible=!dentro);adj.visible=dentro;adjCar.visible=lg==='adj';asf.visible=asf2.visible=passa.visible=lg==='adj';
   // comboio
-  const cp=CARP(t);COMBOIO.preto.g.position.copy(cp);COMBOIO.pes[0].g.position.set(-1.45,0,carZ(t)+9.6);COMBOIO.pes[1].g.position.set(1.45,0,carZ(t)+13.4);
+  const cp=CARP(t);COMBOIO.preto.g.position.copy(cp);COMBOIO.pes[0].g.position.set(-1.55,0,carZ(t)+9.6);COMBOIO.pes[1].g.position.set(1.55,0,carZ(t)+13.4);
   COMBOIO.porta.rotation.y=portaCarro(t);COMBOIO.update(t,t>B.b6+.5);
   // trecho: inclina (b7), ponta quebra (b8), toco quebra (b13)
   const th=tiltT(t);let ty=0,trx=th;if(t>tCai()){const e=t-tCai();trx=th-e*.35;ty=-3*e*e;}trecho.rotation.x=trx;trecho.position.y=Math.max(-40,ty)+((k==='b6'&&b>.2)?Math.sin(t*70)*.012:0);
@@ -66,7 +66,10 @@ function prepara(t){const [k,b]=batida(t);const lg=lugar(t);const dentro=lg==='a
   {const ma=toAdj(M.p.clone().add(V(0,.92,-.78)),t);farolMoto.position.copy(ma).sub(ADJ0);farolMoto.visible=lg==='adj'&&(k==='b10'||k==='b2');farolMoto.scale.setScalar(2.4);}
   {const e=t-(tMotoP()-.9);spray.material.opacity=e>0&&e<1.6?.8*(1-e/1.6):0;if(spray.material.opacity>0){sprayS.forEach((q,i)=>{const ee=Math.max(0,e-q[3]*.4);sprayP[i*3]=M.p.x+q[0]*.8+ee*(1.5+q[0]);sprayP[i*3+1]=Math.max(0,q[1]*.9*ee*3-4.9*ee*ee);sprayP[i*3+2]=M.p.z+.5+q[2]*.6+ee*1.2;});sprayG.attributes.position.needsUpdate=true;}}
   const pc=posCaio(t);caio.position.copy(pc.p);caio.position.y-=.22*ESC_C*(pc.ag||0);caio.rotation.set(0,pc.ry,0);caio.visible=!dentro&&t<B.b23; /* já vem de moto atrás do comboio desde o b2 (decisão 2c) */
-  capacete.visible=t<tDesce()+.15;capChao.visible=!capacete.visible&&!dentro;capChao.position.copy(M.p).add(V(.5,.12,.4));capChao.rotation.set(-1.8,.4,0);
+  capacete.visible=t<tDesce()+.15;capChao.visible=!capacete.visible&&!dentro;
+  {const chao_=M.p.clone().add(V(1.0,.12,.75)),u=sm((t-tDesce()-.15)/.55); /* o capacete sai da cabeça e cai do lado, atrás dele (antes aparecia no chão num quadro e encostava na canela) */
+   if(u<1&&capChao.visible){caio.updateMatrixWorld(true);const h=capacete.getWorldPosition(V());const fora_=chao_.clone().sub(caio.position).setY(0).normalize();capChao.position.copy(h.lerp(chao_,u)).addScaledVector(fora_,.5*Math.sin(Math.PI*Math.min(1,u*1.6)));capChao.position.y+=.35*Math.sin(Math.PI*u);capChao.rotation.set(L(-.25,-1.8,u),L(0,.4,u),0);}
+   else{capChao.position.copy(chao_);capChao.rotation.set(-1.8,.4,0);}}
   moto.visible=!dentro&&t<B.b23;
   // Téo
   const pt=posTeo(t);teo.position.copy(pt.p);teo.position.y-=.22*ESC*(pt.ag||0);teo.rotation.set(0,pt.ry,0);teo.visible=(pt.onde==='adj')===(lg==='adj')&&lg!=='preto'&&lg!=='adjB'&&k!=='b22';
@@ -76,7 +79,7 @@ function prepara(t){const [k,b]=batida(t);const lg=lugar(t);const dentro=lg==='a
   if(pl.onde==='adj'){lara.position.copy(adjBus.localToWorld(pl.p.clone().sub(ADJ0)));lara.rotation.set(adjBus.rotation.x,pl.ry,0);}else lara.rotation.set(0,pl.ry,0);
   lara.visible=(pl.onde==='adj'&&dentro&&adjBus.visible)||(pl.onde==='ext'&&!dentro);
   {const vv=(k==='b10'||k==='b11')?(k==='b11'&&b>2.6?0:sm((t-B.b10-.15)/.75)+.06*pulso(t-B.b10,.75,.6)):0; // vira para trás por cima do ombro esquerdo, inclinando para o vão entre os bancos
-  vargas.position.copy(VAR_P).add(V(-.22*vv,.05*vv,.1*vv));vargas.rotation.set(0,Math.PI+1.05*vv,0);VGIRO=.75*vv;} /* notas 43.8/46.0: quadril fica no banco, gira tronco + cabeça */vargas.visible=lg==='adj';
+  vargas.position.copy(VAR_P).add(V(-.16*vv,-.03*vv,-.04*vv));vargas.rotation.set(0,Math.PI+1.05*vv,0);VGIRO=.75*vv;} /* notas 43.8/46.0: quadril fica no banco, gira tronco + cabeça */vargas.visible=lg==='adj';
   sold.position.copy(SOLD_P);sold.rotation.set(0,Math.PI,0);sold.visible=lg==='adj';
   for(let pass=0;pass<2;pass++){
     if(teo.visible){ET=estadoTeo(t);PK.anima(t);}if(lara.visible){ELa=estadoLara(t);PLa.anima(t);}if(vargas.visible){EV=estadoVargas(t);PV.anima(t);ES=estadoSold(t);PS.anima(t);}if(caio.visible){EC=estadoCaio(t);PC.anima(t);}}
@@ -158,5 +161,26 @@ window.renderAt=t=>{
   $('EFEITO_escuro').style.opacity=Math.max(c.esc,k==='b22'?sm((b-2.6)/.4):0).toFixed(3);
 };
 window.DUR=FIM;
+// ---------- gancho dos detectores (base/ferramentas/checa-colisao.mjs e checa-velocidade.mjs) ----------
+{const bracoD=['maoD','antebracoD','bracoD'],braco=['maoE','antebracoE','bracoE',...bracoD];
+ // cortes = cada troca de plano de camDe (início das batidas + trocas dentro delas). soCortes: a câmera que acompanha o comboio/a corrida anda > 0,25 m por quadro e NÃO é corte
+ const C_=[...Object.values(B).filter(x=>x>0),B.b2+3.6,B.b3+1.4,B.b4+3.3,B.b6+1.7,B.b6+2.6,B.b7+2.3,B.b8+3.4,B.b9+3.4,B.b10+2.1,B.b11+2.6,B.b12+3.8,B.b13+.85,tPega()+.9,
+   B.b16+2.8,B.b17+2.8,B.b17+3.9,B.b18+2.7,B.b18+5.3,tLaraSai()+1.0,B.b20+2.0].sort((a,b_)=>a-b_);
+ const aj=AJUDADOS.map(([i,x])=>B.b18+x);
+ window.__cena={THREE,cena,camera:camK,renderer:r,personagens:{teo:PK,vargas:PV,soldado:PS,lara:PLa,caio:PC},cortes:C_,soCortes:true,
+  ignorar:[MUNDO.fundo,                                 /* fundo: morros e prédios a 200 m; a caixa dos morros mesclados engloba a ponte toda (falso 'dentro') */
+          moto,                                   /* moto: as pernas do Caio ficam em volta do tanque/banco e nas rodas (montado); o corpo da moto não é sólido para ele */
+    ...cabosPerto.map(c=>c[0]),                    /* leque de cabos da direita: SOMEM de propósito quando passam na frente do Téo ou colam na câmera (regra do gancho) */
+    ...cabosTrecho.map(c=>c[0]),                   /* cabos do trecho: estalam e chicoteiam rápido de propósito (b6, b7) */
+    ...entulho,spray,                              /* entulho caindo em queda livre (> 0,3 m/quadro é física) e spray d'água da derrapagem */
+    ...PAS_TODOS],                                 /* passageiros (instanciados): entram no quadro saindo de DENTRO do ônibus pela porta traseira */
+  contatos:[
+   // resgate: a mão direita do Caio segura a mão de cada passageiro (mesma função de posição) do agarrar ao fim do puxão
+   ...aj.map(t0=>({nome:'resgate',mao:PC.maos.dir,alvo:t=>{const h=ajudaAtual(t);return h?h.mao:PC.maos.dir.localToWorld(V(0,-.045,0));},t0:t0+AJ.r,t1:t0+AJ.p-.04,max:.07})),
+   // Lara: mão com mão com o Caio; braços dos dois se encontram de frente (antebraço de um encosta na mão do outro)
+   {nome:'aperto Lara',mao:PLa.maos.dir,alvo:PC.maos.dir,alvoMao:true,t0:tLaraSai()+AJ.r,t1:tLaraSai()+AJ.p-.04,max:.07},
+   {nome:'Lara e Caio',t0:tLaraSai()+AJ.s-.25,t1:tLaraSai()+AJ.fim+.25,livre:braco.flatMap(a=>braco.map(b_=>['lara.'+a,'caio.'+b_]))},
+   // b21–b22: a Lara põe a palma no rosto do Téo (encosta de propósito)
+   {nome:'palma no rosto',t0:B.b21+2.2,t1:FIM,livre:bracoD.flatMap(a=>['cabeca','tronco'].map(b_=>['lara.'+a,'teo.'+b_]))}]};}
 window.pronto=true;
 </script></body></html>

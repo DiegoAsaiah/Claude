@@ -1,5 +1,5 @@
 // Sonda que roda DENTRO da página da cena (injetada por comum.mjs). Lê window.__cena:
-//   { THREE, cena, camera, renderer?, personagens:{nome: P|grupo}, contatos?:[...], ignorar?:[Object3D], cortes?:[t], fps? }
+//   { THREE, cena, camera, renderer?, personagens:{nome: P|grupo}, contatos?:[...], ignorar?:[Object3D], cortes?:[t], soCortes?:bool, fps? }
 // Partes do boneco de base/personagem-3d.js achadas pela geometria (sem mexer na base):
 //   cilindros abertos de altura 1: coxa .062/.066 · canela .054/.06 · braço .05/.055 · antebraço .042/.05 (1º achado = lado E, 2º = lado D).
 (() => {
@@ -192,7 +192,7 @@
         const id = (o.name || o.type) + '#' + i; let vis = visivel(o), op = 1, q = false;
         if (vis) { bx.setFromObject(o); if (!bx.isEmpty()) { const sz = bx.getSize(V()).length(); if (sz < 40) q = noQuadro(bx.getCenter(V()), sz / 2); } }
         o.traverse(x => { if (x.material && !Array.isArray(x.material) && x.material.transparent) op = Math.min(op, x.material.opacity); });
-        obs[id] = { vis: vis && q, op, p: o.getWorldPosition(V()).toArray(), s: o.getWorldScale(V()).x };
+        obs[id] = { vis: vis && q, liga: vis, op, p: o.getWorldPosition(V()).toArray(), s: o.getWorldScale(V()).x };
       });
       return { cam, ps, obs };
     },

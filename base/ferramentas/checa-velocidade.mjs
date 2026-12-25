@@ -16,6 +16,8 @@ const { b, p, auto, dur } = await abreCena(o.pagina);
 const ini = o.ini || 0, fim = o.fim ?? dur;
 console.log(`checa-velocidade · ${o.pagina} · ${ini}–${fim.toFixed(2)} s a ${fps} fps · fator ${F}${auto ? ' · GANCHO AUTOMÁTICO' : ''}`);
 const cortes = await p.evaluate(() => window.__cena.cortes || null);
+// soCortes: true no gancho = só os cortes declarados contam (câmera que acompanha um carro/corrida anda > 0,25 m por quadro e não é corte)
+const soCortes = !!(cortes && await p.evaluate(() => !!window.__cena.soCortes));
 const E = [];
 for (let i = Math.round(ini * fps); i <= Math.round(fim * fps); i++) { const t = i * dt; E.push({ t, ...(await p.evaluate(t => { window.renderAt(t); return window.__sonda.estado(t); }, t)) }); }
 const d3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
@@ -23,6 +25,8 @@ const d3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const ehCorte = E.map((e, i) => {
   if (!i) return true; const a = E[i - 1].cam, c = e.cam;
   if (cortes && cortes.some(x => x > E[i - 1].t && x <= e.t + 1e-6)) return true;
+  if (cortes && cortes.some(x => x > (E[i - 2] || E[0]).t && x <= E[i - 1].t + 1e-6)) return true; // 1 quadro de folga: o corte declarado pode cair no quadro antes da troca real (arredondamento)
+  if (soCortes) return false;
   const dq = Math.abs(a.q[0] * c.q[0] + a.q[1] * c.q[1] + a.q[2] * c.q[2] + a.q[3] * c.q[3]);
   return d3(a.p, c.p) > .25 || 2 * Math.acos(Math.min(1, dq)) > .21 || Math.abs(a.fov - c.fov) > 4;
 });
@@ -51,7 +55,9 @@ for (let i = 2; i < E.length; i++) {
   }
   for (const [id, ob] of Object.entries(e2.obs)) {
     const o1 = e1.obs[id]; if (!o1) continue;
-    if (ob.vis !== o1.vis && d3(ob.p, o1.p) < .01 && Math.abs(ob.s - o1.s) < .01) A.push({ t: e2.t, quem: 'objeto', parte: id.slice(0, 11), prob: ob.vis ? 'aparece de repente (sem entrada)' : 'some de repente', v: 1, u: '' });
+    // objeto parado que entra/sai do quadro porque a CÂMERA andou não é "aparece/some" (só conta se a câmera está parada ou se o próprio objeto liga/desliga)
+    const camAnda = d3(e2.cam.p, e1.cam.p) > .005 || Math.abs(e2.cam.q[0] * e1.cam.q[0] + e2.cam.q[1] * e1.cam.q[1] + e2.cam.q[2] * e1.cam.q[2] + e2.cam.q[3] * e1.cam.q[3]) < .999999;
+    if (ob.vis !== o1.vis && (ob.liga !== o1.liga || !camAnda) && d3(ob.p, o1.p) < .01 && Math.abs(ob.s - o1.s) < .01) A.push({ t: e2.t, quem: 'objeto', parte: id.slice(0, 11), prob: ob.vis ? 'aparece de repente (sem entrada)' : 'some de repente', v: 1, u: '' });
     if (ob.vis && o1.vis) {
       if (Math.abs(ob.op - o1.op) > .45) A.push({ t: e2.t, quem: 'objeto', parte: id.slice(0, 11), prob: 'opacidade pula', v: Math.abs(ob.op - o1.op), u: '' });
       const d = d3(ob.p, o1.p); if (d > .3) A.push({ t: e2.t, quem: 'objeto', parte: id.slice(0, 11), prob: 'objeto pula de lugar', v: d, u: 'm/quadro' });
@@ -70,7 +76,7 @@ for (const a of A.sort((x, y) => x.t - y.t)) {
   else g.push({ ...a, chave, t0: a.t, t1: a.t, tv: a.t, partes: [a.parte], probs: [a.prob] });
 }
 g.forEach(x => { if (x.probs.length > 1) x.prob += ' (+' + x.probs.filter(p => p !== x.prob).join(', ') + ')'; x.parte = x.partes.length > 2 ? x.partes.length + ' juntas' : x.partes.join(','); x.partes = null; });
-console.log(`  ${ehCorte.filter(Boolean).length - 1} corte(s) detectado(s) · ${g.length} achado(s)`);
+console.log(`  ${ehCorte.filter(Boolean).length - 1} corte(s) ${soCortes ? 'declarado(s) (soCortes)' : 'detectado(s)'} · ${g.length} achado(s)`);
 const un = {}; A.forEach(a => un[a.prob] = a.u);
 tabela(g, (v, l) => v.toFixed(2) + ' ' + l.u);
 await b.close(); process.exit(g.length ? 1 : 0);

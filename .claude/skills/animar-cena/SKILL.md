@@ -72,14 +72,14 @@ No último pedaço da cena, antes de `window.pronto=true` (exemplo real: animaco
 ```js
 window.__cena={THREE,cena,camera:camK,renderer:r,          // renderer: o detector desliga o desenho (mais rápido)
   personagens:{teo:PK,caio:PC},                            // o que criaPersonagem3D devolveu
-  cortes:[...],                                            // opcional: tempos dos cortes
+  cortes:[...],soCortes:true,                              // tempos dos cortes; soCortes: só esses contam (câmera em movimento NÃO vira corte)
   ignorar:[lencol],                                        // malhas atravessadas DE PROPÓSITO (comente o porquê)
   contatos:[
    {nome:'aperto',mao:PK.maos.dir,alvo:PC.maos.dir,alvoMao:true,t0,t1,max:.07,   // medidor: mão TEM que encostar
     livre:[['teo.maoD','caio.maoD'],['teo.antebracoD','caio.maoD']]},             // pares liberados nesse tempo
    {nome:'batida',quem:'vargas',partes:/^(mao|antebraco)D/,alvoCor:'a8b0b8',t0,t1,maxEntra:.03}]}; // encostar no cenário (até 3 cm)
 ```
-Partes: `coxaE/D canelaE/D bracoE/D antebracoE/D maoE/D cabeca tronco`. Sem o gancho, o detector tenta um automático (nomes padrão `cena`, `camK`, `r`, `const X=criaPersonagem3D`), sem contatos.
+Partes: `coxaE/D canelaE/D bracoE/D antebracoE/D maoE/D cabeca tronco`. Com câmera que anda (travelling, grua), declare TODOS os cortes (início de batida + trocas de câmera dentro da batida) e `soCortes:true`: sem isso a parte 7 dava 222 "cortes" falsos. O detector dá 1 quadro de folga depois de cada corte declarado e não acusa "aparece/some" quando só o enquadramento mudou com a câmera andando (só quando o `visible` do próprio objeto troca). Grupo de fundo distante (morros, cidade) vai em `ignorar`: a caixa da malha mesclada engloba a cena toda e dá "dentro" falso. Sem o gancho, o detector tenta um automático (nomes padrão `cena`, `camK`, `r`, `const X=criaPersonagem3D`), sem contatos.
 
 ## 6. Conferir com os olhos
 Quadros próprios (base/captura.mjs) a 15–30 fps em toda ação e contato, 1280 px nos closes, e o 1º quadro de cada corte. O detector não vê roupa/cabelo nem mão invertida.
