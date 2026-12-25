@@ -177,3 +177,13 @@ Tudo que já deu errado neste projeto e como evitar. Uma linha por item. Ao corr
 - Personagem que entra: começar visível ANTES (andando, saindo da porta), câmera do lado que deixa a porta livre da silhueta, e o olhar de alguém do quadro levando até ela.
 - Comentário `//` numa linha de `case` com várias instruções engole o resto da linha (página não carrega). Em linha única de câmera use `/* */`.
 - `agacha` para quem está de pé (Téo) também: quem chama baixa o grupo `.22*ESC*agacha` e chama `anima` de novo (ver prepara da cena 09).
+
+## Parte 9 — rodada 1 (revisor)
+- Personagem que volta: copiar o visual da ÚLTIMA cena em que ele apareceu (cores, roupa, acessórios como as bochechas da P2) e comparar lado a lado um quadro dela com um quadro novo, no mesmo tamanho. Mesmo estilo não basta: a luz muda a cor (luz de celular forte deixou o rosto branco e o moletom azul-claro).
+- Lugar que volta: reaproveitar o construtor dele (bloco do mundo da cena original) E o enquadramento-chave (relógio, cacto, janela no quadro); a pose também (sentado à mesa).
+- Luz pontual perto do rosto (luz do celular): no máximo ~.2; acima disso estoura a pele e tinge a roupa.
+- Olho sem monóculo no estilo 'teo': o bojo branco do olho (MeshBasic '#dedad0') pega outra faixa de luz que o rosto. Melhor: esconder esse bojo (`o.visible=false`) e deixar só a íris com o anel; vale para todo personagem toon com esse olho. Conferir a 1280 px.
+- Cabelo novo `cabeloTipo:'franja'` em base/personagem-3d.js: curto com franja reta (menina de Osaka).
+- Objeto perto do foco num insert vira "traço preto" sem leitura (canto do caderno): tirar do campo do insert.
+- Cartão de pergunta e resposta (SIM/NÃO) entram juntos, na fala da pergunta certa.
+- Comentário `//` colado no meio de uma linha que o python/sed insere engole o resto: usar `/* */` também em inserções por script.

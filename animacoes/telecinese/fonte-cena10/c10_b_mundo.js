@@ -121,16 +121,16 @@ const OSA_J=texto(512,384,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.
 }
 const cortO=caixa(.36,1.15,.03,'#f0d8e0',[-1.3,1.42,1.53],osa,.006);
 // escrivaninha baixa clara (topo y=.62) + cadeira; luminária, caderno, estojo
-const MESA_O=.62;
+const MESA_O=.62;let estojo;
 {oCx(1.1,.04,.55,'#e8d6b6',[0,MESA_O-.02,-.15]);for(const x of [-.5,.5])for(const z of [-.38,.08])oCx(.04,MESA_O-.04,.04,'#cdb894',[x,(MESA_O-.04)/2,z],.004);
  // caderno aberto
- oCx(.32,.012,.22,'#fbfaf4',[.24,MESA_O+.006,-.12],.003);oCx(.004,.014,.22,'#c8c0b0',[.24,MESA_O+.008,-.12],0);
+ oCx(.24,.012,.2,'#fbfaf4',[.39,MESA_O+.006,.0],.003);oCx(.004,.014,.2,'#c8c0b0',[.39,MESA_O+.008,.0],0); // caderno longe do lápis (o canto dele virava 'traço preto' no insert)
  // estojo rosa
- oCx(.2,.05,.07,'#f29ab8',[-.36,MESA_O+.025,-.3],.004);
+ estojo=oCx(.2,.05,.07,'#f29ab8',[-.36,MESA_O+.025,-.3],.004);
  // luminária (base, haste, cúpula)
  oCx(.12,.02,.12,'#3a5a8a',[.42,MESA_O+.01,-.32],.004);const h=oCx(.02,.32,.02,'#3a5a8a',[.42,MESA_O+.17,-.32],.002);
  const cup=new THREE.Mesh(new THREE.ConeGeometry(.08,.1,16,1,true),toon('#3a5a8a',{side:THREE.DoubleSide}));cup.position.set(.36,MESA_O+.34,-.27);cup.rotation.z=.6;osa.add(cup);
  // cadeira (assento y=.40) virada para a mesa (olha −z)
  oCx(.38,.04,.36,'#b89a74',[0,.4,.42],.004);oCx(.38,.36,.04,'#b89a74',[0,.6,.6],.004);for(const x of [-.16,.16])for(const z of [.27,.57])oCx(.03,.4,.03,'#8a7050',[x,.2,z],0);}
-const luzOsa=new THREE.PointLight('#ffe2b8',2.6,4,1.4);luzOsa.position.set(.3,1.0,-.1);osa.add(luzOsa);
-const luzOsa2=new THREE.PointLight('#dfe8ff',2.0,5,1.4);luzOsa2.position.set(.3,1.7,1.6);osa.add(luzOsa2);
+const luzOsa=new THREE.PointLight('#ffe2b8',1.3,4,1.4);luzOsa.position.set(.3,1.0,-.1);osa.add(luzOsa);
+const luzOsa2=new THREE.PointLight('#dfe8ff',1.1,5,1.4);luzOsa2.position.set(.3,1.7,1.6);osa.add(luzOsa2);

@@ -333,6 +333,12 @@ export function criaPersonagem3D(atuacao, opts = {}) {
         const fim = frente ? .16 + rnd() * .1 : (c < -.3 ? -1.55 : -1.0 + (c + .3) * .9) - rnd() * .1;
         fio(th, 1.5 - (i % 3) * .12, fim, frente ? Math.sign(Math.sin(th) || 1) * (.55 + rnd() * .25) : (rnd() - .5) * .08, .011 + rnd() * .004, frente ? .05 : .03, frente ? 1 : .25); }
       for (let i = 0; i < 24; i++) { const th = rnd() * Math.PI * 2; fio(th, 1.4, .8 + rnd() * .3, (rnd() - .5) * 1, .008, .1); }
+      } else if (estiloFio === 'franja') {
+      // curto (chanel) com franja reta: na frente os fios descem retos e param todos na mesma altura (testa); laterais até o queixo, nuca curta
+      for (let i = 0; i < 460; i++) { const th = i / 460 * Math.PI * 2 + (i % 3) * .02; const c = Math.cos(th), frente = c > .55;
+        const fim = frente ? .5 + rnd() * .03 : (c < -.3 ? -.5 : -.42 + (c + .3) * .2) - rnd() * .05;
+        fio(th, 1.5 - (i % 3) * .12, fim, frente ? 0 : (rnd() - .5) * .06, .011 + rnd() * .004, frente ? .06 : .05, frente ? .15 : .25); }
+      for (let i = 0; i < 24; i++) { const th = rnd() * Math.PI * 2; fio(th, 1.4, .9 + rnd() * .3, (rnd() - .5) * .6, .008, .08); }
       } else if (estiloFio === 'bobs') {
       // Neide: cabelo grisalho curtinho e ondulado rente à cabeça (os bobs ficam por cima, no alto)
       for (let i = 0; i < 340; i++) { const th = rnd() * Math.PI * 2, c = Math.cos(th);

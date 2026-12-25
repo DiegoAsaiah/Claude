@@ -15,6 +15,13 @@ Tempo global = tempo da página revisao/. Inícios: Gancho 0 · P1 12 · P2 52 �
 - Player leve: travar/engasgar na revisão é inaceitável.
 
 ## Ele sempre pega (padrão · exemplo real · correção)
+- Personagem com visual diferente da última aparição · Téo de roupa azul-clara e rosto branco na P9 (revisor) · copiar roupa/pele da última cena dele e comparar quadro a quadro; cuidado com luz forte perto do rosto.
+- Lugar que volta sem os objetos-chave · cozinha da P9 sem relógio, cacto e Téo de pé (revisor) · reaproveitar o construtor e o enquadramento da cena original.
+- Personagem novo fora da decisão · menina de cabelo comprido e camiseta branca (P9) · seguir a decisão à letra (franja, presilha grande, azul-clara, mãos visíveis) e um close no rosto no momento-gancho.
+- Prop que muda entre partes · celular de capa azul e tela clara (P9) · mesmo modelo e tela da parte anterior.
+- Texto que responde à pergunta errada · "COMENTA: SIM ou NÃO" antes da pergunta do Caio (P9) · cartão e pergunta entram juntos.
+- Tela final sem o lugar prometido · fundo sem luminária/janela e bloco rosa cortado (P9) · enquadrar luminária e janela, escurecer, tirar objeto cortado.
+- Poder "fraco" forte demais e prop entrando de repente · cabelo azul cheio, celular subindo pela borda (P9) · azul ~40 %, prop já no quadro desde o início do plano.
 - Ação de duas pessoas fora de ordem / sem contato · 811,86 "as mãos têm que se tocar antes de ele se levantar" (P8) · oferece → olha ~1 s → mão chega → CONTATO (palma com palma, polegares por cima) → segura 0,3–0,5 s → só então puxa e sobe; medir a distância entre as mãos por quadro (`window.__mao()`), não no olho. Revisão não viu: conferiu o aperto só no quadro final (mãos juntas de pé); o braço do Téo não alcançava o ponto (IK estica até o limite e para) e o vão só aparece nos quadros do meio, em miniatura.
 - Personagem que surge do nada · 817,57 "a Lara apareceu do nada" (P8) · mostrar a entrada (sai do quarto pela porta, andando) e alguém notar primeiro (Caio olha → Téo segue o olhar); causa → olhar → reação. Revisão não viu: a nota anterior era "Lara escondida atrás do Téo" e foi checado só se ela aparecia, não de onde ela vinha.
 - Disco/anel claro em volta de um olho (monóculo) · closes do Téo na P8 (revisor, rodada 2) · rosto sem sombra própria (receiveShadow/castShadow=false na cabeça) e acessório do rosto pequeno longe do olho; conferir closes a 1280 px.

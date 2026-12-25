@@ -2,6 +2,8 @@
 // PERSONAGENS E OBJETOS
 // =====================================================================================
 const ESC=1.25,ESC_M=.92;
+const TEO_Y=-.17,TEO_Z=-1.0; // Téo SENTADO no banquinho da ilha (P.senta+P.cadeira; pés no chão), como na parte 2
+const PELE_T='#e4d4bf';
 function mirar(obj,alvo,amt){obj.updateMatrixWorld(true);const l=obj.worldToLocal(alvo.clone());const base=V(0,1.63/obj.scale.y,0);l.sub(base);
   const yaw=Math.atan2(l.x,Math.max(.05,l.z)),pit=Math.atan2(-l.y,Math.hypot(l.x,l.z));return {fx:cl((yaw/.9*amt+.2)/.4)*.4-.2,fy:cl((pit/.55*amt+.18)/.36)*.36-.18};}
 const POSE0=()=>({olhar:V(0,1.5,2),piscar:[],semPiscar:false,bodyX:0,slouch:0,shrug:0,roll:0,breathe:0,faceY:0,faceX:0,nod:0,eyeOpen:1,pupX:0,pupY:0,
@@ -10,9 +12,17 @@ const pulso=(b,a,d)=>Math.sin(cl((b-a)/d)*Math.PI);
 function segura(P,mao,holder,pose,ofs,hh,esc){ajustaMao(mao,pose.q);colocaNaMao(mao,holder,pose.u,pose.n,ofs);holder.scale.setScalar(esc);fechaDedos(mao,holder,hh);}
 // ---------- Téo (moletom da parte 2, poder desligado) em pé atrás da ilha ----------
 let ET=POSE0();
-const PK=criaPersonagem3D(()=>ET,{estilo:'teo',camPos:()=>camK.position,semente:91});const teo=PK.grupo;teo.scale.setScalar(ESC);teo.position.copy(W2(coz,V(0,0,-.82)));cena.add(teo);
+const PK=criaPersonagem3D(()=>ET,{estilo:'teo',camPos:()=>camK.position,semente:91});const teo=PK.grupo;teo.scale.setScalar(ESC);teo.position.copy(W2(coz,V(0,TEO_Y,TEO_Z)));cena.add(teo);
+// figurino e pele copiados da parte 2 (cena03-parte2.html): mesmo estilo 'teo' + bochechas; tons ajustados para o render bater com a P2 (lá a cabeça fica em meia-sombra: bege, moletom verde-escuro)
+const matsDe=(g,hex)=>{const s=new Set();g.traverse(o=>{if(o.isMesh&&o.material&&o.material.color&&o.material.color.getHexString()===hex)s.add(o.material);});return [...s];};
+matsDe(teo,'f3f1ec').forEach(m=>m.color.set(PELE_T));matsDe(teo,'1f8c8c').forEach(m=>m.color.set('#136b62'));matsDe(teo,'0f5560').forEach(m=>m.color.set('#0a4148'));
 const cabK=acharCabeca(teo);const faceT=()=>{teo.updateMatrixWorld(true);return cabK.localToWorld(V(0,0,0));};
-teo.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshBasicMaterial&&o.material.color.getHexString()==='dedad0')o.material.color.set('#f3f1ec');}); // sem anel no olho (rev. P8)
+// branco do olho = o MESMO material toon da pele (iluminado igual ao rosto em qualquer luz): some o disco/monóculo (rev. P8 e P9 #2)
+const olhoPele=(g,hexPele)=>{const pele=matsDe(g,hexPele)[0];g.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshBasicMaterial&&o.material.color.getHexString()==='dedad0'){o.material=pele;o.visible=false;}});}; /* some de vez: o bojo do olho pegava outra faixa de luz toon e virava disco */
+olhoPele(teo,PELE_T.slice(1));
+{const bochM=new THREE.MeshToonMaterial({color:'#e8d6c6',gradientMap:gm});[-1,1].forEach(s=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.046,20,14),bochM);m.position.set(s*.1,-.072,.118);cabK.add(m);m.add(new THREE.Mesh(m.geometry,contorno(.0045)));});} // bochechas da P2
+// banquinho da ilha (assento y=.5) embaixo do Téo
+{const bq=new THREE.Group();bq.position.copy(W2(coz,V(0,0,TEO_Z-.02)));cena.add(bq);caixa(.38,.05,.34,'#c98a52',[0,.48,0],bq,.01);for(const x of [-.15,.15])for(const z of [-.13,.13])caixa(.035,.46,.035,'#6b4a2c',[x,.23,z],bq,.006);caixa(.32,.025,.025,'#6b4a2c',[0,.18,.13],bq,.004);}
 // cabelo do poder (mesma função das partes 6–7): 0 preto · .35 pontas · .55 médio
 const PODER_C=new THREE.Color('#47c8ff'),PODER_F=new THREE.Color('#2a8fca');
 const pontaTex=(()=>{const c=document.createElement('canvas');c.width=64;c.height=2;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,64,0);
@@ -31,11 +41,11 @@ function poderCabelo(pw){
 poderCabelo(0);
 // ---------- menina de Osaka (9 anos): estilo da Lara com paleta própria, proporção de criança (cabeça maior) ----------
 let EM=POSE0();
-const PM=criaPersonagem3D(()=>EM,{estilo:'lara',cores:{pele:'#f4dcc6',cabelo:'#17151a',cabeloFundo:'#0e0d11',moletom:'#a8d4f0',moletomEsc:'#6a9cc0',calca:'#2e3a5a',sola:'#f2c230',bochecha:'#f4a0a0',pupila:'#140e0a'},camPos:()=>camV.position,semente:57});
+const PM=criaPersonagem3D(()=>EM,{estilo:'lara',cores:{cabeloTipo:'franja',pele:'#f4dcc6',cabelo:'#17151a',cabeloFundo:'#0e0d11',moletom:'#5fa6dc',moletomEsc:'#3a78ac',calca:'#2e3a5a',sola:'#f2c230',bochecha:'#f4a0a0',pupila:'#140e0a'},camPos:()=>camV.position,semente:57});
 const menina=PM.grupo;menina.scale.setScalar(ESC_M);cena.add(menina);
-const cabM=acharCabeca(menina);cabM.scale.setScalar(1.14);const faceM=()=>{menina.updateMatrixWorld(true);return cabM.localToWorld(V(0,0,0));};
-// presilha amarela do lado do cabelo
-{const pr=comOl(new THREE.Mesh(new RoundedBoxGeometry(.06,.022,.016,2,.006),toon('#f2c230')),.002);pr.position.set(.13,.11,.11);pr.rotation.set(0,.7,.5);cabM.add(pr);}
+olhoPele(menina,'f4dcc6');const cabM=acharCabeca(menina);cabM.scale.setScalar(1.14);const faceM=()=>{menina.updateMatrixWorld(true);return cabM.localToWorld(V(0,0,0));};
+// presilha amarela GRANDE do lado da franja (visível no plano do vídeo e no close)
+{const pr=comOl(new THREE.Mesh(new RoundedBoxGeometry(.095,.03,.02,2,.008),toon('#ffc61a',{emissive:'#5a4200'})),.003);const n=V(.11,.1,0);n.z=Math.sqrt(.198*.198-n.x*n.x-n.y*n.y);pr.position.copy(n);pr.lookAt(n.clone().multiplyScalar(2));pr.rotateZ(.5);cabM.add(pr);}
 for(const c of [cabK,cabM])c.traverse(o=>{if(o.isMesh){o.receiveShadow=false;o.castShadow=false;}}); // rosto sem sombra própria (sem disco no olho)
 const MENINA_P=W2(osa,V(0,.4+.02-.47*ESC_M,.42));
 // ---------- lápis amarelo hexagonal (borracha rosa, ponta apontada) deitado na mesa ----------
@@ -53,7 +63,12 @@ const LAPIS_P=V(0,MESA_O+.0042,-.06);
 const CEL_W=432,CEL_HH=936;
 const rtV=new THREE.WebGLRenderTarget(270,480,{samples:0});rtV.texture.colorSpace=THREE.SRGBColorSpace;
 function criaCelular(cor){const g=new THREE.Group();caixa(.072,.15,.009,cor,[0,0,0],g,.003);
-  const tl=new THREE.Mesh(new THREE.PlaneGeometry(.064,.138),new THREE.MeshBasicMaterial({map:rtV.texture,toneMapped:false}));tl.position.z=-.0051;tl.rotation.y=Math.PI;g.add(tl);
+  // tela igual à da parte 8 (fundo azul-marinho, "Dra. Helena · vídeo" no alto); o vídeo de Osaka toca no meio (9:16)
+  const T=tela(216,468);{const x=T.g,gr=x.createLinearGradient(0,0,0,468);gr.addColorStop(0,'#16223e');gr.addColorStop(1,'#0a0f1c');x.fillStyle=gr;x.fillRect(0,0,216,468);
+   x.fillStyle='#fff';x.font='700 15px Inter,sans-serif';x.fillText('09:12',14,22);x.fillStyle='#2e8a6a';x.beginPath();x.arc(28,52,14,0,7);x.fill();x.fillStyle='#fff';x.font='900 16px Inter,sans-serif';x.textAlign='center';x.fillText('H',28,58);
+   x.textAlign='left';x.font='800 15px Inter,sans-serif';x.fillText('Dra. Helena',50,50);x.fillStyle='#cfe2ff';x.font='600 12px Inter,sans-serif';x.fillText('enviou um vídeo',50,66);T.t.needsUpdate=true;}
+  const fundo=new THREE.Mesh(new THREE.PlaneGeometry(.064,.138),new THREE.MeshBasicMaterial({map:T.t,toneMapped:false}));fundo.position.z=-.0051;fundo.rotation.y=Math.PI;g.add(fundo);
+  const tl=new THREE.Mesh(new THREE.PlaneGeometry(.056,.0996),new THREE.MeshBasicMaterial({map:rtV.texture,toneMapped:false}));tl.position.set(0,-.012,-.0053);tl.rotation.y=Math.PI;g.add(tl);
   const lente=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,.004,14),new THREE.MeshStandardMaterial({color:'#111',metalness:.6,roughness:.2}));lente.rotation.x=Math.PI/2;lente.position.set(-.02,.058,.0055);g.add(lente);
   g.userData={tl};return g;}
 const cel=criaCelular('#23324f');

@@ -75,3 +75,6 @@ Aperto em ordem com contato real (Téo dá um passo e se abaixa; contato em t 71
 - Osaka é a cidade (Japão), não uma pessoa; a menina não tem nome no roteiro.
 - Animação: cena10-parte9.html, fonte em fonte-cena10/ (monta.sh). Começa no global 826.31. Tempos em audio/tempos-parte9.json.
 - Parte 9 animada (rascunho, não revisada pelo revisor-asaiah ainda): 47,5 s, fim global 873,81 (fim do vídeo). Falta: revisão, stem de SFX da parte 9, entrar no player (revisao/).
+
+### Parte 9 — correções da revisão 1 (aplicadas)
+Téo com a roupa/pele/bochechas da P2, sentado no banquinho da ilha, plano 3/4 com relógio e cacto; olhos sem bojo branco (sem monóculo); menina com franja (cabeloTipo 'franja'), presilha grande, camiseta azul-clara, mãos na mesa longe do lápis, insert 2× do lápis parando + empurrão até o close do sorriso; caderno fora do insert; SIM/NÃO junto com a pergunta do Caio; tela do celular igual à P8; tela final aberta com luminária e janela, sem o estojo; cabelo azul fraco; celular no quadro desde o início do close; "UMA SEMANA DEPOIS" até 3,95. Tempos iguais (tempos-parte9.json sem mudança).

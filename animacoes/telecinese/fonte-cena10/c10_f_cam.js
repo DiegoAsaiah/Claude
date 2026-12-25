@@ -30,7 +30,7 @@ function cartoesFinais(t){const [k,b]=batida(t);
   // "E SE FOSSE VOCÊ?" entra em 18.1 no centro e sobe para o terço de cima quando a pergunta começa (19.0)
   const a1=sm((t-18.1)/.25),up=sm((t-19.0)/.6);cartao('E SE FOSSE VOCÊ?',W/2,L(H*.5,H*.3,up),L(118,92,up)*PX,a1,a1>0?pop(t-18.1):1,'#ffffff');
   // cartão de comentário (Decisão 3b): "COMENTA:" em "Me fala aqui nos comentários" (23.36); a pergunta do Caio em "E o Caio, merece perdão?" (25.24)
-  const a2=sm((t-F.g57-4.36)/.2),a3=sm((t-F.g57-6.24)/.2);
+  const a3=sm((t-F.g57-6.24)/.2),a2=a3; // SIM/NÃO entra JUNTO com a pergunta do Caio (rev. P9 #7)
   cartao('O CAIO MERECE PERDÃO?',W/2,H*.52,84*PX,a3,a3>0?pop(t-F.g57-6.24):1,'#ffffff');
   if(a2>0){ui.save();ui.globalAlpha=a2;ui.textAlign='center';ui.textBaseline='middle';const y=H*.7,tam=76*PX;ui.font=`900 ${tam}px 'Inter Display',Inter,sans-serif`;
     const p1='COMENTA: ',p2='SIM',p3=' ou ',p4='NÃO';const ws=[p1,p2,p3,p4].map(s=>ui.measureText(s).width);let x=W/2-ws.reduce((a,b)=>a+b,0)/2;ui.textAlign='left';
@@ -42,9 +42,9 @@ function telaFinal(t){const x=t-FINAL0;ui.fillStyle='rgba(0,0,0,.4)';ui.fillRect
   for(const [lw,c] of [[26*PX,'#000'],[14*PX,'#f2c230']]){ui.strokeStyle=c;ui.lineWidth=lw;ui.beginPath();ui.moveTo(sx,sy);ui.lineTo(ex,sy);ui.moveTo(ex-34*PX,sy-30*PX);ui.lineTo(ex,sy);ui.lineTo(ex-34*PX,sy+30*PX);ui.stroke();}
   ui.restore();
   if(GUIAS){ui.save();ui.setLineDash([12*PX,10*PX]);ui.lineWidth=3*PX;ui.strokeStyle='rgba(255,255,255,.7)';ui.strokeRect(W*.58,H*.3,W*.34,H*.34);ui.beginPath();ui.arc(W*.26,H*.72,H*.1,0,7);ui.stroke();ui.restore();}}
-function cartaoSemana(t){const a=sm((t-1.2)/.3)*(1-sm((t-3.0)/.3));if(a<=0)return;ui.save();ui.globalAlpha=a;ui.textAlign='left';ui.textBaseline='middle';textoContorno('UMA SEMANA DEPOIS',W*.05,H*.1,46*PX);ui.restore();}
+function cartaoSemana(t){const a=sm((t-1.2)/.3)*(1-sm((t-3.65)/.3));if(a<=0)return;ui.save();ui.globalAlpha=a;ui.textAlign='left';ui.textBaseline='middle';textoContorno('UMA SEMANA DEPOIS',W*.05,H*.1,46*PX);ui.restore();}
 function desenhaUI(c,t){const {k,b}=c;ui.clearRect(0,0,W,H);
-  if(noVideo(k)){if(k==='b1'&&b<.45)carregando(b);molduraVideo(t,k==='b4');}
+  if(noVideo(k)){if(k==='b1'&&b<.45)carregando(b);molduraVideo(t,k==='b4'||(k==='b6'&&b<.9));}
   if(k==='b2')cartaoSemana(t);
   if(k==='b8'){ui.fillStyle=`rgba(0,0,0,${sm(b/.5)})`;ui.fillRect(0,0,W,H);}
   if(k==='b9'||k==='b10'){ui.fillStyle='#000';ui.fillRect(0,0,W,H);}
@@ -67,14 +67,14 @@ function prepara(tw,k){
   // colher
   const ct=colherTreme(tw);colher.position.copy(COLHER_P);colher.quaternion.copy(COLHER_Q);if(ct>0){colher.position.x+=Math.sin(tw*61)*.0025*ct;colher.position.y+=Math.abs(Math.sin(tw*47))*.003*ct;colher.rotateZ(Math.sin(tw*53)*.06*ct);}
   // personagens
-  menina.visible=k!=='b11';menina.position.copy(MENINA_P);menina.rotation.set(0,Math.PI,0);
+  menina.visible=k!=='b11';estojo.visible=k!=='b11';menina.position.copy(MENINA_P);menina.rotation.set(0,Math.PI,0);
   const m=celModo(tw);
   for(let pass=0;pass<2;pass++){
     ET=estadoTeo(tw);if(menina.visible)EM=estadoMenina(tw);
     if(pass===1){ET.armR=[[0,celPoseTeo(m).punho]];ET.modeR='grip';}
     PK.anima(tw);if(menina.visible)PM.anima(tw);}
   segura(PK,PK.maos.dir,celH,celPoseTeo(m),CEL_OFS,CEL_H,1/ESC);
-  cel.updateWorldMatrix(true,false);luzCel.position.copy(cel.localToWorld(V(0,0,-.14)));luzCel.intensity=naCozinha(k)?1.4:0;
+  cel.updateWorldMatrix(true,false);luzCel.position.copy(cel.localToWorld(V(0,0,-.14)));luzCel.intensity=naCozinha(k)?.2:0;
   poderCabelo(ET.poder||0);}
 // =====================================================================================
 // CÂMERAS POR BATIDA
@@ -82,16 +82,18 @@ function prepara(tw,k){
 let teoPOV=false;
 function camDe(t){const [k,b]=batida(t);let cp,ca,fov=38;const f=faceT();teoPOV=false;
   switch(k){
-  case 'b1':case 'b3':case 'b6':cp=camV.position.clone();ca=PL(osa,0,.92,.4);fov=46;
+  case 'b6':{cp=camV.position.clone();const lp=W2(osa,LAPIS_P);if(b<.9){ca=add_(lp,V(0,.02,.05));fov=14;}  /* insert 2×: o lápis freia e para apontando para a câmera */
+    else{const u=sm((b-.9)/1.3);ca=add_(lp,V(0,.02,.05)).lerp(add_(faceM(),V(0,-.03,0)),sm((b-.9)/.25));fov=L(30,17,u);}break;} /* empurrão até o close do rosto: sorriso para a câmera */
+  case 'b1':case 'b3':cp=camV.position.clone();ca=PL(osa,0,.92,.4);fov=46;
     if(k==='b3'){const u=sm(b/DB('b3'));fov=L(46,38,u);ca=PL(osa,0,L(.92,.95,u),L(.4,.42,u));} // empurrão lento (zoom do vídeo)
     break;
   case 'b4':{cp=camV.position.clone();const lp=W2(osa,LAPIS_P);ca=add_(lp,V(0,.02,.05));fov=L(15,13,sm(b/DB('b4')));break;} // insert do lápis: zoom digital no próprio vídeo (mesmo ponto de vista)
-  case 'b2':if(b<1.4){const cc=CEL_C();cp=f.clone().lerp(cc,.3).add(V(0,.04,0));ca=cc;fov=40;teoPOV=true;}else{const u=sm((b-1.4)/1.6);cp=PL(coz,L(1.0,.9,u),1.62,L(.65,.5,u));ca=add_(f,V(0,-.22,0));fov=36;}break;
-  case 'b5':if(b>=1.1&&b<1.95){cp=add_(COLHER_P,V(.3,.2,.42));ca=add_(COLHER_P,V(.02,0,0));fov=34;}else{cp=add_(f,V(.42,-.02,.78));ca=add_(f,V(0,-.06,0));fov=34;}break;
+  case 'b2':if(b<1.4){const cc=CEL_C();cp=f.clone().lerp(cc,.3).add(V(0,.04,0));ca=cc;fov=40;teoPOV=true;}else{const u=sm((b-1.4)/1.6);cp=PL(coz,L(.46,.38,u),1.42,L(1.2,1.08,u));ca=PL(coz,.14,1.22,-.7);fov=36;}break; /* 3/4 igual à P2 (cena03 t≈6–10): sentado, tigela na frente, relógio e cacto ao fundo */
+  case 'b5':if(b>=1.1&&b<1.95){cp=add_(COLHER_P,V(.3,.2,.42));ca=add_(COLHER_P,V(.02,0,0));fov=34;}else{cp=add_(f,V(.42,-.06,.78));ca=add_(f,V(0,-.09,0));fov=36;}break;
   case 'b7':{const u=sm(b/DB('b7'));cp=add_(f,V(L(.32,.26,u),-.02,L(.86,.78,u)));ca=add_(f,V(0,-.06,0));fov=34;break;}
   case 'b8':cp=add_(f,V(.26,-.02,.78));ca=add_(f,V(0,-.06,0));fov=34;break;
   case 'b9':case 'b10':cp=add_(f,V(.26,-.02,.78));ca=f;break;
-  case 'b11':{const x=b;cp=PL(osa,L(.05,-.02,sm(x/20)),1.0,-.62);ca=PL(osa,-.05,.64,0);fov=40;break;}
+  case 'b11':{const x=b;cp=PL(osa,L(.3,.26,sm(x/20)),1.08,-.95);ca=PL(osa,-.34,.8,.9);fov=52;break;} /* aberto: luminária, mesa e janela com telhados */
   }
   return {cp,ca,fov,k,b};}
 // =====================================================================================
