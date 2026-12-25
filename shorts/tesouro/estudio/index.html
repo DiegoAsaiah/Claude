@@ -109,8 +109,8 @@ $("loop").onclick=()=>{loop=!loop;$("loop").textContent="🔁 Loop: "+(loop?"lig
 const SONS=[["Despertador","despertador_1_campainha.wav","despertador_2_digital.wav","despertador_3_melodia.wav"],["Música","musica_1.mp3","musica_2.mp3","musica_3.mp3"],["Desabamento","desabamento_1_estrondo.wav","desabamento_2_rachando.wav","desabamento_3_pedras.wav"],["Brilho","brilho_1_harpa.wav","brilho_2_shimmer.wav","brilho_3_ding.wav"]];
 const NOM={campainha:"campainha",digital:"digital",melodia:"melodia",estrondo:"estrondo",rachando:"rachando",pedras:"pedras",harpa:"harpa",shimmer:"cintilar",ding:"ding"};
 $("grade").innerHTML=SONS.map(([n,...a])=>`<div><h3>${n} <small class="p" id="esc-${n}"></small></h3>${a.map((f,i)=>`<div class="op"><button class="s" data-sfx="sfx/${f}">▶ ${i+1} ${NOM[f.split("_")[2]?.split(".")[0]]||""}</button><button class="s ck" data-g="${n}" data-i="${i+1}" aria-label="Escolher ${n} ${i+1}">✓</button></div>`).join("")}</div>`).join("");
-let ESC={};function marca(){document.querySelectorAll("[data-g]").forEach(b=>b.classList.toggle("on",ESC[b.dataset.g]==b.dataset.i));SONS.forEach(([n])=>{const e=$("esc-"+n);if(e)e.textContent=ESC[n]?"escolhido: "+ESC[n]:"";});}
-document.addEventListener("click",async e=>{const b=e.target.closest("[data-g]");if(!b)return;ESC[b.dataset.g]=+b.dataset.i;marca();if(db)try{await db.doc("sons/"+b.dataset.g).set({escolha:+b.dataset.i,quando:new Date().toISOString()});}catch(_){}});
+let ESC={};const sa=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"");function marca(){document.querySelectorAll("[data-g]").forEach(b=>b.classList.toggle("on",ESC[b.dataset.g]==b.dataset.i));SONS.forEach(([n])=>{const e=$("esc-"+n);if(e)e.textContent=ESC[n]?"escolhido: "+ESC[n]:"";});}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-g]");if(!b)return;ESC[b.dataset.g]=+b.dataset.i;marca();if(db)try{await db.doc("sons/"+sa(b.dataset.g)).set({escolha:+b.dataset.i,quando:new Date().toISOString()});}catch(_){}});
 const cache={};let sfxSrc=null,sfxBt=null;
 $("grade").onclick=async e=>{const b=e.target.closest("[data-sfx]");if(!b)return;if(sfxSrc){try{sfxSrc.stop()}catch(_){}sfxSrc=null;if(sfxBt){sfxBt.classList.remove("on");if(sfxBt===b){sfxBt=null;return;}}}
  try{AC.resume();const u=b.dataset.sfx;cache[u]=cache[u]||await fetch(u).then(r=>r.arrayBuffer()).then(a=>new Promise((ok,no)=>AC.decodeAudioData(a,ok,no)));
@@ -124,7 +124,7 @@ $("notas").onclick=async e=>{const a=e.target.closest("[data-t]"),o=e.target.clo
 $("salva").onclick=async()=>{const txt=$("texto").value.trim();if(!txt)return;if(!db){$("estado").textContent="Notas indisponíveis: abra no Claude, logado.";return;}
  const id="n"+Date.now();try{await db.doc("notas/"+id).set({t:Math.round(agora()*100)/100,texto:txt,feito:false,criado:new Date().toISOString()});$("texto").value="";$("estado").textContent="Salva.";}catch(_){$("estado").textContent="Não deu para salvar.";}};
 if(self.claude&&claude.use)claude.use("db").then(d=>{if(!d){$("estado").textContent="Notas indisponíveis aqui.";return;}db=d;
- db.collection("sons").onSnapshot(s=>{s.docs.forEach(x=>{ESC[x.id]=x.data().escolha});marca();},()=>{});
+ db.collection("sons").onSnapshot(s=>{s.docs.forEach(x=>{const n=SONS.map(a=>a[0]).find(n=>sa(n)===x.id)||x.id;ESC[n]=x.data().escolha});marca();},()=>{});
  db.collection("notas").onSnapshot(s=>{notas=s.docs.map(x=>({id:x.id,...x.data()}));lista();},()=>{$("estado").textContent="Não deu para carregar as notas.";});}).catch(()=>{});
 }
 </script>
