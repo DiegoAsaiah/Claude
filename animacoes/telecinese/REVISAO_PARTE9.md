@@ -24,3 +24,19 @@ Quadros renderizados por mim (base/captura.mjs): 1 fps na parte toda (640x360), 
 - Lápis: gira em cima da mesa sem atravessar, e na tela final para apontando para a direita (para o vídeo).
 - Cartões legíveis, centralizados, com no máximo 4 palavras por linha. Cartão de comentário sai antes de 27,5.
 - Nada importante sob os espaços dos elementos do YouTube.
+
+## Rodada 2 (commit 23045cb) · revisor-asaiah
+Quadros novos renderizados por mim: 1280x720 nos 11 itens (1,2 · 2 · 3,5 · 5,5 · 8,5 · 10,3 · 11 · 13,5 · 14,5 · 16,5), tela final com `?guias=1` (29 e 33) e cartões (23,5–25,5).
+
+**Veredito: REPROVADO** · 0 graves, 3 médios, 1 leve. 10 dos 11 achados da rodada 1 estão resolvidos.
+
+### Resolvidos
+1 Téo com moletom verde e pele da parte 2 · 2 olhos sem o disco/monóculo a 1280 · 3 cozinha da P2, com ele sentado, relógio e cacto · 4 menina com cabelo curto, franja, presilha amarela, camiseta azul-clara e mãos à vista longe do lápis · 5 close do sorriso (14,5) · 6 insert limpo · 7 "COMENTA" só junto com "O CAIO MERECE PERDÃO?" · 8 celular escuro, como na P8 · 10 azul fraco · 11 cartão até depois de 3,2.
+
+### Achados novos / restantes
+12. **t 1–2,4 (G 827,3–828,7) · média** — O POV de abertura está estranho, como o animador já tinha apontado. A manga verde ocupa ~1/3 do quadro, na diagonal. A tigela aparece cortada no alto, acima do celular, e parece flutuar. A mão é uma luva branca de contorno preto, mas no plano seguinte (3,5) a mão do Téo tem cor de pele: quebra a continuidade. Correção: baixar o braço para a borda de baixo (manga ≤ 1/5 do quadro), deixar a tigela inteira apoiada na mesa (ao lado, sem corte) ou fora do quadro, e usar a mão com pele.
+13. **t 27,5–47,5 (G 853,8–873,8) · média** — A cúpula da luminária fica dentro do círculo do botão de inscrever-se, cobrindo ~1/3 dele, como o animador já tinha apontado. Correção: tirar a luminária do círculo (mais para a esquerda e para cima, ou para o centro, entre os espaços).
+14. **t 27,5–47,5 · média** — A cortina rosa da direita entra no canto de cima à esquerda do espaço do vídeo. Correção: abrir a cortina para fora do retângulo, ou mudar o enquadramento.
+15. **t 4–15,4 (G 830,3–841,7) · leve** — A menina tem o mesmo rosto e o mesmo cabelo do Téo, só com a presilha. Parece um clone, e o Asaiah quer personagens variados. Correção: olhos um pouco maiores, cabelo com outro corte (franja reta, laterais na altura do queixo) e um traço próprio (cílios ou boca diferente).
+
+Tempos sem mudança (cartões em 18,1 / 25,24; tela final em 27,5).
