@@ -1,5 +1,30 @@
 # Passagem entre partes (ler antes de começar)
 
+## ESTADO ATUAL (25/12/2026) — VÍDEO FECHADO
+- Telecinese COMPLETO: partes 1–9 aprovadas, exportado e AGENDADO no YouTube (Recorte em Cena) pelo Buffer para **26/12/2026 08:00 Brasília** (post Buffer 6b2decebb153ef714d03d18a, asset 6b2decbac7a957245201bd3b).
+- Final: termina no "COMENTA: SIM ou NÃO" (global 853,81, 14:13). **Sem tela final** e sem "A HISTÓRIA DELA" (pode não ter sequência).
+- Título: "Eu fui o primeiro ser humano com telecinese". Descrição aprovada está no post do Buffer.
+- Export: base/ferramentas/exporta.mjs (CORTE=853.81). Arquivos em animacoes/telecinese/EXPORT/ (gitignored): telecinese_final_1080p.mp4 (508 MB, master), telecinese_revisao.mp4 (165 MB), telecinese_buffer.mp4 (94 MB, o que subiu).
+- Partes 7 e 8 corrigidas pelos detectores antes do export (REVISAO_PARTE7/8.md).
+- Possível: quadro branco em 6:50 e 12:20 (clarões das cenas; ele aprovou o vídeo assim).
+- Miniatura: automática do YouTube. Se ele quiser capa própria, fazer e trocar no Studio.
+
+## Ferramentas de publicação
+- Buffer (org "My organization"): canais YouTube Recorte em Cena, Instagram recorteemcen4, TikTok recorteemcena. Plano grátis: até 10 agendados; upload direto até 100 MB (gerar cópia 2-pass ~740k para vídeo longo).
+- Taisly também conectado (shorts IG/TikTok/YT).
+- Publicar/agendar SÓ com "pode publicar". Exportar SÓ com "pode exportar".
+
+## Sobre o projeto
+- Recorte em Cena é **canal dark pessoal** (sem rosto, sem a voz dele). NÃO tem ligação com a Um Sucesso Digital (lá ele é gestor de tráfego).
+- Pesquisa de mercado: pesquisas/mercado-canal-dark.md (risco de "conteúdo inautêntico" no YPP para packs prontos; seguir com histórias e personagens próprios).
+- Repositório: DiegoAsaiah/Claude-Animation (renomeado de DiegoAsaiah/Claude; remote já atualizado). PÚBLICO.
+- Player: tela cheia no celular gira e ocupa a tela, controles por cima, toque esconde.
+
+## Pendências
+- Transcrição/checagem das vozes, trocar sons provisórios quando houver créditos, copiar guias para main (perguntar).
+- Próximo vídeo: ainda não definido.
+
+
 ## Onde estamos
 - Partes 1–4 aprovadas: 0:00–5:19 (global 0–318.55). Capítulos 1 e 2 fechados.
 - Próxima: parte 5 = Capítulo 3 "O MUNDO DESCOBRE" (roteiro.md, PLANO_PARTE5.md), começa no global 318.55.
