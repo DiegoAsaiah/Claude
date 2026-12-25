@@ -1,0 +1,626 @@
+[
+  {
+    "cena": 1,
+    "inicio": 0,
+    "fim": 3,
+    "tempo": "0:00–0:03",
+    "tokens": [
+      "GSP",
+      "JUSSARA",
+      "TORRE"
+    ],
+    "narracao": "VO: \"Em Nova Guanabara, [/] tudo tem limite...\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, 26-year-old Brazilian woman, strong tired face, braided hair under yellow helmet, waterproof skyscraper window-cleaner uniform, industrial climbing harness with motorized rope winch, LED bracelet blinking critical red, Torre Aurea, monolithic 500-floor skyscraper piercing the clouds, flawless mirrored glass, luxury brutalist architecture, above the rain line, artificial golden sunlight, extreme close-up of her wrist, LED bracelet flashing alarm-red text \"LIMITE EXCEDIDO\", tiny Banco Aurea logo on winch, rain droplets frozen",
+    "camera": "Push-in rápido 110%→130% + shake leve",
+    "sfx": "Bipe agudo de pulseira"
+  },
+  {
+    "cena": 2,
+    "inicio": 3,
+    "fim": 6,
+    "tempo": "0:03–0:06",
+    "tokens": [
+      "GSP",
+      "JUSSARA",
+      "TORRE"
+    ],
+    "narracao": "VO: \"...até a corda.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, 26-year-old Brazilian woman, strong tired face, braided hair under yellow helmet, waterproof skyscraper window-cleaner uniform, industrial climbing harness with motorized rope winch, LED bracelet blinking critical red, Torre Aurea, monolithic 500-floor skyscraper piercing the clouds, flawless mirrored glass, luxury brutalist architecture, above the rain line, artificial golden sunlight, motorized winch locks with red light, she jolts and swings helplessly on floor 312, mirrored glass reflecting her panic, high-angle looking down into clouds",
+    "camera": "Pan vertical para baixo + pendular (rotação ±4°)",
+    "sfx": "Corda rangendo + clunk metálico"
+  },
+  {
+    "cena": 3,
+    "inicio": 6,
+    "fim": 9,
+    "tempo": "0:06–0:09",
+    "tokens": [
+      "GSP"
+    ],
+    "narracao": "—",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, pure black frame, glitching bold title \"LIMITE\" in electric-yellow with RGB split, rain streaks across",
+    "camera": "Zoom-out 120%→100% + glitch offset",
+    "sfx": "Impacto grave + estática"
+  },
+  {
+    "cena": 4,
+    "inicio": 9,
+    "fim": 13,
+    "tempo": "0:09–0:13",
+    "tokens": [
+      "GSP",
+      "CUBOS"
+    ],
+    "narracao": "VO: \"Sou o Kauã. [/] Nasci aqui embaixo.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, chaotic stacked concrete housing blocks like a vertical favela, tangled illegal cyber power cables, narrow alleys, constant rain, worn Portuguese neon signs \"CONSERTO DE CROMO\" and \"ACEITA PIX NEURAL\", wide vertical establishing shot, rain sheets, a red-eyed vulture drone perched on cable",
+    "camera": "Crane down lento com parallax de 3 camadas (fios / blocos / céu)",
+    "sfx": "Chuva + rádio distante"
+  },
+  {
+    "cena": 5,
+    "inicio": 13,
+    "fim": 17,
+    "tempo": "0:13–0:17",
+    "tokens": [
+      "GSP",
+      "KAUA",
+      "CUBOS"
+    ],
+    "narracao": "VO: \"A mão? [/] Comprei numa feira. [/] Funciona... quase sempre.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, skinny 17-year-old Brazilian boy, tired defiant eyes, short twisted black hair wet with rain, faded oversized dark windbreaker, cheap second-hand cybernetic left hand with scratched chrome fingers and cracked palm display flickering blue, LED balance bracelet on right wrist, chaotic stacked concrete housing blocks like a vertical favela, tangled illegal cyber power cables, narrow alleys, constant rain, worn Portuguese neon signs \"CONSERTO DE CROMO\" and \"ACEITA PIX NEURAL\", walking in narrow alley, shoving chrome cybernetic hand into windbreaker pocket, ashamed glance, low-angle dutch tilt 20°",
+    "camera": "Tracking lateral + parallax de poças",
+    "sfx": "Passos molhados"
+  },
+  {
+    "cena": 6,
+    "inicio": 17,
+    "fim": 21,
+    "tempo": "0:17–0:21",
+    "tokens": [
+      "GSP",
+      "KAUA",
+      "CUBOS"
+    ],
+    "narracao": "—",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, skinny 17-year-old Brazilian boy, tired defiant eyes, short twisted black hair wet with rain, faded oversized dark windbreaker, cheap second-hand cybernetic left hand with scratched chrome fingers and cracked palm display flickering blue, LED balance bracelet on right wrist, chaotic stacked concrete housing blocks like a vertical favela, tangled illegal cyber power cables, narrow alleys, constant rain, worn Portuguese neon signs \"CONSERTO DE CROMO\" and \"ACEITA PIX NEURAL\", close-up of cybernetic hand trembling, cracked palm display glitching blue, sparks",
+    "camera": "Push-in macro + micro-shake",
+    "sfx": "Estalo elétrico"
+  },
+  {
+    "cena": 7,
+    "inicio": 21,
+    "fim": 25,
+    "tempo": "0:21–0:25",
+    "tokens": [
+      "GSP",
+      "TORRE"
+    ],
+    "narracao": "VO: \"Lá em cima, a Torre Áurea. [/] Lá não chove.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, Torre Aurea, monolithic 500-floor skyscraper piercing the clouds, flawless mirrored glass, luxury brutalist architecture, above the rain line, artificial golden sunlight, extreme low-angle tilt from rainy slums up to golden tower piercing clouds, light shafts",
+    "camera": "Tilt-up longo com transição de cor cinza→dourado",
+    "sfx": "Trilha abre, coro sintético"
+  },
+  {
+    "cena": 8,
+    "inicio": 25,
+    "fim": 29,
+    "tempo": "0:25–0:29",
+    "tokens": [
+      "GSP",
+      "JUSSARA",
+      "TORRE"
+    ],
+    "narracao": "VO: \"Minha irmã limpa os vidros deles. [/] Me criou com isso.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, 26-year-old Brazilian woman, strong tired face, braided hair under yellow helmet, waterproof skyscraper window-cleaner uniform, industrial climbing harness with motorized rope winch, LED bracelet blinking critical red, Torre Aurea, monolithic 500-floor skyscraper piercing the clouds, flawless mirrored glass, luxury brutalist architecture, above the rain line, artificial golden sunlight, wiping mirrored glass, seeing only her own tired reflection, straight symmetric camera, golden light",
+    "camera": "Dolly-in lento, simétrico, sem dutch",
+    "sfx": "Esguicho de rodo + vento"
+  },
+  {
+    "cena": 9,
+    "inicio": 29,
+    "fim": 33,
+    "tempo": "0:29–0:33",
+    "tokens": [
+      "GSP",
+      "JUSSARA",
+      "TORRE"
+    ],
+    "narracao": "JUSSARA (sus.): \"Vai, vai...\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, 26-year-old Brazilian woman, strong tired face, braided hair under yellow helmet, waterproof skyscraper window-cleaner uniform, industrial climbing harness with motorized rope winch, LED bracelet blinking critical red, Torre Aurea, monolithic 500-floor skyscraper piercing the clouds, flawless mirrored glass, luxury brutalist architecture, above the rain line, artificial golden sunlight, desperately pressing winch button, nothing responds, sweat and fear, dutch angle returning",
+    "camera": "Shake progressivo",
+    "sfx": "Cliques secos"
+  },
+  {
+    "cena": 10,
+    "inicio": 33,
+    "fim": 36,
+    "tempo": "0:33–0:36",
+    "tokens": [
+      "GSP",
+      "JUSSARA",
+      "TORRE"
+    ],
+    "narracao": "Silêncio",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, 26-year-old Brazilian woman, strong tired face, braided hair under yellow helmet, waterproof skyscraper window-cleaner uniform, industrial climbing harness with motorized rope winch, LED bracelet blinking critical red, Torre Aurea, monolithic 500-floor skyscraper piercing the clouds, flawless mirrored glass, luxury brutalist architecture, above the rain line, artificial golden sunlight, holographic HUD in front of her face reading \"EQUIPAMENTO SUSPENSO ATE QUITACAO: R$ 31.870,00\" in alarm-red",
+    "camera": "Estático, HUD com flicker",
+    "sfx": "Só vento"
+  },
+  {
+    "cena": 11,
+    "inicio": 36,
+    "fim": 40,
+    "tempo": "0:36–0:40",
+    "tokens": [
+      "GSP",
+      "JUSSARA",
+      "TORRE"
+    ],
+    "narracao": "IA: \"Juros de permanência aplicados.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, 26-year-old Brazilian woman, strong tired face, braided hair under yellow helmet, waterproof skyscraper window-cleaner uniform, industrial climbing harness with motorized rope winch, LED bracelet blinking critical red, Torre Aurea, monolithic 500-floor skyscraper piercing the clouds, flawless mirrored glass, luxury brutalist architecture, above the rain line, artificial golden sunlight, red-eyed debt-collection drone with Banco Aurea logo hovering, projecting rising fine counter \"+R$ 50/min\" onto her chest",
+    "camera": "Orbit 2.5D lento em volta do drone",
+    "sfx": "Hélices + voz sintética"
+  },
+  {
+    "cena": 12,
+    "inicio": 40,
+    "fim": 44,
+    "tempo": "0:40–0:44",
+    "tokens": [
+      "GSP",
+      "JUSSARA",
+      "TORRE"
+    ],
+    "narracao": "—",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, 26-year-old Brazilian woman, strong tired face, braided hair under yellow helmet, waterproof skyscraper window-cleaner uniform, industrial climbing harness with motorized rope winch, LED bracelet blinking critical red, Torre Aurea, monolithic 500-floor skyscraper piercing the clouds, flawless mirrored glass, luxury brutalist architecture, above the rain line, artificial golden sunlight, black storm clouds rolling behind the tower, lightning, tiny figure hanging, extreme wide shot",
+    "camera": "Zoom-out dramático 140%→100%",
+    "sfx": "Trovão + drop da trilha"
+  },
+  {
+    "cena": 13,
+    "inicio": 44,
+    "fim": 48,
+    "tempo": "0:44–0:48",
+    "tokens": [
+      "GSP",
+      "KAUA",
+      "CUBOS"
+    ],
+    "narracao": "JUSSARA: \"Kauã, [/] não vem. [//] Eu dou um jeito.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, skinny 17-year-old Brazilian boy, tired defiant eyes, short twisted black hair wet with rain, faded oversized dark windbreaker, cheap second-hand cybernetic left hand with scratched chrome fingers and cracked palm display flickering blue, LED balance bracelet on right wrist, chaotic stacked concrete housing blocks like a vertical favela, tangled illegal cyber power cables, narrow alleys, constant rain, worn Portuguese neon signs \"CONSERTO DE CROMO\" and \"ACEITA PIX NEURAL\", video call projected from his cybernetic palm showing sister's face, he stares intensely",
+    "camera": "Push-in no rosto",
+    "sfx": "Ruído de chamada"
+  },
+  {
+    "cena": 14,
+    "inicio": 48,
+    "fim": 52,
+    "tempo": "0:48–0:52",
+    "tokens": [
+      "GSP",
+      "KAUA",
+      "CUBOS"
+    ],
+    "narracao": "KAUÃ: \"Você sempre diz isso.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, skinny 17-year-old Brazilian boy, tired defiant eyes, short twisted black hair wet with rain, faded oversized dark windbreaker, cheap second-hand cybernetic left hand with scratched chrome fingers and cracked palm display flickering blue, LED balance bracelet on right wrist, chaotic stacked concrete housing blocks like a vertical favela, tangled illegal cyber power cables, narrow alleys, constant rain, worn Portuguese neon signs \"CONSERTO DE CROMO\" and \"ACEITA PIX NEURAL\", sprinting through rain, splashing puddles, motion lines, dynamic foreshortening",
+    "camera": "Tracking frontal rápido + speed lines",
+    "sfx": "Passos + respiração"
+  },
+  {
+    "cena": 15,
+    "inicio": 52,
+    "fim": 56,
+    "tempo": "0:52–0:56",
+    "tokens": [
+      "GSP",
+      "KAUA",
+      "VIADUTO"
+    ],
+    "narracao": "VO: \"Trinta e um mil. [/] Eu tinha nove reais.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, skinny 17-year-old Brazilian boy, tired defiant eyes, short twisted black hair wet with rain, faded oversized dark windbreaker, cheap second-hand cybernetic left hand with scratched chrome fingers and cracked palm display flickering blue, LED balance bracelet on right wrist, wet asphalt reflecting holographic billboards for health plans and banks, debt-collection drones with red eye lenses, rain streaks, small silhouette under giant hologram billboard \"BANCO AUREA: SEU LIMITE E O CEU\"",
+    "camera": "Crane up revelando outdoor",
+    "sfx": "Zumbido de neon"
+  },
+  {
+    "cena": 16,
+    "inicio": 56,
+    "fim": 60,
+    "tempo": "0:56–1:00",
+    "tokens": [
+      "GSP",
+      "KAUA",
+      "VIADUTO"
+    ],
+    "narracao": "—",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, skinny 17-year-old Brazilian boy, tired defiant eyes, short twisted black hair wet with rain, faded oversized dark windbreaker, cheap second-hand cybernetic left hand with scratched chrome fingers and cracked palm display flickering blue, LED balance bracelet on right wrist, wet asphalt reflecting holographic billboards for health plans and banks, debt-collection drones with red eye lenses, rain streaks, close-up of wrist bracelet glowing toxic-green \"R$ 9,00\"",
+    "camera": "Push-in lento",
+    "sfx": "Bipe triste"
+  },
+  {
+    "cena": 17,
+    "inicio": 60,
+    "fim": 64,
+    "tempo": "1:00–1:04",
+    "tokens": [
+      "GSP",
+      "KAUA",
+      "IARA",
+      "BORRACHARIA"
+    ],
+    "narracao": "SFX",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, skinny 17-year-old Brazilian boy, tired defiant eyes, short twisted black hair wet with rain, faded oversized dark windbreaker, cheap second-hand cybernetic left hand with scratched chrome fingers and cracked palm display flickering blue, LED balance bracelet on right wrist, 58-year-old Black Brazilian woman, short gray afro, grease-stained mechanic overalls tied at waist, tank top, cybernetic jeweler loupe over one eye, heavy hydraulic car-jack prosthetic right arm hissing steam, back of a periphery tire repair shop, stacked old tires, car lift converted into surgery table, flickering fluorescent tubes, alcohol jars beside stolen military cyber parts, hand-painted sign \"BORRACHARIA DA IARA\", he bursts in knocking over tire stack, she turns from workbench, calendar on wall showing another person with identical chrome hand",
+    "camera": "Whip-pan entrada",
+    "sfx": "Pneus caindo + forró no rádio"
+  },
+  {
+    "cena": 18,
+    "inicio": 64,
+    "fim": 68,
+    "tempo": "1:04–1:08",
+    "tokens": [
+      "GSP",
+      "IARA",
+      "BORRACHARIA"
+    ],
+    "narracao": "IARA: \"Toda peça tem troca, menino. [/] Menos gente.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, 58-year-old Black Brazilian woman, short gray afro, grease-stained mechanic overalls tied at waist, tank top, cybernetic jeweler loupe over one eye, heavy hydraulic car-jack prosthetic right arm hissing steam, back of a periphery tire repair shop, stacked old tires, car lift converted into surgery table, flickering fluorescent tubes, alcohol jars beside stolen military cyber parts, hand-painted sign \"BORRACHARIA DA IARA\", raising hydraulic car-jack arm releasing steam, half smile, low-angle",
+    "camera": "Contra-plongée + push-in",
+    "sfx": "Pistão + vapor"
+  },
+  {
+    "cena": 19,
+    "inicio": 68,
+    "fim": 72,
+    "tempo": "1:08–1:12",
+    "tokens": [
+      "GSP",
+      "KAUA",
+      "BORRACHARIA"
+    ],
+    "narracao": "KAUÃ: \"Faz ela abrir qualquer pulseira.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, skinny 17-year-old Brazilian boy, tired defiant eyes, short twisted black hair wet with rain, faded oversized dark windbreaker, cheap second-hand cybernetic left hand with scratched chrome fingers and cracked palm display flickering blue, LED balance bracelet on right wrist, back of a periphery tire repair shop, stacked old tires, car lift converted into surgery table, flickering fluorescent tubes, alcohol jars beside stolen military cyber parts, hand-painted sign \"BORRACHARIA DA IARA\", extending chrome hand toward camera, forced perspective, determined eyes",
+    "camera": "Dolly-in com mão em primeiro plano",
+    "sfx": "Silêncio do rádio"
+  },
+  {
+    "cena": 20,
+    "inicio": 72,
+    "fim": 76,
+    "tempo": "1:12–1:16",
+    "tokens": [
+      "GSP",
+      "IARA",
+      "KAUA",
+      "BORRACHARIA"
+    ],
+    "narracao": "IARA: \"Essa mão não é de feira. [//] Quem te vendeu mentiu.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, 58-year-old Black Brazilian woman, short gray afro, grease-stained mechanic overalls tied at waist, tank top, cybernetic jeweler loupe over one eye, heavy hydraulic car-jack prosthetic right arm hissing steam, skinny 17-year-old Brazilian boy, tired defiant eyes, short twisted black hair wet with rain, faded oversized dark windbreaker, cheap second-hand cybernetic left hand with scratched chrome fingers and cracked palm display flickering blue, LED balance bracelet on right wrist, back of a periphery tire repair shop, stacked old tires, car lift converted into surgery table, flickering fluorescent tubes, alcohol jars beside stolen military cyber parts, hand-painted sign \"BORRACHARIA DA IARA\", cybernetic loupe macro on palm revealing micro-engraving \"LZ-00 // PROP. AUREA\"",
+    "camera": "Rack focus lupa→gravação",
+    "sfx": "Zoom mecânico da lupa"
+  },
+  {
+    "cena": 21,
+    "inicio": 76,
+    "fim": 80,
+    "tempo": "1:16–1:20",
+    "tokens": [
+      "GSP",
+      "KAUA",
+      "IARA",
+      "BORRACHARIA"
+    ],
+    "narracao": "IARA: \"Vai doer. [/] E vai ficar no caderno.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, skinny 17-year-old Brazilian boy, tired defiant eyes, short twisted black hair wet with rain, faded oversized dark windbreaker, cheap second-hand cybernetic left hand with scratched chrome fingers and cracked palm display flickering blue, LED balance bracelet on right wrist, 58-year-old Black Brazilian woman, short gray afro, grease-stained mechanic overalls tied at waist, tank top, cybernetic jeweler loupe over one eye, heavy hydraulic car-jack prosthetic right arm hissing steam, back of a periphery tire repair shop, stacked old tires, car lift converted into surgery table, flickering fluorescent tubes, alcohol jars beside stolen military cyber parts, hand-painted sign \"BORRACHARIA DA IARA\", he lies strapped on converted car lift, she looms above, fluorescent tubes flickering",
+    "camera": "Plongée + rotação lenta",
+    "sfx": "Lâmpada zumbindo"
+  },
+  {
+    "cena": 22,
+    "inicio": 80,
+    "fim": 84,
+    "tempo": "1:20–1:24",
+    "tokens": [
+      "GSP",
+      "KAUA",
+      "IARA",
+      "BORRACHARIA"
+    ],
+    "narracao": "Grito abafado",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, skinny 17-year-old Brazilian boy, tired defiant eyes, short twisted black hair wet with rain, faded oversized dark windbreaker, cheap second-hand cybernetic left hand with scratched chrome fingers and cracked palm display flickering blue, LED balance bracelet on right wrist, 58-year-old Black Brazilian woman, short gray afro, grease-stained mechanic overalls tied at waist, tank top, cybernetic jeweler loupe over one eye, heavy hydraulic car-jack prosthetic right arm hissing steam, back of a periphery tire repair shop, stacked old tires, car lift converted into surgery table, flickering fluorescent tubes, alcohol jars beside stolen military cyber parts, hand-painted sign \"BORRACHARIA DA IARA\", hydraulic arm clamps connectors into his wrist, green sparks explode, he screams",
+    "camera": "Cortes rápidos 0,5s + shake forte",
+    "sfx": "Pistão + faíscas"
+  },
+  {
+    "cena": 23,
+    "inicio": 84,
+    "fim": 87,
+    "tempo": "1:24–1:27",
+    "tokens": [
+      "GSP",
+      "KAUA",
+      "BORRACHARIA"
+    ],
+    "narracao": "VO: \"E aí... [//] ela acordou.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, skinny 17-year-old Brazilian boy, tired defiant eyes, short twisted black hair wet with rain, faded oversized dark windbreaker, cheap second-hand cybernetic left hand with scratched chrome fingers and cracked palm display flickering blue, LED balance bracelet on right wrist, back of a periphery tire repair shop, stacked old tires, car lift converted into surgery table, flickering fluorescent tubes, alcohol jars beside stolen military cyber parts, hand-painted sign \"BORRACHARIA DA IARA\", chrome fingers open by themselves, palm display booting golden code",
+    "camera": "Push-in + flash branco",
+    "sfx": "Boot eletrônico"
+  },
+  {
+    "cena": 24,
+    "inicio": 87,
+    "fim": 91,
+    "tempo": "1:27–1:31",
+    "tokens": [
+      "GSP",
+      "CUBOS"
+    ],
+    "narracao": "VO: \"Ela não via dinheiro. [/] Ela OUVIA.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, chaotic stacked concrete housing blocks like a vertical favela, tangled illegal cyber power cables, narrow alleys, constant rain, worn Portuguese neon signs \"CONSERTO DE CROMO\" and \"ACEITA PIX NEURAL\", POV: sound waves from radios and speakers visualized as electric-yellow data ribbons",
+    "camera": "Parallax de ondas em 4 camadas",
+    "sfx": "Áudio filtrado em frequências"
+  },
+  {
+    "cena": 25,
+    "inicio": 91,
+    "fim": 95,
+    "tempo": "1:31–1:35",
+    "tokens": [
+      "GSP",
+      "BAILE"
+    ],
+    "narracao": "—",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, underground funk party under a viaduct, towering speaker walls, laser-green strobes, crowd silhouettes in rain mist, bass shockwaves visible in the air, massive speaker walls, crowd jumping, bass shockwaves",
+    "camera": "Crane lateral + pulso de escala no beat",
+    "sfx": "Grave de funk"
+  },
+  {
+    "cena": 26,
+    "inicio": 95,
+    "fim": 99,
+    "tempo": "1:35–1:39",
+    "tokens": [
+      "GSP",
+      "BAILE"
+    ],
+    "narracao": "VO: \"No Baile do Buraco, os drones fazem a ronda.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, underground funk party under a viaduct, towering speaker walls, laser-green strobes, crowd silhouettes in rain mist, bass shockwaves visible in the air, debt-collection drones with red eyes patrolling above crowd",
+    "camera": "Tilt-up para os drones",
+    "sfx": "Hélices sobre o grave"
+  },
+  {
+    "cena": 27,
+    "inicio": 99,
+    "fim": 103,
+    "tempo": "1:39–1:43",
+    "tokens": [
+      "GSP",
+      "NINA",
+      "BAILE"
+    ],
+    "narracao": "—",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, 17-year-old girl, bleached buzzcut, neon-yellow face paint stripes, cropped bomber jacket, oversized headphones with hacking antennas, spray-can drone orbiting her shoulder, underground funk party under a viaduct, towering speaker walls, laser-green strobes, crowd silhouettes in rain mist, bass shockwaves visible in the air, standing atop speakers, spray drone orbiting, graffiti behind reading \"O CEU NAO TEM LIMITE, TEM DONO\"",
+    "camera": "Orbit 2.5D + contraluz laser",
+    "sfx": "Spray + scratch"
+  },
+  {
+    "cena": 28,
+    "inicio": 103,
+    "fim": 107,
+    "tempo": "1:43–1:47",
+    "tokens": [
+      "GSP",
+      "NINA",
+      "BAILE"
+    ],
+    "narracao": "NINA: \"Bom dia, Áurea.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, 17-year-old girl, bleached buzzcut, neon-yellow face paint stripes, cropped bomber jacket, oversized headphones with hacking antennas, spray-can drone orbiting her shoulder, underground funk party under a viaduct, towering speaker walls, laser-green strobes, crowd silhouettes in rain mist, bass shockwaves visible in the air, drops bass, visible shockwave freezes a corporate drone midair, smirk",
+    "camera": "Zoom de impacto + slow-mo",
+    "sfx": "Drop + travamento"
+  },
+  {
+    "cena": 29,
+    "inicio": 107,
+    "fim": 111,
+    "tempo": "1:47–1:51",
+    "tokens": [
+      "GSP",
+      "KAUA",
+      "BAILE"
+    ],
+    "narracao": "VO: \"O grave abria o cofre deles.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, skinny 17-year-old Brazilian boy, tired defiant eyes, short twisted black hair wet with rain, faded oversized dark windbreaker, cheap second-hand cybernetic left hand with scratched chrome fingers and cracked palm display flickering blue, LED balance bracelet on right wrist, underground funk party under a viaduct, towering speaker walls, laser-green strobes, crowd silhouettes in rain mist, bass shockwaves visible in the air, his chrome hand vibrating, catching yellow data waves",
+    "camera": "Macro na mão + parallax das ondas",
+    "sfx": "Vibração"
+  },
+  {
+    "cena": 30,
+    "inicio": 111,
+    "fim": 115,
+    "tempo": "1:51–1:55",
+    "tokens": [
+      "GSP",
+      "KAUA",
+      "BAILE"
+    ],
+    "narracao": "—",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, skinny 17-year-old Brazilian boy, tired defiant eyes, short twisted black hair wet with rain, faded oversized dark windbreaker, cheap second-hand cybernetic left hand with scratched chrome fingers and cracked palm display flickering blue, LED balance bracelet on right wrist, underground funk party under a viaduct, towering speaker walls, laser-green strobes, crowd silhouettes in rain mist, bass shockwaves visible in the air, climbing speaker wall and slapping palm onto frozen drone, electromagnetic burst",
+    "camera": "Tracking vertical + flash",
+    "sfx": "Estalo eletromagnético"
+  },
+  {
+    "cena": 31,
+    "inicio": 115,
+    "fim": 119,
+    "tempo": "1:55–1:59",
+    "tokens": [
+      "GSP",
+      "NINA",
+      "BAILE"
+    ],
+    "narracao": "NINA: \"Ei! [/] Esse golpe é MEU.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, 17-year-old girl, bleached buzzcut, neon-yellow face paint stripes, cropped bomber jacket, oversized headphones with hacking antennas, spray-can drone orbiting her shoulder, underground funk party under a viaduct, towering speaker walls, laser-green strobes, crowd silhouettes in rain mist, bass shockwaves visible in the air, furious glare toward camera, headphone antennas sparking",
+    "camera": "Push-in rápido no rosto",
+    "sfx": "Feedback de som"
+  },
+  {
+    "cena": 32,
+    "inicio": 119,
+    "fim": 123,
+    "tempo": "1:59–2:03",
+    "tokens": [
+      "GSP",
+      "KAUA",
+      "BAILE"
+    ],
+    "narracao": "VO (rápido): \"Desculpa. [/] Tenho uma corda pra soltar.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, skinny 17-year-old Brazilian boy, tired defiant eyes, short twisted black hair wet with rain, faded oversized dark windbreaker, cheap second-hand cybernetic left hand with scratched chrome fingers and cracked palm display flickering blue, LED balance bracelet on right wrist, underground funk party under a viaduct, towering speaker walls, laser-green strobes, crowd silhouettes in rain mist, bass shockwaves visible in the air, neural overload, palm blazing electric-yellow, nosebleed, gritted teeth",
+    "camera": "Shake + aberração cromática forte",
+    "sfx": "Data-rush crescendo"
+  },
+  {
+    "cena": 33,
+    "inicio": 123,
+    "fim": 127,
+    "tempo": "2:03–2:07",
+    "tokens": [
+      "GSP",
+      "KAUA",
+      "BAILE"
+    ],
+    "narracao": "—",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, skinny 17-year-old Brazilian boy, tired defiant eyes, short twisted black hair wet with rain, faded oversized dark windbreaker, cheap second-hand cybernetic left hand with scratched chrome fingers and cracked palm display flickering blue, LED balance bracelet on right wrist, underground funk party under a viaduct, towering speaker walls, laser-green strobes, crowd silhouettes in rain mist, bass shockwaves visible in the air, HUD over palm reading \"QUITACAO: JUSSARA M.\" in toxic-green",
+    "camera": "Estático + HUD animado",
+    "sfx": "Confirmação digital"
+  },
+  {
+    "cena": 34,
+    "inicio": 127,
+    "fim": 131,
+    "tempo": "2:07–2:11",
+    "tokens": [
+      "GSP",
+      "NINA",
+      "BAILE"
+    ],
+    "narracao": "NINA: \"Você me deve um drone.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, 17-year-old girl, bleached buzzcut, neon-yellow face paint stripes, cropped bomber jacket, oversized headphones with hacking antennas, spray-can drone orbiting her shoulder, underground funk party under a viaduct, towering speaker walls, laser-green strobes, crowd silhouettes in rain mist, bass shockwaves visible in the air, drone falls sparking, she leaps and catches it",
+    "camera": "Tracking da queda",
+    "sfx": "Metal caindo"
+  },
+  {
+    "cena": 35,
+    "inicio": 131,
+    "fim": 135,
+    "tempo": "2:11–2:15",
+    "tokens": [
+      "GSP",
+      "JUSSARA",
+      "TORRE"
+    ],
+    "narracao": "Silêncio → bipe verde",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, 26-year-old Brazilian woman, strong tired face, braided hair under yellow helmet, waterproof skyscraper window-cleaner uniform, industrial climbing harness with motorized rope winch, LED bracelet blinking critical red, Torre Aurea, monolithic 500-floor skyscraper piercing the clouds, flawless mirrored glass, luxury brutalist architecture, above the rain line, artificial golden sunlight, winch unlocks with green light, she descends through storm clouds",
+    "camera": "Pan descendente suave",
+    "sfx": "Bipe verde"
+  },
+  {
+    "cena": 36,
+    "inicio": 135,
+    "fim": 139,
+    "tempo": "2:15–2:19",
+    "tokens": [
+      "GSP",
+      "JUSSARA",
+      "VIADUTO"
+    ],
+    "narracao": "JUSSARA: \"Kauã, [/] o que você fez?\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, 26-year-old Brazilian woman, strong tired face, braided hair under yellow helmet, waterproof skyscraper window-cleaner uniform, industrial climbing harness with motorized rope winch, LED bracelet blinking critical red, wet asphalt reflecting holographic billboards for health plans and banks, debt-collection drones with red eye lenses, rain streaks, feet touch the wet ground, crying and calling on bracelet",
+    "camera": "Push-in lento",
+    "sfx": "Chuva leve"
+  },
+  {
+    "cena": 37,
+    "inicio": 139,
+    "fim": 143,
+    "tempo": "2:19–2:23",
+    "tokens": [
+      "GSP",
+      "KAUA",
+      "VIADUTO"
+    ],
+    "narracao": "KAUÃ: \"Dei um jeito. [/] Pela primeira vez.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, skinny 17-year-old Brazilian boy, tired defiant eyes, short twisted black hair wet with rain, faded oversized dark windbreaker, cheap second-hand cybernetic left hand with scratched chrome fingers and cracked palm display flickering blue, LED balance bracelet on right wrist, wet asphalt reflecting holographic billboards for health plans and banks, debt-collection drones with red eye lenses, rain streaks, sitting exhausted in rain, bloody smile, bracelet showing \"R$ 0,00\" alarm-red",
+    "camera": "Crane up se afastando",
+    "sfx": "Respiração"
+  },
+  {
+    "cena": 38,
+    "inicio": 143,
+    "fim": 147,
+    "tempo": "2:23–2:27",
+    "tokens": [
+      "GSP",
+      "IARA",
+      "BORRACHARIA"
+    ],
+    "narracao": "IARA: \"Cliente bom é cliente que volta.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, 58-year-old Black Brazilian woman, short gray afro, grease-stained mechanic overalls tied at waist, tank top, cybernetic jeweler loupe over one eye, heavy hydraulic car-jack prosthetic right arm hissing steam, back of a periphery tire repair shop, stacked old tires, car lift converted into surgery table, flickering fluorescent tubes, alcohol jars beside stolen military cyber parts, hand-painted sign \"BORRACHARIA DA IARA\", writing in greasy notebook \"Kaua: R$ 31.870\", smiling",
+    "camera": "Rack focus caderno→rosto",
+    "sfx": "Caneta riscando"
+  },
+  {
+    "cena": 39,
+    "inicio": 147,
+    "fim": 152,
+    "tempo": "2:27–2:32",
+    "tokens": [
+      "GSP",
+      "NINA",
+      "BAILE"
+    ],
+    "narracao": "NINA (sus.): \"Aquela mão... [//] é do Lote Zero.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, 17-year-old girl, bleached buzzcut, neon-yellow face paint stripes, cropped bomber jacket, oversized headphones with hacking antennas, spray-can drone orbiting her shoulder, underground funk party under a viaduct, towering speaker walls, laser-green strobes, crowd silhouettes in rain mist, bass shockwaves visible in the air, examining broken drone, holographic signature \"LZ-00\" floating",
+    "camera": "Push-in lento + glitch",
+    "sfx": "Estática"
+  },
+  {
+    "cena": 40,
+    "inicio": 152,
+    "fim": 157,
+    "tempo": "2:32–2:37",
+    "tokens": [
+      "GSP",
+      "TORRE"
+    ],
+    "narracao": "VOZ: \"Unidade Zero ativa. [/] Recolher.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, Torre Aurea, monolithic 500-floor skyscraper piercing the clouds, flawless mirrored glass, luxury brutalist architecture, above the rain line, artificial golden sunlight, golden office at the top, faceless silhouette watching map with blinking dot labeled \"UNIDADE ZERO\"",
+    "camera": "Dolly-in simétrico",
+    "sfx": "Silêncio limpo + bipe"
+  },
+  {
+    "cena": 41,
+    "inicio": 157,
+    "fim": 162,
+    "tempo": "2:37–2:42",
+    "tokens": [
+      "GSP",
+      "KAUA",
+      "CUBOS"
+    ],
+    "narracao": "VO: \"Em Nova Guanabara tudo tem limite... [//] menos ela.\"",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, skinny 17-year-old Brazilian boy, tired defiant eyes, short twisted black hair wet with rain, faded oversized dark windbreaker, cheap second-hand cybernetic left hand with scratched chrome fingers and cracked palm display flickering blue, LED balance bracelet on right wrist, chaotic stacked concrete housing blocks like a vertical favela, tangled illegal cyber power cables, narrow alleys, constant rain, worn Portuguese neon signs \"CONSERTO DE CROMO\" and \"ACEITA PIX NEURAL\", chrome hand rising by itself pointing at distant golden tower, vulture drone watching, rain",
+    "camera": "Crane up revelando a Torre",
+    "sfx": "Trilha sobe"
+  },
+  {
+    "cena": 42,
+    "inicio": 162,
+    "fim": 165,
+    "tempo": "2:42–2:45",
+    "tokens": [
+      "GSP"
+    ],
+    "narracao": "—",
+    "prompt": "Dark 2D anime, aggressive cel-shading, rough expressive ink lines, 90s-meets-modern Studio Trigger energy, subtle film grain, edge chromatic aberration, rainy oppressive atmosphere, wet blue-gray concrete, deep shadows, acid neon accents, dutch angle, forced perspective, dramatic wide-angle lens, vertical 9:16 composition, black card \"EP.01: LIMITE / CONTINUA\" glitching yellow",
+    "camera": "Glitch out",
+    "sfx": "Corda rangendo (= cena 02)"
+  }
+]
