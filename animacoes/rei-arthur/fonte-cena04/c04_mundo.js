@@ -45,7 +45,27 @@ function camlann(cena, x0) {
   const est = [];
   [[-2.6, -2.2, '#9e1f22'], [-3.4, -2.8, '#9e1f22'], [2.6, -2.2, '#1e3424'], [3.4, -2.8, '#1e3424']].forEach(([x, z, c]) => {
     cil(.02, .02, 2.6, '#4a3020', g, [x, 1.3, z], .004); const b = caixa(.5, .7, .02, c, g, [x + (x < 0 ? .26 : -.26), 2.2, z], .004); est.push(b); });
-  g.userData = { est }; return g;
+  // exércitos ao longe (fileiras atrás dos dois lados: corpo, cabeça/elmo e lança; instanciados = poucas chamadas de desenho).
+  // Ficam longe do caminho da luta (z ≤ −3,6), só para o plano aberto do b3 não ser um campo vazio; balançam de leve (atuaCamlann).
+  const longe = new THREE.Group(); g.add(longe); const lado = [];
+  [[-1, ['#7a1c1e', '#8e2a20', '#6a1a24'], '#9e1f22'], [1, ['#1e3424', '#24302a', '#2a3a20'], '#1e3424']].forEach(([sx, cores, corEst]) => {
+    const P = []; for (let f = 0; f < 4; f++) for (let i = 0; i < 11; i++) { const x = sx * (.7 + i * .42 + (f % 2) * .21 + (R() - .5) * .12), z = -3.8 - f * 1.3 - R() * .3; P.push([x, z, R()]); }
+    const corpo = new THREE.CylinderGeometry(.13, .18, .95, 7); corpo.translate(0, .48, 0);
+    const cab = new THREE.SphereGeometry(.12, 8, 6); cab.translate(0, 1.07, 0);
+    const lan = new THREE.CylinderGeometry(.01, .01, 2.1, 4); lan.translate(.2, 1.05, 0);
+    const ponta = new THREE.ConeGeometry(.03, .14, 4); ponta.translate(.2, 2.17, 0);
+    const ms = cores.map(c => new THREE.InstancedMesh(corpo, toon(c), P.length)), mc = new THREE.InstancedMesh(cab, toon('#8a8f98'), P.length),
+      ml = new THREE.InstancedMesh(lan, toon('#3a2618'), P.length), mp = new THREE.InstancedMesh(ponta, toon('#b8bcc4'), P.length);
+    const M = new THREE.Matrix4(), Z = new THREE.Matrix4().makeScale(0, 0, 0);
+    P.forEach(([x, z, r], i) => { const e = .92 + r * .16; M.compose(V(x, 0, z), new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), -sx * (.9 + r * .4)), V(e, e, e));
+      ms.forEach((m, k) => m.setMatrixAt(i, k === i % 3 ? M : Z)); mc.setMatrixAt(i, M); ml.setMatrixAt(i, M); mp.setMatrixAt(i, M); });
+    const grupo = new THREE.Group(); [...ms, mc, ml, mp].forEach(m => { m.userData.semColisao = true; grupo.add(m); }); longe.add(grupo);
+    // estandartes no meio das fileiras
+    const bandeiras = [];
+    [[1.6, -4.6], [3.2, -5.9], [2.2, -7.2], [4.3, -4.9]].forEach(([x, z]) => { const xx = sx * x; const m = cil(.018, .018, 2.9, '#4a3020', grupo, [xx, 1.45, z], 0, 5); m.userData.semColisao = true;
+      const b = caixa(.46, .62, .02, corEst, grupo, [xx - sx * .24, 2.5, z], 0); b.userData.semColisao = true; bandeiras.push(b); });
+    lado.push({ grupo, bandeiras, sx }); });
+  g.userData = { est, longe: lado }; return g;
 }
 
 // ---------- coroa solta (a que o Mordred pega): mesma forma da coroa do mundo.js, mas num grupo livre ----------

@@ -248,3 +248,4 @@ Modelo pronto: revisao/index.html + revisao/montar.sh (copiar e trocar as tabela
 - IK no limite do alcance trava em silêncio: cotovelo para seco ou pula. Aproxime o personagem ou solte a mão.
 - Pega levantada a ≥25–30 cm do rosto. Achado em "Tube#0d0d10" = tubo invisível da boca: antebraço raspando o queixo.
 - Pupila sumida (olho branco) = posição NaN. Conferir `E.olhar` com números; função de mistura sem a duração dá NaN.
+- Pegada de cabo: medir a distância do centro da palma à linha do cabo (normal 3–4 cm); acima de ~5 cm a mão não segura (IK no limite, sentado alcança pouco para baixo). Lupa: câmera a ~1 m da mão, de frente e de lado.

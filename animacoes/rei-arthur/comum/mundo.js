@@ -120,7 +120,14 @@ export function chapeuMago(A) {
   const c = peca(new THREE.ConeGeometry(.19, .5, 24), '#1d2758', g, [0, .25, 0], .006); c.rotation.x = -.18;
   esfera(.02, '#e8d070', g, [0, .1, .17], .003); A.ac.chapeu = g; return g;
 }
-export function tiara(A) { const g = new THREE.Group(); g.position.set(0, .16, .02); A.cab.add(g); const t = peca(new THREE.TorusGeometry(.16, .01, 8, 30, Math.PI), '#e8c860', g, [0, 0, 0], .003); t.rotation.x = -1.2; esfera(.018, '#5ac0e0', g, [0, .05, .15], .003); A.ac.tiara = g; return g; }
+// tiara: aro dourado ASSENTADO na cabeça (raio um pouco maior que a cabeça, ~.2), um pouco mais alto atrás, com uma ponta pequena na frente e a pedra azul; não é auréola
+export function tiara(A) {
+  const g = new THREE.Group(); g.position.set(0, .125, .0); g.rotation.x = -.12; A.cab.add(g);
+  const arco = Math.PI * 1.3; // aro pela frente e pelos lados (a parte de trás fica escondida no cabelo)
+  peca(new THREE.CylinderGeometry(.2, .205, .028, 36, 1, true, -arco / 2, arco), toon('#e8c860', { side: THREE.DoubleSide }), g, [0, 0, 0], .003);
+  const ponta = peca(new THREE.ConeGeometry(.026, .06, 4), '#e8c860', g, [0, .042, .2], .003); ponta.scale.z = .35;
+  esfera(.016, '#5ac0e0', g, [0, .012, .207], .003); A.ac.tiara = g; return g;
+}
 // capa: placa curva presa nos ombros (no tronco); balança com o vento/passo
 export function capa(A, cor, comp = .95) {
   const g = new THREE.Group(); g.position.set(0, .5, -.12); A.tronco.add(g);

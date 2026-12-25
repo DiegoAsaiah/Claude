@@ -82,3 +82,12 @@ Batidas: b1 0 (Mordred pega a coroa) · b2 6,5 (close sorriso) · b3 9,5 (Camlan
 **Olhos.** Arthur olha o flanco antes de pôr a mão; velho olha a água e depois a câmera no cartão.
 **Close-ups 1280 px / folha.** Conferidos b2, b4, b6 (inserto da mão), b7, b8. Resíduo: b3 abertura de Camlann é plano geral vazio por 1–2 s (estabelece o lugar; exércitos entram em b4) — o Asaiah pode pedir mais figuras.
 **mundo.js:** nenhuma mudança necessária (salão, Camlann, coroa, mão da Dama, barco ficam em fonte-cena04/c04_mundo.js).
+
+## Revisão geral — mãos (todas as partes)
+
+Antes: tiara (mundo.js) refeita — aro assentado na cabeça (y .125, raio .2, mais alto atrás), ponta pequena na frente e pedra; conferida em P2 (b8) e P3 (b1, b2, b6); a Guinevere não aparece na P4. P4 b3: plano mais aberto (Arthur e Mordred inteiros) + exércitos ao longe (4 fileiras por lado, instanciados, lanças e estandartes que ondulam) — o campo vazio de 1–2 s sumiu. Som: `escudo` da P3 em b8+3,2; sons.py re-rodado com os tempos reais das 4 partes, pico sob fala −12,5 dB nas 4.
+
+Método novo: medidor palma→eixo do cabo (distância do centro da palma à linha do cabo, a cada 0,25 s em todas as partes; normal ≈ 3–4 cm) + lupa (câmera a 1 m da mão, de frente e de lado, 720×1280).
+- **P1 b1 (0–8 s, global 12–20): Arthur velho NÃO segurava a Excalibur** — palma a 14 cm do cabo, a mão sumia dentro da manga. Causa: alvo do cabo baixo demais (y .09 do chão, sentado), o IK parava no limite em silêncio (o contato com max .09 deixava passar). Cabo subido e trazido para perto (local .25, .86, .32): palma a 3,9 cm, dedos fechados no cabo; de quebra a espada aparece mais no gancho.
+- Resto conferido e explicado: P1 cavaleiro e Arthur jovem com mão longe do cabo só no alcance/soltura (intencional); P2 mão esquerda da Dama fica sob a LÂMINA (espada deitada nas duas mãos, contato `dama-lamina-E` medido); P4 velho/cavaleiro longe só depois de soltar na entrega.
+Detectores finais: P1 0/0 · P2 0/0 · P3 0/0 · P4 0/0 (colisão/velocidade).

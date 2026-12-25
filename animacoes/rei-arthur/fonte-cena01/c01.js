@@ -81,7 +81,7 @@ function prepara(t, k, b) {
     E.browSad = L(.35, .55, sm((b - 3) / 2)); E.mCurve = -.12; E.eyeOpen = .82; E.mOpen = boca(falaDe('a01'), t);
     // mão esquerda no joelho, mão direita no cabo da Excalibur fincada no chão ao lado
     E.armL = [[0, AV.g.localToWorld(V(-.12, .74, .42))]]; E.poloL = V(-1, -.4, .3);
-    const C = AV.g.localToWorld(V(.26, .64, .46)); /* na frente do joelho direito: ao lado do quadril ficava atrás do corpo e não aparecia no gancho */ const eixo = V(0, -1, 0); const palma = AV.g.localToWorld(V(0, .64, .46)).sub(C); palma.y = 0;
+    const C = AV.g.localToWorld(V(.25, .86, .32)); /* na frente do joelho direito: ao lado do quadril ficava atrás do corpo e não aparecia no gancho */ const eixo = V(0, -1, 0); const palma = AV.g.localToWorld(V(0, .64, .46)).sub(C); palma.y = 0;
     const q = quatCabo(eixo, palma, 1); E.armR = [[0, punhoPara(C, q, ESCV)]]; E.modeR = 'aperto'; E.apertoCurl = 1.15; E.poloR = V(1, -.6, -.2);
     AV.P.anima(t); giraMao(AV.P.maos.dir, q, 1); poeObjeto(EXC, C, eixo); }
   // ---- Arthur jovem ----

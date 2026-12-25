@@ -184,6 +184,8 @@ function atuaCamlann(t, k, b) {
     MO.P.anima(t); if (q) giraMao(MO.P.maos.dir, q, Math.max(wM, 1e-4), quatRelax(MO.g, 1)); }
   // brilhos: choque das lâminas e o golpe (só luz, sem sangue)
   { flash.position.set(CX, 1.62, .05); flash2.position.set(CX + .88, 1.0, .05); flash2.visible = true; flash2.material.opacity = .7 * pulso(t, AP.cGolpeF - .08, .3); flash2.scale.setScalar(.8); flash.material.opacity = .9 * pulso(t, AP.cChoque - .05, .35); flash.scale.setScalar(.9); flash.visible = true; } /* sempre visíveis em Camlann, só a opacidade muda (não 'aparecem') */
+  // exércitos ao longe: respiram juntos (sobe/desce 1 cm) e os estandartes ondulam
+  CAM.userData.longe.forEach(({ grupo, bandeiras, sx }, j) => { grupo.position.y = .01 * Math.sin(t * 1.7 + j * 2); bandeiras.forEach((b, i) => { b.rotation.y = sx * .25 * Math.sin(t * 2.1 + i * 1.3 + j); }); });
   // ---- exércitos (parados, respiram, olham a luta) ----
   const posA = [V(CX - 2.6, 0, -1.4), V(CX - 3.3, 0, -.6), V(CX - 3.0, 0, -2.3)], posM = [V(CX + 2.6, 0, -1.4), V(CX + 3.3, 0, -.6), V(CX + 3.0, 0, -2.3)];
   [...EXA, ...EXM].forEach((A, i) => { const E = A.E; const p = (i < 3 ? posA : posM)[i % 3]; A.g.position.copy(p); ry(A, Math.atan2(CX - p.x, 0 - p.z) * .8 + (i < 3 ? .3 : -.3));
@@ -309,7 +311,7 @@ function camDe(t) { const [k, b] = batida(t); let cp, ca, fov = 36, lugar = 'lag
   switch (k) {
     case 'b1': { lugar = 'salao'; const u = sm(b / 5.9); cp = V(L(101.9, 101.6, u), L(1.35, 1.3, u), L(1.4, .9, u)); ca = V(100.05, L(1.0, 1.15, u), -1.15); fov = 42; break; } /* de lado-frente: vê a coroa na almofada e, depois do giro, o rosto */
     case 'b2': { lugar = 'salao'; const f = MO_POS.clone().add(V(HEADL.x, HEADL.y, HEADL.z)); const u = sm(b / 3); cp = add(f, L(.55, .45, u), L(-.05, -.08, u), L(1.25, 1.05, u)); ca = add(f, .02, -.08, 0); fov = 36; break; }
-    case 'b3': { lugar = 'camlann'; const u = sm(b / 3.8); cp = V(CX + .2, L(1.9, 1.5, u), L(6.6, 5.6, u)); ca = V(CX, 1.05, -.7); fov = 46; break; }
+    case 'b3': { lugar = 'camlann'; const u = sm(b / 3.8); cp = V(CX + .2, L(2.3, 1.9, u), L(9.4, 8.2, u)); ca = V(CX, 1.15, -1.6); fov = 50; /* mais aberto: Arthur e Mordred inteiros + exércitos ao fundo (antes campo vazio 1–2 s) */ break; }
     case 'b4': lugar = 'camlann';
       if (b < 2.6) { cp = V(CX + .15, 1.25, 4.6); ca = V(CX, 1.0, 0); fov = 42; }
       else { const u = sm((b - 2.6) / 2.8); cp = V(CX - .42 + L(1.15, 1.0, u), L(1.25, 1.0, u), L(1.55, 1.35, u)); ca = V(CX - .44, L(1.05, .85, u), 0); fov = 44; } break; /* 3/4 de frente do Arthur: rosto legível na dor */

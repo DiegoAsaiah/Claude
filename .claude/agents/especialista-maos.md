@@ -36,3 +36,4 @@ Não mexa em base/personagem-3d.js sem provar diferença zero nas partes antigas
 - Palma espalmada (`palmaL`) ligada no início do alcance gira a mão num quadro (cena08, Lara t 41,27, 77 m/s²): ligue só quando a mão chega ao vidro.
 
 - Contato por função (não caixa); giraMao com q0; IK no limite = solte a mão ou aproxime.
+- Mão sumida dentro da manga segurando um cabo (Rei Arthur P1 b1, velho sentado, palma a 14 cm do cabo): o contato com `max` folgado não pega; meça palma→EIXO do cabo (normal 3–4 cm) e traga o alvo para dentro do alcance.

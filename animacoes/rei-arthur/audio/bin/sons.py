@@ -138,7 +138,7 @@ def monta(n):
     place('madeira',bt('b7',2.4),peak=-16,key=True,fo=.5)                    # mesa redonda racha
     place('batalha',bt('b8'),T,rms=-38,fi=.3,fo=.8,ss=40)
     place('choque1',bt('b8',1.0),peak=-16,key=True,fo=.1); place('choque2',bt('b8',1.8),peak=-19,key=True,pan=-.3)
-    place('escudo',bt('b8',2.9),peak=-18,key=True,ss=6,fo=.3,pan=.3)
+    place('escudo',bt('b8',3.2),peak=-18,key=True,ss=6,fo=.3,pan=.3)
     M('mus-sombra',0,bt('b6',1.0),0,-28,fi=1.5,fo=1.5)
     M('mus-trama',bt('b6'),T,0,-27,fi=1.5,fo=1.5)
   # ======================= PARTE 4 · Mordred, Camlann, lago, pergunta =======================
