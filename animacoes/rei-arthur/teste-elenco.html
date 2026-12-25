@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+#escuro{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:8}#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:7}
+#vinheta{position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(ellipse 85% 70% at 50% 45%,rgba(0,0,0,0) 55%,rgba(10,8,20,.55) 100%)}</style>
+<script type="importmap">{"imports":{"three":"../../base/node_modules/three/build/three.module.js","three/addons/":"../../base/node_modules/three/examples/jsm/"}}</script></head><body>
+<div id="vinheta"></div><div id="flash"></div><div id="escuro"></div>
+<script type="module">
+import {THREE,criaRender,ator,V,coroa,barba,chapeuMago,tiara,tunica,capa,saia,armadura,elmo,cajado,espada,naMao,ceu,toon,W,H} from './comum/mundo.js';
+const r=criaRender();const cena=new THREE.Scene();const cam=new THREE.PerspectiveCamera(30,W/H,.1,500);
+ceu(cena,[[0,'#7aa8d8'],[1,'#e8d8c0']]);cena.add(new THREE.HemisphereLight('#fff','#665',1.2));const sol=new THREE.DirectionalLight('#fff',1.6);sol.position.set(3,6,5);cena.add(sol);
+const chao=new THREE.Mesh(new THREE.PlaneGeometry(40,40),toon('#6a8a4a'));chao.rotation.x=-Math.PI/2;cena.add(chao);
+const L=['arthurJovem','arthurRei','arthurVelho','merlin','dama','guinevere','lancelot','mordred'];const As=[];
+L.forEach((n,i)=>{const A=ator(n,cena,cam,{esc:n=='arthurJovem'?.95:1.05});A.g.position.set((i-3.5)*.62,0,0);As.push(A);
+ if(n.startsWith('arthurR')||n=='arthurVelho'){coroa(A);capa(A,'#8a1a1c');armadura(A,'#8f99a6','#9e1f22','#e0b040');}
+ if(n=='arthurJovem')tunica(A,'#a07c4e');if(n=='arthurRei')barba(A,'#6a4220',.06);if(n=='arthurVelho')barba(A,'#c9c6c0',.12);
+ if(n=='merlin'){barba(A,'#eeece6',.22);chapeuMago(A);saia(A,'#24306a',.6,.32);}
+ if(n=='dama'||n=='guinevere')saia(A,A.nome=='dama'?'#8fc3e0':'#2f7a4a',.6,.3);if(n=='guinevere')tiara(A);
+ if(n=='lancelot')armadura(A,'#aab4c0','#2c5aa8','#f0f0f0');if(n=='mordred'){armadura(A,'#3a3d44','#26402c',null);capa(A,'#1e3324');}});
+const esp=espada();cena.add(esp);
+window.renderAt=t=>{const X=+(new URLSearchParams(location.search).get("cx")||0);cam.position.set(X,1.45,2.2);cam.lookAt(X,1.4,0);As.forEach(A=>{A.E.olhar=cam.position.clone();A.E.armR=[[0,'rest']];A.P.anima(t);A.E.mCurve=.4;});naMao(esp,As[1].P.maos.dir);
+ r.render(cena,cam);};window.pronto=true;window.DUR=2;
+</script></body></html>

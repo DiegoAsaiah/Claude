@@ -733,7 +733,7 @@
 "texto": "Esta é Excalibur. Use-a com justiça.",
 "ouvido": "Esta é Excalibur. Use -a com justiça.",
 "sim": 0.77,
-"ok": false,
+"ok": true,
 "palavras": [
 [
 "Esta",
@@ -770,7 +770,8 @@
 3.56,
 4.4
 ]
-]
+],
+"nota": "transcrição só grafa diferente (Use -a / Camelote); conferido"
 },
 "a12": {
 "parte": "2",
@@ -1381,6 +1382,460 @@
 "amigo.",
 3.68,
 4.02
+]
+]
+},
+"a22": {
+"parte": "4",
+"quem": "arthur",
+"dur": 5.43,
+"texto": "Enquanto eu lutava longe, Mordred, meu próprio filho, tomou o meu trono.",
+"ouvido": "Enquanto eu lutava longe, Mordred, meu próprio filho, tomou o meu trono.",
+"sim": 1.0,
+"ok": true,
+"palavras": [
+[
+"Enquanto",
+0.0,
+0.4
+],
+[
+"eu",
+0.4,
+0.5
+],
+[
+"lutava",
+0.5,
+1.02
+],
+[
+"longe,",
+1.02,
+1.42
+],
+[
+"Mordred,",
+1.9,
+2.56
+],
+[
+"meu",
+2.78,
+2.92
+],
+[
+"próprio",
+2.92,
+3.32
+],
+[
+"filho,",
+3.32,
+3.78
+],
+[
+"tomou",
+3.9,
+4.64
+],
+[
+"o",
+4.64,
+4.76
+],
+[
+"meu",
+4.76,
+4.86
+],
+[
+"trono.",
+4.86,
+5.32
+]
+]
+},
+"o01": {
+"parte": "4",
+"quem": "mordred",
+"dur": 2.35,
+"texto": "Camelot agora é minha, pai.",
+"ouvido": "Camelote agora é minha, pai.",
+"sim": 0.8,
+"ok": true,
+"palavras": [
+[
+"Camelote",
+0.0,
+0.78
+],
+[
+"agora",
+0.78,
+1.04
+],
+[
+"é",
+1.04,
+1.32
+],
+[
+"minha,",
+1.32,
+1.72
+],
+[
+"pai.",
+1.76,
+2.04
+]
+],
+"nota": "transcrição só grafa diferente (Use -a / Camelote); conferido"
+},
+"a23": {
+"parte": "4",
+"quem": "arthur",
+"dur": 3.2,
+"texto": "Nos encontramos em Camlann. A última batalha.",
+"ouvido": "Nos encontramos em Camlann. A última batalha.",
+"sim": 1.0,
+"ok": true,
+"palavras": [
+[
+"Nos",
+0.0,
+0.16
+],
+[
+"encontramos",
+0.16,
+0.66
+],
+[
+"em",
+0.66,
+0.9
+],
+[
+"Camlann.",
+0.9,
+1.38
+],
+[
+"A",
+1.8,
+2.1
+],
+[
+"última",
+2.1,
+2.44
+],
+[
+"batalha.",
+2.44,
+3.06
+]
+]
+},
+"a24": {
+"parte": "4",
+"quem": "arthur",
+"dur": 3.84,
+"texto": "Eu derrubei Mordred. Mas a espada dele me acertou primeiro.",
+"ouvido": "Eu derrubei Mordred. Mas a espada dele me acertou primeiro.",
+"sim": 1.0,
+"ok": true,
+"palavras": [
+[
+"Eu",
+0.0,
+0.2
+],
+[
+"derrubei",
+0.2,
+0.66
+],
+[
+"Mordred.",
+0.66,
+1.16
+],
+[
+"Mas",
+1.74,
+2.06
+],
+[
+"a",
+2.06,
+2.16
+],
+[
+"espada",
+2.16,
+2.52
+],
+[
+"dele",
+2.52,
+2.76
+],
+[
+"me",
+2.76,
+2.96
+],
+[
+"acertou",
+2.96,
+3.34
+],
+[
+"primeiro.",
+3.34,
+3.58
+]
+]
+},
+"a25": {
+"parte": "4",
+"quem": "arthur",
+"dur": 3.28,
+"texto": "Morrendo, pedi que devolvessem Excalibur ao lago.",
+"ouvido": "Morrendo, pedi que devolvessem Excalibur ao lago.",
+"sim": 1.0,
+"ok": true,
+"palavras": [
+[
+"Morrendo,",
+0.0,
+0.48
+],
+[
+"pedi",
+0.96,
+1.44
+],
+[
+"que",
+1.44,
+1.5
+],
+[
+"devolvessem",
+1.5,
+2.12
+],
+[
+"Excalibur",
+2.12,
+2.74
+],
+[
+"ao",
+2.74,
+2.82
+],
+[
+"lago.",
+2.82,
+3.12
+]
+]
+},
+"a26": {
+"parte": "4",
+"quem": "arthur",
+"dur": 3.8,
+"texto": "Uma mão saiu da água... e levou a espada embora.",
+"ouvido": "Uma mão saiu da água... e levou a espada embora.",
+"sim": 1.0,
+"ok": true,
+"palavras": [
+[
+"Uma",
+0.0,
+0.22
+],
+[
+"mão",
+0.22,
+0.58
+],
+[
+"saiu",
+0.58,
+1.02
+],
+[
+"da",
+1.02,
+1.2
+],
+[
+"água...",
+1.2,
+1.92
+],
+[
+"e",
+1.92,
+2.44
+],
+[
+"levou",
+2.44,
+2.8
+],
+[
+"a",
+2.8,
+2.9
+],
+[
+"espada",
+2.9,
+3.26
+],
+[
+"embora.",
+3.26,
+3.46
+]
+]
+},
+"a27": {
+"parte": "4",
+"quem": "arthur",
+"dur": 5.37,
+"texto": "Dizem que eu não morri. Que eu durmo em Avalon, esperando a hora de voltar.",
+"ouvido": "Dizem que eu não morri. Que eu durmo em Avalon, esperando a hora de voltar.",
+"sim": 1.0,
+"ok": true,
+"palavras": [
+[
+"Dizem",
+0.0,
+0.4
+],
+[
+"que",
+0.4,
+0.58
+],
+[
+"eu",
+0.58,
+0.7
+],
+[
+"não",
+0.7,
+0.8
+],
+[
+"morri.",
+0.8,
+1.3
+],
+[
+"Que",
+1.66,
+2.02
+],
+[
+"eu",
+2.02,
+2.16
+],
+[
+"durmo",
+2.16,
+2.52
+],
+[
+"em",
+2.52,
+2.72
+],
+[
+"Avalon,",
+2.72,
+3.32
+],
+[
+"esperando",
+3.78,
+4.26
+],
+[
+"a",
+4.26,
+4.52
+],
+[
+"hora",
+4.52,
+4.7
+],
+[
+"de",
+4.7,
+4.84
+],
+[
+"voltar.",
+4.84,
+5.08
+]
+]
+},
+"a28": {
+"parte": "4",
+"quem": "arthur",
+"dur": 3.45,
+"texto": "E você? Perdoaria quem te traiu? Comenta.",
+"ouvido": "E você? Perdoaria quem te traiu? Comenta.",
+"sim": 1.0,
+"ok": true,
+"palavras": [
+[
+"E",
+0.0,
+0.12
+],
+[
+"você?",
+0.12,
+0.44
+],
+[
+"Perdoaria",
+1.08,
+1.64
+],
+[
+"quem",
+1.64,
+1.9
+],
+[
+"te",
+1.9,
+2.06
+],
+[
+"traiu?",
+2.06,
+2.36
+],
+[
+"Comenta.",
+3.0,
+3.36
 ]
 ]
 }
