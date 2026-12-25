@@ -69,3 +69,16 @@ Detectores: checa-colisao 41 achados → 0; checa-velocidade → 0.
 Correções principais: pedras/juncos da margem removidos do lago só neste arquivo (caminho do Merlin); Dama recuada para z −2,25 (o chão do lago vai até z −2) e começa submersa (não surge do nada); palmas da Dama e Excalibur do Arthur trazidas para o alcance (folga 18 cm → 0); soltura da espada sem quatRelax (tranco 77 m/s²); cadeiras com assento baixo e encosto atrás + cavaleiros 6 cm para fora (coxas atravessavam); ordem do salão: Arthur posicionado antes dos que olham para ele (alvo do ombro com 1 quadro de atraso); câmeras: reação do Arthur menos apertada, close da Guinevere pelo lado livre (a cabeça do Arthur tapava).
 Especialistas (mãos → corpo → movimento → olhos) aplicados por mim; folha de contato nova e closes a 1280 px conferidos.
 Em aberto: tiara (mundo.js) de lado parece um palito; chão do lago (mundo.js) avança até z −2.
+
+## Parte 4 — traição, Camlann, Excalibur, Avalon (cena04-parte4.html, 39,1 s)
+
+Batidas: b1 0 (Mordred pega a coroa) · b2 6,5 (close sorriso) · b3 9,5 (Camlann aberto) · b4 13,3 (golpe/ferida) · b5 18,7 (Excalibur entregue) · b6 23,1 (arremesso, mão da Dama) · b7 28,1 (barco) · b8 34,1 (velho no lago + cartão COMENTA, sem tela final).
+
+**Detectores.** 1ª rodada: colisão 5, velocidade 8. Final: **colisão 0, velocidade 0**.
+
+**Mãos.** Pega da coroa pelas laterais (palma para o centro); almofada estreita e mais alta (mãos entravam no estofo); pegas do velho e do cavaleiro separadas (+5,5 / −7,5 cm) e c0 do velho subido (vão de 15 cm → 0); peso do giraMao nunca 0 (com 0 a mão voltava à orientação do rig num quadro — tranco no cotovelo).
+**Corpo.** Mordred afastado do trono (pernas no assento), agacha .3; Mordred cai sentado só depois de soltar a espada com calma (antes voltava ao descanso num quadro).
+**Movimento.** b1 de 5,9 → 6,5 s para soltar a coroa (lado → ombro → descanso em 1,45 s); arremesso: preparo mais longo, alvos dentro do alcance (IK travado dava tranco), follow-through até descanso em 1,6 s; brilho da Excalibur sempre visível (sem "aparece de repente"), parado na mão da Dama até a pega.
+**Olhos.** Arthur olha o flanco antes de pôr a mão; velho olha a água e depois a câmera no cartão.
+**Close-ups 1280 px / folha.** Conferidos b2, b4, b6 (inserto da mão), b7, b8. Resíduo: b3 abertura de Camlann é plano geral vazio por 1–2 s (estabelece o lugar; exércitos entram em b4) — o Asaiah pode pedir mais figuras.
+**mundo.js:** nenhuma mudança necessária (salão, Camlann, coroa, mão da Dama, barco ficam em fonte-cena04/c04_mundo.js).
