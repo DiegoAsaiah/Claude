@@ -50,3 +50,16 @@ Vale para TODAS as animações e vídeos, de qualquer tema. Regras de um projeto
 - Estado do projeto atual: animacoes/<projeto>/PASSAGEM.md (ler primeiro).
 - Repo DiegoAsaiah/Claude-Animation é PÚBLICO: nada de vídeo final, chave ou dado pessoal nele.
 - Publicação: Buffer (YouTube Recorte em Cena, IG recorteemcen4, TikTok recorteemcena; upload direto ≤100 MB) e Taisly.
+
+## Organização e velocidade (como a produção funciona — repetir em todo projeto)
+- **Pasta do projeto:** animacoes/<projeto>/ com roteiro.md, PLANO_PARTEn.md, REVISAO_PARTEn.md, PASSAGEM.md, GOSTO-PROJETO.md, fonte-cenaNN/ (monta.sh) → cenaNN-parteN.html com window.renderAt(t) e window.pronto.
+- **Ferramentas comuns (base/):** personagem-3d.js (estilos, poses, olhar, IK, modo 'aperto'), pegada.js (segurar objetos), captura.mjs (render de quadros), ferramentas/checa-colisao.mjs + checa-velocidade.mjs (hook window.__cena com contatos, ignorados e cortes `soCortes`), ferramentas/exporta.mjs (export final paralelo, CORTE=).
+- **Estúdio ao vivo:** revisao/index.html (player com FALAS, TRILHAS, CEN, FIM, anotações) + revisao/montar.sh → artefato. Ele vê, anota (db notas) e escolhe sons (db sons) sem renderizar vídeo. Copiar como modelo em projeto novo e trocar as tabelas.
+- **Som:** sfxN.py baixa/gera 3 opções por momento → página com play → ele escolhe → stemN.py monta a faixa com ESC; pico sob fala ≲ −12,5 dB.
+- **Voz:** só vozes da biblioteca/TTS; cortes conferidos por transcrição antes de animar; tempos em audio/tempos-parteN.json.
+- **Paralelo:** som em paralelo com a animação; partes diferentes podem ir para agentes diferentes, nunca dois no mesmo arquivo. Agente novo antes de ~150k tokens. Agentes não citam IDs para ele.
+- **Por parte:** plano com ≤4 escolhas (recomendada primeiro) → aprovação → animador (skill animar-cena) → especialistas → revisor-asaiah → link → notas → correção → "Aprovar".
+- **Fim do vídeo:** detectores zerados em todas as partes → "pode exportar" → export HD + cópia leve para ele assistir → aprovação → "pode publicar" → Buffer (≤100 MB: cópia 2-pass) ou Taisly.
+- **Revisão:** revisor-asaiah olha como ele (closes a 1280 px, contato quadro a quadro, entrada de personagem, olhar). Achado volta ao especialista da área. Nota dele corrigida → GOSTO-ASAIAH "Ele sempre pega" + arquivo do especialista, no mesmo commit, com "por que a revisão não viu".
+- **Erros nunca repetir:** ler a seção "Ele sempre pega" de base/GOSTO-ASAIAH.md e o ranking §0 de base/LICOES-ANIMACAO.md antes de animar; cada item vira checagem.
+- **Modelos no main:** revisao/ (player do último projeto, usar como modelo) e modelos/som/ (stem.py e exemplos sfx/stem). Projeto completo de referência: ramo animacao/telecinese.
