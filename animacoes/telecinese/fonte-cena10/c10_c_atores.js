@@ -46,6 +46,19 @@ const menina=PM.grupo;menina.scale.setScalar(ESC_M);cena.add(menina);
 olhoPele(menina,'f4dcc6');const cabM=acharCabeca(menina);cabM.scale.setScalar(1.14);const faceM=()=>{menina.updateMatrixWorld(true);return cabM.localToWorld(V(0,0,0));};
 // presilha amarela GRANDE do lado da franja (visível no plano do vídeo e no close)
 {const pr=comOl(new THREE.Mesh(new RoundedBoxGeometry(.095,.03,.02,2,.008),toon('#ffc61a',{emissive:'#5a4200'})),.003);const n=V(.11,.1,0);n.z=Math.sqrt(.198*.198-n.x*n.x-n.y*n.y);pr.position.copy(n);pr.lookAt(n.clone().multiplyScalar(2));pr.rotateZ(.5);cabM.add(pr);}
+// visual próprio da menina (rev. P9 #15: não ser clone do Téo): cabelo chanel em capacete (laterais retas até o queixo, abrindo embaixo),
+// olhos maiores com cílios, sem as sobrancelhas grossas dele, nariz de botão rosado. Tudo feito aqui na cena: base/personagem-3d.js não muda.
+{const cabMat=toon('#17151a'),HRm=.19,gap=2.05;
+ const g=new THREE.SphereGeometry(HRm*1.1,48,24,Math.PI/2+gap/2,Math.PI*2-gap,0,Math.PI*.64);
+ const bob=comOl(new THREE.Mesh(g,cabMat),.006);bob.scale.set(1.1,1.02,1.04);bob.position.set(0,.012,-.008);cabM.add(bob);
+ const pontas=comOl(new THREE.Mesh(new THREE.TorusGeometry(HRm*1.13,.016,8,48,Math.PI*2-gap),cabMat),.004); /* pontas curvadas para dentro na altura do queixo */
+ pontas.rotation.set(Math.PI/2,0,Math.PI/2+gap/2);pontas.scale.set(1.1,1.04,1);pontas.position.set(0,-.088+.012,-.008);cabM.add(pontas);
+ const pupM=[];cabM.traverse(o=>{if(o.isMesh&&o.material&&o.material.color&&o.material.color.getHexString()==='140e0a'&&o.parent&&o.parent.parent)pupM.push(o.parent);});
+ const cil=new THREE.MeshBasicMaterial({color:'#140e0a'});
+ pupM.forEach(pu=>{pu.scale.setScalar(1.28);const piv=pu.parent.parent,sg=Math.sign(piv.position.x)||1;
+   for(let i=0;i<2;i++){const l=new THREE.Mesh(new THREE.CapsuleGeometry(.003,.012,3,6),cil);l.position.set(sg*(.025+i*.007),.019-i*.008,.034);l.rotation.z=-sg*(.7+i*.45);piv.add(l);} /* cílios no canto de fora */
+   piv.children.forEach(c=>{if(c!==pu.parent)c.children.forEach(m=>{if(m.isMesh&&m.geometry.type==='CapsuleGeometry')m.visible=false;});});}); /* sem sobrancelha grossa (a do Téo): a franja reta cobre a testa e o contorno dela vazava pela franja */
+ const nz=new THREE.Mesh(new THREE.SphereGeometry(.012,14,10),toon('#f0a8a0'));nz.position.set(0,-.03,HRm*1.0);nz.scale.set(1.9,1.45,.7);cabM.add(nz);}
 for(const c of [cabK,cabM])c.traverse(o=>{if(o.isMesh){o.receiveShadow=false;o.castShadow=false;}}); // rosto sem sombra própria (sem disco no olho)
 const MENINA_P=W2(osa,V(0,.4+.02-.47*ESC_M,.42));
 // ---------- lápis amarelo hexagonal (borracha rosa, ponta apontada) deitado na mesa ----------

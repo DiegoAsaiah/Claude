@@ -187,3 +187,10 @@ Tudo que já deu errado neste projeto e como evitar. Uma linha por item. Ao corr
 - Objeto perto do foco num insert vira "traço preto" sem leitura (canto do caderno): tirar do campo do insert.
 - Cartão de pergunta e resposta (SIM/NÃO) entram juntos, na fala da pergunta certa.
 - Comentário `//` colado no meio de uma linha que o python/sed insere engole o resto: usar `/* */` também em inserções por script.
+
+## Parte 9 — rodada 2 (revisor)
+- POV segurando celular com o rig toon: a pegada põe o antebraço NA FRENTE da tela vista do olho. Solução: câmera no eixo da tela (normal do celular, ~.45 m), alvo um pouco acima (celular na borda de baixo) e esconder só no POV a manga direita (cilindros/esfera do moletom perto da mão, `mangaVisivel`); o punho fica fora do quadro, então não aparece o corte.
+- Mão no POV pega sol de frente e vira "luva branca": com a cabeça escondida, dá para esquentar o tom do material de pele só nesse plano.
+- Parâmetros de câmera/objeto na URL (`&pd=&py=&lx=&lz=`) para testar várias versões num render sem editar o fonte; depois fixar o valor bom como padrão.
+- Objeto da tela final: mover no mundo E conferir os planos em que ele aparece de novo (a luminária no centro da mesa ficou na frente da menina no vídeo). Conferir `?guias=1` no início e no fim do empurrão.
+- Figurante a partir do estilo de outro personagem: dá para mudar o visual só na cena (casca de cabelo `SphereGeometry` aberta na frente + toro nas pontas, `pup.scale`, cílios no pivô do olho, esconder a sobrancelha), sem tocar em base/personagem-3d.js (nenhum diff nas outras partes).

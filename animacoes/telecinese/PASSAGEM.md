@@ -78,3 +78,7 @@ Aperto em ordem com contato real (Téo dá um passo e se abaixa; contato em t 71
 
 ### Parte 9 — correções da revisão 1 (aplicadas)
 Téo com a roupa/pele/bochechas da P2, sentado no banquinho da ilha, plano 3/4 com relógio e cacto; olhos sem bojo branco (sem monóculo); menina com franja (cabeloTipo 'franja'), presilha grande, camiseta azul-clara, mãos na mesa longe do lápis, insert 2× do lápis parando + empurrão até o close do sorriso; caderno fora do insert; SIM/NÃO junto com a pergunta do Caio; tela do celular igual à P8; tela final aberta com luminária e janela, sem o estojo; cabelo azul fraco; celular no quadro desde o início do close; "UMA SEMANA DEPOIS" até 3,95. Tempos iguais (tempos-parte9.json sem mudança).
+
+### Parte 9 — correções da revisão 2 (aplicadas)
+POV de abertura (t 1–2,4): celular embaixo no quadro, sem manga na frente, tigela inteira na mesa, mão com tom de pele. Tela final: luminária no canto esquerdo da mesa (fora do círculo e do retângulo), cortina do lado esquerdo da janela e mais curta (fora do retângulo). Menina com visual próprio: chanel em capacete com pontas viradas, olhos maiores com cílios, nariz rosado, sem as sobrancelhas grossas do Téo (tudo em fonte-cena10/c10_c_atores.js; base/personagem-3d.js sem mudança). Tempos iguais.
+

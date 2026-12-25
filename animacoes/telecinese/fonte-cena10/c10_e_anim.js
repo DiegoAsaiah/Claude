@@ -24,8 +24,9 @@ function poderTeo(t){const [k,b]=batida(t);if(k==='b5')return .22*sm((b-.4)/.3)*
 function celModo(t){const [k,b]=batida(t);
   if(k==='b5')return {perto:L(.55,1,sm(b/.6))*(1-sm((b-1.9)/.6))}; // já no quadro desde o 1º quadro do close (sem entrar pela borda)
   if(k==='b7')return {baixo:sm((b-1.0)/1.0)};
+  if(k==='b2'&&b<1.4)return {pov:1}; /* POV: celular baixo e perto do peito, braço entra pela borda de baixo (rev. P9 #12) */
   return {};}
-function celPoseTeo(m){teo.updateMatrixWorld(true);const f=faceT();const loc=V(.04,1.02,.34);if(m.perto)loc.lerp(V(.03,1.16,.29),m.perto);if(m.baixo)loc.lerp(V(.1,.84,.3),m.baixo);
+function celPoseTeo(m){teo.updateMatrixWorld(true);const f=faceT();const loc=V(.04,1.02,.34);if(m.perto)loc.lerp(V(.03,1.16,.29),m.perto);if(m.baixo)loc.lerp(V(.1,.84,.3),m.baixo);if(m.pov)loc.set(.04,1.0,.36);
   const C=teo.localToWorld(loc);const up=teo.localToWorld(V(0,1,0)).sub(teo.localToWorld(V(0,0,0))).normalize();
   const n=f.clone().sub(C).normalize();if(m.baixo)n.lerp(up.clone().add(n),m.baixo*.4).normalize();const u=up.clone().addScaledVector(n,-up.dot(n)).normalize();
   const lado=teo.localToWorld(V(-1,0,0)).sub(teo.localToWorld(V(0,0,0)));const fd=new THREE.Vector3().crossVectors(u,n);if(fd.dot(lado)<0)fd.negate();

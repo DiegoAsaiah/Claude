@@ -164,7 +164,7 @@ const OSA_J=texto(512,384,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.
  for(const x of [.05,-.55,-1.15])oCx(.05,.96,.05,'#f6f2ea',[x,1.45,1.57],.004);for(const y of [1.0,1.9])oCx(1.26,.05,.05,'#f6f2ea',[-.55,y,1.57],.004);
  // cortina leve (balança um pouco)
 }
-const cortO=caixa(.36,1.15,.03,'#f0d8e0',[-1.3,1.42,1.53],osa,.006);
+const cortO=caixa(.36,.86,.03,'#f0d8e0',[.27,1.56,1.53],osa,.006); /* cortina do lado esquerdo da janela (visto da mesa): fora do retângulo do vídeo na tela final (rev. P9 #14) */
 // escrivaninha baixa clara (topo y=.62) + cadeira; luminária, caderno, estojo
 const MESA_O=.62;let estojo;
 {oCx(1.1,.04,.55,'#e8d6b6',[0,MESA_O-.02,-.15]);for(const x of [-.5,.5])for(const z of [-.38,.08])oCx(.04,MESA_O-.04,.04,'#cdb894',[x,(MESA_O-.04)/2,z],.004);
@@ -173,8 +173,10 @@ const MESA_O=.62;let estojo;
  // estojo rosa
  estojo=oCx(.2,.05,.07,'#f29ab8',[-.36,MESA_O+.025,-.3],.004);
  // luminária (base, haste, cúpula)
- oCx(.12,.02,.12,'#3a5a8a',[.42,MESA_O+.01,-.32],.004);const h=oCx(.02,.32,.02,'#3a5a8a',[.42,MESA_O+.17,-.32],.002);
- const cup=new THREE.Mesh(new THREE.ConeGeometry(.08,.1,16,1,true),toon('#3a5a8a',{side:THREE.DoubleSide}));cup.position.set(.36,MESA_O+.34,-.27);cup.rotation.z=.6;osa.add(cup);
+ { /* luminária no canto de trás à direita da mesa (vista da tela final): fora do círculo de inscrever-se (rev. P9 #13) */
+  const LX=+(new URLSearchParams(location.search).get('lx')||.52),LZ=+(new URLSearchParams(location.search).get('lz')||.06),sg=Math.sign(LX);
+  oCx(.12,.02,.12,'#3a5a8a',[LX,MESA_O+.01,LZ],.004);oCx(.02,.26,.02,'#3a5a8a',[LX,MESA_O+.14,LZ],.002);
+  const cup=new THREE.Mesh(new THREE.ConeGeometry(.08,.1,16,1,true),toon('#3a5a8a',{side:THREE.DoubleSide}));cup.position.set(LX+.03,MESA_O+.28,LZ-.05);cup.rotation.x=-.6; /* cúpula virada para a frente (para a câmera do vídeo), não para o círculo */osa.add(cup);}
  // cadeira (assento y=.40) virada para a mesa (olha −z)
  oCx(.38,.04,.36,'#b89a74',[0,.4,.42],.004);oCx(.38,.36,.04,'#b89a74',[0,.6,.6],.004);for(const x of [-.16,.16])for(const z of [.27,.57])oCx(.03,.4,.03,'#8a7050',[x,.2,z],0);}
 const luzOsa=new THREE.PointLight('#ffe2b8',1.3,4,1.4);luzOsa.position.set(.3,1.0,-.1);osa.add(luzOsa);
@@ -227,6 +229,19 @@ const menina=PM.grupo;menina.scale.setScalar(ESC_M);cena.add(menina);
 olhoPele(menina,'f4dcc6');const cabM=acharCabeca(menina);cabM.scale.setScalar(1.14);const faceM=()=>{menina.updateMatrixWorld(true);return cabM.localToWorld(V(0,0,0));};
 // presilha amarela GRANDE do lado da franja (visível no plano do vídeo e no close)
 {const pr=comOl(new THREE.Mesh(new RoundedBoxGeometry(.095,.03,.02,2,.008),toon('#ffc61a',{emissive:'#5a4200'})),.003);const n=V(.11,.1,0);n.z=Math.sqrt(.198*.198-n.x*n.x-n.y*n.y);pr.position.copy(n);pr.lookAt(n.clone().multiplyScalar(2));pr.rotateZ(.5);cabM.add(pr);}
+// visual próprio da menina (rev. P9 #15: não ser clone do Téo): cabelo chanel em capacete (laterais retas até o queixo, abrindo embaixo),
+// olhos maiores com cílios, sem as sobrancelhas grossas dele, nariz de botão rosado. Tudo feito aqui na cena: base/personagem-3d.js não muda.
+{const cabMat=toon('#17151a'),HRm=.19,gap=2.05;
+ const g=new THREE.SphereGeometry(HRm*1.1,48,24,Math.PI/2+gap/2,Math.PI*2-gap,0,Math.PI*.64);
+ const bob=comOl(new THREE.Mesh(g,cabMat),.006);bob.scale.set(1.1,1.02,1.04);bob.position.set(0,.012,-.008);cabM.add(bob);
+ const pontas=comOl(new THREE.Mesh(new THREE.TorusGeometry(HRm*1.13,.016,8,48,Math.PI*2-gap),cabMat),.004); /* pontas curvadas para dentro na altura do queixo */
+ pontas.rotation.set(Math.PI/2,0,Math.PI/2+gap/2);pontas.scale.set(1.1,1.04,1);pontas.position.set(0,-.088+.012,-.008);cabM.add(pontas);
+ const pupM=[];cabM.traverse(o=>{if(o.isMesh&&o.material&&o.material.color&&o.material.color.getHexString()==='140e0a'&&o.parent&&o.parent.parent)pupM.push(o.parent);});
+ const cil=new THREE.MeshBasicMaterial({color:'#140e0a'});
+ pupM.forEach(pu=>{pu.scale.setScalar(1.28);const piv=pu.parent.parent,sg=Math.sign(piv.position.x)||1;
+   for(let i=0;i<2;i++){const l=new THREE.Mesh(new THREE.CapsuleGeometry(.003,.012,3,6),cil);l.position.set(sg*(.025+i*.007),.019-i*.008,.034);l.rotation.z=-sg*(.7+i*.45);piv.add(l);} /* cílios no canto de fora */
+   piv.children.forEach(c=>{if(c!==pu.parent)c.children.forEach(m=>{if(m.isMesh&&m.geometry.type==='CapsuleGeometry')m.visible=false;});});}); /* sem sobrancelha grossa (a do Téo): a franja reta cobre a testa e o contorno dela vazava pela franja */
+ const nz=new THREE.Mesh(new THREE.SphereGeometry(.012,14,10),toon('#f0a8a0'));nz.position.set(0,-.03,HRm*1.0);nz.scale.set(1.9,1.45,.7);cabM.add(nz);}
 for(const c of [cabK,cabM])c.traverse(o=>{if(o.isMesh){o.receiveShadow=false;o.castShadow=false;}}); // rosto sem sombra própria (sem disco no olho)
 const MENINA_P=W2(osa,V(0,.4+.02-.47*ESC_M,.42));
 // ---------- lápis amarelo hexagonal (borracha rosa, ponta apontada) deitado na mesa ----------
@@ -299,8 +314,9 @@ function poderTeo(t){const [k,b]=batida(t);if(k==='b5')return .22*sm((b-.4)/.3)*
 function celModo(t){const [k,b]=batida(t);
   if(k==='b5')return {perto:L(.55,1,sm(b/.6))*(1-sm((b-1.9)/.6))}; // já no quadro desde o 1º quadro do close (sem entrar pela borda)
   if(k==='b7')return {baixo:sm((b-1.0)/1.0)};
+  if(k==='b2'&&b<1.4)return {pov:1}; /* POV: celular baixo e perto do peito, braço entra pela borda de baixo (rev. P9 #12) */
   return {};}
-function celPoseTeo(m){teo.updateMatrixWorld(true);const f=faceT();const loc=V(.04,1.02,.34);if(m.perto)loc.lerp(V(.03,1.16,.29),m.perto);if(m.baixo)loc.lerp(V(.1,.84,.3),m.baixo);
+function celPoseTeo(m){teo.updateMatrixWorld(true);const f=faceT();const loc=V(.04,1.02,.34);if(m.perto)loc.lerp(V(.03,1.16,.29),m.perto);if(m.baixo)loc.lerp(V(.1,.84,.3),m.baixo);if(m.pov)loc.set(.04,1.0,.36);
   const C=teo.localToWorld(loc);const up=teo.localToWorld(V(0,1,0)).sub(teo.localToWorld(V(0,0,0))).normalize();
   const n=f.clone().sub(C).normalize();if(m.baixo)n.lerp(up.clone().add(n),m.baixo*.4).normalize();const u=up.clone().addScaledVector(n,-up.dot(n)).normalize();
   const lado=teo.localToWorld(V(-1,0,0)).sub(teo.localToWorld(V(0,0,0)));const fd=new THREE.Vector3().crossVectors(u,n);if(fd.dot(lado)<0)fd.negate();
@@ -418,7 +434,10 @@ function prepara(tw,k){
 // =====================================================================================
 // CÂMERAS POR BATIDA
 // =====================================================================================
-let teoPOV=false;
+let teoPOV=false;let mangaPOV=null;
+function mangaVisivel(v){ /* POV: a manga direita (braço/antebraço/punho) entrava na frente da tela do celular; some só no POV, com o punho fora do quadro (rev. P9 #12) */
+  if(!mangaPOV){mangaPOV=[];const mao=PK.maos.dir,tr=mao.parent;tr.children.forEach(o=>{if(o!==mao&&o.isMesh&&o.material&&o.material.color&&['136b62','0a4148'].includes(o.material.color.getHexString())&&o.geometry.type!=='SphereGeometry'||o.isMesh&&o.geometry.type==='SphereGeometry'&&o.material.color&&o.material.color.getHexString()==='136b62')mangaPOV.push(o);});}
+  const mw=PK.maos.dir.getWorldPosition(V());mangaPOV.forEach(o=>{if(!v){o.userData.vis0=o.visible;if(o.getWorldPosition(V()).distanceTo(mw)<.4*ESC)o.visible=false;}else if(o.userData.vis0!==undefined){o.visible=o.userData.vis0;delete o.userData.vis0;}});}const peleT=matsDe(teo,PELE_T.slice(1))[0],PELE_POV='#dcbfa0';const POV_FOV=+(new URLSearchParams(location.search).get('pf')||40),POV_D=+(new URLSearchParams(location.search).get('pd')||.45),POV_Y=+(new URLSearchParams(location.search).get('py')||.12),POV_S=+(new URLSearchParams(location.search).get('ps')||0),POV_U=+(new URLSearchParams(location.search).get('pu')||.02);
 function camDe(t){const [k,b]=batida(t);let cp,ca,fov=38;const f=faceT();teoPOV=false;
   switch(k){
   case 'b6':{cp=camV.position.clone();const lp=W2(osa,LAPIS_P);if(b<.9){ca=add_(lp,V(0,.02,.05));fov=14;}  /* insert 2×: o lápis freia e para apontando para a câmera */
@@ -427,7 +446,7 @@ function camDe(t){const [k,b]=batida(t);let cp,ca,fov=38;const f=faceT();teoPOV=
     if(k==='b3'){const u=sm(b/DB('b3'));fov=L(46,38,u);ca=PL(osa,0,L(.92,.95,u),L(.4,.42,u));} // empurrão lento (zoom do vídeo)
     break;
   case 'b4':{cp=camV.position.clone();const lp=W2(osa,LAPIS_P);ca=add_(lp,V(0,.02,.05));fov=L(15,13,sm(b/DB('b4')));break;} // insert do lápis: zoom digital no próprio vídeo (mesmo ponto de vista)
-  case 'b2':if(b<1.4){const cc=CEL_C();cp=f.clone().lerp(cc,.3).add(V(0,.04,0));ca=cc;fov=40;teoPOV=true;}else{const u=sm((b-1.4)/1.6);cp=PL(coz,L(.46,.38,u),1.42,L(1.2,1.08,u));ca=PL(coz,.14,1.22,-.7);fov=36;}break; /* 3/4 igual à P2 (cena03 t≈6–10): sentado, tigela na frente, relógio e cacto ao fundo */
+  case 'b2':if(b<1.4){const cc=CEL_C(),pp=celPoseTeo(celModo(t));cp=cc.clone().addScaledVector(pp.n,POV_D).addScaledVector(new THREE.Vector3().crossVectors(pp.n,V(0,1,0)).normalize(),POV_S).add(V(0,POV_U,0));ca=cc.clone().add(V(0,POV_Y,0));fov=POV_FOV;teoPOV=true;}else{const u=sm((b-1.4)/1.6);cp=PL(coz,L(.46,.38,u),1.42,L(1.2,1.08,u));ca=PL(coz,.14,1.22,-.7);fov=36;}break; /* 3/4 igual à P2 (cena03 t≈6–10): sentado, tigela na frente, relógio e cacto ao fundo */
   case 'b5':if(b>=1.1&&b<1.95){cp=add_(COLHER_P,V(.3,.2,.42));ca=add_(COLHER_P,V(.02,0,0));fov=34;}else{cp=add_(f,V(.42,-.06,.78));ca=add_(f,V(0,-.09,0));fov=36;}break;
   case 'b7':{const u=sm(b/DB('b7'));cp=add_(f,V(L(.32,.26,u),-.02,L(.86,.78,u)));ca=add_(f,V(0,-.06,0));fov=34;break;}
   case 'b8':cp=add_(f,V(.26,-.02,.78));ca=add_(f,V(0,-.06,0));fov=34;break;
@@ -443,7 +462,7 @@ window.renderAt=t=>{
   if(c.cp.distanceTo(camK.position)>.02){camK.position.copy(c.cp);camK.lookAt(c.ca);prepara(t,c.k);c=camDe(t);}
   if(CAM_DBG.length){c.cp=V(CAM_DBG[0],CAM_DBG[1],CAM_DBG[2]);c.ca=V(CAM_DBG[3],CAM_DBG[4],CAM_DBG[5]);c.fov=CAM_DBG[6]||38;}
   camK.position.copy(c.cp);camK.up.set(0,1,0);camK.lookAt(c.ca);camK.fov=c.fov;camK.aspect=W/H;camK.updateProjectionMatrix();camK.updateMatrixWorld(true);
-  cabK.visible=!teoPOV; // POV do Téo: só a cabeça some (mão e celular continuam)
+  cabK.visible=!teoPOV;mangaVisivel(!teoPOV);peleT.color.set(teoPOV?PELE_POV:PELE_T); /* no POV a mão pega sol de frente e virava luva branca: tom de pele mais quente só enquanto o rosto está escondido (rev. P9 #12) */ // POV do Téo: só a cabeça some (mão e celular continuam)
   desenhaUI(c,t);
   const preto=c.k==='b9'||c.k==='b10'; // tela toda preta: nem desenha a cena
   if(naCozinha(c.k)){r.setRenderTarget(rtV);r.render(cena,camV);r.setRenderTarget(null);} // a tela do celular mostra o vídeo de Osaka no mesmo instante

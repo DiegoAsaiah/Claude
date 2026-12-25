@@ -79,7 +79,10 @@ function prepara(tw,k){
 // =====================================================================================
 // CÂMERAS POR BATIDA
 // =====================================================================================
-let teoPOV=false;
+let teoPOV=false;let mangaPOV=null;
+function mangaVisivel(v){ /* POV: a manga direita (braço/antebraço/punho) entrava na frente da tela do celular; some só no POV, com o punho fora do quadro (rev. P9 #12) */
+  if(!mangaPOV){mangaPOV=[];const mao=PK.maos.dir,tr=mao.parent;tr.children.forEach(o=>{if(o!==mao&&o.isMesh&&o.material&&o.material.color&&['136b62','0a4148'].includes(o.material.color.getHexString())&&o.geometry.type!=='SphereGeometry'||o.isMesh&&o.geometry.type==='SphereGeometry'&&o.material.color&&o.material.color.getHexString()==='136b62')mangaPOV.push(o);});}
+  const mw=PK.maos.dir.getWorldPosition(V());mangaPOV.forEach(o=>{if(!v){o.userData.vis0=o.visible;if(o.getWorldPosition(V()).distanceTo(mw)<.4*ESC)o.visible=false;}else if(o.userData.vis0!==undefined){o.visible=o.userData.vis0;delete o.userData.vis0;}});}const peleT=matsDe(teo,PELE_T.slice(1))[0],PELE_POV='#dcbfa0';const POV_FOV=+(new URLSearchParams(location.search).get('pf')||40),POV_D=+(new URLSearchParams(location.search).get('pd')||.45),POV_Y=+(new URLSearchParams(location.search).get('py')||.12),POV_S=+(new URLSearchParams(location.search).get('ps')||0),POV_U=+(new URLSearchParams(location.search).get('pu')||.02);
 function camDe(t){const [k,b]=batida(t);let cp,ca,fov=38;const f=faceT();teoPOV=false;
   switch(k){
   case 'b6':{cp=camV.position.clone();const lp=W2(osa,LAPIS_P);if(b<.9){ca=add_(lp,V(0,.02,.05));fov=14;}  /* insert 2×: o lápis freia e para apontando para a câmera */
@@ -88,7 +91,7 @@ function camDe(t){const [k,b]=batida(t);let cp,ca,fov=38;const f=faceT();teoPOV=
     if(k==='b3'){const u=sm(b/DB('b3'));fov=L(46,38,u);ca=PL(osa,0,L(.92,.95,u),L(.4,.42,u));} // empurrão lento (zoom do vídeo)
     break;
   case 'b4':{cp=camV.position.clone();const lp=W2(osa,LAPIS_P);ca=add_(lp,V(0,.02,.05));fov=L(15,13,sm(b/DB('b4')));break;} // insert do lápis: zoom digital no próprio vídeo (mesmo ponto de vista)
-  case 'b2':if(b<1.4){const cc=CEL_C();cp=f.clone().lerp(cc,.3).add(V(0,.04,0));ca=cc;fov=40;teoPOV=true;}else{const u=sm((b-1.4)/1.6);cp=PL(coz,L(.46,.38,u),1.42,L(1.2,1.08,u));ca=PL(coz,.14,1.22,-.7);fov=36;}break; /* 3/4 igual à P2 (cena03 t≈6–10): sentado, tigela na frente, relógio e cacto ao fundo */
+  case 'b2':if(b<1.4){const cc=CEL_C(),pp=celPoseTeo(celModo(t));cp=cc.clone().addScaledVector(pp.n,POV_D).addScaledVector(new THREE.Vector3().crossVectors(pp.n,V(0,1,0)).normalize(),POV_S).add(V(0,POV_U,0));ca=cc.clone().add(V(0,POV_Y,0));fov=POV_FOV;teoPOV=true;}else{const u=sm((b-1.4)/1.6);cp=PL(coz,L(.46,.38,u),1.42,L(1.2,1.08,u));ca=PL(coz,.14,1.22,-.7);fov=36;}break; /* 3/4 igual à P2 (cena03 t≈6–10): sentado, tigela na frente, relógio e cacto ao fundo */
   case 'b5':if(b>=1.1&&b<1.95){cp=add_(COLHER_P,V(.3,.2,.42));ca=add_(COLHER_P,V(.02,0,0));fov=34;}else{cp=add_(f,V(.42,-.06,.78));ca=add_(f,V(0,-.09,0));fov=36;}break;
   case 'b7':{const u=sm(b/DB('b7'));cp=add_(f,V(L(.32,.26,u),-.02,L(.86,.78,u)));ca=add_(f,V(0,-.06,0));fov=34;break;}
   case 'b8':cp=add_(f,V(.26,-.02,.78));ca=add_(f,V(0,-.06,0));fov=34;break;
@@ -104,7 +107,7 @@ window.renderAt=t=>{
   if(c.cp.distanceTo(camK.position)>.02){camK.position.copy(c.cp);camK.lookAt(c.ca);prepara(t,c.k);c=camDe(t);}
   if(CAM_DBG.length){c.cp=V(CAM_DBG[0],CAM_DBG[1],CAM_DBG[2]);c.ca=V(CAM_DBG[3],CAM_DBG[4],CAM_DBG[5]);c.fov=CAM_DBG[6]||38;}
   camK.position.copy(c.cp);camK.up.set(0,1,0);camK.lookAt(c.ca);camK.fov=c.fov;camK.aspect=W/H;camK.updateProjectionMatrix();camK.updateMatrixWorld(true);
-  cabK.visible=!teoPOV; // POV do Téo: só a cabeça some (mão e celular continuam)
+  cabK.visible=!teoPOV;mangaVisivel(!teoPOV);peleT.color.set(teoPOV?PELE_POV:PELE_T); /* no POV a mão pega sol de frente e virava luva branca: tom de pele mais quente só enquanto o rosto está escondido (rev. P9 #12) */ // POV do Téo: só a cabeça some (mão e celular continuam)
   desenhaUI(c,t);
   const preto=c.k==='b9'||c.k==='b10'; // tela toda preta: nem desenha a cena
   if(naCozinha(c.k)){r.setRenderTarget(rtV);r.render(cena,camV);r.setRenderTarget(null);} // a tela do celular mostra o vídeo de Osaka no mesmo instante
