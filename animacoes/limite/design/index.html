@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#0a0f1e;font-family:sans-serif;overflow:hidden}
+.r{position:absolute;color:#fff;font-weight:800;font-size:30px;text-align:center;text-shadow:0 0 10px #2af0ff,0 2px 0 #000}
+#t{position:absolute;left:0;top:14px;width:100%;text-align:center;color:#ffe21a;font:900 40px sans-serif;letter-spacing:4px;text-shadow:0 0 14px #ff3aa8}
+</style>
+<script type="importmap">{"imports":{"three":"/base/node_modules/three/build/three.module.js"}}</script></head><body><div id="t"></div>
+<script type="module">
+// LIMITE: 3 opções de design por personagem. ?p=kaua|jussara|iara|nina. Em cima corpo inteiro, embaixo close do rosto.
+import * as THREE from 'three';
+import { criaPersonagem3D } from '/base/personagem-3d.js';
+const q=new URLSearchParams(location.search),W=+q.get('w')||1080,H=+q.get('h')||1500,pers=q.get('p')||'kaua';
+const NOMES={kaua:'Kauã',jussara:'Jussara',iara:'Dona Iara',nina:'Nina'};
+const ROSTO={kaua:{eyeOpen:.66,eyeOpenL:.66,eyeOpenR:.66,maoTela:1,modeL:'empurra',browDet:.7,mCurve:-.35,browUp:0},jussara:{eyeOpen:.78,eyeOpenL:.78,eyeOpenR:.78,browSad:.25,mCurve:.1,browUp:.2},iara:{eyeOpen:.85,eyeOpenL:.85,eyeOpenR:.85,mCurve:.7,browUp:.3},nina:{eyeOpen:.95,eyeOpenL:.95,eyeOpenR:.95,mCurve:1,browUp:.55,browArco:.4}}[pers];
+document.getElementById('t').textContent=NOMES[pers].toUpperCase()+' — LIMITE';
+const r=new THREE.WebGLRenderer({antialias:true});r.setSize(W,H);r.setClearColor('#0a0f1e');r.autoClear=false;document.body.appendChild(r.domElement);
+const cena=new THREE.Scene();cena.add(new THREE.HemisphereLight('#bcd4ff','#2a1a3a',1.5));
+const sol=new THREE.DirectionalLight('#fff',1.8);sol.position.set(1,3,4);cena.add(sol);
+const neonA=new THREE.DirectionalLight('#ff3aa8',1.2);neonA.position.set(-4,1,1);cena.add(neonA);
+const neonB=new THREE.DirectionalLight('#2af0ff',1.2);neonB.position.set(4,1,-1);cena.add(neonB);
+// fundo: parede com faixas neon e chuva
+const fc=document.createElement('canvas');fc.width=512;fc.height=512;const g=fc.getContext('2d');
+const gr=g.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#0c1530');gr.addColorStop(1,'#060912');g.fillStyle=gr;g.fillRect(0,0,512,512);
+g.fillStyle='rgba(255,58,168,.5)';g.fillRect(0,300,512,6);g.fillStyle='rgba(42,240,255,.45)';g.fillRect(0,330,512,3);
+g.strokeStyle='rgba(160,200,255,.18)';g.lineWidth=1.2;let sd=3;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
+for(let i=0;i<260;i++){const x=rnd()*512,y=rnd()*512;g.beginPath();g.moveTo(x,y);g.lineTo(x-3,y+22);g.stroke();}
+const tx=new THREE.CanvasTexture(fc);tx.colorSpace=THREE.SRGBColorSpace;
+const fundo=new THREE.Mesh(new THREE.PlaneGeometry(8,6),new THREE.MeshBasicMaterial({map:tx}));fundo.position.set(0,1.2,-2);cena.add(fundo);
+const chao=new THREE.Mesh(new THREE.CircleGeometry(3,40),new THREE.MeshBasicMaterial({color:'#121a30'}));chao.rotation.x=-Math.PI/2;chao.position.y=-.001;cena.add(chao);
+const camC=new THREE.PerspectiveCamera(26,W/(H*.6),.1,50);const camR=new THREE.PerspectiveCamera(24,(W/3)/(H*.4),.05,50);
+const Ps=[],X=[-.78,0,.78];
+[1,2,3].forEach((o,i)=>{const alvo=new THREE.Vector3(X[i],1.25,6);
+ const atu=()=>({bodyX:0,slouch:0,shrug:0,roll:0,breathe:0,faceY:0,faceX:0,nod:0,eyeOpen:.95,pupX:0,pupY:0,olhar:alvo,semPiscar:true,mCurve:1,mOpen:.04,browUp:.4,browArco:.3,browDet:0,browSad:0,armL:[[0,"rest"]],armR:[[0,"rest"]],hood:0,agacha:0,senta:0,passo:0,passoAmp:0,poder:0,vapor:-1,gota:-1,gotaCai:-1,...ROSTO,...(ROSTO.maoTela?{armL:[[0,new THREE.Vector3(X[i]-.2,.92,.32)]]}:{})});
+ const P=criaPersonagem3D(atu,{estilo:pers+o,semente:i+5,camPos:()=>camC.position});P.grupo.position.x=X[i];cena.add(P.grupo);Ps.push(P);});
+const lab=(txt,x,y,w,fs)=>{const d=document.createElement('div');d.className='r';d.style.left=x+'px';d.style.top=y+'px';d.style.width=w+'px';d.style.fontSize=fs+'px';d.textContent=txt;document.body.appendChild(d);};
+[1,2,3].forEach((o,i)=>{lab(NOMES[pers]+' op'+o,i*W/3,H*.6-50,W/3,32);});
+window.renderAt=t=>{Ps.forEach(P=>P.anima(t));r.clear();
+ r.setScissorTest(true);
+ const hT=H*.6;r.setViewport(0,H-hT,W,hT);r.setScissor(0,H-hT,W,hT);camC.position.set(0,.8,4.5);camC.lookAt(0,.72,0);r.render(cena,camC);
+ const hR=H*.4;for(let i=0;i<3;i++){r.setViewport(i*W/3,0,W/3,hR);r.setScissor(i*W/3,0,W/3,hR);camR.position.set(X[i],1.3,1.75);camR.lookAt(X[i],1.27,0);r.render(cena,camR);}
+ r.setScissorTest(false);};
+window.renderAt(.5);window.pronto=true;
+</script></body></html>

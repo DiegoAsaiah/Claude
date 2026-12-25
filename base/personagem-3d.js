@@ -2,6 +2,7 @@
 // Uso: const P = criaPersonagem3D(atuacao, {estilo:'stick'}); scene.add(P.grupo); P.anima(t);
 // A mesma atuacao(t, tk) do personagem 2D serve aqui (mesmos nomes de pose).
 import * as THREE from 'three';
+import { ESTILOS_LIMITE } from './limite-pecas.js';
 
 const sm = x => { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (x * 6 - 15) + 10); };
 export function tk(t, keys) {
@@ -71,7 +72,9 @@ const CORES = {
   neide3: { pele: '#f8cbbb', cabelo: '#aeb0ba', cabeloFundo: '#93959e', moletom: '#dcc5f3', moletomEsc: '#7b4fae', calca: '#f8cbbb',
     tenis: '#ffe07a', sola: '#e0b23a', contorno: '#0d0d10', pupila: '#1c1414', boca: '#5a1e24', bochecha: '#ff94a2', toon: true, cabeloTipo: 'bobs',
     neide: { rosto: 'oval', lenco: 'faixa', corLenco: '#ff5fa2', bolinhas: null, bobs: ['#ff4fa0', '#ffe23a', '#31d8ff', '#ff8a2a', '#9cff4a'],
-      floral: 'florzinha', gola: '#7b4fae', oculos: '#d4a637', batom: '#d0306a', sobK: 2.0 } }
+      floral: 'florzinha', gola: '#7b4fae', oculos: '#d4a637', batom: '#d0306a', sobK: 2.0 } },
+  // episódio LIMITE: kaua1..3, jussara1..3, iara1..3, nina1..3 (peças em base/limite-pecas.js, via C.extra)
+  ...ESTILOS_LIMITE
 };
 
 export function criaPersonagem3D(atuacao, opts = {}) {
@@ -221,7 +224,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
   const cabeloTeo = toon(C.cabelo); let cabFundo = null; const fiosMov = [];
   if (TEO) {
     const cab = new THREE.Group(); cabeca.add(cab);
-    const tipo = opts.cabelo || (C.cabeloTipo ? 'fios' : 'fios'); const estiloFio = C.cabeloTipo || 'liso';
+    const tipo = opts.cabelo || C.cabeloForma || 'fios'; const estiloFio = C.cabeloTipo || 'liso';
     const corFundo = C.cabeloFundo || '#121216';
     const calota = (r, ang = .47, rx = -.22) => { const c = malha(new THREE.SphereGeometry(HR * r, 40, 20, 0, Math.PI * 2, 0, Math.PI * ang), cabeloTeo, cab, { ol: .007 }); c.rotation.x = rx; return c; };
     // mecha cônica presa na superfície da cabeça (ang = volta, elev = altura), apontando para (rx, rz)
@@ -493,6 +496,8 @@ export function criaPersonagem3D(atuacao, opts = {}) {
   const gota = new THREE.Mesh(esf(.012, 12, 10), gotaM); gota.scale.y = 1.6; grupo.add(gota);
   const respingos = [...Array(6)].map(() => { const m = new THREE.Mesh(esf(.005, 8, 6), gotaM); grupo.add(m); return m; });
 
+  // C.extra(kit): peças extras do estilo (capacete, prótese, fones...). Pode devolver uma função (t, P) chamada a cada quadro.
+  const extraAnima = C.extra ? C.extra({ THREE, malha, toon, esf, cabeca, tronco, bracos, pernas, M, HR, osso, grupo, matContorno, torso, barra, bolso, bolsoFundo, gola, olhos }) : null;
   grupo.traverse(o => { if (o.isMesh && o.material && o.material.isMeshToonMaterial) o.receiveShadow = true; });
 
   // ---------- alvos das mãos (no espaço do tronco) ----------
@@ -671,6 +676,7 @@ export function criaPersonagem3D(atuacao, opts = {}) {
         r.scale.setScalar(1 - u * .7);
       });
     }
+    if (extraAnima) extraAnima(t, P);
   }
   // mãos para segurar objetos: maos.dir (s>0) / maos.esq (s<0) são os grupos das mãos
   return { grupo, anima, bracos, cabeca, tronco, maos: { dir: bracos.find(b => b.s > 0).mao, esq: bracos.find(b => b.s < 0).mao } };
