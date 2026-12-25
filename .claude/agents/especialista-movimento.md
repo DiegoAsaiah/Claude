@@ -32,3 +32,5 @@ Não mexa em base/personagem-3d.js sem provar diferença zero nas partes antigas
 ## Aprendizado
 - Troca de pose com tempo 0 (`P.armL=[[0,pose]]`) vira salto de 0,28 m num quadro (cena09, Caio t 71,9 e 73,27, checa-velocidade): interpolar em ≥ 0,3 s.
 - Personagem que fica visível no meio do plano (cena09, Lara t 75,07, "surge do nada"; o Asaiah anotou 817,57 "apareceu do nada"): já estar visível antes do plano começar.
+- Caminho em 2 segmentos (linear + sm) quebra a direção no meio (cena09, Lara t 76,27, salto de 0,23 m): uma curva Bezier só, com sm, e o giro pela tangente.
+- Pose final num `if(b>X)` sem chaves (Lara t 77,27, 0,46 m): use `[[bt(k,X),'rest'],[bt(k,X+.6),pose]]`.

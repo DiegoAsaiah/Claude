@@ -46,10 +46,10 @@ function desenhaUI(k,b,t){ui.clearRect(0,0,W,H);if(k==='b1'){palpebras(aberturaP
 const CAM_DBG=(new URLSearchParams(location.search).get('cam')||'').split(',').filter(x=>x!=='').map(Number);
 function prepara(tw){const [k,b]=batida(tw);const lg=lugar(tw);
   const pt=posTeo(tw);teo.position.copy(pt.p);teo.rotation.set(0,pt.ry,0);teo.visible=true;
-  lara.visible=lg==='qua'||(k==='b14'&&b>LA.sai);
+  lara.visible=lg==='qua'||k==='b14'; /* no quarto já desde o corte do b14 (antes surgia em b .4 no meio do plano) */
   if(lg==='qua'){lara.position.copy(LARA_P);lara.rotation.set(0,-Math.PI/2,0);}else{const pl=posLaraCor(tw);lara.position.copy(PL(cor,pl.x,0,pl.z));lara.rotation.set(0,pl.ry,0);}
   jaqueta.visible=lg==='qua';
-  vargas.visible=lg==='qua'&&tw>=B.b8&&tw<B.b10+2.0;vargas.position.copy(VAR_P);vargas.rotation.set(0,Math.PI,0);
+  vargas.visible=lg==='qua'&&tw>=B.b8&&tw<B.b11; /* fica de costas no corredor de fora até o corte (antes sumia em b10 2,0) */vargas.position.copy(VAR_P);vargas.rotation.set(0,Math.PI,0);
   if(k==='b10'&&b>1.2){const u=sm((b-1.2)/.8);vargas.position.add(V(0,0,.9*u));vargas.rotation.y=Math.PI+u*Math.PI*.9;}
   const pc=posCaio(tw);caio.position.copy(pc.p);caio.rotation.set(0,pc.ry,0);caio.visible=lg==='cor';
   const cp=copoEm(tw);copo.position.copy(cp.p);copo.rotation.set(cp.rx,0,cp.rz);agua.rotation.set(-Math.PI/2-cp.rx*.6,0,-cp.rz*.6);

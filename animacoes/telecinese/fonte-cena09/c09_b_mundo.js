@@ -71,7 +71,7 @@ const pisoCor=new THREE.MeshStandardMaterial({color:'#7d8794',roughness:.18,meta
  const pw='#b9c2cc';plano(16,2.8,pw,[-1.2,1.4,0],0,Math.PI/2,cor);
  plano(5.5,2.8,pw,[1.2,1.4,-5.25],0,-Math.PI/2,cor);plano(9.5,2.8,pw,[1.2,1.4,3.25],0,-Math.PI/2,cor);plano(1.0,.6,pw,[1.2,2.5,-2],0,-Math.PI/2,cor);
  plano(2.4,2.8,pw,[0,1.4,-8],0,0,cor);
- caixa(.02,.12,16,'#4a525c',[-1.19,.06,0],cor,0);caixa(.02,.12,16,'#4a525c',[1.19,.06,0],cor,0);
+ caixa(.02,.12,16,'#4a525c',[-1.19,.06,0],cor,0);caixa(.02,.12,5.46,'#4a525c',[1.19,.06,-5.27],cor,0);caixa(.02,.12,9.46,'#4a525c',[1.19,.06,3.27],cor,0); // rodapé interrompido no vão da porta do quarto (z −2,54…−1,46): a Lara passa por ali
  caixa(.04,.08,14,'#a8b4c0',[-1.17,.95,0],cor,0); // corrimão de hospital
  for(let z=-7;z<=7;z+=3){caixa(.5,.03,1.1,'#f4f8ff',[0,2.78,z],cor,0);}
  // bebedouro

@@ -31,4 +31,4 @@ Não mexa em base/personagem-3d.js sem provar diferença zero nas partes antigas
 - Quem está parado ainda respira e mexe os olhos.
 
 ## Aprendizado
-- (vazio: acrescente aqui)
+- Olhar que troca de alvo por `?:` num quadro dá tranco na cabeça (cena09, Téo t 67,1 e 67,9): misture os alvos com pesos sm de 0,4 s (`olharB13`).

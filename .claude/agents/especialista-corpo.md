@@ -31,3 +31,5 @@ Não mexa em base/personagem-3d.js sem provar diferença zero nas partes antigas
 ## Aprendizado
 - Lara atravessa a folha da porta ao sair do quarto (cena09, t 75,1–75,8, checa-colisao, marcado "oculto"): abrir a porta para o outro lado ou mudar o caminho dela.
 - Téo dentro da lataria ao sair do carro (cena08, t 50,4–52,0): a lataria externa é uma caixa sem vão de porta; abrir o vão ou esconder o corpo até ele passar a porta.
+- Rodapé contínuo passando pelo vão da porta (cena09, canelas da Lara em t 76,1–77,0): cortar o rodapé no vão.
+- Caminho de saída começa do lado aberto da folha (cena09, LARA_CAM): confira de onde o personagem parte, não só por onde passa.

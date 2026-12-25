@@ -29,3 +29,5 @@ Não mexa em base/personagem-3d.js sem provar diferença zero nas partes antigas
 
 ## Aprendizado
 - Batida na porta com os nós 8 cm dentro do batente (cena09, Vargas t 39,5, checa-colisao): o alvo da batida fica 1 cm à frente da superfície, não nela.
+- Pegar os óculos em 0,3 s com o antebraço cruzando a haste (cena09, Vargas t 42,4): comece o alcance na batida anterior (≥ 0,5 s) e pegue pela frente do rosto.
+- Depois de tirar o atravessamento, aproxime o alvo até encostar e confira a 1280 px (BATE_Z 3,19 → 3,165).

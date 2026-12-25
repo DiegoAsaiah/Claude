@@ -29,3 +29,36 @@ Rodada 1, conferida em quadros próprios: 1 insert do copo (t 25–30) lê bem �
 8. **Todos os closes frontais do Téo: t 16–18, 26–29, 33–37, 63–72 (G 756–758, 766–769, 773–777, 803–812) · bloqueia** — Tem um anel/disco claro em volta do olho direito dele (o curativo?). Em t ≈ 26–28 ele vira um disco branco grande em cima do olho. Parece bug (monóculo) e fica justamente nos closes de emoção. Correção: o curativo vira um retângulo pequeno cor de pele/branco sobre a ponte do nariz (≈ 1/5 da largura do olho), sem cobrir o olho; tirar o anel. Conferir em todo close.
 9. **t 79,5 (G 819,5) · médio** — No contraplano novo da Lara o cabelo cobre metade do rosto e ela está cortada pela borda; o sorriso não aparece. Correção: câmera mais aberta e mais para a frente dela, rosto 3/4 com boca visível, ≥ 1 s.
 10. **t 52–80 (G 792–820) · leve** — Corredor sem continuidade com o da parte 6 (b8): lá paredes cinza, rodapé escuro, porta de madeira com vidro fosco e o bebedouro; aqui é todo branco, sem bebedouro. O plano pedia "o corredor da parte 6, agora de dia". Correção: reaproveitar rodapé, porta de madeira e o bebedouro, só clareando a luz. O copo de plástico bate com o da parte 6 (ok).
+
+---
+# Especialistas (mãos → corpo → movimento → olhos) · correção dos detectores (25/12)
+Tempos: t da página (G = 739,97 + t). Os tempos aprovados das batidas não mudaram (MIN/FO/POS/AP/LA iguais).
+
+## Especialista mãos
+- **t 39,5 (G 779,5) Vargas bate na porta**: os nós iam 8 cm dentro do batente. Alvo `BATE_X/BATE_Z` na face de fora do batente (z 3,06 + folga), aproximação pela frente. Quadros a 1280 px: os nós encostam no batente sem entrar.
+- **t 42,4–42,8 (G 782,4–782,8) óculos**: o braço ia do descanso ao rosto em 0,3 s (salto de 0,24 m) e o antebraço passava pela haste dos óculos. O alcance agora começa em b8 2,25 (≥ 0,5 s), a mão pega pela frente (`cabV (-.07,-.03,.38)`) e a volta dura 0,65 s. Os óculos continuam saindo em b9 0,45.
+
+## Especialista corpo
+- **t 75,1–75,8 (G 815,1–815,8) Lara atravessa a folha da porta**: ela começava atrás da folha. O caminho agora começa no quarto, do lado aberto da folha, `LARA_CAM=[[1.95,-1.95],[.95,-2.0],[.7,-1.55]]`, e passa reto pelo meio do vão.
+- **t 76,1–77,0 (G 816,1–817,0) canelas nas caixas**: o rodapé do corredor passava pelo vão da porta. Agora ele é cortado em z −2,54…−1,46. O braço que batia no batente sumiu com o caminho novo.
+
+## Especialista movimento
+- **t 71,9 e 73,27 (G 811,87 / 813,24) braço do Caio**: `P.armL=[[0,...]]` foi trocado por chaves interpoladas (joelho → chão em 0,4 s, chão → descanso em 0,45 s). O mesmo padrão no braço esquerdo do Téo (t 71,67 e 73,30) também foi interpolado.
+- **t 75,07 (G 815,04) Lara surge do nada**: agora ela está visível desde o corte do b14, parada no quarto, e sai andando em b 0,4.
+- **t 76,27 / 77,27 (G 816,24 / 817,24) saltos da Lara**: a direção do caminho quebrava na porta, e os braços pulavam para a pose final em b 2,6. Agora é uma curva Bezier só, com `sm` de LA.sai até LA.para e passo com rampa, e os braços interpolam em 0,6–0,7 s.
+- **Fora da lista do pedido**: o tapinha do Caio no b14 ficou mais lento (1,25→2,1, volta até 3,3). O Vargas não some mais em t 51,83: ele fica de costas no corredor de fora até o corte. O `//` que engolia o `if(k!=='b14')return` em `posLaraCor` foi corrigido.
+
+## Especialista olhos
+- **t 67,1 e 67,9 (G 807,1 / 807,9) tranco na cabeça do Téo**: o olhar trocava de alvo num quadro. `olharB13` agora mistura os 3 alvos com `sm` de 0,4 s.
+
+## Tabelas dos detectores (depois)
+```
+checa-colisao · 0–86.34 s a 15 fps · tol 2 cm — 0 achado(s)
+checa-velocidade · 0–86.34 s a 30 fps — 4 achado(s)
+   39.50 | vargas | cotoveloD      | parada brusca | 48.44 m/s²   → batida na porta: toque rápido de propósito, com recuo antes (antecipação)
+   39.67 | vargas | cotoveloD,maoD | parada brusca | 46.74 m/s²   → idem, 2ª batida (limite ~45)
+   42.33 | vargas | cotoveloD      | parada brusca | 50.05 m/s²   → cotovelo assentando ao passar do ombro; mão suave nos quadros a 10 fps
+   83.23 | teo    | cotoveloE      | parada brusca | 35.67 m/s²   → coberto pelo insert 2D opaco do celular (b15 1,0–3,9)
+```
+Antes: colisão 12, velocidade 17. O `Group#3` em 5,37/6,47 (antes) era o corredor inteiro (x=100) entrando no campo da câmera POV: falso positivo (o teste não vê oclusão).
+Quadros a 1280 px: batida 39,3–40,3 a 15 fps; óculos 41,9–43,3, Lara 74,7–78,1 a 10 fps; Téo 66,8–68,2 e Caio 71,4–73,8 a 5 fps.

@@ -56,10 +56,14 @@ function olharTeo(t){const [k,b]=batida(t);
   case 'b10':return b<1.6?faceV():PL(qua,-1.6,1.5,3.1);
   case 'b11':return b<3.0?teo.localToWorld(V(0,1.2,3)):faceC();
   case 'b12':return faceC();
-  case 'b13':return (b>AP.ofer+.2&&b<AP.vai+.2)?add_(faceC(),V(0,-.05,0)):(b>AP.vai+.2&&b<AP.toca+.1)?APERTO(t):((b>2.0&&b<3.6)?add_(faceC(),V(.25,-1.1,.2)):((b>3.6&&b<4.4)?add_(teo.position,V(-.5,1.9,.8)):faceC()));
+  case 'b13':return (b>AP.ofer+.2&&b<AP.vai+.2)?add_(faceC(),V(0,-.05,0)):(b>AP.vai+.2&&b<AP.toca+.1)?APERTO(t):olharB13(b);
   case 'b14':return b<LA.teoVe?faceC():(b<5.4?faceL():faceC());
   case 'b15':return celT.getWorldPosition(V());
   }return faceL();}
+// b13: olhar do Téo muda de alvo com transição sm de .4 s (antes trocava num quadro: tranco da cabeça em 67,07 e 67,87)
+function olharB13(b){const gC=faceC(),g1=add_(gC,V(.25,-1.1,.2)),g2=add_(teo.position,V(-.5,1.9,.8));
+  const w1=sm((b-1.8)/.4)*(1-sm((b-3.4)/.4)),w2=sm((b-3.4)/.4)*(1-sm((b-4.2)/.4));
+  return gC.multiplyScalar(1-w1-w2).add(g1.multiplyScalar(w1)).add(g2.multiplyScalar(w2));}
 // ---------- Téo ----------
 function estadoTeo(t){const [k,b]=batida(t);const P=POSE0();P.olhar=olharTeo(t);
   const hd=mirar(teo,P.olhar,.45);P.faceX=hd.fx;P.faceY=hd.fy;P.breathe=.012*Math.sin(t*2.2);P.mCurve=.05;P.browUp=.2;P.eyeOpen=.85;
@@ -96,7 +100,8 @@ function estadoTeo(t){const [k,b]=batida(t);const P=POSE0();P.olhar=olharTeo(t);
       if(b>=AP.toca)P.armR=[[0,A]];
       P.modeR=b<AP.toca-.05?'relax':'aperto';P.apertoCurl=L(.45,1.0,sm((b-AP.toca+.05)/.15))+.12*pulso(b,AP.toca+.15,.25);
       // puxão: antecipa (o tronco vai para a frente) e depois joga o peso para trás
-      if(b>AP.puxa-.25&&b<AP.puxa+1.4){P.slouch+=.08*pulso(b,AP.puxa-.25,.3)-.14*pulso(b,AP.puxa+.1,1.2);P.armL=[[0,fr(-.25,.6,-.1)]];}}
+      if(b>AP.puxa-.25&&b<AP.puxa+1.4)P.slouch+=.08*pulso(b,AP.puxa-.25,.3)-.14*pulso(b,AP.puxa+.1,1.2);
+      if(b>AP.puxa-.25&&b<AP.puxa+1.8){const pl=fr(-.25,.6,-.1);P.armL=b<AP.puxa+1.4?[[bt('b13',AP.puxa-.25),'rest'],[bt('b13',AP.puxa+.15),pl]]:[[bt('b13',AP.puxa+1.4),pl],[bt('b13',AP.puxa+1.8),'rest']];}}
     if(b>9.6){const s=sm((b-9.6)/.6);P.mCurve=L(.15,.45,s);P.eyeOpen=L(.9,.8,s);P.browUp=.35;P.browSad=.1;}}
   if(k==='b14'){P.mCurve=.4;P.eyeOpen=.85;const A=maoAperto(teo,t);if(b<1.2){P.armR=[[bt('b14',0),A],[bt('b14',1.2),'rest']];P.modeR=b<.5?'aperto':'relax';P.apertoCurl=1;}
     if(b>3.0){P.mCurve=.5;}}
@@ -105,13 +110,14 @@ function estadoTeo(t){const [k,b]=batida(t);const P=POSE0();P.olhar=olharTeo(t);
 // ---------- Lara ----------
 // nota 817,57 ("apareceu do nada"): no b14 ela VEM do quarto (vista pelo vão da porta no plano aberto), Caio a vê primeiro, o Téo segue o olhar dele.
 const LA={sai:.4,porta:1.6,para:2.6,caioVe:1.5,teoVe:2.2};
-const LARA_CAM=[[1.95,-2.45],[1.3,-2.0],[.85,-1.55]];
-function posLaraCor(t){const [k,b]=batida(t);const ryF=-.35; // de frente 3/4 para a câmera do plano aberto, virada para os doisif(k!=='b14')return {x:.85,z:-1.55,ry:ryF,pa:0,ph:0};
-  const [A,Bp,C]=LARA_CAM;let x,z,u;
-  if(b<LA.porta){u=cl((b-LA.sai)/(LA.porta-LA.sai));x=L(A[0],Bp[0],u);z=L(A[1],Bp[1],u);}
-  else{u=sm((b-LA.porta)/(LA.para-LA.porta));x=L(Bp[0],C[0],u);z=L(Bp[1],C[1],u);}
-  const dx=b<LA.porta?Bp[0]-A[0]:C[0]-Bp[0],dz=b<LA.porta?Bp[1]-A[1]:C[1]-Bp[1];const ryW=Math.atan2(dx,dz);
-  const pa=(b>LA.sai&&b<LA.para)?(1-sm((b-LA.para+.35)/.35)):0;
+const LARA_CAM=[[1.95,-1.95],[.95,-2.0],[.7,-1.55]]; // começa no quarto do lado ABERTO da folha (folha vai de z −2,5 a −2,28), passa reto pelo meio do vão e só vira no corredor
+function posLaraCor(t){const [k,b]=batida(t);const ryF=-.35; // de frente 3/4 para a câmera do plano aberto, virada para os dois
+  if(k!=='b14')return {x:.85,z:-1.55,ry:ryF,pa:0,ph:0};
+  // UMA curva (Bezier A→B→C) com sm de LA.sai a LA.para: sem quebra de direção na porta (antes o giro pulava em b 1,6) e com partida/parada lentas
+  const [A,Bp,C]=LARA_CAM;const u=sm((b-LA.sai)/(LA.para-LA.sai)),m=1-u;
+  const x=m*m*A[0]+2*m*u*Bp[0]+u*u*C[0],z=m*m*A[1]+2*m*u*Bp[1]+u*u*C[1];
+  const uu=Math.min(.98,Math.max(.02,u)),dx=2*(1-uu)*(Bp[0]-A[0])+2*uu*(C[0]-Bp[0]),dz=2*(1-uu)*(Bp[1]-A[1])+2*uu*(C[1]-Bp[1]);const ryW=Math.atan2(dx,dz);
+  const pa=sm((b-LA.sai)/.35)*(1-sm((b-LA.para+.35)/.35));
   return {x,z,ry:angL(ryW,ryF,sm((b-LA.para+.5)/.6)),pa,ph:b*7.5};}
 function estadoLara(t){const [k,b]=batida(t);const P=POSE0();P.senta=1;P.cadeira=1;P.olhar=faceT();P.mCurve=.15;P.browUp=.2;P.eyeOpen=.9;P.breathe=.012*Math.sin(t*1.9);
   lara.updateMatrixWorld(true);const fr=(x,y,z)=>lara.localToWorld(V(x,y,z));
@@ -132,14 +138,17 @@ function estadoLara(t){const [k,b]=batida(t);const P=POSE0();P.senta=1;P.cadeira
     // andando: olha à frente; da porta em diante vê os dois de pé e o sorriso cresce
     const ve=k==='b14'&&b>LA.porta+.2;P.olhar=ve?faceT():lara.localToWorld(V(0,1.3,2));
     P.armR=[[0,'rest']];P.armL=[[0,'rest']];P.mCurve=ve?L(.15,.5,sm((b-LA.porta-.3)/.8)):.1;P.browUp=ve?L(.2,.45,sm((b-LA.porta-.2)/.5)):.2;
-    if(k==='b14'&&b>LA.para){const u=sm((b-LA.para)/.6);P.armR=[[0,fr(.1,.5,.38)]];P.armL=[[0,fr(-.05,.95,.2)]];}}
+    if(k==='b14'&&b>LA.para){P.armR=[[bt('b14',LA.para),'rest'],[bt('b14',LA.para+.6),fr(.1,.5,.38)]];P.armL=[[bt('b14',LA.para),'rest'],[bt('b14',LA.para+.7),fr(-.05,.95,.2)]];}}
   return P;}
 // ---------- Vargas ----------
+let BATE_X=-2.10,BATE_Z=3.165;
 function estadoVargas(t){const [k,b]=batida(t);const P=POSE0();P.quepe=0;P.mCurve=-.05;P.browDet=.25;P.eyeOpen=.8;P.browUp=.05;P.breathe=.008*Math.sin(t*1.8);P.olhar=faceT();
   vargas.updateMatrixWorld(true);const fr=(x,y,z)=>vargas.localToWorld(V(x,y,z));
   const tira=t-(B.b9+0.0);P.oculosEsc=tira<.45?1:0;
-  if(k==='b8'){const bate=PL(qua,-2.04,1.42,3.02);P.armR=[[bt('b8',0),'rest'],[bt('b8',.25),bate.clone().add(V(-.04,0,.06))],...[0,1].flatMap(i=>[[bt('b8',.4+i*.3),bate],[bt('b8',.55+i*.3),bate.clone().add(V(0,0,.07))]]),[bt('b8',1.3),'rest']];P.modeR='grip';P.olhar=b<.8?PL(qua,0,1.2,-.4):faceT();}
-  if(k==='b9'){const oc=cabV.localToWorld(V(-.1,.02,.3));P.armR=[[bt('b9',0),'rest'],[bt('b9',.3),oc],[bt('b9',.5),oc],[bt('b9',1.0),fr(-.08,.55,.32)],[F.v05+5.4,fr(-.08,.55,.32)],[F.v05+6.0,'bolso']];P.modeR='grip';
+  // nós dos dedos batem na FACE de fora do batente (x −2,14…−2,06, face em z=3,06): alvo 1 cm à frente da face (antes 8 cm dentro)
+  const ocL=()=>{const oc=cabV.localToWorld(V(-.07,-.03,.38));return [[bt('b8',2.25),'rest'],[bt('b9',.3),oc],[bt('b9',.5),oc],[bt('b9',1.15),fr(-.08,.55,.32)],[F.v05+5.4,fr(-.08,.55,.32)],[F.v05+6.0,'bolso']];}; // tirar os óculos: o alcance começa no fim do b8 (≥ .5 s), mão pela frente do rosto
+  if(k==='b8'){const bate=PL(qua,BATE_X,1.42,BATE_Z);P.armR=[[bt('b8',0),'rest'],[bt('b8',.34),bate.clone().add(V(0,0,.08))],...[0,1].flatMap(i=>[[bt('b8',.4+i*.3),bate],[bt('b8',.55+i*.3),bate.clone().add(V(0,0,.07))]]),[bt('b8',1.3),'rest']];if(b>2.25)P.armR=ocL();P.modeR='grip';P.olhar=b<.8?PL(qua,0,1.2,-.4):faceT();}
+  if(k==='b9'){P.armR=ocL();P.modeR='grip';
     P.mOpen=fala(t,'v05',.26);P.mCurve=L(-.05,.12,sm((t-F.v05-4.0)/.8));P.browDet=L(.25,.05,sm((t-F.v05-3)/1));}
   if(k==='b10'){P.mCurve=.15;P.nod=.15*pulso(b,.5,.8);P.browDet=0;}
   return P;}
@@ -158,12 +167,14 @@ function estadoCaio(t){const [k,b]=batida(t);const P=POSE0();const ps=posCaio(t)
     if(b>AP.vai){const ch=sm((b-AP.vai)/(AP.toca-AP.vai));P.slouch=L(P.slouch,.5,ch);
       P.armR=b<AP.toca?[[bt('b13',AP.vai),fr(.13,.62,.42)],[bt('b13',AP.toca),M]]:[[0,M]];
       P.modeR=b<AP.toca-.05?'relax':'aperto';P.apertoCurl=L(.45,1.0,sm((b-AP.toca+.05)/.15))+.12*pulso(b,AP.toca+.15,.25);}
-    if(b>AP.puxa&&b<AP.sobe+AP.dur)P.armL=[[0,fr(-.25,.2,.2)]];
+    {const ap=fr(-.25,.2,.2),jo=fr(-.13,.62,.42),fim=AP.sobe+AP.dur; /* apoio no chão para levantar: interpola (nunca [[0,pose]]) */
+      if(b>AP.puxa-.1&&b<fim)P.armL=[[bt('b13',AP.puxa-.1),jo],[bt('b13',AP.puxa+.3),ap]];
+      else if(b>=fim)P.armL=[[bt('b13',fim),ap],[bt('b13',fim+.45),'rest']];}
     if(b>9.6){const s=sm((b-9.6)/.6);P.mCurve=L(-.2,.3,s);P.browSad=L(.7,.4,s);}}
   if(k==='b14'){P.mCurve=.35;P.browSad=.35;const A=APERTO(t);P.armL=[[0,'rest']];
     if(b>LA.caioVe&&b<LA.teoVe+.6){P.olhar=faceL();P.browUp=L(.5,.8,sm((b-LA.caioVe)/.3));P.mCurve=.45;} // vê a Lara por cima do ombro do Téo
     else if(b>=LA.teoVe+.6&&b<5.4){P.olhar=faceT();}
     if(b<1.2){P.armR=[[bt('b14',0),maoAperto(caio,t)],[bt('b14',1.2),'rest']];P.modeR=b<.5?'aperto':'relax';P.apertoCurl=1;}
-    else if(b<3.0){const om=teo.localToWorld(V(-.2,1.15,0));P.armR=[[bt('b14',1.5),'rest'],[bt('b14',2.0),om],[bt('b14',2.6),om],[bt('b14',3.0),'rest']];P.modeR='relax';}
+    else if(b<3.3){const om=teo.localToWorld(V(-.2,1.15,0));P.armR=[[bt('b14',1.25),'rest'],[bt('b14',2.1),om],[bt('b14',2.6),om],[bt('b14',3.3),'rest']];P.modeR='relax';}
     else P.armR=[[0,'rest']];}
   return P;}
