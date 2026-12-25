@@ -1,6 +1,6 @@
 # Tesouro — E se você virasse um caçador de tesouros estilo Uncharted?
 Personagem e cenários ORIGINAIS (Capitão Rasgo). Final: final/tesouro.mp4 (80 s, 60,7 MB, commit f8f8ad5). Miniaturas em final/.
-Estúdio: https://claude.ai/artifact/QyjtmfQsuh9YUqfKr83JXJ (slug c22e4617-780a-4812-afaf-bc7779c10321, db notas/sons).
+Estúdio: apagado em 25/12 (a pedido do dono).
 NÃO agendado: Taisly respondeu PLAN_LIMIT_REACHED (plano não permite mais posts). Aguardando upgrade.
 Agendamento aprovado pelo dono: 27/12 8h BRT (11:00Z), 3 contas, previewTime 58000.
 - Título YT: E se você virasse um caçador de tesouros estilo Uncharted? 🗺️💰
