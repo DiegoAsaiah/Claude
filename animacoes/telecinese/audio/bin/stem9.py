@@ -4,7 +4,7 @@ import subprocess,numpy as np,json,sys,os
 R=48000; A='/home/user/claude/animacoes/telecinese/audio/'; TJ=json.load(open(A+'tempos-parte9.json'))
 T0=TJ['_parte']['inicio']; T=TJ['_parte']['dur']; N=int(R*T); TF=TJ['_parte']['tela_final_inicio']
 S='/home/user/claude/revisao/sfx/'
-ESC={'lapis-gira':'op1','cartao-entra':'op1','amb-osaka':'op1'}   # ESCOLHAS DO ASAIAH (op1 = provisório até ele escolher)
+ESC={'lapis-gira':'op1','cartao-entra':'op2','amb-osaka':'op1'}   # ESCOLHAS DO ASAIAH
 for a in sys.argv[1:]:
   k,v=a.split('='); ESC[k]=v
 def F(k): return S+k+'_'+ESC[k]+'.mp3'
