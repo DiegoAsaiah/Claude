@@ -10,3 +10,6 @@ cp $A/audio/vozes/*.mp3 $R/$A/audio/vozes/
 cp base/personagem-3d.js $R/base/
 cp base/node_modules/three/build/three.module.js base/node_modules/three/build/three.core.js $R/base/node_modules/three/build/
 touch $R/diario-pendente.txt
+# Anti-cache: cada montagem gera versão nova nos imports das cenas (senão o navegador mostra a cena antiga).
+V=$(date +%s)
+sed -i "s|'./comum/mundo.js'|'./comum/mundo.js?v=$V'|; s|'./comum/tempos.js'|'./comum/tempos.js?v=$V'|" $R/$A/cena0?-parte?.html

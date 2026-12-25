@@ -125,7 +125,7 @@ let DUR=161.8,visivel=-1,rwAtivo=false;
 const parteDe=t=>{let i=0;while(i<3&&t>=CEN[i+1][1])i++;return i;};
 function calcDur(){let k=0;while(k<4&&existe[k])k++;DUR=FIM[k-1];desenhaPartes();barra();desenha();pede();}
 Promise.resolve().then(calcDur);
-function carrega(i){if(i<0||i>3||!existe[i]||carregada[i])return;carregada[i]=true;pronto[i]=false;ultT[i]=null;FR[i].src="animacoes/rei-arthur/"+ARQ[i]+".html?previa=1&px="+pxPrevia();}
+function carrega(i){if(i<0||i>3||!existe[i]||carregada[i])return;carregada[i]=true;pronto[i]=false;ultT[i]=null;FR[i].src="animacoes/rei-arthur/"+ARQ[i]+".html?previa=1&v="+Date.now()+"&px="+pxPrevia();}
 // prévia: resolução interna = tamanho mostrado na tela (no máximo 1080×1920)
 const pxPrevia=()=>Math.max(.5,Math.min(1,Math.ceil($("tela").clientWidth*Math.min(devicePixelRatio||1,1.25)/1080*4)/4));
 function descarrega(i){if(!carregada[i])return;carregada[i]=false;pronto[i]=false;ultT[i]=null;FR[i].src="about:blank";}
