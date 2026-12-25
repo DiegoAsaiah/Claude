@@ -76,3 +76,33 @@ Tempos: cada parte tem a tabela MIN/FO em comum/ + cenaNN; vozes em audio/vozes,
 
 ## Sons (o cliente pediu: escolher sozinho; registrar cada escolha)
 Ver seção `sons` no fim (preenchida na etapa de som, com `escolha`).
+
+## sons
+Montagem: `python3 audio/bin/sons.py` (lê MIN/FO de fonte-cenaNN/c0N.js quando existe; partes 2–4 usam as batidas deste PLANO até serem animadas — re-rodar quando os tempos mudarem). `python3 audio/bin/sons.py baixar` refaz audio/bruto/. Saída: audio/stem_parteN.mp3 (efeitos + ambiente), audio/musica_parteN.mp3 e audio/musica.mp3 (1+2+3+4). Ambiente −5 dB e música −8 dB sob a fala; soma (efeitos+música) limitada a −12,5 dB em toda a janela de cada fala.
+Todas as fontes: Freesound, licença **CC0** (domínio público, sem atribuição obrigatória), prévias HQ conferidas como CC0 no download.
+| id | uso | fonte (freesound.org/s/N) | escolha |
+|---|---|---|---|
+| mus-lago | gancho, lago P2 b2–b6, final P4 b5–b8 (tema que volta) | 609657 szegvari "Slow Sad Mood Orchestral Strings Choir" | escolha |
+| mus-ascensao | P1 b3→fim (pico da subida no b7, espada sai); P2 b6 (ergue Excalibur) | 789398 SG80_MED1A "Inspiring Orchestral Soundtrack" | escolha |
+| mus-camelot | P2 b7–b10 (calor de Camelot) | 769807 soundsandrebounds "Lover and His Lass, Lute and Wood Flute" | escolha |
+| mus-sombra | P2 b10 (olhar), P3 b1–b6 | 610532 szegvari "Dark Sad Mood Orchestra Strings Piano Choir" | escolha |
+| mus-trama | P3 b6–fim, P4 b1–b2 | 639662 szegvari "Dark Myst Orchestra Strings Winds Organ Drums" | escolha |
+| mus-batalha | P2 b1, Camlann P4 b3–b4 | 594223 szegvari "Battle - Cinematic soundtrack" | escolha |
+| esp-raspa | espada deslizando na pedra (P1 b5, b7) | 770037 Vrymaa "Saber - Rubbing a pottery" | escolha |
+| esp-sai | espada solta da pedra / brilho do aço (P1 b7, P2 b6) | 581594 SamsterBirdies "Sword draw unsheathe" | escolha |
+| brilho / magia | brilho da espada, Dama, Excalibur erguida | 632344 adh.dreaming "Shimmer" / 877981 Qvantor "Whoosh Magic Sparkle" | escolha |
+| arfar | multidão arfa (P1 b7) | 264376 HowardV "small crowd gasp" | escolha |
+| vivas | cavaleiros saúdam (P1 b8) | 264377 HowardV "small crowd cheering" | escolha |
+| praca | multidão sem palavras; salão com eco (P1 b3+, P2 b7+, P3 b6) | 634880 brunoboselli "Generic Exterior Walla" | escolha |
+| vassoura / cavalo | estábulo (P1 b2) | 655375 "sweeping with straw broom" / 868302 "Horses - Snort; Distant" | escolha |
+| trombeta | trombeta longe (P1 b2, P2 b7) | 669298 Jorgemaca "Trumpet call" | escolha |
+| lago / corvos / vento | água do lago, corvos longe, vento | 528067 laughatlantic / 26959 a1234 / 327771 Jeffreys2 | escolha |
+| borbulha / aguas | água borbulha, Dama sobe e afunda, mão afunda | 161717 PPWEISS "waterFLOSH" / 693542 dannyraye "Splooshes 2" | escolha |
+| passos | armaduras, passos (com eco no salão) | 770083 Vrymaa "Footsteps Knight team, castle hall" | escolha |
+| escudo / choque1 / choque2 / quebra | espadas batendo, lâmina parte, pedaço cai | 588278 marchelonia / 364531 Christopherderp / 326868 JohnBuhr / 518731 Ashley12275 | escolha |
+| batalha / trompa | cama de batalha, trompa de Camlann | 175951 freefire66 "SwordBattle2" / 886007 MalikArsYasakani | escolha |
+| grilos / tocha | jardim à noite | 662882 Solar01 / 848457 lfyaudio "Torch 3" | escolha |
+| madeira | mesa redonda racha (P3 b7) | 669457 EricsSoundschmiede "wood cracking" | escolha |
+| gira / mergulho | espada jogada gira e cai no lago (P4 b6) | 877983 Qvantor "Whoosh Swirl Spinning" / 470164 Atrius1 "33_Splash" | escolha |
+| remo | barco até Avalon (P4 b7) | 588308 Fenodyrie "rowing boat rear wave" | escolha |
+Medido (1ª montagem): pico de efeitos+música sob fala −12,5 dB nas 4 partes. Em aberto: nenhuma nota do cliente ainda; P2 soma 41,8 s nas batidas mínimas (PLANO diz ~42,8).

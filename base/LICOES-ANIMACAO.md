@@ -135,6 +135,10 @@ Modelo pronto: revisao/index.html + revisao/montar.sh (copiar e trocar as tabela
 - Som-chave recorrente (placa REGRA) é o mesmo em todas as aparições; troca em todos os stems quando o cliente escolhe.
 - Vozes de fundo/multidão sem palavras.
 - Stem só é montado depois que a revisão aprova a animação com tempos finais.
+- Quando o cliente manda escolher sozinho: só fontes CC0 (Freesound, filtro "Creative Commons 0"; a página de busca e as prévias -hq.mp3 abrem sem chave), conferir "publicdomain/zero" na página de cada som e registrar id + licença na seção `sons` do PLANO.
+- Stem fácil de re-temporizar: todo evento como (batida, segundos depois do início) e tabelas MIN/FO lidas do c0N.js; partes ainda não animadas usam as batidas do PLANO e é só rodar de novo (modelo: animacoes/rei-arthur/audio/bin/sons.py).
+- Música e efeitos em arquivos separados, mas o limitador de −12,5 dB é calculado sobre a SOMA dos dois e aplicado igual nos dois (senão a soma passa de −12,5). Música −8 dB sob fala, ambiente −5 dB.
+- Guardar em audio/bruto/ só o trecho usado de cada fonte (trilhas longas pesam).
 
 ## 11. Erros que o cliente pegou
 | Erro | Causa | Como evitar |
