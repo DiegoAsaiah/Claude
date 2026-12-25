@@ -229,3 +229,11 @@ Modelo pronto: revisao/index.html + revisao/montar.sh (copiar e trocar as tabela
 - O detector não troca o olho: roupa, cabelo, mão invertida e rosto ainda se conferem em quadros.
 - Correção da parte 8 (25/12): troca de pose, de caminho ou de alvo do olhar dentro de `if`/`?:` sem chaves é a causa nº 1 dos saltos do checa-velocidade. Sempre interpole (chaves bt, Bezier com sm, pesos sm). Rodapé contínuo no vão de porta vira atravessamento de canela.
 - Correção da parte 7 (25/12): (1) câmera que anda exige `cortes`+`soCortes:true` no gancho, senão o checa-velocidade acusa centenas de cortes falsos; (2) objeto que o personagem tem que atravessar (carro, porta) precisa ser oco de verdade; (3) mistura de vários alvos de mão: lerp em sequência, não média; (4) quando a mão troca de "dono" (porta → resgate, resgate → descanso), a mistura parte de onde a mão está.
+
+## Rei Arthur (25/12) — lições gerais
+- Câmera ANTES do `anima` (as pupilas usam a posição da câmera); se a câmera depende do personagem, posicionar, animar, recalcular e animar de novo.
+- Chamar `P.anima(0)` ao criar o ator (sem isso a boca, esfera de raio 1, aparece gigante).
+- Captura "igual à anterior": antes de suspeitar de cache, procurar erro de JS no trecho (um `//` engolindo uma declaração quebra só aquela batida).
+- Troca de alvo do olhar sempre por mistura (`mixV(a,b,t,t0,.5)`); polo de cotovelo nunca null→vetor num quadro (fixar no reset).
+- Pegada de cabo com `quatCabo(eixo,palma)`: a palma não pode ficar paralela ao eixo nem vir de (corpo−cabo) quando o cabo passa sobre a cabeça (vira num quadro); usar direção fixa do corpo e arco de lado.
+- Vozes Gemini: com 429 no modelo padrão, usar MODELO=gemini-2.5-flash-preview-tts; passar ao whisper um array float32, não o arquivo; cortar falas por alinhamento palavra a palavra com o roteiro.

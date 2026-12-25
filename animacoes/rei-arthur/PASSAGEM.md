@@ -10,12 +10,13 @@ Antes de mexer em qualquer coisa, ler os arquivos obrigatórios do CLAUDE.md. De
 - teste-elenco.html: silhuetas e pupilas conferidas.
 - Parte 1: fonte-cena01/c01.js. Montar com `sh fonte-cena01/monta.sh` (gera cena01-parte1.html). O arquivo carrega e renderiza sem erro. Duração ≈ 51,7 s.
 
-## Parte 1: problemas abertos
-1. Reposicionei a pedra e a câmera: os cavaleiros ficam em meia-lua atrás da pedra, e quem puxa a espada fica em z≈−0,55, de frente para a câmera. Ainda não conferi na folha de contato, porque a última captura parecia igual à anterior (talvez cache). Capturar de novo com `node base/captura.mjs animacoes/rei-arthur/cena01-parte1.html 540 960 60 1 <saída> 2,6,10,...` e conferir.
-2. Estábulo (b2): conferir se o cabo da vassoura ainda atravessa o corpo (já mudei base e topo para a frente).
-3. Gancho (b1): o close no Arthur velho está apertado demais. Afastar a câmera para mostrar a espada fincada e o lago.
-4. Ainda não rodei checa-colisao e checa-velocidade.
-5. Corrigido em mundo.js: ator() agora chama P.anima(0) ao criar. Antes disso, a boca (esfera de raio 1) aparecia gigante na tela.
+## Parte 1: estado (produtor 2, 25/12)
+- Bug real achado: no b2 o `const eixo` estava DENTRO de um comentário `//` (a cena quebrava no estábulo; por isso a captura "parecia igual"). Corrigido com `/* */`.
+- Câmeras refeitas: gancho afastado (lago e Arthur inteiros; a Excalibur fincada ainda aparece pouco: conferir), close do b7 por baixo com a espada acima da cabeça, b9/b10 mais abertos (Merlin inteiro).
+- Pedra da praça menor e deslocada para a frente (mundo.js), quem puxa em z −0,42/−0,45, caminho do Arthur reto em z −0,42; cav2 e cav3 fora do caminho do Merlin/Arthur; recuo do cav0 para (−0,75, −1,2).
+- Olhares trocam de alvo com `mixV` (sm 0,5 s); polo dos cotovelos fixo no reset; palma da pegada com direção fixa do corpo; arco da espada de lado (eixo nunca paralelo à palma).
+- Detectores agora: colisão 2 achados (32,3–32,9 mão E 1,1 cm acima do máx; 33,27 antebraço D 2 cm num tubo de contorno), velocidade 3 (28,97 mão E 3,4 m/s no alcance; 29,2 parada dos cotovelos 42 m/s²; 41,73 cotovelo E ao baixar a espada). Faltam corrigir/explicar esses 5 e conferir quadros de novo (folha a 1 fps).
+- Especialistas, revisor, som e estúdio: NÃO começados.
 
 ## Falta
 - roteiro.md (folha de batidas), as Partes 2–4 (cenários: Camelot, salão com a Távola, jardim à noite, a Dama saindo da água, Camlann, barco), os especialistas (mãos → corpo → movimento → olhos, registrados em REVISAO.md), a revisão do revisor-asaiah, o som (trilha e efeitos a −12,5 dB sob a voz, registrados na seção `sons` do PLANO com `escolha`), o estúdio vertical revisao-rei-arthur/ (LICOES §8) com teste Playwright, e montar.sh.

@@ -248,7 +248,7 @@ export const PEDRA_TOPO = .32; // altura do topo da bigorna (onde a espada entra
 export function praca(cena, x0) { const g = new THREE.Group(); g.position.x = x0; cena.add(g);
   chaoM('#9a8e7a', 40, 30, g, [0, 0, 0]);
   const R = rnd(5); for (let i = 0; i < 60; i++) { const c = caixa(.5 + R() * .3, .02, .4 + R() * .3, R() > .5 ? '#8a7e6a' : '#a89c86', g, [-8 + R() * 16, .01, -6 + R() * 12], 0); c.castShadow = false; }
-  pedra(g, [0, .05, 0], [.6, .2, .5], '#7a7670', 11); caixa(.4, .1, .2, '#3a3c42', g, [0, .27, 0], .01); caixa(.24, .08, .14, '#3a3c42', g, [0, .19, 0], .01); // pedra baixa + bigorna (topo y=.32)
+  pedra(g, [0, .05, .16], [.42, .18, .24], '#7a7670', 11); caixa(.4, .1, .2, '#3a3c42', g, [0, .27, 0], .01); caixa(.24, .08, .14, '#3a3c42', g, [0, .19, 0], .01); // pedra baixa + bigorna (topo y=.32)
   // igreja
   caixa(8, 5, 2, '#b8ae9a', g, [0, 2.5, -9], .03); const tel = peca(new THREE.ConeGeometry(5.2, 2.4, 4), '#6a4a3a', g, [0, 6.2, -9], .03); tel.rotation.y = Math.PI / 4; tel.scale.z = .45;
   caixa(1.6, 9, 1.6, '#b0a690', g, [-3.2, 4.5, -8.2], .03); peca(new THREE.ConeGeometry(1.3, 2.2, 4), '#6a4a3a', g, [-3.2, 10.1, -8.2], .03).rotation.y = Math.PI / 4;
