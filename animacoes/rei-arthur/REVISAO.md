@@ -61,3 +61,11 @@ Batidas: b1 0 (jardim, de mãos dadas) · b2 4,4 (close Guinevere, g01) · b3 7,
 - Tiara da Guinevere parece flutuar acima do cabelo (posição em mundo.js, comum: não mexido).
 - b4 de frente: o rosto dela fica quase de perfil ao olhar para o Arthur; o rosto aparece de frente no contraplano do b5.
 - Revisor-asaiah ainda não passou; som da P3 precisa ser re-rodado com os tempos finais.
+
+## Parte 2 (cena02-parte2.html, 41,8 s)
+
+Batidas: b1 0 · b2 4,0 · b3 7,8 · b4 10,8 · b5 15,8 · b6 18,8 · b7 22,2 · b8 28,8 · b9 32,2 · b10 37,6 → fim 41,8.
+Detectores: checa-colisao 41 achados → 0; checa-velocidade → 0.
+Correções principais: pedras/juncos da margem removidos do lago só neste arquivo (caminho do Merlin); Dama recuada para z −2,25 (o chão do lago vai até z −2) e começa submersa (não surge do nada); palmas da Dama e Excalibur do Arthur trazidas para o alcance (folga 18 cm → 0); soltura da espada sem quatRelax (tranco 77 m/s²); cadeiras com assento baixo e encosto atrás + cavaleiros 6 cm para fora (coxas atravessavam); ordem do salão: Arthur posicionado antes dos que olham para ele (alvo do ombro com 1 quadro de atraso); câmeras: reação do Arthur menos apertada, close da Guinevere pelo lado livre (a cabeça do Arthur tapava).
+Especialistas (mãos → corpo → movimento → olhos) aplicados por mim; folha de contato nova e closes a 1280 px conferidos.
+Em aberto: tiara (mundo.js) de lado parece um palito; chão do lago (mundo.js) avança até z −2.

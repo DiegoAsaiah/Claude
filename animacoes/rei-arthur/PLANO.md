@@ -38,7 +38,7 @@ Tempos: cada parte tem a tabela MIN/FO em comum/ + cenaNN; vozes em audio/vozes,
 | b8 | 4,6 | a08 | Plano aberto: espada erguida, cavaleiros se curvam |
 | b9 | 3,8 | m01 | Merlin entra andando pela direita (visível desde o início); Arthur olha para ele antes; Merlin fala |
 | b10 | 6,9 | a09 | Dois planos: Merlin e Arthur, 3/4, Merlin acena com a cabeça; Arthur sorri em duas batidas |
-### Parte 2 · cena02-parte2.html · ~42,8 s (Excalibur e Camelot)
+### Parte 2 · cena02-parte2.html · 41,8 s (soma real das batidas) (Excalibur e Camelot)
 | b | min | fala | plano / ação |
 |---|---|---|---|
 | b1 | 4,0 | a10 | Batalha de dia: Arthur rei golpeia o escudo de um inimigo; a lâmina parte (pedaço gira e cai no chão); ele olha a espada quebrada |
@@ -105,4 +105,4 @@ Todas as fontes: Freesound, licença **CC0** (domínio público, sem atribuiçã
 | madeira | mesa redonda racha (P3 b7) | 669457 EricsSoundschmiede "wood cracking" | escolha |
 | gira / mergulho | espada jogada gira e cai no lago (P4 b6) | 877983 Qvantor "Whoosh Swirl Spinning" / 470164 Atrius1 "33_Splash" | escolha |
 | remo | barco até Avalon (P4 b7) | 588308 Fenodyrie "rowing boat rear wave" | escolha |
-Medido (1ª montagem): pico de efeitos+música sob fala −12,5 dB nas 4 partes. Em aberto: nenhuma nota do cliente ainda; P2 soma 41,8 s nas batidas mínimas (PLANO diz ~42,8).
+Medido (1ª montagem): pico de efeitos+música sob fala −12,5 dB nas 4 partes. Em aberto: nenhuma nota do cliente ainda; P2 corrigida para 41,8 s (soma real).
