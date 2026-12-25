@@ -62,6 +62,10 @@ const resp = (t, s = 0) => Math.sin(t * 1.9 + s) * .012;
 // mãos num cabo: devolve as chaves para o braço e a orientação; w = peso (0 descanso → 1 no cabo)
 function maoNoCabo(A, s, C, eixo, palma, t0, t1, esc) { const q = quatCabo(eixo, palma, s); const Wr = punhoPara(C, q, esc); const k = s > 0 ? 'armR' : 'armL';
   A.E[k] = [[t0, A.E[k][0][1]], [t1, Wr]]; A.E[s > 0 ? 'modeR' : 'modeL'] = 'aperto'; return q; }
+// mesma coisa com o polegar invertido no começo (v=0: polegar para -eixo) e girando pela palma até a pegada normal (v=1)
+const LADOJ = .35;
+function maoNoCaboV(A, s, C, eixo, palma, v, t0, t1, esc) { const q = quatCabo(eixo.clone().negate(), palma, s).multiply(new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), s * Math.PI * v)); const Wr = punhoPara(C, q, esc); const k = s > 0 ? 'armR' : 'armL';
+  A.E[k] = [[t0, A.E[k][0][1]], [t1, Wr]]; A.E[s > 0 ? 'modeR' : 'modeL'] = 'aperto'; return q; }
 // palma virada para dentro (para a outra mão): com as duas palmas para o corpo o punho dobrava 90° e o punho da manga cortava a mão (nota 20,58 'silhuetas estranhas na espada')
 const palmaLado = (A, palma, s, k = 1) => palma.clone().normalize().addScaledVector(V(1, 0, 0).applyQuaternion(A.g.quaternion).setY(0).normalize(), LADO * k * s).normalize();
 const LADO = .9;
@@ -73,12 +77,12 @@ function espPose(t) { // centro do cabo e eixo (para onde a lâmina aponta)
   if (t >= AP.aPuxa) { const u = sm((t - AP.aPuxa) / (AP.aSai - AP.aPuxa)); const tranco = t < AP.aPuxa + .5 ? 0 : u; C.y = H0 + SAIDA * Math.pow(tranco, 1.4); }
   if (t >= AP.aErgue) { const u = sm((t - AP.aErgue) / (AP.aErgueF - AP.aErgue)); const ang = u * Math.PI; // gira pela frente: lâmina para baixo → para a frente → para cima
     eixo = V(Math.sin(ang) * .6, -Math.cos(ang), Math.sin(ang) * .2).normalize(); /* arco de lado: eixo nunca paralelo à palma (antes degenerava em ang=π/2) */ { const S0 = V(PRX, H0 + SAIDA, 0), K = V(PRX - .02, 1.12, .02), E0 = V(PRX - .04, .98, .04); C = S0.multiplyScalar((1 - u) * (1 - u)).add(K.multiplyScalar(2 * u * (1 - u))).add(E0.multiplyScalar(u * u)); /* Bezier: termina na frente do peito (abaixo do queixo, ~30 cm à frente), lâmina para cima (mais perto do rosto o cotovelo subia ao lado do queixo; mais alto o braço não alcançava) */ } /* arco para a frente: longe do queixo */ /* cabo ao lado do rosto (lado oposto à câmera do close): na frente tapava o rosto; com 1,42/−.28 o antebraço passava na boca (32,3–33,1) */ }
-  if (t >= AP.aBaixa) { const r0 = cl((t - AP.aBaixa) / (AP.aBaixaF - AP.aBaixa)), u = sm(r0), uy = sm(cl((r0 - .3) / .7)); /* primeiro afasta do rosto, depois desce */ const y0 = C.y; C.lerp(V(PRX - .08, .9, -.1), u); C.y = L(y0, .9, uy); /* perto do centro: a mão E cruzando muito esticava o braço até o limite (cotovelo 50 m/s² em 42,1) */ /* baixa pela frente, longe da cabeça (antes a mão E entrava 12 cm na cabeça em 41,87) */ eixo.lerp(V(-.2, .95, .2), u).normalize(); }
+  if (t >= AP.aBaixa) { const r0 = cl((t - AP.aBaixa) / (AP.aBaixaF - AP.aBaixa)), u = sm(r0), uy = sm(cl((r0 - .3) / .7)); /* primeiro afasta do rosto, depois desce */ const y0 = C.y; C.lerp(V(PRX + .0, .95, -.01), sm(cl(r0 * 1.6))) /* afasta do rosto mais cedo (folga 1,5 cm em 41,9) */ /* nota 51,26: ~22 cm à frente do peito e do lado direito (antes 8 cm: mão dentro do corpo) */; C.y = L(y0, .9, uy); /* perto do centro: a mão E cruzando muito esticava o braço até o limite (cotovelo 50 m/s² em 42,1) */ /* baixa pela frente, longe da cabeça (antes a mão E entrava 12 cm na cabeça em 41,87) */ eixo.lerp(V(-.2, .95, .2), u).normalize(); }
   return { C, eixo };
 }
 // pontos de pegada do quadro (para o medidor de contato do detector: caixa de objeto inclinado engole a mão e não mede nada)
 const ALV = {};
-const MD = .064, ME = .036; /* 10,2 cm entre os centros das mãos; a E fica perto do meio (mais longe ela não alcança com a espada no alto, 32,2–33,1) */ const mdArthur = t => L(MD, 0, sm((t - AP.aBaixa - .3) / .8)); // meia distância das mãos no cabo (punho ~9 cm: com ±4,2 cm as mãos se atravessavam)
+const MD = .064, ME = .026; /* 10,2 cm entre os centros das mãos; a E fica perto do meio (mais longe ela não alcança com a espada no alto, 32,2–33,1) */ const mdArthur = t => L(MD, 0, sm((t - AP.aBaixa - .3) / .8)); // meia distância das mãos no cabo (punho ~9 cm: com ±4,2 cm as mãos se atravessavam)
 // ===================== ATUAÇÃO POR QUADRO =====================
 function prepara(t, k, b) {
   const all = [AV, AJ, MER, ...CAV]; all.forEach(reset);
@@ -124,11 +128,13 @@ function praçaAtua(t, k, b) {
   // pegada nas duas mãos (desde alcançar até baixar a espada)
   let qR = null, qL = null, w = 0, wL = 0;
   if (t >= AP.aVai) {
-    const palma = AJ.g.localToWorld(V(0, 0, -1)).sub(AJ.g.position).setY(0); /* direção fixa do corpo: com a espada acima da cabeça (corpo−cabo) virava e as mãos giravam num quadro */
+    const palma = AJ.g.localToWorld(V(0, 0, 1)).sub(AJ.g.position).setY(0); /* palma (lado de dentro da mão → cabo) para a FRENTE: punho atrás do cabo, do lado do corpo, nós dos dedos para a câmera (nota 30,03) */ /* direção fixa do corpo: com a espada acima da cabeça (corpo−cabo) virava e as mãos giravam num quadro */
     const kAJ = 1 - sm((t - AP.aSai + .8) / .6); /* espada saindo: palmas voltam para o corpo (virada para dentro o antebraço E cruzava o D com a espada no alto, 32,3–33) */
     const mdR = mdArthur(t); /* ao baixar, só a direita segura: desliza para o meio do cabo (antes ficava encostada na guarda: nota 44,18 'pegada errada') */
     const pR = sp.C.clone().addScaledVector(sp.eixo, mdR), pL = sp.C.clone().addScaledVector(sp.eixo, -ME);
-    qR = maoNoCabo(AJ, 1, pR, sp.eixo, palmaLado(AJ, palma, 1, kAJ), AP.aVai, AP.aToca, ESCJ); qL = maoNoCabo(AJ, -1, pL, sp.eixo, palmaLado(AJ, palma, -1, kAJ), AP.aVai, AP.aToca, ESCJ);
+    /* nota 30,03 'mãos invertidas': pegada normal = polegares para cima (para o pomo com a lâmina para baixo); durante a virada as mãos giram junto e terminam com o polegar para a lâmina (para cima) */
+    const vira = t < AP.aErgue ? 0 : sm((t - AP.aErgue) / (AP.aErgueF - AP.aErgue));
+    qR = maoNoCaboV(AJ, 1, pR, sp.eixo, palmaLado(AJ, palma, 1, kAJ * LADOJ), vira, AP.aVai, AP.aToca, ESCJ); qL = maoNoCaboV(AJ, -1, pL, sp.eixo, palmaLado(AJ, palma, -1, kAJ * LADOJ), vira, AP.aVai, AP.aToca, ESCJ);
     w = sm((t - AP.aVai) / (AP.aToca - AP.aVai)); wL = w; E.apertoCurl = L(.45, 1.15, w); const pz = sm((t - AP.aErgue) / .6) * (t >= AP.aErgue ? 1 : 0); E.poloR = V(1, -.7, -.2).lerp(V(.6, -1, -.5), pz); E.poloL = V(-1, -.7, -.2).lerp(V(-.6, -1, -.5), pz); /* espada no alto: cotovelos para baixo e para trás (com o polo antigo o IK virava o cotovelo E num quadro ao baixar) */
     if (t >= AP.aBaixa) { /* ao baixar: só a direita segura; a esquerda solta (já parada no cabo) e volta ao descanso em 1,4 s. Descer com as duas fazia o cotovelo E dar tranco (42,1) */
       const s0 = espPose(AP.aBaixa), pL0 = s0.C.clone().addScaledVector(s0.eixo, -ME); qL = quatCabo(s0.eixo, palmaLado(AJ, palma, -1, 0), -1);
@@ -137,8 +143,8 @@ function praçaAtua(t, k, b) {
   // corpo durante o puxão: agacha um pouco, puxa para trás e para cima
   const puxa = t >= AP.aToca && t < AP.aErgue ? 1 : 0;
   const esforco = sm((t - AP.aPuxa) / .4) * (1 - sm((t - AP.aSai) / .3)) * (t >= AP.aPuxa ? 1 : 0);
-  E.agacha = .34 * sm((t - AP.aVai) / .6) * (1 - sm((t - AP.aPuxa - .5) / 1.2)); E.slouch = .3 * sm((t - AP.aVai) / .6) * (1 - sm((t - AP.aPuxa) / 1.0)) - .12 * esforco;
-  { const ol = sm((t - AP.aSai + 1.2) / .8) * (1 - sm((t - AP.aErgueF) / .8)); E.nod -= .3 * ol; /* olha a espada subir: queixo para cima e para trás (o antebraço passava rente ao queixo) */ }
+  E.agacha = .34 * sm((t - AP.aVai) / .6) * (1 - sm((t - AP.aPuxa - .5) / 1.2)); E.slouch = .3 * sm((t - AP.aVai) / .6) * (1 - sm((t - AP.aPuxa) / 1.0)) - .12 * esforco - .13 * sm((t - AP.aSai + 1.0) / .6) * (1 - sm((t - AP.aErgueF + .2) / .6)); /* inclina para trás enquanto a espada passa na frente do rosto (antebraço E na boca, 32,4) */
+  { const ol = sm((t - AP.aSai + 1.2) / .8) * (1 - sm((t - AP.aErgueF) / .8)); E.nod -= .5 * ol; /* .3→.5: com a pegada normal o antebraço E passava na boca (32,4) */ /* olha a espada subir: queixo para cima e para trás (o antebraço passava rente ao queixo) */ }
   E.browDet = .6 * esforco; E.mCurve = -.15 * esforco; E.semPiscar = esforco > .2; E.shrug = .4 * esforco;
   // reação: surpresa → sorriso (duas batidas)
   if (t >= AP.aSai) { const s1 = sm((t - AP.aSai) / .4), s2 = sm((t - bt('b7', 3.6)) / .5); E.eyeOpen = 1 + .18 * s1 * (1 - s2); E.browUp = .1 + .7 * s1 - .3 * s2; E.mOpen = .25 * s1 * (1 - s2); E.mCurve = L(.05, .55, s2); }
