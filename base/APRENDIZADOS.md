@@ -39,7 +39,7 @@
 - Mixagem: efeitos baixam 5 dB sob fala, com limitador.
 
 ## Aprendido no Short "O Botão Proibido" (dez/2026)
-- Cabelo: seguir animacoes/telecinese/guia-cabelo.md (cabelo:'fios', cabeloTipo, cabeloFundo escuro). Ele cobra se esquecer.
+- Cabelo: seguir base/CABELO.md (cabelo:'fios', cabeloTipo, cabeloFundo escuro). Ele cobra se esquecer.
 - Apertar botão: mão virada para baixo, dedo indicador reto (modo 'aperta'). Apontar: modo 'aponta'.
 - Queda: ir direto ao chão/sentado, nunca "travar em pé" antes de cair.
 - Reação a algo atrás: virar tronco + cabeça, acenar com mão aberta, esperar a resposta, depois voltar à ação. Nada de pose estranha de braço pra frente/pra cima.
@@ -118,3 +118,9 @@
 - Gemini TTS: Iara funcionou com Kore; Gacrux e Sulafat cortaram falas. Cota 429 → esperar 90 s. Para transcrição, gemini-2.5-flash deu 404; usar gemini-flash-latest.
 - Exportação longa estoura o tempo do segundo plano: renderizar em /tmp e terminar concat/mux à mão.
 - Revisão detalhada (animação, som, design) por subagente pegou bugs que passaram (sobreposição de voz).
+
+## Lições do short Veridiana (26/12)
+- Estilo testado: stickman estilizado e expressivo (fora do padrão 3D toon); estúdio híbrido 3D/2D de 72 s.
+- Estúdio em arquivo único: Three.js e voz embutidos (roda offline, sem fetch); versão para PC e versão de página.
+- Voz Gemini (Achird); legendas no tempo medido da fala.
+- Revisor automático roda em segundo plano e pausa ao tocar (antes travava o Play).

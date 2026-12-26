@@ -11,6 +11,7 @@
 - `captura.mjs` — gera os quadros PNG de qualquer página (three.js/Canvas) no Chromium.
 - `pers.mjs` — exporta só o personagem em poses, para conferir.
 - `blank.html`, `package.json` (three.js).
+- **Regras e aprendizados: comece por `base/LEIA-PRIMEIRO.md` (obrigatório).**
 
 ## Testes (`testes/`)
 - `teste-three.mjs` — confere se o three.js roda (WebGL).
