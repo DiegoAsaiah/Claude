@@ -1,7 +1,7 @@
 # Mix do short Reflexo (30 s, loop). Rodar da raiz: python3 shorts/reflexo/som/fonte/mix.py (depois de sintese.py e da voz)
 # ===== TABELA DE TEMPOS (s) — ajustar aqui quando a animação travar =====
 MUSICA='opcoes/musica_1.wav'   # escolhida: pizzicato "na ponta dos pés" (mistério cômico, a mais leve sob a fala)
-VOZ={'f1_ue':0.55,'f3_atrasado':5.6,'f6_imitando':14.9,'f8_reflexo_bomdia':21.4,'f8_bomdia':22.5,'f10_ese':28.25}
+VOZ={'f1_ue':1.45,'f3_atrasado':6.25,'f6_imitando':16.5,'f8_reflexo_bomdia':22.3,'f8_bomdia':23.3,'f10_ese':28.25}  # = FALAS da cena.html
 FX=[  # (arquivo, tempo, ganho dB, duração máx ou None)
  ('escova',0.0,-9,2.4),('plim',3.2,-12,None),('whoosh',5.2,-10,None),('comico',9.0,-8,None),
  ('grave',11.8,-6,None),('coracao',14.6,-6,None),('rangido',18.6,-10,None),('sino_invertido',19.9,-10,None),

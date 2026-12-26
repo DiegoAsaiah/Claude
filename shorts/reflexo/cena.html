@@ -29,13 +29,13 @@ import { criaPersonagem3D, tk } from '/base/personagem-3d.js';
 import { ajustaMao, fechaDedos } from '/base/pegada.js';
 
 // ===== FALAS (o som ajusta aqui: [início s, duração s, quem, texto]) — quem: tito | reflexo | voz (narração, sem boca)
-const FALAS = [
-  [1.45, .60, 'tito', '...Ué?'],
-  [7.25, .95, 'tito', 'Tá... atrasado?'],
-  [16.5, 1.20, 'tito', 'Você tá... me imitando?'],
-  [22.3, .70, 'reflexo', 'Bom dia!'],
-  [23.3, .90, 'tito', '...Bom dia?'],
-  [28.9, 1.05, 'voz', 'E se o seu reflexo...']];
+const FALAS = [  // = VOZ do som/fonte/mix.py; durações = voz/falas.json
+  [1.45, .55, 'tito', '...Ué?'],
+  [6.25, 1.91, 'tito', 'Tá... atrasado?'],
+  [16.5, 2.53, 'tito', 'Você tá... me imitando?'],
+  [22.3, .96, 'reflexo', 'Bom dia!'],
+  [23.3, .88, 'tito', '...Bom dia?'],
+  [28.25, 1.64, 'voz', 'E se o seu reflexo...']];
 
 const DUR = 30; window.DUR = DUR;
 const q = new URLSearchParams(location.search), W = +q.get('w') || 540, H = +q.get('h') || 960;
@@ -128,7 +128,7 @@ const olhosDe = R => R.P.grupo.localToWorld(OLHO.clone());
 // ======================================================================= ATUAÇÃO (uma tabela de tempos; o reflexo usa a mesma com t deslocado)
 // Folha de tempos (Tito real) — quem · ação · antecipação · ação · segura · volta
 //  0,0–1,0 escova · 1,0–1,45 abaixa a escova p/ o queixo · "Ué?" 1,45 · 2,5–3,35 olha a escova · 3,8–4,9 reação (olhos) · 4,6–5,3 escova desce p/ baixo
-//  5,6–6,2 levanta a mão esq. (empurra) · segura até 7,6 · 7,6–8,1 desce · "Tá... atrasado?" 7,25 · 8,2–9,1 careta · 10,2–11,0 reação à careta do reflexo
+//  5,6–6,2 levanta a mão esq. (empurra 6,2–7,6) · segura até 7,5 · 7,5–8,35 desce · "Tá... atrasado?" 6,25 · 8,2–9,1 careta · 10,2–11,0 reação à careta do reflexo
 //  11,35–11,75 piscadinha · 12,8–14,4 congela (respira, olhos mexem) · 14,6–15,4 chega perto · "me imitando?" 16,5 · 17,6–18,0 volta
 //  18,0–18,4 vira · 18,3–19,0 sai (2 passos) · 18,9–19,3 vira p/ o espelho · 19,9–20,8 reação ao aceno · 20,8–21,1 vira · 21,0–21,9 volta (2 passos) · 21,8–22,2 vira
 //  22,1–22,6 aponta (mão esq.) · segura até 24,0 · 24,0–24,5 desce · "Bom dia?" 23,3 · 28,3–29,0 sobe a escova p/ a boca · 29,0–30 escova (= quadro 0)
@@ -150,7 +150,7 @@ function estado(t) {
     P.slouch = tk(t, [[3.8, 0], [3.9, .05], [4.1, -.18], [4.9, -.18], [5.3, 0]]); }
   // batida 3: levanta a mão esquerda (palma p/ o espelho)
   const MAO_UP = () => TL(-.2, 1.3, .3);
-  if (t >= 5.45 && t < 8.4) { P.armL = [[5.45, 'rest'], [6.3, MAO_UP()], [7.5, MAO_UP()], [8.35, 'rest']]; P.modeL = t > 5.6 && t < 8.1 ? 'empurra' : undefined; P.browUp = .5; P.eyeOpen = 1.05;
+  if (t >= 5.45 && t < 8.4) { P.armL = [[5.45, 'rest'], [6.3, MAO_UP()], [7.5, MAO_UP()], [8.35, 'rest']]; P.modeL = t > 6.2 && t < 7.6 ? 'empurra' : undefined; P.browUp = .5; P.eyeOpen = 1.05;
     if (t > 7.2) { P.browDet = tk(t, [[7.2, 0], [7.4, .35]]); P.faceX = tk(t, [[7.2, 0], [7.5, -.08]]); } }
   // batida 4: careta rápida (com antecipação) e volta séria
   if (t >= 8.1 && t < 9.5) { const c = tk(t, [[8.2, 0], [8.45, 1], [8.9, 1], [9.15, 0]]);
@@ -175,8 +175,9 @@ function estado(t) {
       P.slouch = tk(t, [[19.9, 0], [20.05, -.25], [20.8, -.1]]); } }
   // batida 8: aponta com o dedo reto (mão esq.), fala "Bom dia?"
   const APONTA = () => TL(-.13, 1.18, .36);
-  if (t >= 21.8 && t < 24.7) { P.armL = [[21.95, 'rest'], [22.7, APONTA()], [23.95, APONTA()], [24.65, 'rest']]; P.modeL = t > 22.1 && t < 24.5 ? 'aponta' : undefined;
-    P.eyeOpen = 1.25; P.browUp = .8; P.mCurve = -.3; P.semPiscar = t < 22.4;
+  if (t >= 21.0 && t < 24.75) { const LIVRE = () => TL(-.2, .97, .14), RECUA = () => TL(-.2, 1.02, .12); // volta andando com a mão acima da bancada; desce recuando (não corta a bancada)
+    P.armL = [[21.0, 'rest'], [21.45, LIVRE()], [21.95, LIVRE()], [22.7, APONTA()], [23.95, APONTA()], [24.3, RECUA()], [24.72, 'rest']]; P.modeL = t > 22.1 && t < 24.5 ? 'aponta' : undefined;
+    if (t >= 21.8) { P.eyeOpen = 1.25; P.browUp = .8; P.mCurve = -.3; P.semPiscar = t < 22.4; }
     if (t > 23.2) { P.browSad = tk(t, [[23.2, 0], [23.5, .4]]); P.mCurve = -.1; } }
   // batida 9: encara o espelho
   if (t >= 24.6 && t < 28.6) { P.eyeOpen = 1.1; P.browUp = tk(t, [[24.6, .8], [25.4, .3]]); P.browDet = tk(t, [[24.6, 0], [25.4, .3], [27.6, .3], [28.4, 0]]); P.mCurve = -.1; }
@@ -216,7 +217,7 @@ function poeGrupo(R, S) { const g = R.P.grupo; g.position.copy(S.pos); g.quatern
 function poseEscova(R, nome, t) { const g = R.P.grupo, LT = (x, y, z) => g.localToWorld(V(x, y, z)), dir = (x, y, z) => V(x, y, z).applyQuaternion(g.quaternion).normalize();
   if (nome === 'BOCA') { const d = dir(-1, 0, .28); return { C: LT(0, 1.21, .2).addScaledVector(d, -.112), Q: qBase(d, V(0, 1, 0)) }; }
   if (nome === 'QUEIXO') return { C: LT(.12, 1.02, .3), Q: qBase(dir(-1, 0, .1), V(0, 1, 0)) };
-  return { C: LT(.16, .8, .22), Q: qBase(dir(-.55, .25, .8), V(0, 1, 0)) }; }
+  return { C: LT(.16, .88, .22), Q: qBase(dir(-.55, .25, .8), V(0, 1, 0)) }; }
 function aplica(R, S, outro) {
   const g = R.P.grupo; TL = (x, y, z) => g.localToWorld(V(x, y, z));
   // rebobina os alvos que dependem do grupo (MAO_UP/APONTA/ONDA são calculados dentro do estado): recalcula o estado com TL deste Tito
@@ -229,6 +230,7 @@ function aplica(R, S, outro) {
   // olhar: 'outro' = olhos do outro Tito vistos no espelho; 'escova' = a própria escova
   P.olhar = S.olhar.tipo === 'escova' ? C.clone().add(V(0, .02, 0)) : M(olhosDe(outro)).add(S.olhar.mais || V(0, 0, 0));
   G[R.nome] = P; R.P.anima(S.ta);
+  R.P.grupo.traverse(o => { if (o.isMesh) o.userData.semColisao = true; }); // cabelo 'fios' nasce depois do gancho: é do próprio boneco, não cenário (detector)
   // mão segura a escova: gira o punho, coloca a escova e fecha os dedos no cabo
   const mao = R.P.maos.dir; ajustaMao(mao, Q);
   if (R.esc.parent !== cena) cena.add(R.esc); R.esc.position.copy(C); R.esc.quaternion.copy(Q); R.esc.updateMatrixWorld(true);
@@ -273,7 +275,7 @@ const LEG = []; for (const [a, d, , txt] of FALAS) { const ws = txt.split(' '), 
   const nb = Math.ceil(ws.length / 4), por = Math.ceil(ws.length / nb); let acc = 0; const pal = ws.map((w, i) => { const p = { w, a: a + d * acc / tot }; acc += n[i]; p.f = a + d * acc / tot; return p; });
   for (let i = 0; i < ws.length; i += por) { const bl = pal.slice(i, i + por); LEG.push({ a: bl[0].a, f: bl[bl.length - 1].f, pal: bl }); } }
 const leg = document.getElementById('leg'); let legChave = '';
-function legenda(t) { const b = LEG.find((b, i) => t >= b.a && t < Math.min(DUR, LEG[i + 1] && LEG[i + 1].a - b.f < .35 ? LEG[i + 1].a : b.f + .25));
+function legenda(t) { const b = LEG.find((b, i) => t >= b.a && t < Math.min(DUR - .25, LEG[i + 1] && LEG[i + 1].a - b.f < .35 ? LEG[i + 1].a : b.f + .25));
   if (!b) { if (legChave) { leg.innerHTML = ''; legChave = ''; } return; }
   let k = b.pal.findIndex(p => t < p.f); if (k < 0) k = b.pal.length - 1; const ch = b.a + ':' + k;
   if (ch !== legChave) { leg.innerHTML = b.pal.map((p, i) => i === k ? `<span class="on">${p.w}</span>` : p.w).join(' '); legChave = ch; }
@@ -290,15 +292,15 @@ window.renderAt = t => {
   aplica(RIG.tito, S, RIG.titoR); aplica(RIG.titoR, SR, RIG.tito);
   titoR.grupo.visible = RIG.titoR.esc.visible = false; tito.grupo.visible = RIG.tito.esc.visible = true;
   // título (0–2,5), chamada SIM/NÃO (24,3–27,3), legendas
-  const ti = tk(t, [[0, 1], [2.2, 1], [2.5, 0]]); tit.style.opacity = t < 2.5 ? ti.toFixed(3) : 0;
+  const ti = tk(t, [[0, 1], [2.2, 1], [2.5, 0]]); tit.style.opacity = t < 2.5 ? ti.toFixed(3) : sm((t - (DUR - .25)) / .2).toFixed(3); // título volta no fim: último quadro = quadro 0 (loop)
   { const on = t >= 24.3 && t < 27.3; const u = (t - 24.3) / .3; const sc = u < 0 ? 0 : u < .6 ? 1.1 * sm(u / .6) : u < 1 ? 1.1 - .1 * sm((u - .6) / .4) : 1;
     com.style.opacity = on ? Math.min(1, (27.3 - t) / .3).toFixed(3) : 0; com.style.transform = `scale(${sc.toFixed(3)})`; }
   legenda(t);
   r.render(cena, cam);
 };
-window.__cena = { THREE, cena, camera: cam, renderer: r, personagens: { tito }, cortes: CORTES, soCortes: true,
-  ignorar: [window._feixe], // feixe de luz é só um plano transparente
-  contatos: [] };
+window.__cena = { THREE, cena, camera: cam, renderer: r, personagens: { tito, titoR }, cortes: CORTES, soCortes: true,
+  ignorar: [window._feixe, RIG.titoR.esc], // feixe de luz é só um plano transparente; a escova do reflexo ocupa o mesmo lugar da do Tito (só aparece no espelho)
+  contatos: [{ quem: 'tito', partes: /^(mao|antebraco)D/, alvo: RIG.tito.esc, t0: 0, t1: DUR, maxEntra: .03 }] }; // mão direita segura a escova o tempo todo
 window.dbg = { r, cena, cam, tito, titoR, RIG, estado, estadoR };
 window.renderAt(0); window.pronto = true;
 </script></body></html>
