@@ -843,7 +843,7 @@ function frameLevel(){if(!analyser||!playing)return null;const d=new Uint8Array(
 function show(t){curT=t;EXT_LEVEL=frameLevel();const r=renderFrame(t);const f=Math.round(t*FPS);tcEl.textContent=`${fmt(t)} · f${f} / ${NF}`;document.getElementById('shotName').textContent=r.shot.n;const cc=capAt(t);document.getElementById('capNow').textContent=cc?'“'+cc.words.join(' ')+'”':'';if(!scrub.matches(':active'))scrub.value=f;return r}
 const fmt=t=>{const m=Math.floor(t/60),s=t-m*60;return `${String(m).padStart(2,'0')}:${s.toFixed(3).padStart(6,'0')}`};
 function loop(){if(playing){const t=nowT();show(t);if(t>=DUR){if(exporting){finishExport()}else{playing=false;curT=0;document.getElementById('bPlay').textContent='▶ Play';stopAudio();show(0)}}}requestAnimationFrame(loop)}
-function play(){if(playing){curT=nowT();playing=false;stopAudio();document.getElementById('bPlay').textContent='▶ Play';return}ensureCtx().resume();startAudio(curT>=DUR-.01?0:curT);playing=true;document.getElementById('bPlay').textContent='⏸ Pausa'}
+function play(){QA_ABORT=true;if(playing){curT=nowT();playing=false;stopAudio();document.getElementById('bPlay').textContent='▶ Play';return}ensureCtx().resume();startAudio(curT>=DUR-.01?0:curT);playing=true;document.getElementById('bPlay').textContent='⏸ Pausa'}
 document.getElementById('bPlay').onclick=play;
 document.getElementById('bPrev').onclick=()=>{if(playing)play();show(clamp(Math.round(curT*FPS-1)/FPS,0,DUR))};
 document.getElementById('bNext').onclick=()=>{if(playing)play();show(clamp(Math.round(curT*FPS+1)/FPS,0,DUR))};
@@ -873,7 +873,11 @@ function finishExport(){exporting=false;playing=false;stopAudio();rec&&rec.state
    ===================================================================== */
 function pixHash(){const d=ctx.getImageData(0,0,W,H).data;let h=2166136261>>>0,lum=0;for(let i=0;i<d.length;i+=97){h=Math.imul(h^d[i],16777619)>>>0;lum+=d[i]+d[i+1]+d[i+2]}return {h,lum:lum/(d.length/97)/3}}
 function pixDiff(a,b){let s=0;for(let i=0;i<a.length;i+=4)s+=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);return s/(a.length/4)/3}
+let QA_RUNNING=false,QA_ABORT=false;
 async function runQA(){
+  if(QA_RUNNING)return;QA_RUNNING=true;QA_ABORT=false;try{return await runQA_()}finally{QA_RUNNING=false}
+}
+async function runQA_(){
   const el=document.getElementById('qa');el.innerHTML='<small>auditando 4320 frames…</small>';await new Promise(r=>setTimeout(r,30));
   const R=[];const add=(st,title,detail)=>R.push({st,title,detail});
   const keepT=curT,keepSafe=SHOW_SAFE;SHOW_SAFE=false;const fix0={...QAFIX};
@@ -894,7 +898,8 @@ async function runQA(){
     const s=r.shot;const sets=s.set==='SPLIT'?[['T','L'],['S','R']]:[[s.set]];
     for(const [st,sd] of sets)for(const a of actorsAt(t,st,sd)){if(a.teo){teoFrames++;if(a.id!=='teo')teoMissing++}else{if(a.teo)citAcc++}}
     if(f%60===0){const p=pixHash();if(p.lum<6)blackFrames++}
-    if(f%720===0){el.innerHTML=`<small>auditando… ${Math.round(f/NF*100)}%</small>`;await new Promise(r=>setTimeout(r,0))}
+    if(f%36===0){el.innerHTML=`<small>auditando… ${Math.round(f/NF*100)}% (não trava o Play: se tocar, a revisão pausa)</small>`;await new Promise(r=>setTimeout(r,0));
+      if(playing||QA_ABORT){el.innerHTML='<div class="qa fix"><b>⏸ Revisão pausada porque o vídeo está tocando</b><span>Clique em “Rodar revisor” quando quiser auditar.</span></div>';SHOW_SAFE=keepSafe;return null}}
   }
   add(badWords?'err':'ok','Legendas cinéticas em blocos de 2–4 palavras',`${CAPS.length} blocos · pill rgba(10,12,16,.85) · Y=${CAP_Y}px · destaques #FFD166 / #FF4D6D${badWords?` · ${badWords} fora do padrão`:''}`);
   const capFix=QAFIX.capClamps-capB0,bubFix=QAFIX.bubbleClamps-bubB0;
@@ -906,6 +911,7 @@ async function runQA(){
   // 5. articulações
   const jc=QAFIX.jointClamps-jointsBefore,hp=QAFIX.handPush-handsBefore;
   add(jc||hp?'fix':'ok','Hierarquia esquelética · anti-clipping',`limites: ombro ${ARM_LIM.s.join('…')} rad, cotovelo ${ARM_LIM.e.join('…')} rad · ${jc} clamps articulares · ${hp} correções mão↔tronco/óculos (mão encosta no aro, nunca atravessa) · 5 dedos por mão`);
+  if(playing){SHOW_SAFE=keepSafe;return null}
   // 6. gancho
   renderFrame(0);const p0=pixHash();
   add(p0.lum>12?'ok':'err','Abertura explosiva 00:00.0',`frame 0 não é preto (lum ${p0.lum.toFixed(1)}) · alarme em 0.000 s · relógio 06:59→07:00 em 0.4 s · dolly-in até 1.8 s`);
@@ -957,7 +963,8 @@ log('Cena montada. Renderizando trilha procedural offline…');
 STBUF=await renderSoundtrack();
 if(window.VOZ_GEMINI){try{const ab=await (await fetch(window.VOZ_GEMINI)).arrayBuffer();EXTBUF=await ensureCtx().decodeAudioData(ab);document.getElementById('audName').innerHTML=`<small>🎙 Voz Gemini · Achird · ${EXTBUF.duration.toFixed(2)} s · ${CAPS.length} legendas cronometradas pela fala</small>`;log('Voz Gemini carregada.')}catch(e){log('Falha ao carregar voz Gemini:',e.message)}}log('Trilha pronta:',AUDIO_EVENTS.length,'eventos sincronizados.');
 if(window.speechSynthesis)speechSynthesis.getVoices();
-await runQA();window.__READY=true;
+if(playing)startAudio(nowT());
+window.__READY=true;setTimeout(()=>{if(!playing)runQA()},1500);
 </script>
 </body>
 </html>
