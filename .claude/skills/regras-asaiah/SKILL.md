@@ -11,7 +11,7 @@ Vale para TODAS as animações e vídeos, de qualquer tema. Regras de um projeto
 ## Resumo para agentes (leitura obrigatória de todo subagente — economia de tokens)
 - Falar PT-BR simples. Canal dark Recorte em Cena, sem ligação com Um Sucesso Digital.
 - Nunca publicar ("pode publicar") nem exportar ("pode exportar") sem a frase exata. Nunca inventar preço/dado. Nunca clonar voz; ElevenLabs só biblioteca. Nunca digitar chaves. Repo público: sem vídeo final, chaves ou dados pessoais.
-- Um arquivo de cada; atualizar arquivos existentes, não criar novos. Só o seu escopo de arquivos; commit só dos seus arquivos.
+- Um arquivo de cada; assunto existente → atualizar o arquivo; assunto novo → um arquivo novo em base/ registrado em base/LEIA-PRIMEIRO.md. Só o seu escopo de arquivos; commit só dos seus arquivos.
 - Animação: detectores checa-colisao e checa-velocidade até zero achado não explicado; alcances ≥0,5 s com suavização; olhar misturado em 0,5 s; mãos com contato medido por ponto; personagem nunca de costas falando; sem objetos atravessando corpos.
 - SEM especialistas de revisão e SEM revisor: a revisão é do Asaiah pelas notas do estúdio. Subagentes só para criação. Ver imagens só onde houver suspeita ou nota.
 - Uma parte por vez. Passar o bastão (PASSAGEM.md) perto de 150k tokens.
@@ -72,4 +72,4 @@ Vale para TODAS as animações e vídeos, de qualquer tema. Regras de um projeto
 - **Revisão:** revisor-asaiah olha como ele (closes a 1280 px, contato quadro a quadro, entrada de personagem, olhar). Achado volta ao especialista da área. Nota dele corrigida → GOSTO-ASAIAH "Ele sempre pega" + arquivo do especialista, no mesmo commit, com "por que a revisão não viu".
 - **Erros nunca repetir:** ler a seção "Ele sempre pega" de base/GOSTO-ASAIAH.md e o ranking §0 de base/LICOES-ANIMACAO.md antes de animar; cada item vira checagem.
 - **Modelos no main:** revisao/ (player do último projeto, usar como modelo) e modelos/som/ (stem.py e exemplos sfx/stem). Projeto completo de referência: ramo animacao/telecinese.
-- **Atualizar, não criar:** melhoria nova entra no arquivo existente certo (este skill, GOSTO, LICOES, FLUXO, especialista, modelo do estúdio). Sem arquivo novo para isso. Ler tudo inteiro, palavra por palavra, em toda conversa nova.
+- **Atualizar ou criar:** melhoria nova entra no arquivo existente certo (este skill, GOSTO, LICOES, FLUXO, modelo do estúdio); assunto sem arquivo → um arquivo novo em base/, registrado em base/LEIA-PRIMEIRO.md. Ler tudo inteiro, palavra por palavra, em toda conversa nova.

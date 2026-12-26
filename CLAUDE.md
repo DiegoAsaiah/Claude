@@ -1,5 +1,7 @@
 # Instruções para o Claude neste repositório
 
+**ÍNDICE OBRIGATÓRIO:** comece SEMPRE por `base/LEIA-PRIMEIRO.md` (toda conversa nova, toda animação nova, todo ajuste) e leia todos os arquivos que ele lista. Toda regra geral fica em `base/`.
+
 **PRIMEIRO DE TUDO, EM TODA CONVERSA NOVA E EM QUALQUER ANIMAÇÃO (de qualquer tema):** ler com prioridade .claude/skills/regras-asaiah/SKILL.md e base/GOSTO-ASAIAH.md — são GERAIS e valem para todas as animações futuras. Só depois, se houver, os arquivos do projeto (animacoes/<projeto>/PASSAGEM.md e GOSTO-PROJETO.md). Conhecimento geral vai em base/ e no skill; o que é só de um vídeo vai na pasta dele. É obrigação, não sugestão.
 
 **REVISÃO É DO ASAIAH (decisão dele, 26/12/2026 — substitui especialistas e revisor).** Não usar mais especialistas de revisão (mãos, corpo, movimento, olhos) nem o revisor-asaiah. Quem revisa vídeo, som, voz e animação é o próprio Asaiah, anotando no estúdio; a IA lê as notas (feito=false) e corrige. Subagentes só para CRIAÇÃO (animação, som, efeitos, estúdio), quando melhorarem qualidade/velocidade sem atrapalhar um ao outro (arquivos separados). Os detectores automáticos (checa-colisao, checa-velocidade) continuam, pois são ferramenta de criação. Fluxo: criar → detectores zerados → estúdio → Asaiah anota → corrigir notas → republicar estúdio. Onde algum arquivo antigo falar de especialistas/revisor, esta regra vale por cima.
@@ -12,7 +14,7 @@
 
 **LEITURA INTEGRAL.** Ler cada um desses arquivos INTEIRO, página por página, palavra por palavra (não resumir, não pular), antes de responder ou começar qualquer trabalho — o objetivo é ter exatamente o mesmo resultado da conversa que os criou. Inclui base/LICOES-ANIMACAO.md §8 (estúdio ao vivo: como funciona e como criar — todo projeto usa esse mesmo estúdio).
 
-**ATUALIZAR, NÃO CRIAR.** Toda melhoria, preferência, erro ou técnica nova ATUALIZA o arquivo que já existe (skill regras-asaiah, base/GOSTO-ASAIAH.md, base/LICOES-ANIMACAO.md, base/FLUXO-EQUIPE.md, especialista da área, revisao/ modelo). Não criar arquivo novo para isso. Conhecimento geral vai também para o ramo main.
+**ATUALIZAR OU CRIAR (decisão do Asaiah, 26/12/2026).** Melhoria, preferência, erro ou técnica nova sobre um assunto que já tem arquivo ATUALIZA esse arquivo (skill regras-asaiah, base/GOSTO-ASAIAH.md, base/LICOES-ANIMACAO.md, base/FLUXO-EQUIPE.md etc.). Assunto que ainda não tem arquivo: criar UM arquivo novo em base/ e registrá-lo na tabela de base/LEIA-PRIMEIRO.md. Organização simples e mínima. Conhecimento geral vai também para o ramo main.
 
 **OBRIGATÓRIO ANTES DE CADA PROJETO OU PARTE.** Toda IA de vídeo ou animação (animador, especialista, revisor, som, edição) lê inteiros, ANTES de começar cada projeto ou cada parte:
 1. base/FLUXO-EQUIPE.md — o fluxo da equipe (seção "Fluxo de animação com especialistas") e segue esse fluxo à risca;

@@ -1,4 +1,4 @@
-# Retenção e ganchos — guia do canal (Recorte em Cena)
+# Estratégia de Shorts — gancho, retenção e final
 
 Pesquisa feita em 22/12/2026 em blogs de criadores, ferramentas de vídeo e roteiristas.
 Atenção: a maioria dos números vem de blogs de ferramentas, não do YouTube/TikTok/Meta. Use como direção, e confirme no YouTube Studio de cada vídeo.
