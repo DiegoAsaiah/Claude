@@ -1,0 +1,10 @@
+0.15|5.0|...você não pode falar nenhuma verdade depois das sete da manhã —
+6.2|9.6|senão você vira estátua na hora.
+14.0|19.6|Na cidade de Veridiana, mentir é questão de sobrevivência.
+19.6|25.0|Na padaria, todo mundo pede o pão mais estragado de ontem para ganhar o fresquinho.
+25.0|33.8|Mas o Téo tinha um problema sério: ele trabalhava na torre de controle da represa.
+34.0|42.8|Se ele gritasse no alto-falante 'A represa vai estourar!', ele congelaria na primeira sílaba e ninguém ouviria o aviso.
+43.0|51.8|Mas se ele mentisse dizendo 'Está tudo ótimo!', ninguém sairia de casa.
+52.4|55.6|Foi aí que o Téo achou uma brecha na regra.
+55.6|63.8|Ele apertou o botão do microfone e gritou para a cidade inteira: 'EU SOU UM ELEFANTE ROSA E A REPRESA VAI ESTOURAR!'
+64.0|71.85|Afinal, uma meia-verdade ainda conta como mentira. É por isso que, nessa cidade...

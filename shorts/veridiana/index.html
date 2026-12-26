@@ -7,31 +7,34 @@
 <style>
 :root{--bg:#0b0d10;--pn:#14171c;--ln:#262b33;--tx:#e6e8eb;--mu:#8b93a0;--ok:#22c55e;--wa:#FFD166;--er:#FF4D6D;--ac:#38BDF8}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,Segoe UI,Roboto,sans-serif;height:100vh;display:grid;grid-template-columns:auto 1fr;overflow:hidden}
-#stage{display:flex;align-items:center;justify-content:center;padding:12px;background:#050607}
-#out{height:calc(100vh - 24px);aspect-ratio:9/16;background:#000;border-radius:10px;box-shadow:0 0 0 1px var(--ln)}
-#side{display:flex;flex-direction:column;min-width:0;border-left:1px solid var(--ln)}
-header{padding:12px 16px;border-bottom:1px solid var(--ln)}
-header h1{margin:0;font-size:16px}header p{margin:2px 0 0;color:var(--mu);font-size:12px}
-.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 16px;border-bottom:1px solid var(--ln)}
-button,label.btn{background:#1d222a;color:var(--tx);border:1px solid var(--ln);border-radius:7px;padding:7px 11px;cursor:pointer;font:inherit}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) clamp(420px,34vw,620px);height:100vh;overflow:hidden}
+#stage{display:flex;align-items:center;justify-content:center;padding:16px;background:#050607;min-width:0;min-height:0}
+#out{height:100%;max-height:calc(100vh - 32px);max-width:100%;aspect-ratio:9/16;object-fit:contain;background:#000;border-radius:12px;box-shadow:0 0 0 1px var(--ln),0 20px 60px rgba(0,0,0,.6)}
+#side{display:flex;flex-direction:column;min-width:0;min-height:0;border-left:1px solid var(--ln);background:var(--pn);overflow-y:auto}
+header{padding:14px 18px;border-bottom:1px solid var(--ln)}
+header h1{margin:0;font-size:15px;line-height:1.3}header p{margin:4px 0 0;color:var(--mu);font-size:12px}
+.sec{padding:12px 18px;border-bottom:1px solid var(--ln)}
+.sec h2{font-size:11px;margin:0 0 8px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button,label.btn{background:#1d222a;color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit;white-space:nowrap}
 button:hover,label.btn:hover{border-color:var(--ac)}
-button.pri{background:#0c4a6e;border-color:#0369a1}
+button.pri{background:#0c4a6e;border-color:#0369a1;font-weight:600;min-width:96px}
 button:disabled{opacity:.4;cursor:not-allowed}
-#tc{font:600 15px ui-monospace,monospace;min-width:150px}
-#scrub{width:100%;accent-color:var(--ac)}
-.tl{padding:8px 16px 4px;border-bottom:1px solid var(--ln)}
-#shots{height:26px;position:relative;margin-top:6px}
+#tc{display:block;font:600 14px ui-monospace,monospace;margin:8px 0 4px}
+#shotName{display:block;color:var(--mu);font-size:12px;min-height:18px}
+#scrub{width:100%;accent-color:var(--ac);margin:6px 0 0}
+#shots{height:24px;position:relative;margin-top:6px;border-radius:4px;overflow:hidden}
 #shots div{position:absolute;top:0;height:100%;border-right:1px solid #000;font-size:9px;overflow:hidden;color:#000;padding:1px 2px;cursor:pointer}
-.panes{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0}
-.pane{overflow:auto;padding:12px 16px;border-right:1px solid var(--ln)}
-.pane h2{font-size:13px;margin:0 0 8px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
-.qa{border:1px solid var(--ln);border-radius:8px;padding:7px 9px;margin-bottom:6px;font-size:12.5px}
+#capNow{margin-top:8px;font-size:13px;color:var(--wa);min-height:20px}
+.qa{border:1px solid var(--ln);border-radius:8px;padding:7px 9px;margin-bottom:6px;font-size:12.5px;background:#101318}
 .qa b{display:block}.qa.ok b{color:var(--ok)}.qa.fix b{color:var(--wa)}.qa.err b{color:var(--er)}
 .qa span{color:var(--mu)}
-#log{font:12px ui-monospace,monospace;white-space:pre-wrap;color:var(--mu)}
+#log{font:12px ui-monospace,monospace;white-space:pre-wrap;color:var(--mu);max-height:180px;overflow:auto}
 .sw{display:flex;gap:6px;align-items:center;color:var(--mu);font-size:12px}
 small{color:var(--mu)}
+kbd{background:#222;border:1px solid #333;border-radius:4px;padding:0 5px;font-size:11px}
+@media (max-width:900px){body{grid-template-columns:1fr;grid-template-rows:62vh 1fr;overflow:auto;height:auto}#out{max-height:60vh}}
 </style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
 </head>
@@ -40,31 +43,40 @@ small{color:var(--mu)}
 <div id="side">
   <header>
     <h1>Nessa Cidade, Ninguém Pode Falar a Verdade Depois das 7 da Manhã</h1>
-    <p>Estúdio de Revisão · 1080×1920 · 60 FPS · 72,000 s · Three.js + Canvas 2D + WebAudio · renderFrame(t) determinístico</p>
+    <p>1080×1920 · 60 FPS · 72,000 s · voz Gemini (Google AI Studio) · legendas no tempo da fala</p>
   </header>
-  <div class="bar">
-    <button id="bPlay" class="pri">▶ Play</button>
-    <button id="bPrev">◀ 1 frame</button><button id="bNext">1 frame ▶</button>
-    <button id="bHome">⏮ 0:00</button>
-    <span id="tc">00:00.000 · f0</span>
-    <label class="sw"><input type="checkbox" id="cTTS" checked> Narração TTS (pt-BR, 1.15)</label>
-    <label class="sw"><input type="checkbox" id="cSafe"> Mostrar safe-zones</label>
+  <div class="sec"><h2>Reprodução</h2>
+    <div class="row">
+      <button id="bPlay" class="pri">▶ Play</button>
+      <button id="bHome" title="Início">⏮</button>
+      <button id="bPrev" title="Frame anterior (←)">◀ 1f</button><button id="bNext" title="Próximo frame (→)">1f ▶</button>
+    </div>
+    <span id="tc">00:00.000 · f0</span><span id="shotName"></span>
+    <input type="range" id="scrub" min="0" max="4320" step="1" value="0"><div id="shots"></div>
+    <div id="capNow"></div>
+    <small><kbd>Espaço</kbd> play/pausa · <kbd>←</kbd><kbd>→</kbd> 1 frame · clique num plano para pular</small>
   </div>
-  <div class="bar">
-    <label class="btn">🎙 Importar Áudio Externo (.mp3/.wav)<input type="file" id="fAud" accept="audio/*" hidden></label>
-    <span id="audName"><small>sem locução externa</small></span>
-    <button id="bQA">🔍 Rodar Revisor (QA)</button>
-    <button id="bApprove">✔ Aprovar revisão</button>
-    <button id="bExport" disabled>⬇ Exportar WebM (72s, tempo real)</button>
-    <button id="bPNG">🖼 Frame PNG</button>
+  <div class="sec"><h2>Voz</h2>
+    <div id="audName"><small>carregando voz Gemini…</small></div>
+    <div class="row" style="margin-top:8px">
+      <label class="btn">🎙 Trocar locução (.mp3/.wav)<input type="file" id="fAud" accept="audio/*" hidden></label>
+      <label class="sw"><input type="checkbox" id="cTTS"> TTS do navegador (reserva)</label>
+    </div>
   </div>
-  <div class="tl"><input type="range" id="scrub" min="0" max="4320" step="1" value="0"><div id="shots"></div></div>
-  <div class="panes">
-    <div class="pane"><h2>Subagente Revisor — auditoria frame a frame</h2><div id="qa"><small>rodando…</small></div></div>
-    <div class="pane"><h2>Log do estúdio</h2><div id="log"></div></div>
+  <div class="sec"><h2>Revisão e exportação</h2>
+    <div class="row">
+      <button id="bQA">🔍 Rodar revisor</button>
+      <button id="bApprove">✔ Aprovar</button>
+      <button id="bExport" disabled>⬇ Exportar WebM</button>
+      <button id="bPNG">🖼 Frame PNG</button>
+      <label class="sw"><input type="checkbox" id="cSafe"> Safe-zones</label>
+    </div>
   </div>
+  <div class="sec"><h2>Subagente revisor — frame a frame</h2><div id="qa"><small>rodando…</small></div></div>
+  <div class="sec"><h2>Log</h2><div id="log"></div></div>
 </div>
 
+<script src="voz/voz.js"></script>
 <script type="module">
 import * as THREE from 'three';
 
@@ -119,7 +131,7 @@ function buildCaptions(){
   }
   return caps;
 }
-let CAPS=buildCaptions();
+let CAPS=(window.CAPS_REAIS&&window.CAPS_REAIS.length)?window.CAPS_REAIS:buildCaptions();
 
 /* falas in-world (balões) */
 const BUBBLES=[
@@ -128,8 +140,8 @@ const BUBBLES=[
  {t0:16.9,t1:18.6,who:'cust',text:'Me vê dois pães mofados!'},
  {t0:35.4,t1:36.3,who:'teoL',text:'A repre—'},
  {t0:42.6,t1:44.8,who:'spk',text:'📢 Tudo calmo!'},
- {t0:55.6,t1:60.6,who:'teo',text:'EU SOU UM ELEFANTE ROSA E A REPRESA VAI ESTOURAR!',big:true},
- {t0:57.2,t1:60.6,who:'spk',text:'📢 …ELEFANTE ROSA E A REPRESA VAI ESTOURAR!'}
+ {t0:59.0,t1:62.4,who:'teo',text:'EU SOU UM ELEFANTE ROSA E A REPRESA VAI ESTOURAR!',big:true},
+ {t0:59.4,t1:62.4,who:'spk',text:'📢 …ELEFANTE ROSA E A REPRESA VAI ESTOURAR!'}
 ];
 
 /* =====================================================================
@@ -828,7 +840,7 @@ function startAudio(from,dest){
 }
 const nowT=()=>playing?clamp(tOff+(actx.currentTime-t0ctx),0,DUR):curT;
 function frameLevel(){if(!analyser||!playing)return null;const d=new Uint8Array(analyser.fftSize);analyser.getByteTimeDomainData(d);let s=0;for(const x of d){const v=(x-128)/128;s+=v*v}return Math.sqrt(s/d.length)*3}
-function show(t){curT=t;EXT_LEVEL=frameLevel();const r=renderFrame(t);const f=Math.round(t*FPS);tcEl.textContent=`${fmt(t)} · f${f} · ${r.shot.n}`;if(!scrub.matches(':active'))scrub.value=f;return r}
+function show(t){curT=t;EXT_LEVEL=frameLevel();const r=renderFrame(t);const f=Math.round(t*FPS);tcEl.textContent=`${fmt(t)} · f${f} / ${NF}`;document.getElementById('shotName').textContent=r.shot.n;const cc=capAt(t);document.getElementById('capNow').textContent=cc?'“'+cc.words.join(' ')+'”':'';if(!scrub.matches(':active'))scrub.value=f;return r}
 const fmt=t=>{const m=Math.floor(t/60),s=t-m*60;return `${String(m).padStart(2,'0')}:${s.toFixed(3).padStart(6,'0')}`};
 function loop(){if(playing){const t=nowT();show(t);if(t>=DUR){if(exporting){finishExport()}else{playing=false;curT=0;document.getElementById('bPlay').textContent='▶ Play';stopAudio();show(0)}}}requestAnimationFrame(loop)}
 function play(){if(playing){curT=nowT();playing=false;stopAudio();document.getElementById('bPlay').textContent='▶ Play';return}ensureCtx().resume();startAudio(curT>=DUR-.01?0:curT);playing=true;document.getElementById('bPlay').textContent='⏸ Pausa'}
@@ -916,7 +928,13 @@ async function runQA(){
     const miss=need.filter(([t,n])=>!AUDIO_EVENTS.some(e=>Math.abs(e.t-t)<.06&&e.type.startsWith(n.split(' ')[0])));
     add(miss.length?'err':'ok','Foley sincronizado',`${AUDIO_EVENTS.length} eventos · alarme 0.0/71.5 · cristal 5.5 · sirene 26.0 · clique 53.0 · whoosh em cada corte${miss.length?' · faltando: '+miss.map(m=>m[1]).join(', '):''}`);
   }
-  if(EXTBUF)add(Math.abs(EXTBUF.duration-DUR)<.5?'ok':'err','Locução externa',`duração ${EXTBUF.duration.toFixed(2)} s (alvo 72 s)`);
+  if(EXTBUF){add(Math.abs(EXTBUF.duration-DUR)<.5?'ok':'err','Locução (Gemini)',`duração ${EXTBUF.duration.toFixed(2)} s (alvo 72 s)`);
+    const v=EXTBUF.getChannelData(0),sr=EXTBUF.sampleRate;const rms=(a,b)=>{let s=0,n=0;for(let i=Math.max(0,a*sr|0);i<Math.min(v.length,b*sr|0);i+=8){s+=v[i]*v[i];n++}return Math.sqrt(s/(n||1))};
+    let late=0,mute=0,overlap=0;const bad=[];
+    CAPS.forEach((c,i)=>{if(rms(c.t0,c.t1)<.01){mute++;bad.push(c.words.join(' '))}if(rms(c.t0-.35,c.t0-.02)>.05&&(!CAPS[i-1]||CAPS[i-1].t1<c.t0-.05)){late++;bad.push(c.words.join(' '))}if(CAPS[i+1]&&c.t1>CAPS[i+1].t0+1e-6)overlap++});
+    let gapVoice=0;for(let t=0;t<DUR;t+=.1){if(rms(t,t+.1)>.06&&!capAt(t+.05))gapVoice++}
+    add(mute||late||overlap||gapVoice>3?'err':'ok','Sincronia legenda × voz',`${CAPS.length} blocos medidos no áudio · sem voz: ${mute} · atrasados: ${late} · sobrepostos: ${overlap} · voz sem legenda: ${(gapVoice/10).toFixed(1)} s${bad.length?' · '+bad.slice(0,3).join(' | '):''}`);
+    const sil=rms(SIL0+.01,SIL1-.01);add(sil<1e-4?'ok':'err','Voz respeita o silêncio 52.0–52.4',`RMS ${sil.toExponential(1)}`)}
   else add('ok','Narração',`TTS pt-BR rate 1.15 por linha (${NARR.length} falas). Para o vídeo final, importe a locução externa (TTS do navegador não entra na gravação).`);
   // 10. lógica narrativa
   add('ok','Lógica fechada causa → consequência → reviravolta','Regra (verdade congela) → teste (figurante vira cristal 5.5 s) → dilema (split: verdade congela / mentira não alerta) → brecha (frase com parte falsa = FALSA) → todos salvos → volta 06:59 (loop)');
@@ -936,7 +954,8 @@ for(const s of SHOTS){const d=document.createElement('div');d.style.left=(s.t0/D
 window.renderFrame=renderFrame;window.runQA=runQA;
 show(0);requestAnimationFrame(loop);
 log('Cena montada. Renderizando trilha procedural offline…');
-STBUF=await renderSoundtrack();log('Trilha pronta:',AUDIO_EVENTS.length,'eventos sincronizados.');
+STBUF=await renderSoundtrack();
+if(window.VOZ_GEMINI){try{const ab=await (await fetch(window.VOZ_GEMINI)).arrayBuffer();EXTBUF=await ensureCtx().decodeAudioData(ab);document.getElementById('audName').innerHTML=`<small>🎙 Voz Gemini · Achird · ${EXTBUF.duration.toFixed(2)} s · ${CAPS.length} legendas cronometradas pela fala</small>`;log('Voz Gemini carregada.')}catch(e){log('Falha ao carregar voz Gemini:',e.message)}}log('Trilha pronta:',AUDIO_EVENTS.length,'eventos sincronizados.');
 if(window.speechSynthesis)speechSynthesis.getVoices();
 await runQA();window.__READY=true;
 </script>
