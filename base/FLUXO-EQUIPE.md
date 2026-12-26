@@ -1,10 +1,34 @@
 # Fluxo de trabalho com subagentes (pedido do Asaiah)
 
+## Fluxo de animação com especialistas (OBRIGATÓRIO, desde 24/12)
+1. **Plano** (`PLANO_PARTEn.md`) com no máximo 4 escolhas para o Asaiah; revisão aprova o plano.
+2. **Animador**: segue o skill `.claude/skills/animar-cena/SKILL.md` (folha de tempos, durações mínimas, easing, bloquear → checar → polir) e só entrega com `checa-colisao` e `checa-velocidade` zerados (ou cada linha explicada). Gancho `window.__cena` na cena.
+3. **especialista-maos** → 4. **especialista-corpo** → 5. **especialista-movimento** → 6. **especialista-olhos** (.claude/agents/), um de cada vez, nessa ordem. Cada um roda os 2 detectores + quadros próprios a 15–30 fps e 1280 px, corrige SÓ a sua área, confere de novo e registra no REVISAO_PARTEn.md.
+7. **revisor-asaiah** (final): roda os detectores e os próprios quadros. Achado dele volta para o especialista da área (mãos/corpo/movimento/olhos) e depois para ele de novo.
+8. **Som** em paralelo (vozes cedo; faixa de efeitos só depois da imagem aprovada com tempos finais).
+9. **Link** (Estúdio ao vivo) atualizado.
+10. **Notas do Asaiah**: cada nota corrigida entra em "Ele sempre pega" de base/GOSTO-ASAIAH.md E em "Aprendizado" do especialista daquela área, no mesmo commit.
+
 - Cada frente de trabalho tem o seu subagente: **som**, **vídeo (edição)**, **animação** (e efeitos).
 - O mais importante é o **subagente de revisão**. Ele não espera o fim: **revisa DURANTE a construção de cada serviço**, em cada etapa, antes de a próxima começar.
 - Um agente mexe em cada arquivo por vez (uma versão só de cada arquivo).
 - Se a revisão reprovar uma etapa, corrige e volta pra revisão até aprovar. Só segue em frente com etapa aprovada.
 - Só o que a revisão aprovou no fim vai pro Asaiah.
+
+
+## Leitura obrigatória e registro de lições
+- Animadores e revisores leem **base/LICOES-ANIMACAO.md** e **base/CHECKLIST-REVISAO.md** antes de começar.
+- Ao corrigir nota do cliente ou achado da revisão, acrescente a lição em LICOES-ANIMACAO.md (seção certa + tabela de erros).
+- Ver o vídeo sem renderizar: player ao vivo em revisao/ (seção 8 de LICOES-ANIMACAO.md).
+- **Regra permanente:** toda técnica, ferramenta, script ou melhoria nova (animação, voz, som, player, fluxo) é documentada nestes arquivos de base/ no mesmo commit que a introduz. Ferramentas reutilizáveis ficam em base/, não dentro de um projeto.
+
+## Ferramentas
+- base/ferramentas/checa-colisao.mjs — atravessamento (corpo x cenário, x outro personagem, x próprio corpo) e medidor de contato das mãos; base/ferramentas/checa-velocidade.mjs — juntas rápidas, salto de pose, arranque/parada sem easing, objeto/personagem que surge ou some no plano. Precisam do gancho `window.__cena` (skill animar-cena). Base comum: comum.mjs + sonda.js. Gancho com `cortes` + `soCortes:true` para câmera em movimento (só os cortes declarados contam; 1 quadro de folga após o corte; aparece/some só se o `visible` do objeto trocar).
+- base/captura.mjs — render de quadros/vídeo final via Playwright (`renderAt(t)`, `pronto`).
+- base/personagem-3d.js — personagens 3D; opções: `P.cadeira` (sentado), `P.palma`/`P.palmaL` (palma em superfície), gaze/pupilas, poder do cabelo, estilo soldado. base/pegada.js — pegar objetos.
+- base/voz-gemini.py — geração de vozes (sem instrução de estilo); corte por pausas com DP por frase.
+- revisao/montar.sh + revisao/index.html — estúdio ao vivo (player encadeado com vozes e SFX).
+- animacoes/telecinese/audio/bin/stem*.py, sfx*.py — modelos de montagem de stems de SFX (ducking -12,5 dB, limiter na janela da voz); copie para base/ ao reutilizar.
 
 ## Pontos de revisão em cada serviço
 
@@ -85,3 +109,8 @@ Página: "Estúdio ao vivo · Telecinese" (artifact a52b7502-81bc-4b9d-8919-4d58
    - Objeto pequeno importante (celular, caixa) ocupa espaço suficiente no quadro para ser lido.
 7. **Vozes cedo.** O som gera todas as vozes logo que o plano é aprovado (cota diária do Gemini é de ~10 pedidos por modelo por voz). Sem instrução de estilo no Gemini: ela faz o modelo inventar falas; a emoção vem da pontuação.
 8. **Troca de agente no meio da parte.** Se o agente de animação criou personagem novo (design), ele entrega o personagem e um agente novo anima a cena. Nenhum agente passa de ~150 mil tokens: antes disso escreve o que sabe em PASSAGEM.md e é trocado.
+
+## Revisor "terceiro olho" (pedido do Asaiah)
+- Toda revisão usa o subagente revisor-asaiah (.claude/agents/revisor-asaiah.md), que pensa como o Asaiah a partir de base/GOSTO-ASAIAH.md.
+- Toda nota do Asaiah corrigida entra em "Ele sempre pega" de base/GOSTO-ASAIAH.md no mesmo commit da correção.
+- Se a revisão tinha deixado passar, adicionar uma linha dizendo por quê.

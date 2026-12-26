@@ -1,5 +1,7 @@
 # Aprendizados do projeto Telecinese (para novos projetos de animação)
 
+> Onde este arquivo fala de subagente de revisão, vale o `CLAUDE.md`: desde 26/12 a revisão é do Asaiah pelas notas do Estúdio.
+
 ## Quem é o cliente
 - Asaiah (Diego Angelo da Silva), agência Um Sucesso Digital, canal "Recorte em Cena". Falar em PT-BR, curto e simples. Ele usa muito voz: transcrição pode trocar nomes.
 - "app?" / "Ent?" = pedido de status.
