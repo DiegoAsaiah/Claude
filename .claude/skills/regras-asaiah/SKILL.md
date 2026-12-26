@@ -59,6 +59,7 @@ Vale para TODAS as animações e vídeos, de qualquer tema. Regras de um projeto
 - Estado do projeto atual: animacoes/<projeto>/PASSAGEM.md (ler primeiro).
 - Repo DiegoAsaiah/Claude-Animation é PÚBLICO: nada de vídeo final, chave ou dado pessoal nele.
 - Publicação: Buffer (YouTube Recorte em Cena, IG recorteemcen4, TikTok recorteemcena; upload direto ≤100 MB) e Taisly.
+- Buffer: YouTube 1 post/dia (conferir agenda antes). Horário ambíguo ("5 horas") → perguntar manhã ou tarde.
 
 ## Organização e velocidade (como a produção funciona — repetir em todo projeto)
 - **Pasta do projeto:** animacoes/<projeto>/ com roteiro.md, PLANO_PARTEn.md, REVISAO_PARTEn.md, PASSAGEM.md, GOSTO-PROJETO.md, fonte-cenaNN/ (monta.sh) → cenaNN-parteN.html com window.renderAt(t) e window.pronto.

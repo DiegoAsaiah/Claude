@@ -1,0 +1,17 @@
+{
+  "name": "contrato-10-segundos",
+  "version": "1.0.0",
+  "description": "Short vertical 1080x1920 60fps em Three.js: O Contrato de 10 Segundos",
+  "type": "module",
+  "scripts": {
+    "preview": "node render.js --serve",
+    "render": "node render.js",
+    "render:test": "node render.js --start 0 --end 3 --out teste.mp4"
+  },
+  "dependencies": {
+    "ffmpeg-static": "5.2.0",
+    "fluent-ffmpeg": "2.1.3",
+    "playwright": "1.49.1",
+    "three": "0.170.0"
+  }
+}

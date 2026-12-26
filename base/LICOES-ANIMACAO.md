@@ -255,3 +255,12 @@ Modelo pronto: revisao/index.html + revisao/montar.sh (copiar e trocar as tabela
 - **Anti-cache (erro real, Rei Arthur):** o navegador guardava as cenas antigas e o Asaiah não via nenhuma correção. O estúdio carrega cada cena com `&v=Date.now()` e o montar.sh troca os imports `./comum/*.js` por `?v=<timestamp>` a cada montagem. Todo estúdio novo deve fazer isso.
 
 - **Visual "cartoon pintado" no three.js (sem Blender):** `base/pos-estilo.js` faz contorno de 2–3 px em espaço de tela (Sobel em profundidade + normais; `userData.semContorno` tira a linha, ex. neon), brilho só nos objetos `userData.neon`, névoa por profundidade, vinheta e filtro Kuwahara; `chaoMolhado()` dá chão molhado com reflexo borrado (Reflector em baixa resolução + rugosidade + poças de luz); `criarDOF()` usa BokehPass no fundo de close (com ~7 px de blur de canvas por cima para tirar o granulado). Luz de área = RectAreaLight + MeshStandardMaterial (chamar `RectAreaLightUniformsLib.init()`). Personagens 2D recortados: `base/svg-rig.js` (porta JS do svgrig: Parte, limb, anguloPasso, pontoMundo, svgImagem → desenha no canvas por quadro; renderAt pode ser async). Custo medido: ~1,1 s/quadro em 1080x1920 no SwiftShader (Blender EEVEE levava minutos).
+
+## O Contrato de 10 Segundos / A Maleta (25–26/12) — lições
+- Porta menor que o boneco = cabeça atravessa a parede. Bonecos têm cabeça de 1 m (topo ~2,9 m): porta ≥3 m de altura e ≥1,5 m de largura, personagem centrado no vão.
+- Queda nunca dura: encolher (braços no rosto) → mergulho com braços abertos → bater, quicar, rolar → ficar largado → levantar no cotovelo. Objeto que ele segurava sai em arco.
+- Sobreposição: conferir de cima se objetos da mesa (maleta aberta, aviso, celular) não se cruzam; tampa aberta ocupa espaço.
+- Luz pontual forte estoura papel branco: baixar até o texto ler. SpotLight do farol gerava NaN no bloom (bloco branco/preto): passe que zera NaN logo após o RenderPass e farol só emissivo.
+- Escala: câmeras ~2x a distância humana para esses bonecos.
+- Read tool guarda imagem pelo caminho: cada folha de contato com nome novo.
+- Buffer: YouTube aceita só 1 post por dia — ver a agenda (list_posts) antes de prometer data. "5 horas" é ambíguo: confirmar manhã/tarde (Asaiah quis 17h).

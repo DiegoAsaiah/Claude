@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>O Contrato de 10 Segundos</title>
+<meta name="claude:search" content="Player ao vivo de um curta vertical animado em 3D com bonecos palito: um homem recebe uma maleta com um botão que paga 10 milhões. Toca com narração, trilha e legendas sincronizadas, com barra de tempo e avanço quadro a quadro. Estúdio de revisão de animação.">
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; font-family: 'Arial Black', 'DejaVu Sans', Arial, sans-serif; }
+  #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; overflow: hidden; }
+  #c { width: 1080px; height: 1920px; display: block; }
+  #subs { position: absolute; left: 60px; right: 60px; top: 1180px; text-align: center; pointer-events: none; }
+  .chunk { display: inline-block; transform-origin: 50% 50%; font-weight: 900; font-size: 84px; line-height: 1.12; text-transform: uppercase; letter-spacing: -1px; color: #fff;
+    text-shadow: 0 0 2px #000, 5px 5px 0 #000, -5px -5px 0 #000, 5px -5px 0 #000, -5px 5px 0 #000, 0 6px 0 #000, 6px 0 0 #000, -6px 0 0 #000, 0 -6px 0 #000, 0 14px 22px rgba(0,0,0,.7); }
+  .w { display: inline-block; margin: 0 0.12em; }
+  .w.next { opacity: .55; }
+  .w.on { transform: scale(1.06); }
+  .w.kr { color: #ff2b2b; }
+  .w.ky { color: #ffd21f; }
+  #title { position: absolute; top: 1480px; left: 0; right: 0; text-align: center; font-weight: 900; font-size: 64px; color: #fff; letter-spacing: 2px; opacity: 0;
+    text-shadow: 0 0 2px #000, 4px 4px 0 #000, -4px -4px 0 #000, 4px -4px 0 #000, -4px 4px 0 #000, 0 0 40px rgba(255,0,0,.6); }
+  #title span { color: #ff2b2b; }
+  #ui { position: fixed; left: 0; right: 0; bottom: 0; height: 50px; display: flex; gap: 12px; align-items: center; padding: 0 16px; background: #111; color: #ddd; font: 14px monospace; }
+  #ui input { flex: 1; }
+  body.render #ui { display: none; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="c" width="1080" height="1920"></canvas>
+    <div id="title">O CONTRATO DE <span>10 SEGUNDOS</span></div>
+    <div id="subs"></div>
+  </div>
+  <div id="ui"><button id="play" style="font:14px monospace;padding:4px 12px">▶ Tocar</button><span>Espaço · ←/→ quadro</span><input id="scrub" type="range" min="0" value="0"><span id="time">0.00s</span></div>
+  <script type="module" src="./src/main.js"></script>
+<audio id="som" src="./mix.mp3" preload="auto"></audio>
+</body>
+</html>
