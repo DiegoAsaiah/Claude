@@ -14,3 +14,6 @@ Short de 30 s: o reflexo de Tito se atrasa 1 s, depois se adianta 1 s, acena soz
 
 ## Pendente
 - Revisão do Asaiah no Estúdio. O vídeo final não foi exportado (só com a frase exata).
+
+
+- Estúdio ao vivo: https://claude.ai/artifact/Pa1tfRNmGNacxDnLTgMUHv (artifact b6c524d4-2b7c-496c-994e-981a39d716b1, db de notas). Aguardando revisão do Asaiah.
