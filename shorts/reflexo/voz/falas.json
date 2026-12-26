@@ -1,0 +1,38 @@
+[
+ {
+  "id": "f1_ue",
+  "texto": "...Ué?",
+  "arquivo": "shorts/reflexo/voz/f1_ue.wav",
+  "duracao": 0.55
+ },
+ {
+  "id": "f3_atrasado",
+  "texto": "Tá... atrasado?",
+  "arquivo": "shorts/reflexo/voz/f3_atrasado.wav",
+  "duracao": 1.91
+ },
+ {
+  "id": "f6_imitando",
+  "texto": "Você tá... me imitando?",
+  "arquivo": "shorts/reflexo/voz/f6_imitando.wav",
+  "duracao": 2.53
+ },
+ {
+  "id": "f8_reflexo_bomdia",
+  "texto": "Bom dia!",
+  "arquivo": "shorts/reflexo/voz/f8_reflexo_bomdia.wav",
+  "duracao": 0.96
+ },
+ {
+  "id": "f8_bomdia",
+  "texto": "...Bom dia?",
+  "arquivo": "shorts/reflexo/voz/f8_bomdia.wav",
+  "duracao": 0.88
+ },
+ {
+  "id": "f10_ese",
+  "texto": "E se o seu reflexo...",
+  "arquivo": "shorts/reflexo/voz/f10_ese.wav",
+  "duracao": 1.64
+ }
+]
